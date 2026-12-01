@@ -32,6 +32,6 @@ createServer((req, res) => {
   const type = types[extname(file)] ?? 'application/octet-stream';
   const gzip = /gzip/.test(req.headers['accept-encoding'] ?? '') && /text|xml|json|svg|javascript/.test(type);
   res.writeHead(200, { 'content-type': type, 'cache-control': 'max-age=600', ...(gzip ? { 'content-encoding': 'gzip' } : {}) });
-  const stream = createReadStream(file);
+  const stream = createReadStream(file).on('error', () => res.destroy());
   (gzip ? stream.pipe(createGzip()) : stream).pipe(res);
 }).listen(Number(process.env.PORT ?? 4173), '127.0.0.1');

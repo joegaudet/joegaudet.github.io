@@ -118,7 +118,10 @@ test.describe('Ember Workbench page', () => {
 
   test('loads the analytics script', async ({ page }) => {
     await page.goto(PAGE);
-    await expect(page.locator('script[data-goatcounter]')).toHaveCount(1);
+    const script = page.locator('script[data-goatcounter]');
+    await expect(script).toHaveCount(1);
+    await expect(script).toHaveAttribute('src', /count\.v\d+\.js$/);
+    await expect(script).toHaveAttribute('integrity', /^sha384-/);
   });
 });
 
