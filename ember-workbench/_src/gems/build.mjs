@@ -254,9 +254,10 @@ const gems = {
   },
 };
 
-// The Workbench mark has three copies on the site. Each library gem has one.
+// The Workbench mark has two copies on the site. Each library gem has one.
+// The script does not write a favicon: each favicon keeps its own drawing.
 const OUT = {
-  'ember-workbench': ['../../images/logo.svg', '../../images/favicon.svg', '../../../images/ember-workbench.svg'],
+  'ember-workbench': ['../../images/logo.svg', '../../../images/ember-workbench.svg'],
 };
 
 for (const [name, spec] of Object.entries(gems)) {
