@@ -188,6 +188,12 @@ pre {
   }
 }
 
+@media (max-width: 359px) {
+  .roomy-only {
+    display: none;
+  }
+}
+
 @media (max-width: 380px) {
   .site-nav ul {
     gap: 0.6rem;

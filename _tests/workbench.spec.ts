@@ -28,7 +28,7 @@ test.describe('Ember Workbench page', () => {
       const img = page.locator(`[data-tool="${tool.id}"] img.hero-img`);
       await img.scrollIntoViewIfNeeded();
       await expect(img).toHaveAttribute('alt', /.+/);
-      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth)).toBeGreaterThan(0);
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0))).toBeGreaterThan(0);
     }
   });
 
@@ -72,11 +72,27 @@ test.describe('Ember Workbench page', () => {
     await expect(html).toHaveAttribute('data-theme-active', 'dark');
   });
 
-  test('has no horizontal scroll at phone width', async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 800 });
+  for (const width of [320, 375]) {
+    test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(PAGE);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test('keeps every local link and asset inside its own folder, so it can move to its own domain', async ({ page }) => {
     await page.goto(PAGE);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
+    const refs = await page.evaluate(() =>
+      [...document.querySelectorAll('[href], [src]')].map((el) => el.getAttribute('href') ?? el.getAttribute('src')!),
+    );
+    const here = new URL(page.url());
+    const local = refs
+      .filter((ref) => !ref.startsWith('#'))
+      .map((ref) => new URL(ref, here))
+      .filter((url) => url.origin === here.origin);
+    expect(local.length).toBeGreaterThan(0);
+    for (const url of local) expect(url.pathname, url.href).toMatch(/^\/ember-workbench\//);
   });
 
   test('fits the diagram and the brand to a phone without scroll', async ({ page }) => {
@@ -107,6 +123,12 @@ test.describe('Ember Workbench page', () => {
 });
 
 test.describe('homepage and sitemap', () => {
+  test('the homepage banner does not load files from the workbench folder', async ({ page }) => {
+    await page.goto('/');
+    const src = await page.locator('.workbench-banner img').getAttribute('src');
+    expect(src).not.toContain('ember-workbench/');
+  });
+
   test('the homepage links to the workbench from the open source section', async ({ page }) => {
     await page.goto('/');
     const banner = page.locator('#projects').locator('xpath=..').getByRole('link', { name: /whole workbench/i });

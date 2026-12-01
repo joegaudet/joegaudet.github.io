@@ -14,7 +14,16 @@ const types = {
 };
 
 createServer((req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  let path;
+  try {
+    path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  } catch {
+    return res.writeHead(400).end('Bad request');
+  }
+  // GitHub Pages does not publish dot folders or Jekyll's "_" folders, so do not serve them.
+  if (path.split('/').some((part) => part.startsWith('.') || part.startsWith('_'))) {
+    return res.writeHead(404).end('Not found');
+  }
   let file = join(root, path);
   if (!file.startsWith(root)) return res.writeHead(403).end();
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');

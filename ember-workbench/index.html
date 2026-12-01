@@ -151,7 +151,7 @@
         <ul>
           <li class="wide-only"><a href="#fit">How they fit</a></li>
           <li><a href="#tools">Tools</a></li>
-          <li><a href="#install">Install</a></li>
+          <li class="roomy-only"><a href="#install">Install</a></li>
           <li class="wide-only"><a href="#about">About</a></li>
           <li>
             <button class="theme-toggle" type="button" aria-label="Toggle theme">
@@ -240,7 +240,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 452" role="img" aria-labelledby="fit-svg-title fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 452" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together</title>
               <desc id="fit-svg-desc">
                 Five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
@@ -555,7 +555,7 @@
             <p>Add the released tools to an Ember app. Each one also works alone, so take only what you need.</p>
           </div>
           <div class="terminal">
-            <button class="copy" type="button" data-copy="#install-commands">Copy</button>
+            <button class="copy" type="button" data-copy="#install-commands" aria-live="polite">Copy</button>
             <pre><code id="install-commands"><span class="c"># forms, values and statecharts</span>
 npm i @ember-formwright/ember @real-enums/core @switchyard-ts/core @switchyard-ts/ember
 <span class="c"># tests</span>

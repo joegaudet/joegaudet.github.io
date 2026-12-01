@@ -9,9 +9,17 @@ const pages = ['index.html', 'ember-workbench/index.html'];
 // Pages on this site that other repos publish. Check them over the network.
 const ownHost = 'https://joegaudet.com';
 // Hosts that refuse automated requests; a 403 or 429 from them is not a dead link.
-const botWalls = ['linkedin.com', 'x.com', 'instagram.com', 'npmjs.com'];
+const botWalls = ['linkedin.com', 'x.com', 'instagram.com'];
 
 const failures = [];
+
+// npmjs.com refuses automated requests, so check that the package exists in the registry.
+async function checkNpmPackage(name) {
+  const res = await fetch(`https://registry.npmjs.org/${name.replace('/', '%2F')}`, { method: 'GET' });
+  return res.ok ? null : `${res.status} from the npm registry`;
+}
+
+const npmPage = /^https:\/\/www\.npmjs\.com\/package\/((?:@[\w.-]+\/)?[\w.-]+)$/;
 const seen = new Map();
 
 async function checkUrl(url) {
@@ -49,6 +57,8 @@ for (const pagePath of pages) {
     const ownLocal = ref.startsWith(ownHost + '/') ? localPath(ref.slice(ownHost.length)) : null;
     if (ownLocal) {
       // This repo publishes the URL; the file on disk is what will go live.
+    } else if (npmPage.test(ref)) {
+      error = await checkNpmPackage(ref.match(npmPage)[1]);
     } else if (/^https?:/.test(ref)) {
       error = await checkUrl(ref);
     } else {
@@ -60,6 +70,20 @@ for (const pagePath of pages) {
     }
     if (error) failures.push(`${pagePath}: ${ref} -> ${error}`);
   }
+}
+
+// Every package in the Workbench install block must exist in the registry.
+const workbench = readFileSync(join(root, 'ember-workbench/index.html'), 'utf8');
+const install = workbench.match(/<code id="install-commands">([\s\S]*?)<\/code>/)?.[1] ?? '';
+const packages = install
+  .replace(/<[^>]+>/g, '')
+  .split('\n')
+  .filter((line) => line.startsWith('npm i'))
+  .flatMap((line) => line.split(/\s+/).filter((word) => !word.startsWith('-') && /^@?[\w.-]+(\/[\w.-]+)?$/.test(word) && !['npm', 'i'].includes(word)));
+if (packages.length === 0) failures.push('ember-workbench/index.html: the install block has no packages');
+for (const name of packages) {
+  const error = await checkNpmPackage(name);
+  if (error) failures.push(`ember-workbench/index.html install block: ${name} -> ${error}`);
 }
 
 if (failures.length) {
