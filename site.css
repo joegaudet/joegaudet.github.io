@@ -361,8 +361,16 @@ code, pre {
 }
 
 .project h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
     margin: 0;
     font-size: 1.35rem;
+}
+
+.project h3 img {
+    flex: none;
+    border-radius: 0.4rem;
 }
 
 .project h3 a {
