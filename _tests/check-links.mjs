@@ -1,0 +1,69 @@
+// Fails on any dead link or asset in the pages below. Local paths must exist on disk;
+// external URLs must answer 2xx or 3xx.
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const pages = ['index.html', 'ember-workbench/index.html'];
+// Pages on this site that other repos publish. Check them over the network.
+const ownHost = 'https://joegaudet.com';
+// Hosts that refuse automated requests; a 403 or 429 from them is not a dead link.
+const botWalls = ['linkedin.com', 'x.com', 'instagram.com', 'npmjs.com'];
+
+const failures = [];
+const seen = new Map();
+
+async function checkUrl(url) {
+  if (seen.has(url)) return seen.get(url);
+  const run = (async () => {
+    for (const method of ['HEAD', 'GET']) {
+      try {
+        const res = await fetch(url, { method, redirect: 'follow', headers: { 'user-agent': 'site-link-check' } });
+        if (res.ok) return null;
+        if ([403, 429].includes(res.status) && botWalls.some((h) => new URL(url).hostname.endsWith(h))) return null;
+        if (method === 'GET') return `${res.status}`;
+      } catch (e) {
+        if (method === 'GET') return e.message;
+      }
+    }
+  })();
+  seen.set(url, run);
+  return run;
+}
+
+// The file in this repo that a site path maps to, or null when another repo publishes it.
+function localPath(path) {
+  const file = join(root, path.split(/[?#]/)[0]);
+  if (path.endsWith('/')) return existsSync(join(file, 'index.html')) ? file : null;
+  return existsSync(file) ? file : null;
+}
+
+for (const pagePath of pages) {
+  const html = readFileSync(join(root, pagePath), 'utf8');
+  const refs = [...html.matchAll(/\s(?:href|src|content)="([^"]+)"/g)].map((m) => m[1]);
+  for (const ref of new Set(refs)) {
+    if (/^(mailto:|#|data:)/.test(ref) || !/^(https?:|\/|\.|[\w-]+[/.])/.test(ref)) continue;
+    if (/^https?:\/\/(fonts\.(googleapis|gstatic)\.com)\/?$/.test(ref)) continue; // preconnect origins
+    let error;
+    const ownLocal = ref.startsWith(ownHost + '/') ? localPath(ref.slice(ownHost.length)) : null;
+    if (ownLocal) {
+      // This repo publishes the URL; the file on disk is what will go live.
+    } else if (/^https?:/.test(ref)) {
+      error = await checkUrl(ref);
+    } else {
+      const local = ref.startsWith('/') ? join(root, ref) : join(root, dirname(pagePath), ref);
+      const file = local.split(/[?#]/)[0];
+      const exists = existsSync(file) && (!file.endsWith('/') || existsSync(join(file, 'index.html')));
+      // Paths like /harnessed/ live in other repos on the same Pages host.
+      if (!exists) error = ref.startsWith('/') ? await checkUrl(ownHost + ref) : 'missing file';
+    }
+    if (error) failures.push(`${pagePath}: ${ref} -> ${error}`);
+  }
+}
+
+if (failures.length) {
+  console.error(`Dead links:\n  ${failures.join('\n  ')}`);
+  process.exit(1);
+}
+console.log(`All links in ${pages.join(', ')} are live.`);

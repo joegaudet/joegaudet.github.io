@@ -1,0 +1,16 @@
+// The tools on the Ember Workbench page. Tests and the link checker read this list.
+// "shipped" tools have live docs; "bench" tools are not public yet and show no links.
+export const tools = [
+  { id: 'harnessed', name: 'harnessed', group: 'testing', status: 'shipped', anywhere: true,
+    links: { docs: 'https://joegaudet.com/harnessed/', github: 'https://github.com/joegaudet/harnessed', npm: 'https://www.npmjs.com/package/@harnessed-ts/core' } },
+  { id: 'real-enums', name: 'real-enums', group: 'data', status: 'shipped', anywhere: true,
+    links: { docs: 'https://joegaudet.com/real-enums/', github: 'https://github.com/joegaudet/real-enums', npm: 'https://www.npmjs.com/package/@real-enums/core' } },
+  { id: 'ember-formwright', name: 'Formwright', group: 'forms', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/ember-formwright/', github: 'https://github.com/joegaudet/ember-formwright', npm: 'https://www.npmjs.com/package/@ember-formwright/ember' } },
+  { id: 'ember-joinery', name: 'Joinery', group: 'forms', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/ember-joinery/', github: 'https://github.com/joegaudet/ember-joinery' } },
+  { id: 'switchyard', name: 'switchyard', group: 'state', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
+  { id: 'ember-marquetry', name: 'Marquetry', group: 'ui', status: 'bench', links: {} },
+  { id: 'jig', name: 'Jig', group: 'workshop', status: 'bench', links: {} },
+];
