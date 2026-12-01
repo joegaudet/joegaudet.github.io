@@ -13,4 +13,5 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
   { id: 'ember-marquetry', name: 'Marquetry', group: 'ui', status: 'bench', links: {} },
   { id: 'jig', name: 'Jig', group: 'workshop', status: 'bench', links: {} },
+  { id: 'benchdog', name: 'Benchdog', group: 'release', status: 'bench', anywhere: true, links: {} },
 ];

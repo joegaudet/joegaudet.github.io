@@ -18,6 +18,7 @@
   --switchyard: #2563eb;
   --ember-marquetry: #be123c;
   --jig: #0369a1;
+  --benchdog: #15803d;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -42,6 +43,8 @@
     --switchyard: #60a5fa;
     --ember-marquetry: #fb7185;
     --jig: #38bdf8;
+  --benchdog: #4ade80;
+    --benchdog: #4ade80;
     color-scheme: dark;
   }
 }

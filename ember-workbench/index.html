@@ -6,7 +6,7 @@
     <title>Ember Workbench: the tools on my bench for ambitious Ember apps</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Formwright forms, real-enums values, switchyard statecharts, harnessed tests, Marquetry generative UI and the Jig workshop."
+      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Formwright forms, real-enums values, switchyard statecharts, harnessed tests, Marquetry generative UI, the Jig workshop and Benchdog feature flags."
     />
     <link rel="canonical" href="https://joegaudet.com/ember-workbench/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: the tools on my bench for ambitious Ember apps" />
     <meta
       property="og:description"
-      content="Seven open source tools that fit together: components, forms, values, statecharts, tests, generative UI and a component workshop."
+      content="Eight open source tools that fit together: components, forms, values, statecharts, tests, generative UI, a component workshop and feature flags."
     />
     <meta property="og:url" content="https://joegaudet.com/ember-workbench/" />
     <meta property="og:image" content="https://joegaudet.com/ember-workbench/images/og-image.png" />
@@ -133,6 +133,13 @@
             "description": "A component workshop for Ember: stories as .gts files that also run as tests. In development.",
             "programmingLanguage": "TypeScript",
             "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Benchdog",
+            "description": "Feature flags for Ember, Rails, Django and Node: Flipper-style gates, rollouts, variants, a hash-chained audit log and a control dashboard. In development.",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -175,8 +182,9 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The tools on my bench for <span class="gradient-text">ambitious</span> Ember apps.</h1>
           <p class="hero-sub">
-            Seven tools, made one at a time for real client work, cut to fit together. Components
-            and forms, values and statecharts, tests and a workshop to see it all alone. Take one
+            Eight tools, made one at a time for real client work, cut to fit together. Components
+            and forms, values and statecharts, tests, a workshop to see it all alone, and flags to ship it
+            safely. Take one
             tool, or take the whole bench.
           </p>
           <div class="hero-actions">
@@ -193,7 +201,8 @@
           <li><a href="#switchyard"><img src="images/logos/switchyard.svg" alt="" width="72" height="72" />switchyard</a></li>
           <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
           <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
-          <li class="bench-mark" aria-hidden="true">7 tools<br />one bench</li>
+          <li><a href="#benchdog"><img src="images/logos/benchdog.svg" alt="" width="72" height="72" />Benchdog</a></li>
+          <li class="bench-mark" aria-hidden="true">8 tools<br />one bench</li>
         </ul>
       </div>
     </header>
@@ -242,17 +251,19 @@
             <h2 id="fit-title">One layer each, one bench</h2>
             <p>
               Each tool owns one layer of an Ember app. Two tools work across all the layers: harnessed
-              drives every layer in tests, and Jig shows every layer alone.
+              drives every layer in tests, and Jig shows every layer alone. Benchdog crosses the app and
+              your backend, so a flag gives the same answer on both sides.
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 452" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 536" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together</title>
               <desc id="fit-svg-desc">
                 Five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
                 components are Joinery, forms are Formwright, behaviour is switchyard, and domain values
                 are real-enums. Two tall columns cross all five layers: harnessed for tests and Jig for
-                the component workshop.
+                the component workshop. Under the app is your backend, and Benchdog, for feature flags,
+                crosses both the app and the backend.
               </desc>
               <g class="layer planned" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
@@ -295,12 +306,21 @@
                 <text class="job" transform="translate(746 184) rotate(-90)" text-anchor="middle">workshop</text>
               </g>
               <g class="base">
-                <rect x="0" y="388" width="760" height="64" rx="12" />
-                <text x="380" y="426" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
+                <rect x="0" y="388" width="650" height="64" rx="12" />
+                <text x="325" y="426" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
+              </g>
+              <g class="base">
+                <rect x="0" y="472" width="650" height="64" rx="12" />
+                <text x="325" y="510" text-anchor="middle">Your backend · Rails, Django or Node</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--benchdog)">
+                <rect x="670" y="388" width="90" height="148" rx="12" />
+                <text class="name" transform="translate(722 462) rotate(-90)" text-anchor="middle">Benchdog</text>
+                <text class="job" transform="translate(746 462) rotate(-90)" text-anchor="middle">flags</text>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 550" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry down to real-enums, then harnessed and Jig across every layer, on top of your Ember app</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 686" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry down to real-enums, then harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
               <g class="layer planned" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Generative UI</text>
@@ -339,6 +359,15 @@
               <g class="base">
                 <rect x="0" y="492" width="360" height="58" rx="12" />
                 <text x="180" y="526" text-anchor="middle">Your Ember app</text>
+              </g>
+              <g class="base">
+                <rect x="0" y="560" width="360" height="58" rx="12" />
+                <text x="180" y="594" text-anchor="middle">Your backend</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--benchdog)">
+                <rect x="0" y="628" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="650">Flags · app and backend</text>
+                <text class="name" x="18" y="675">Benchdog</text>
               </g>
             </svg>
             <figcaption>A dashed border marks a tool that is still on the bench and not released yet.</figcaption>
@@ -545,6 +574,33 @@
                     tests and as screenshots.
                   </p>
                   <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="release">
+            <div class="group-head">
+              <h3>Release</h3>
+              <p>Ship a change to some users first, and turn it off in one click.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="benchdog" data-tool="benchdog" style="--tint: var(--benchdog)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/benchdog.webp" alt="Benchdog: feature flags for Ember, Rails, Django and Node" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/benchdog.svg" alt="" width="28" height="28" />
+                    <h4>Benchdog</h4>
+                    <span class="status">On the bench</span>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Feature flags for Ember, Rails, Django and Node. Flipper-style gates and rollouts, variants,
+                    a hash-chained audit log and a control dashboard, with the same answer in every language.
+                  </p>
+                  <p class="card-note">Not released yet. The docs, code and packages come with 0.1.</p>
                 </div>
               </article>
             </div>
