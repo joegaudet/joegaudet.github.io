@@ -225,6 +225,25 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                         <li><a href="https://www.npmjs.com/package/@ember-marquetry/ember">npm</a></li>
                     </ul>
                 </article>
+
+                <article class="project jig">
+                    <h3><img src="ember-workbench/images/logos/jig.svg" alt="" width="28" height="28"/><a href="/jig/">Jig</a></h3>
+                    <p>A component workshop for Ember: Storybook, for Ember only. Write a story as a .gts file and see
+                        the component alone, in an isolated canvas, with typed controls, accessibility checks and docs
+                        pages. The same stories run as QUnit tests and as screenshots.</p>
+                    <pre><code><span class="k">export const</span> story = {
+  name: 'UI/Counter',
+  harness: CounterHarness,
+  play: <span class="k">async</span> ({ harness }) =&gt; harness.add(2),
+}
+
+<span class="k">export const</span> template = &lt;template&gt;&lt;Counter /&gt;&lt;/template&gt;</code></pre>
+                    <ul class="links">
+                        <li><a href="/jig/">Docs</a></li>
+                        <li><a href="https://github.com/joegaudet/jig">GitHub</a></li>
+                        <li><a href="https://www.npmjs.com/package/@jig-ts/ember">npm</a></li>
+                    </ul>
+                </article>
             </div>
         </section>
 
