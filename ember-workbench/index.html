@@ -96,9 +96,11 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Millwork",
-            "description": "Shapes, values and wire codecs for WarpDrive and ember-data. In development.",
+            "description": "Shapes, values and wire codecs for WarpDrive and ember-data.",
+            "url": "https://joegaudet.com/millwork/",
+            "codeRepository": "https://github.com/joegaudet/millwork",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -293,7 +295,7 @@
                 <text class="name" x="230" y="342">real-enums</text>
                 <text class="note" x="364" y="341">enums as classes</text>
               </g>
-              <g class="layer planned" style="--tint: var(--millwork)">
+              <g class="layer" style="--tint: var(--millwork)">
                 <rect x="212" y="360" width="320" height="50" rx="9" />
                 <text class="name" x="230" y="393">Millwork</text>
                 <text class="note" x="364" y="392">money, dates, shapes</text>
@@ -340,7 +342,7 @@
                 <text class="job" x="18" y="294">Domain values</text>
                 <text class="name" x="18" y="319">real-enums</text>
               </g>
-              <g class="layer planned" style="--tint: var(--millwork)">
+              <g class="layer" style="--tint: var(--millwork)">
                 <rect x="8" y="332" width="344" height="40" rx="9" />
                 <text class="name" x="18" y="360">Millwork</text>
               </g>
@@ -482,21 +484,25 @@
               </article>
 
               <article class="card" id="millwork" data-tool="millwork" style="--tint: var(--millwork)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/millwork/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/millwork.webp" alt="Millwork: wire data, milled into real values" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/millwork.svg" alt="" width="28" height="28" />
-                    <h4>Millwork</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/millwork/">Millwork</a></h4>
                   </div>
                   <p>
-                    Money, dates and nested shapes, milled from the wire into real objects. Values are
-                    immutable and compare by value, shapes track their own changes, and codecs plug into
-                    WarpDrive and ember-data.
+                    Money, dates, decimals, phone numbers, colors and nested shapes, milled from the wire
+                    into real objects that compare by value. Shapes track their own changes and roll back.
+                    Codecs plug into WarpDrive and ember-data, with adapters for Temporal, luxon, date-fns,
+                    dinero.js and more.
                   </p>
-                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/millwork/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/millwork">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@millwork-ts/core">npm</a></li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -600,14 +606,14 @@
           <div class="terminal">
             <button class="copy" type="button" data-copy="#install-commands" aria-live="polite">Copy</button>
             <pre><code id="install-commands"><span class="c"># forms, values and statecharts</span>
-npm i @ember-formwright/ember @real-enums/core @switchyard-ts/core @switchyard-ts/ember
+npm i @ember-formwright/ember @real-enums/core @millwork-ts/core @millwork-ts/warp-drive @switchyard-ts/core @switchyard-ts/ember
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
           </div>
           <p class="install-note">
             Joinery installs from its repo until it is on npm; its
-            <a href="https://joegaudet.com/ember-joinery/">docs</a> show how. Millwork, Marquetry and Jig come to
-            npm with their 1.0 releases. Each tool's docs have the full set up.
+            <a href="https://joegaudet.com/ember-joinery/">docs</a> show how. Marquetry and Jig come to npm with
+            their 1.0 releases. Each tool's docs have the full set up.
           </p>
         </div>
       </section>
