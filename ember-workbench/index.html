@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ember Workbench: the tools on my bench for ambitious Ember apps</title>
+    <meta
+      name="description"
+      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Formwright forms, real-enums values, switchyard statecharts, harnessed tests, Marquetry generative UI and the Jig workshop."
+    />
+    <link rel="canonical" href="https://joegaudet.com/ember-workbench/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ember Workbench" />
+    <meta property="og:title" content="Ember Workbench: the tools on my bench for ambitious Ember apps" />
+    <meta
+      property="og:description"
+      content="Seven open source tools that fit together: components, forms, values, statecharts, tests, generative UI and a component workshop."
+    />
+    <meta property="og:url" content="https://joegaudet.com/ember-workbench/" />
+    <meta property="og:image" content="https://joegaudet.com/ember-workbench/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ember Workbench: the tools on my bench for ambitious Ember apps." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0b14" />
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- The fonts load without blocking the first paint; the system font shows until then. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+      onload="this.onload = null; this.rel = 'stylesheet'"
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    /></noscript>
+    <link rel="stylesheet" href="site.css" />
+    <script>
+      // Loaded in <head> so the saved theme applies before first paint.
+      (function () {
+          var root = document.documentElement;
+          var dark = window.matchMedia("(prefers-color-scheme: dark)");
+          var saved = null;
+          try { saved = localStorage.getItem("theme"); } catch (e) {}
+          if (saved) root.dataset.theme = saved;
+
+          function sync() {
+              var active = root.dataset.theme || (dark.matches ? "dark" : "light");
+              root.dataset.themeActive = active;
+              var button = document.querySelector(".theme-toggle");
+              if (button) button.setAttribute("aria-label", "Switch to " + (active === "dark" ? "light" : "dark") + " theme");
+          }
+
+          sync();
+          dark.addEventListener("change", sync);
+          document.addEventListener("DOMContentLoaded", sync);
+          document.addEventListener("click", function (event) {
+              if (!event.target.closest(".theme-toggle")) return;
+              root.dataset.theme = root.dataset.themeActive === "dark" ? "light" : "dark";
+              try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+              sync();
+          });
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Ember Workbench",
+        "url": "https://joegaudet.com/ember-workbench/",
+        "description": "Open source tools for ambitious Ember apps.",
+        "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
+        "hasPart": [
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "harnessed",
+            "description": "Test harnesses for components and pages that run in jsdom, Playwright, Cypress, Ember, WebdriverIO and more.",
+            "url": "https://joegaudet.com/harnessed/",
+            "codeRepository": "https://github.com/joegaudet/harnessed",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "real-enums",
+            "description": "Enums that are real classes, with adapters for WarpDrive, TanStack Query, SWR, RTK Query, Apollo and urql.",
+            "url": "https://joegaudet.com/real-enums/",
+            "codeRepository": "https://github.com/joegaudet/real-enums",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Formwright",
+            "description": "Declarative, accessible forms for Ember.",
+            "url": "https://joegaudet.com/ember-formwright/",
+            "codeRepository": "https://github.com/joegaudet/ember-formwright",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Joinery",
+            "description": "shadcn/ui for Ember, accessible to WCAG 2.2 AA.",
+            "url": "https://joegaudet.com/ember-joinery/",
+            "codeRepository": "https://github.com/joegaudet/ember-joinery",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "switchyard",
+            "description": "Statecharts for Ember, written as classes.",
+            "url": "https://joegaudet.com/switchyard/",
+            "codeRepository": "https://github.com/joegaudet/switchyard",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Marquetry",
+            "description": "Generative UI for Ember, rendered from Joinery components. In development.",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Jig",
+            "description": "A component workshop for Ember: stories as .gts files that also run as tests. In development.",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
+          }
+        ]
+      }
+    </script>
+    <!-- Page views, no cookies. Dashboard: https://joegaudet.goatcounter.com -->
+    <script
+      data-goatcounter="https://joegaudet.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.v4.js"
+      integrity="sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#tools">Skip to the tools</a>
+
+    <nav class="site-nav" aria-label="Site">
+      <div class="container">
+        <a href="./" class="brand-link"
+          ><img src="images/logo.svg" alt="" width="28" height="28" />Ember Workbench</a
+        >
+        <ul>
+          <li class="wide-only"><a href="#fit">How they fit</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li class="roomy-only"><a href="#install">Install</a></li>
+          <li class="wide-only"><a href="#about">About</a></li>
+          <li>
+            <button class="theme-toggle" type="button" aria-label="Toggle theme">
+              <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="hero-band">
+      <div class="container hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Open source for Ember</p>
+          <h1>The tools on my bench for <span class="gradient-text">ambitious</span> Ember apps.</h1>
+          <p class="hero-sub">
+            Seven tools, made one at a time for real client work, cut to fit together. Components
+            and forms, values and statecharts, tests and a workshop to see it all alone. Take one
+            tool, or take the whole bench.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#tools">See the tools</a>
+            <a class="button ghost" href="#install">Install</a>
+          </div>
+        </div>
+
+        <ul class="rack" aria-label="The tools">
+          <li><a href="#harnessed"><img src="images/logos/harnessed.svg" alt="" width="72" height="72" />harnessed</a></li>
+          <li><a href="#real-enums"><img src="images/logos/real-enums.svg" alt="" width="72" height="72" />real-enums</a></li>
+          <li><a href="#ember-formwright"><img src="images/logos/ember-formwright.svg" alt="" width="72" height="72" />Formwright</a></li>
+          <li><a href="#ember-joinery"><img src="images/logos/ember-joinery.svg" alt="" width="72" height="72" />Joinery</a></li>
+          <li><a href="#switchyard"><img src="images/logos/switchyard.svg" alt="" width="72" height="72" />switchyard</a></li>
+          <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
+          <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
+          <li class="bench-mark" aria-hidden="true">7 tools<br />one bench</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section id="pitch" aria-labelledby="pitch-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Why a workbench</p>
+            <h2 id="pitch-title">Good joints, not glue</h2>
+            <p>
+              A workbench is not one big machine. It is a set of tools that each do one job well and
+              that fit together without a fight. These tools follow the same three rules.
+            </p>
+          </div>
+          <ul class="principles">
+            <li>
+              <h3>Real classes, real types</h3>
+              <p>
+                A state is a real-enums value, an event is a decorated method, a field knows its own
+                label. The type checker sees all of it, from the model to the template.
+              </p>
+            </li>
+            <li>
+              <h3>Tested the way users use it</h3>
+              <p>
+                Every component ships with a harness. The same harness drives it in QUnit, in
+                Playwright and in a Jig story, so one test reads the same everywhere.
+              </p>
+            </li>
+            <li>
+              <h3>Accessible by default</h3>
+              <p>
+                Labels, ids, focus and ARIA come for free. Joinery runs an axe audit in every test
+                and meets WCAG 2.2 AA, so the forms built on it do too.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="fit" aria-labelledby="fit-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">How they fit</p>
+            <h2 id="fit-title">One layer each, one bench</h2>
+            <p>
+              Each tool owns one layer of an Ember app. Two tools work across all the layers: harnessed
+              drives every layer in tests, and Jig shows every layer alone.
+            </p>
+          </div>
+          <figure class="fit-figure">
+            <svg class="fit fit-wide" viewBox="0 0 760 452" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+              <title id="fit-svg-title">How the Ember Workbench tools fit together</title>
+              <desc id="fit-svg-desc">
+                Five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
+                components are Joinery, forms are Formwright, behaviour is switchyard, and domain values
+                are real-enums. Two tall columns cross all five layers: harnessed for tests and Jig for
+                the component workshop.
+              </desc>
+              <g class="layer planned" style="--tint: var(--ember-marquetry)">
+                <rect x="0" y="0" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="38">Generative UI</text>
+                <text class="name" x="230" y="40">Marquetry</text>
+                <text class="note" x="364" y="39">a model lays out the parts</text>
+              </g>
+              <g class="layer" style="--tint: var(--ember-joinery)">
+                <rect x="0" y="76" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="114">Components</text>
+                <text class="name" x="230" y="116">Joinery</text>
+                <text class="note" x="364" y="115">shadcn/ui, accessible</text>
+              </g>
+              <g class="layer" style="--tint: var(--ember-formwright)">
+                <rect x="0" y="152" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="190">Forms</text>
+                <text class="name" x="230" y="192">Formwright</text>
+                <text class="note" x="364" y="191">fields, errors, saves</text>
+              </g>
+              <g class="layer" style="--tint: var(--switchyard)">
+                <rect x="0" y="228" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="266">Behaviour</text>
+                <text class="name" x="230" y="268">switchyard</text>
+                <text class="note" x="364" y="267">statecharts as classes</text>
+              </g>
+              <g class="layer" style="--tint: var(--real-enums)">
+                <rect x="0" y="304" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="342">Domain values</text>
+                <text class="name" x="230" y="344">real-enums</text>
+                <text class="note" x="364" y="343">enums as classes</text>
+              </g>
+              <g class="layer" style="--tint: var(--harnessed)">
+                <rect x="560" y="0" width="90" height="368" rx="12" />
+                <text class="name" transform="translate(612 184) rotate(-90)" text-anchor="middle">harnessed</text>
+                <text class="job" transform="translate(636 184) rotate(-90)" text-anchor="middle">tests</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--jig)">
+                <rect x="670" y="0" width="90" height="368" rx="12" />
+                <text class="name" transform="translate(722 184) rotate(-90)" text-anchor="middle">Jig</text>
+                <text class="job" transform="translate(746 184) rotate(-90)" text-anchor="middle">workshop</text>
+              </g>
+              <g class="base">
+                <rect x="0" y="388" width="760" height="64" rx="12" />
+                <text x="380" y="426" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
+              </g>
+            </svg>
+            <svg class="fit fit-narrow" viewBox="0 0 360 550" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry down to real-enums, then harnessed and Jig across every layer, on top of your Ember app</title>
+              <g class="layer planned" style="--tint: var(--ember-marquetry)">
+                <rect x="0" y="0" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="22">Generative UI</text>
+                <text class="name" x="18" y="47">Marquetry</text>
+              </g>
+              <g class="layer" style="--tint: var(--ember-joinery)">
+                <rect x="0" y="68" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="90">Components</text>
+                <text class="name" x="18" y="115">Joinery</text>
+              </g>
+              <g class="layer" style="--tint: var(--ember-formwright)">
+                <rect x="0" y="136" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="158">Forms</text>
+                <text class="name" x="18" y="183">Formwright</text>
+              </g>
+              <g class="layer" style="--tint: var(--switchyard)">
+                <rect x="0" y="204" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="226">Behaviour</text>
+                <text class="name" x="18" y="251">switchyard</text>
+              </g>
+              <g class="layer" style="--tint: var(--real-enums)">
+                <rect x="0" y="272" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="294">Domain values</text>
+                <text class="name" x="18" y="319">real-enums</text>
+              </g>
+              <g class="layer" style="--tint: var(--harnessed)">
+                <rect x="0" y="348" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="370">Tests · every layer</text>
+                <text class="name" x="18" y="395">harnessed</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--jig)">
+                <rect x="0" y="416" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="438">Workshop · every layer</text>
+                <text class="name" x="18" y="463">Jig</text>
+              </g>
+              <g class="base">
+                <rect x="0" y="492" width="360" height="58" rx="12" />
+                <text x="180" y="526" text-anchor="middle">Your Ember app</text>
+              </g>
+            </svg>
+            <figcaption>A dashed border marks a tool that is still on the bench and not released yet.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="tools" aria-labelledby="tools-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">The tools</p>
+            <h2 id="tools-title">Everything on the bench</h2>
+            <p>Grouped by the job each one does. Each card links to the tool's own docs, its code and its package.</p>
+          </div>
+
+          <div class="groups">
+          <div class="group" data-group="forms">
+            <div class="group-head">
+              <h3>Components and forms</h3>
+              <p>The parts your users touch.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="ember-joinery" data-tool="ember-joinery" style="--tint: var(--ember-joinery)">
+                <a class="hero-link" href="https://joegaudet.com/ember-joinery/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/ember-joinery.webp" alt="Joinery: shadcn/ui for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/ember-joinery.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/ember-joinery/">Joinery</a></h4>
+                  </div>
+                  <p>
+                    shadcn/ui for Ember: every component and example, accessible to WCAG 2.2 AA, with an
+                    axe audit in every test and a harness for each one. shadcn's styles, Tailwind optional.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/ember-joinery/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/ember-joinery">GitHub</a></li>
+                  </ul>
+                </div>
+              </article>
+
+              <article class="card" id="ember-formwright" data-tool="ember-formwright" style="--tint: var(--ember-formwright)">
+                <a class="hero-link" href="https://joegaudet.com/ember-formwright/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/ember-formwright.webp" alt="Formwright: declarative, accessible forms for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/ember-formwright.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/ember-formwright/">Formwright</a></h4>
+                  </div>
+                  <p>
+                    Declarative, accessible forms for Ember. Labels, ids, errors, aria-invalid, dirty state
+                    and nested saves are done for you. Bring any Standard Schema validator and any data layer.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/ember-formwright/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/ember-formwright">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@ember-formwright/ember">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="data">
+            <div class="group-head">
+              <h3>Domain values</h3>
+              <p>The words your app is built from.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="real-enums" data-tool="real-enums" style="--tint: var(--real-enums)">
+                <a class="hero-link" href="https://joegaudet.com/real-enums/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/real-enums.webp" alt="real-enums: enums that are real classes" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/real-enums.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/real-enums/">real-enums</a></h4>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Enums that are real classes. The label, the CSS class, or what comes next lives on the
+                    value, not in an if/else ladder in every template. Adapters for WarpDrive, TanStack
+                    Query, SWR, RTK Query, Apollo and urql.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/real-enums/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/real-enums">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@real-enums/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="state">
+            <div class="group-head">
+              <h3>Behaviour</h3>
+              <p>What happens next, and when.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="switchyard" data-tool="switchyard" style="--tint: var(--switchyard)">
+                <a class="hero-link" href="https://joegaudet.com/switchyard/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/switchyard.webp" alt="switchyard: statecharts for Ember, written as classes" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/switchyard.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/switchyard/">switchyard</a></h4>
+                  </div>
+                  <p>
+                    Statecharts for Ember, written as classes. States are real-enums values, events are
+                    decorated methods, context is tracked fields. Everything xstate does, with the diagram
+                    drawn from the code.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/switchyard/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/switchyard">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@switchyard-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="ui">
+            <div class="group-head">
+              <h3>Generative UI</h3>
+              <p>Interfaces a model builds from your parts.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="ember-marquetry" data-tool="ember-marquetry" style="--tint: var(--ember-marquetry)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/ember-marquetry.webp" alt="Marquetry: generative UI for Ember, laid in from parts" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/ember-marquetry.svg" alt="" width="28" height="28" />
+                    <h4>Marquetry</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    Generative UI for Ember. A model streams a JSON spec, a catalog limits what it can use,
+                    and Joinery components render it as it streams: layouts, forms, charts, chat and MCP
+                    Apps, with no HTML from the model.
+                  </p>
+                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="testing">
+            <div class="group-head">
+              <h3>Testing</h3>
+              <p>One harness, every runner.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="harnessed" data-tool="harnessed" style="--tint: var(--harnessed)">
+                <a class="hero-link" href="https://joegaudet.com/harnessed/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/harnessed.webp" alt="harnessed: test harnesses for components and pages" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/harnessed.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/harnessed/">harnessed</a></h4>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Test harnesses for components and pages. Write one once and it drives your component in
+                    QUnit, jsdom, Playwright, Cypress, WebdriverIO and more, with adapters for Ember, React
+                    and Angular.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/harnessed/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/harnessed">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@harnessed-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="workshop">
+            <div class="group-head">
+              <h3>Workshop</h3>
+              <p>See each part alone before it goes in.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="jig" data-tool="jig" style="--tint: var(--jig)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/jig.webp" alt="Jig: a component workshop for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/jig.svg" alt="" width="28" height="28" />
+                    <h4>Jig</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    A component workshop for Ember. Write a story as a .gts file and see the component alone,
+                    with typed controls, accessibility checks and docs pages. The same stories run as QUnit
+                    tests and as screenshots.
+                  </p>
+                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" aria-labelledby="install-title">
+        <div class="container">
+          <div class="section-head">
+            <p class="eyebrow">Install</p>
+            <h2 id="install-title">Stock the bench</h2>
+            <p>Add the released tools to an Ember app. Each one also works alone, so take only what you need.</p>
+          </div>
+          <div class="terminal">
+            <button class="copy" type="button" data-copy="#install-commands" aria-live="polite">Copy</button>
+            <pre><code id="install-commands"><span class="c"># forms, values and statecharts</span>
+npm i @ember-formwright/ember @real-enums/core @switchyard-ts/core @switchyard-ts/ember
+<span class="c"># tests</span>
+npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
+          </div>
+          <p class="install-note">
+            Joinery installs from its repo until it is on npm; its
+            <a href="https://joegaudet.com/ember-joinery/">docs</a> show how. Marquetry and Jig come to npm
+            with their 1.0 releases. Each tool's docs have the full set up.
+          </p>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-title">
+        <div class="container about">
+          <img src="images/joe.webp" alt="Joe Gaudet" width="96" height="96" loading="lazy" />
+          <div>
+            <h2 id="about-title">Made by Joe Gaudet</h2>
+            <p>
+              I am a consulting Staff engineer in Vancouver, BC, and I have shipped software for twenty
+              years. These are the tools I wanted on every Ember app I built.
+            </p>
+            <p><a href="https://joegaudet.com/">More about me at joegaudet.com</a></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        MIT © Joe Gaudet ·
+        <a href="https://joegaudet.com/">joegaudet.com</a> ·
+        <a href="https://github.com/joegaudet">GitHub</a>
+      </div>
+    </footer>
+
+    <script>
+      // Copies the install commands without the comment lines.
+      document.addEventListener('click', async (event) => {
+        const button = event.target.closest('[data-copy]');
+        if (!button) return;
+        const text = document
+          .querySelector(button.dataset.copy)
+          .textContent.split('\n')
+          .filter((line) => line && !line.startsWith('#'))
+          .join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Select and copy';
+        }
+        setTimeout(() => (button.textContent = 'Copy'), 2000);
+      });
+    </script>
+  </body>
+</html>

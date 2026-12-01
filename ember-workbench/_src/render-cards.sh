@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Renders the 1200x630 cards in this folder to PNG and WebP with headless Chrome.
+set -euo pipefail
+cd "$(dirname "$0")"
+chrome="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+render() {
+  "$chrome" --headless=new --hide-scrollbars --virtual-time-budget=3000 \
+    --window-size=1200,630 --screenshot="$2" "file://$PWD/$1" 2>/dev/null
+}
+render social-card.html ../images/og-image.png
+render marquetry-card.html tools/ember-marquetry.png
+for png in tools/*.png; do
+  cwebp -quiet -q 82 -resize 800 0 "$png" -o "../images/tools/$(basename "${png%.png}").webp"
+done

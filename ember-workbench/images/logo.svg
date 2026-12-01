@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Ember Workbench</title>
+  <style>
+    .a { stop-color: #ea580c; }
+    .b { stop-color: #9a3412; }
+    @media (prefers-color-scheme: dark) {
+      .a { stop-color: #fb923c; }
+      .b { stop-color: #c2410c; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop class="a" offset="0"/>
+      <stop class="b" offset="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- a workbench: the top, two splayed legs, a stretcher, and one part on the bench -->
+  <path d="M12 32 H52" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M19 35 L15 52 M45 35 L49 52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M17.5 44 H46.5" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55"/>
+  <rect x="25" y="17" width="14" height="10" rx="2" fill="#fbbf24"/>
+</svg>

@@ -498,3 +498,38 @@ ul.plain li {
         padding: 0;
     }
 }
+
+/* The link to the Ember Workbench page, above the project list. */
+.workbench-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid #ea580c;
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.workbench-banner > span:not(.cta) {
+    display: flex;
+    flex: 1 1 16rem;
+    flex-direction: column;
+}
+
+.workbench-banner > span > span {
+    color: var(--muted);
+}
+
+.workbench-banner .cta {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.workbench-banner:hover .cta {
+    text-decoration: underline;
+}

@@ -1,0 +1,17 @@
+{
+  "name": "joegaudet-site-tests",
+  "private": true,
+  "description": "Checks for the static site. Jekyll does not publish folders that start with \"_\".",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "links": "node check-links.mjs",
+    "lighthouse": "node lighthouse.mjs",
+    "screenshots": "node screenshots.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "^12.8.2"
+  }
+}

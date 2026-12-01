@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Marquetry</title>
+  <style>
+    .a { stop-color: #e11d48; }
+    .b { stop-color: #881337; }
+    @media (prefers-color-scheme: dark) {
+      .a { stop-color: #fb7185; }
+      .b { stop-color: #be123c; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop class="a" offset="0"/>
+      <stop class="b" offset="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <!-- an inlay: four veneer pieces laid into one diamond -->
+  <path d="M32 12 L32 32 L14 32 Z" fill="#fff"/>
+  <path d="M32 12 L50 32 L32 32 Z" fill="#fff" fill-opacity="0.55"/>
+  <path d="M14 32 L32 32 L32 52 Z" fill="#fff" fill-opacity="0.55"/>
+  <path d="M32 32 L50 32 L32 52 Z" fill="#fbbf24"/>
+</svg>
