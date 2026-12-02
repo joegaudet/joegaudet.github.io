@@ -6,7 +6,7 @@
     <title>Ember Workbench: the tools on my bench for ambitious Ember apps</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Formwright forms, real-enums values, Millwork shapes, switchyard statecharts, harnessed tests, Benchdog feature flags, Marquetry generative UI and the Jig workshop."
+      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Lattice grids, Formwright forms, real-enums values, Millwork shapes, switchyard statecharts, harnessed tests, Benchdog feature flags, Marquetry generative UI and the Jig workshop."
     />
     <link rel="canonical" href="https://joegaudet.com/ember-workbench/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: the tools on my bench for ambitious Ember apps" />
     <meta
       property="og:description"
-      content="Nine open source tools that fit together: components, forms, values, shapes, statecharts, tests, feature flags, generative UI and a component workshop."
+      content="Ten open source tools that fit together: components, grids, forms, values, shapes, statecharts, tests, feature flags, generative UI and a component workshop."
     />
     <meta property="og:url" content="https://joegaudet.com/ember-workbench/" />
     <meta property="og:image" content="https://joegaudet.com/ember-workbench/images/og-image.png" />
@@ -122,6 +122,13 @@
           },
           {
             "@type": "SoftwareSourceCode",
+            "name": "Lattice",
+            "description": "One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember. In development.",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
             "name": "switchyard",
             "description": "Statecharts for Ember, written as classes.",
             "url": "https://joegaudet.com/switchyard/",
@@ -195,7 +202,7 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The tools on my bench for <span class="gradient-text">ambitious</span> Ember apps.</h1>
           <p class="hero-sub">
-            Nine tools, made one at a time for real client work, cut to fit together. Components
+            Ten tools, made one at a time for real client work, cut to fit together. Components
             and forms, values and statecharts, tests, a workshop to see it all alone, and flags to
             ship it safely. Take one tool, or take the whole bench.
           </p>
@@ -211,11 +218,12 @@
           <li><a href="#millwork"><img src="images/logos/millwork.svg" alt="" width="72" height="72" />Millwork</a></li>
           <li><a href="#ember-formwright"><img src="images/logos/ember-formwright.svg" alt="" width="72" height="72" />Formwright</a></li>
           <li><a href="#ember-joinery"><img src="images/logos/ember-joinery.svg" alt="" width="72" height="72" />Joinery</a></li>
+          <li><a href="#ember-lattice"><img src="images/logos/ember-lattice.svg" alt="" width="72" height="72" />Lattice</a></li>
           <li><a href="#switchyard"><img src="images/logos/switchyard.svg" alt="" width="72" height="72" />switchyard</a></li>
           <li><a href="#benchdog"><img src="images/logos/benchdog.svg" alt="" width="72" height="72" />Benchdog</a></li>
           <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
           <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
-          <li class="bench-mark" aria-hidden="true">9 tools<br />one bench</li>
+          <li class="bench-mark" aria-hidden="true">10 tools<br />one bench</li>
         </ul>
       </div>
     </header>
@@ -263,18 +271,19 @@
             <p class="eyebrow">How they fit</p>
             <h2 id="fit-title">One layer each, one bench</h2>
             <p>
-              Each tool owns one job in one layer of an Ember app. Domain values hold two: real-enums
-              names the words, and Millwork shapes the values. Two tools work across all the layers:
+              Each tool owns one job in one layer of an Ember app. Components hold two: Joinery gives
+              the parts, and Lattice shows every collection. Domain values hold two: real-enums names
+              the words, and Millwork shapes the values. Two tools work across all the layers:
               harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
               the app and your backend, so a flag gives the same answer on both sides.
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 588" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 640" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together</title>
               <desc id="fit-svg-desc">
                 Five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
-                components are Joinery, forms are Formwright, behaviour is switchyard, and domain values
+                components are Joinery, data views are Lattice, forms are Formwright, behaviour is switchyard, and domain values
                 are real-enums and Millwork. Two tall columns cross all five layers: harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for feature flags,
                 crosses both the app and the backend.
@@ -286,111 +295,120 @@
                 <text class="note" x="364" y="39">a model lays out the parts</text>
               </g>
               <g class="layer" style="--tint: var(--ember-joinery)">
-                <rect x="0" y="76" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="114">Components</text>
-                <text class="name" x="230" y="116">Joinery</text>
-                <text class="note" x="364" y="115">shadcn/ui, accessible</text>
+                <rect x="0" y="76" width="540" height="116" rx="12" />
+                <text class="job" x="24" y="139">Components</text>
+                <text class="name" x="230" y="114">Joinery</text>
+                <text class="note" x="364" y="113">shadcn/ui, accessible</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--ember-lattice)">
+                <rect x="212" y="132" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="165">Lattice</text>
+                <text class="note" x="364" y="164">lists, tables, boards</text>
               </g>
               <g class="layer" style="--tint: var(--ember-formwright)">
-                <rect x="0" y="152" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="190">Forms</text>
-                <text class="name" x="230" y="192">Formwright</text>
-                <text class="note" x="364" y="191">fields, errors, saves</text>
+                <rect x="0" y="204" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="242">Forms</text>
+                <text class="name" x="230" y="244">Formwright</text>
+                <text class="note" x="364" y="243">fields, errors, saves</text>
               </g>
               <g class="layer" style="--tint: var(--switchyard)">
-                <rect x="0" y="228" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="266">Behaviour</text>
-                <text class="name" x="230" y="268">switchyard</text>
-                <text class="note" x="364" y="267">statecharts as classes</text>
+                <rect x="0" y="280" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="318">Behaviour</text>
+                <text class="name" x="230" y="320">switchyard</text>
+                <text class="note" x="364" y="319">statecharts as classes</text>
               </g>
               <g class="layer" style="--tint: var(--real-enums)">
-                <rect x="0" y="304" width="540" height="116" rx="12" />
-                <text class="job" x="24" y="367">Domain values</text>
-                <text class="name" x="230" y="342">real-enums</text>
-                <text class="note" x="364" y="341">enums as classes</text>
+                <rect x="0" y="356" width="540" height="116" rx="12" />
+                <text class="job" x="24" y="419">Domain values</text>
+                <text class="name" x="230" y="394">real-enums</text>
+                <text class="note" x="364" y="393">enums as classes</text>
               </g>
               <g class="layer" style="--tint: var(--millwork)">
-                <rect x="212" y="360" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="393">Millwork</text>
-                <text class="note" x="364" y="392">money, dates, shapes</text>
+                <rect x="212" y="412" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="445">Millwork</text>
+                <text class="note" x="364" y="444">money, dates, shapes</text>
               </g>
               <g class="layer" style="--tint: var(--harnessed)">
-                <rect x="560" y="0" width="90" height="420" rx="12" />
-                <text class="name" transform="translate(612 210) rotate(-90)" text-anchor="middle">harnessed</text>
-                <text class="job" transform="translate(636 210) rotate(-90)" text-anchor="middle">tests</text>
+                <rect x="560" y="0" width="90" height="472" rx="12" />
+                <text class="name" transform="translate(612 236) rotate(-90)" text-anchor="middle">harnessed</text>
+                <text class="job" transform="translate(636 236) rotate(-90)" text-anchor="middle">tests</text>
               </g>
               <g class="layer planned" style="--tint: var(--jig)">
-                <rect x="670" y="0" width="90" height="420" rx="12" />
-                <text class="name" transform="translate(722 210) rotate(-90)" text-anchor="middle">Jig</text>
-                <text class="job" transform="translate(746 210) rotate(-90)" text-anchor="middle">workshop</text>
+                <rect x="670" y="0" width="90" height="472" rx="12" />
+                <text class="name" transform="translate(722 236) rotate(-90)" text-anchor="middle">Jig</text>
+                <text class="job" transform="translate(746 236) rotate(-90)" text-anchor="middle">workshop</text>
               </g>
               <g class="base">
-                <rect x="0" y="440" width="650" height="64" rx="12" />
-                <text x="325" y="478" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
+                <rect x="0" y="492" width="650" height="64" rx="12" />
+                <text x="325" y="530" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
               </g>
               <g class="base">
-                <rect x="0" y="524" width="650" height="64" rx="12" />
-                <text x="325" y="562" text-anchor="middle">Your backend · Rails, Django or Node</text>
+                <rect x="0" y="576" width="650" height="64" rx="12" />
+                <text x="325" y="614" text-anchor="middle">Your backend · Rails, Django or Node</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="670" y="440" width="90" height="148" rx="12" />
-                <text class="name" transform="translate(722 514) rotate(-90)" text-anchor="middle">Benchdog</text>
-                <text class="job" transform="translate(746 514) rotate(-90)" text-anchor="middle">flags</text>
+                <rect x="670" y="492" width="90" height="148" rx="12" />
+                <text class="name" transform="translate(722 566) rotate(-90)" text-anchor="middle">Benchdog</text>
+                <text class="job" transform="translate(746 566) rotate(-90)" text-anchor="middle">flags</text>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 736" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry down to real-enums and Millwork, then harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 786" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry and Joinery with Lattice down to real-enums and Millwork, then harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
               <g class="layer" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Generative UI</text>
                 <text class="name" x="18" y="47">Marquetry</text>
               </g>
               <g class="layer" style="--tint: var(--ember-joinery)">
-                <rect x="0" y="68" width="360" height="58" rx="12" />
+                <rect x="0" y="68" width="360" height="108" rx="12" />
                 <text class="job" x="18" y="90">Components</text>
                 <text class="name" x="18" y="115">Joinery</text>
               </g>
+              <g class="layer planned" style="--tint: var(--ember-lattice)">
+                <rect x="8" y="128" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="156">Lattice</text>
+              </g>
               <g class="layer" style="--tint: var(--ember-formwright)">
-                <rect x="0" y="136" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="158">Forms</text>
-                <text class="name" x="18" y="183">Formwright</text>
+                <rect x="0" y="186" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="208">Forms</text>
+                <text class="name" x="18" y="233">Formwright</text>
               </g>
               <g class="layer" style="--tint: var(--switchyard)">
-                <rect x="0" y="204" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="226">Behaviour</text>
-                <text class="name" x="18" y="251">switchyard</text>
+                <rect x="0" y="254" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="276">Behaviour</text>
+                <text class="name" x="18" y="301">switchyard</text>
               </g>
               <g class="layer" style="--tint: var(--real-enums)">
-                <rect x="0" y="272" width="360" height="108" rx="12" />
-                <text class="job" x="18" y="294">Domain values</text>
-                <text class="name" x="18" y="319">real-enums</text>
+                <rect x="0" y="322" width="360" height="108" rx="12" />
+                <text class="job" x="18" y="344">Domain values</text>
+                <text class="name" x="18" y="369">real-enums</text>
               </g>
               <g class="layer" style="--tint: var(--millwork)">
-                <rect x="8" y="332" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="360">Millwork</text>
+                <rect x="8" y="382" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="410">Millwork</text>
               </g>
               <g class="layer" style="--tint: var(--harnessed)">
-                <rect x="0" y="398" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="420">Tests · every layer</text>
-                <text class="name" x="18" y="445">harnessed</text>
+                <rect x="0" y="448" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="470">Tests · every layer</text>
+                <text class="name" x="18" y="495">harnessed</text>
               </g>
               <g class="layer planned" style="--tint: var(--jig)">
-                <rect x="0" y="466" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="488">Workshop · every layer</text>
-                <text class="name" x="18" y="513">Jig</text>
+                <rect x="0" y="516" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="538">Workshop · every layer</text>
+                <text class="name" x="18" y="563">Jig</text>
               </g>
               <g class="base">
-                <rect x="0" y="542" width="360" height="58" rx="12" />
-                <text x="180" y="576" text-anchor="middle">Your Ember app</text>
+                <rect x="0" y="592" width="360" height="58" rx="12" />
+                <text x="180" y="626" text-anchor="middle">Your Ember app</text>
               </g>
               <g class="base">
-                <rect x="0" y="610" width="360" height="58" rx="12" />
-                <text x="180" y="644" text-anchor="middle">Your backend</text>
+                <rect x="0" y="660" width="360" height="58" rx="12" />
+                <text x="180" y="694" text-anchor="middle">Your backend</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="0" y="678" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="700">Flags · app and backend</text>
-                <text class="name" x="18" y="725">Benchdog</text>
+                <rect x="0" y="728" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="750">Flags · app and backend</text>
+                <text class="name" x="18" y="775">Benchdog</text>
               </g>
             </svg>
             <figcaption>A dashed border marks a tool that is still on the bench and not released yet.</figcaption>
@@ -429,6 +447,7 @@
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/ember-joinery/">Docs</a></li>
                     <li><a href="https://github.com/joegaudet/ember-joinery">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@ember-joinery/ember">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -451,6 +470,24 @@
                     <li><a href="https://github.com/joegaudet/ember-formwright">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@ember-formwright/ember">npm</a></li>
                   </ul>
+                </div>
+              </article>
+
+              <article class="card" id="ember-lattice" data-tool="ember-lattice" style="--tint: var(--ember-lattice)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/ember-lattice.webp" alt="Lattice: one grid for every collection" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/ember-lattice.svg" alt="" width="28" height="28" />
+                    <h4>Lattice</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    One grid for every collection. Lists, feeds, tables, boards and spreadsheets come from
+                    one Ember engine, with AG Grid's full feature set under MIT.
+                  </p>
+                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
                 </div>
               </article>
             </div>
@@ -681,7 +718,7 @@ npm i @benchdog-ts/ember
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
           </div>
           <p class="install-note">
-            Jig comes to npm with its 1.0 release. Benchdog also needs a package on your server; its
+            Jig and Lattice come to npm with their 1.0 releases. Benchdog also needs a package on your server; its
             <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full set up: see the
             <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
             <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and

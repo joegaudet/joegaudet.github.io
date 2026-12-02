@@ -190,6 +190,22 @@ const gems = {
     ],
     marks: ink('M36 17h12M37 21.5h9M36 27h12M36 32h13M37 37h10M36 42h12M37 47h10M22 20h9M22 24.5h8M22 40h9M22 44.5h8'),
   },
+  'ember-lattice': {
+    title: 'Lattice',
+    light: ['#d946ef', '#701a75', '#4a044e'],
+    dark: ['#e879f9', '#86198f', '#580a5e'],
+    tint: '#fae8ff',
+    // a lattice: two sets of strips crossed over each other, with one crossing picked
+    flat: `
+    <g opacity="0.45"><path d="M15 15 49 49M34 14 50 30M14 34 30 50" fill="none" stroke="url(#f)" stroke-width="5" stroke-linecap="round"/></g>`,
+    layers: [
+      (m) => `
+      <path d="M49 15 15 49M30 14 14 30M50 34 34 50" fill="none" stroke="${m}" stroke-width="5" stroke-linecap="round"/>`,
+      (m, k) => `
+      <rect x="27" y="27" width="10" height="10" rx="2" transform="rotate(45 32 32)" fill="${k}"/>`,
+    ],
+    marks: ink('M46.5 17.5 37 27M27 37 17.5 46.5M28.5 15.5 15.5 28.5M48.5 35.5 35.5 48.5'),
+  },
   switchyard: {
     title: 'switchyard',
     light: ['#4f46e5', '#312e81', '#17153f'],
@@ -267,6 +283,7 @@ const FAVICON = { 'ember-workbench': ['../../images/favicon.svg'] };
 for (const [name, spec] of Object.entries(gems)) {
   const svg = gem(spec);
   assert(!svg.includes('undefined'), `${name}: a value is missing from the spec`);
+  assert(!svg.includes('${'), `${name}: a paint did not go into the markup`);
   for (const file of OUT[name] ?? [`../../images/logos/${name}.svg`]) {
     writeFileSync(new URL(file, import.meta.url), svg);
   }

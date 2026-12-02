@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  Source for ember-workbench/images/tools/ember-lattice.png, the Lattice card hero.
+  Lattice has no landing page yet, so the Workbench keeps its own card in the same style.
+  Regenerate after an edit with ember-workbench/_src/render-cards.sh.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&display=swap" />
+    <link rel="stylesheet" href="card.css" />
+    <style>
+      :root { --glow: rgb(192 38 211 / 0.36); --from: #e879f9; --to: #fbbf24; }
+      .grid { position: absolute; top: 72px; right: 80px; display: grid; grid-template-columns: 96px 64px 64px 64px; gap: 6px; }
+      .grid span { height: 22px; border-radius: 5px; background: rgb(255 255 255 / 0.14); }
+      .grid .head { background: rgb(232 121 249 / 0.55); }
+      .grid .pick { background: #fbbf24; }
+    </style>
+  </head>
+  <body>
+    <div class="brand"><img src="../images/logos/ember-lattice.svg" width="56" height="56" alt="" />Lattice</div>
+    <div class="grid" aria-hidden="true">
+      <span class="head"></span><span class="head"></span><span class="head"></span><span class="head"></span>
+      <span></span><span></span><span></span><span></span>
+      <span></span><span></span><span class="pick"></span><span></span>
+      <span></span><span></span><span></span><span></span>
+    </div>
+    <h1>One grid for<br /><span class="gradient">every collection</span>.</h1>
+    <div class="chips">
+      <span>lists</span><span>feeds</span><span>tables</span><span>boards</span><span>spreadsheets</span>
+    </div>
+  </body>
+</html>

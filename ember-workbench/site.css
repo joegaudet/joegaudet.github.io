@@ -16,6 +16,7 @@
   --millwork: #4d7c0f;
   --ember-formwright: #4f46e5;
   --ember-joinery: #b45309;
+  --ember-lattice: #a21caf;
   --switchyard: #2563eb;
   --ember-marquetry: #0f766e;
   --jig: #0369a1;
@@ -42,6 +43,7 @@
     --millwork: #a3e635;
     --ember-formwright: #a5b4fc;
     --ember-joinery: #fbbf24;
+    --ember-lattice: #e879f9;
     --switchyard: #60a5fa;
     --ember-marquetry: #14b8a6;
     --jig: #38bdf8;
@@ -63,6 +65,7 @@
   --millwork: #a3e635;
   --ember-formwright: #a5b4fc;
   --ember-joinery: #fbbf24;
+  --ember-lattice: #e879f9;
   --switchyard: #60a5fa;
   --ember-marquetry: #14b8a6;
   --jig: #38bdf8;
@@ -352,7 +355,7 @@ pre {
 /* The rack: the nine logos hung on the wall over the bench. */
 .rack {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -388,6 +391,13 @@ pre {
 
 .rack a:hover img {
   transform: translateY(-3px) rotate(-3deg);
+}
+
+/* Ten logos make two full rows of five. A phone shows five full rows of two. */
+@media (min-width: 576px) {
+  .rack {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 /* The mark takes a full row under the logos, so the last row of logos stays full. */
@@ -533,7 +543,7 @@ main > section + section {
 }
 
 /* Tool cards, grouped by job */
-/* Groups sit in one grid; the two-tool groups are two columns wide. */
+/* Groups sit in one grid; the two-tool group is two columns wide, and the three-tool group is a full row. */
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
@@ -550,7 +560,10 @@ main > section + section {
 }
 
 @media (min-width: 760px) {
-  .group[data-group='forms'],
+  .group[data-group='forms'] {
+    grid-column: 1 / -1;
+  }
+
   .group[data-group='data'] {
     grid-column: span 2;
   }
