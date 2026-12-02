@@ -6,7 +6,7 @@
     <title>Ember Workbench: the tools on my bench for ambitious Ember apps</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Lattice grids, Formwright forms, real-enums values, Millwork shapes, switchyard statecharts, harnessed tests, Benchdog feature flags, Marquetry generative UI and the Jig workshop."
+      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Lattice grids, Meridian maps, Formwright forms, real-enums values, Millwork shapes, switchyard statecharts, harnessed tests, Benchdog feature flags, Marquetry generative UI and the Jig workshop."
     />
     <link rel="canonical" href="https://joegaudet.com/ember-workbench/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: the tools on my bench for ambitious Ember apps" />
     <meta
       property="og:description"
-      content="Ten open source tools that fit together: components, grids, forms, values, shapes, statecharts, tests, feature flags, generative UI and a component workshop."
+      content="Eleven open source tools that fit together: components, grids, maps, forms, values, shapes, statecharts, tests, feature flags, generative UI and a component workshop."
     />
     <meta property="og:url" content="https://joegaudet.com/ember-workbench/" />
     <meta property="og:image" content="https://joegaudet.com/ember-workbench/images/og-image.png" />
@@ -129,6 +129,15 @@
           },
           {
             "@type": "SoftwareSourceCode",
+            "name": "Meridian",
+            "description": "Maps, places and routes for Ember: one declarative MapLibre map, any tile server, and any provider for geocoding, places and routing.",
+            "url": "https://joegaudet.com/meridian/",
+            "codeRepository": "https://github.com/joegaudet/meridian",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
             "name": "switchyard",
             "description": "Statecharts for Ember, written as classes.",
             "url": "https://joegaudet.com/switchyard/",
@@ -204,9 +213,9 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The tools on my bench for <span class="gradient-text">ambitious</span> Ember apps.</h1>
           <p class="hero-sub">
-            Ten tools, made one at a time for real client work, cut to fit together. Components
-            and forms, values and statecharts, tests, a workshop to see it all alone, and flags to
-            ship it safely. Take one tool, or take the whole bench.
+            Eleven tools, made one at a time for real client work, cut to fit together. Components,
+            forms and maps, values and statecharts, tests, a workshop to see it all alone, and flags
+            to ship it safely. Take one tool, or take the whole bench.
           </p>
           <div class="hero-actions">
             <a class="button" href="#tools">See the tools</a>
@@ -221,11 +230,12 @@
           <li><a href="#ember-formwright"><img src="images/logos/ember-formwright.svg" alt="" width="72" height="72" />Formwright</a></li>
           <li><a href="#ember-joinery"><img src="images/logos/ember-joinery.svg" alt="" width="72" height="72" />Joinery</a></li>
           <li><a href="#ember-lattice"><img src="images/logos/ember-lattice.svg" alt="" width="72" height="72" />Lattice</a></li>
+          <li><a href="#meridian"><img src="images/logos/meridian.svg" alt="" width="72" height="72" />Meridian</a></li>
           <li><a href="#switchyard"><img src="images/logos/switchyard.svg" alt="" width="72" height="72" />switchyard</a></li>
           <li><a href="#benchdog"><img src="images/logos/benchdog.svg" alt="" width="72" height="72" />Benchdog</a></li>
           <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
           <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
-          <li class="bench-mark" aria-hidden="true">10 tools<br />one bench</li>
+          <li class="bench-mark" aria-hidden="true">11 tools<br />one bench</li>
         </ul>
       </div>
     </header>
@@ -273,19 +283,19 @@
             <p class="eyebrow">How they fit</p>
             <h2 id="fit-title">One layer each, one bench</h2>
             <p>
-              Each tool owns one job in one layer of an Ember app. Components hold two: Joinery gives
-              the parts, and Lattice shows every collection. Domain values hold two: real-enums names
+              Each tool owns one job in one layer of an Ember app. Components hold three: Joinery gives
+              the parts, Lattice shows every collection, and Meridian draws the map. Domain values hold two: real-enums names
               the words, and Millwork shapes the values. Two tools work across all the layers:
               harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
               the app and your backend, so a flag gives the same answer on both sides.
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 640" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 698" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together</title>
               <desc id="fit-svg-desc">
                 Five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
-                components are Joinery, data views are Lattice, forms are Formwright, behaviour is switchyard, and domain values
+                components are Joinery, data views are Lattice, maps are Meridian, forms are Formwright, behaviour is switchyard, and domain values
                 are real-enums and Millwork. Two tall columns cross all five layers: harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for feature flags,
                 crosses both the app and the backend.
@@ -297,8 +307,8 @@
                 <text class="note" x="364" y="39">a model lays out the parts</text>
               </g>
               <g class="layer" style="--tint: var(--ember-joinery)">
-                <rect x="0" y="76" width="540" height="116" rx="12" />
-                <text class="job" x="24" y="139">Components</text>
+                <rect x="0" y="76" width="540" height="174" rx="12" />
+                <text class="job" x="24" y="168">Components</text>
                 <text class="name" x="230" y="114">Joinery</text>
                 <text class="note" x="364" y="113">shadcn/ui, accessible</text>
               </g>
@@ -307,62 +317,67 @@
                 <text class="name" x="230" y="165">Lattice</text>
                 <text class="note" x="364" y="164">lists, tables, boards</text>
               </g>
+              <g class="layer" style="--tint: var(--meridian)">
+                <rect x="212" y="190" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="223">Meridian</text>
+                <text class="note" x="364" y="222">maps, places, routes</text>
+              </g>
               <g class="layer" style="--tint: var(--ember-formwright)">
-                <rect x="0" y="204" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="242">Forms</text>
-                <text class="name" x="230" y="244">Formwright</text>
-                <text class="note" x="364" y="243">fields, errors, saves</text>
+                <rect x="0" y="262" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="300">Forms</text>
+                <text class="name" x="230" y="302">Formwright</text>
+                <text class="note" x="364" y="301">fields, errors, saves</text>
               </g>
               <g class="layer" style="--tint: var(--switchyard)">
-                <rect x="0" y="280" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="318">Behaviour</text>
-                <text class="name" x="230" y="320">switchyard</text>
-                <text class="note" x="364" y="319">statecharts as classes</text>
+                <rect x="0" y="338" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="376">Behaviour</text>
+                <text class="name" x="230" y="378">switchyard</text>
+                <text class="note" x="364" y="377">statecharts as classes</text>
               </g>
               <g class="layer" style="--tint: var(--real-enums)">
-                <rect x="0" y="356" width="540" height="116" rx="12" />
-                <text class="job" x="24" y="419">Domain values</text>
-                <text class="name" x="230" y="394">real-enums</text>
-                <text class="note" x="364" y="393">enums as classes</text>
+                <rect x="0" y="414" width="540" height="116" rx="12" />
+                <text class="job" x="24" y="477">Domain values</text>
+                <text class="name" x="230" y="452">real-enums</text>
+                <text class="note" x="364" y="451">enums as classes</text>
               </g>
               <g class="layer" style="--tint: var(--millwork)">
-                <rect x="212" y="412" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="445">Millwork</text>
-                <text class="note" x="364" y="444">money, dates, shapes</text>
+                <rect x="212" y="470" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="503">Millwork</text>
+                <text class="note" x="364" y="502">money, dates, shapes</text>
               </g>
               <g class="layer" style="--tint: var(--harnessed)">
-                <rect x="560" y="0" width="90" height="472" rx="12" />
-                <text class="name" transform="translate(612 236) rotate(-90)" text-anchor="middle">harnessed</text>
-                <text class="job" transform="translate(636 236) rotate(-90)" text-anchor="middle">tests</text>
+                <rect x="560" y="0" width="90" height="530" rx="12" />
+                <text class="name" transform="translate(612 265) rotate(-90)" text-anchor="middle">harnessed</text>
+                <text class="job" transform="translate(636 265) rotate(-90)" text-anchor="middle">tests</text>
               </g>
               <g class="layer" style="--tint: var(--jig)">
-                <rect x="670" y="0" width="90" height="472" rx="12" />
-                <text class="name" transform="translate(722 236) rotate(-90)" text-anchor="middle">Jig</text>
-                <text class="job" transform="translate(746 236) rotate(-90)" text-anchor="middle">workshop</text>
+                <rect x="670" y="0" width="90" height="530" rx="12" />
+                <text class="name" transform="translate(722 265) rotate(-90)" text-anchor="middle">Jig</text>
+                <text class="job" transform="translate(746 265) rotate(-90)" text-anchor="middle">workshop</text>
               </g>
               <g class="base">
-                <rect x="0" y="492" width="650" height="64" rx="12" />
-                <text x="325" y="530" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
+                <rect x="0" y="550" width="650" height="64" rx="12" />
+                <text x="325" y="588" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
               </g>
               <g class="base">
-                <rect x="0" y="576" width="650" height="64" rx="12" />
-                <text x="325" y="614" text-anchor="middle">Your backend · Rails, Django or Node</text>
+                <rect x="0" y="634" width="650" height="64" rx="12" />
+                <text x="325" y="672" text-anchor="middle">Your backend · Rails, Django or Node</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="670" y="492" width="90" height="148" rx="12" />
-                <text class="name" transform="translate(722 566) rotate(-90)" text-anchor="middle">Benchdog</text>
-                <text class="job" transform="translate(746 566) rotate(-90)" text-anchor="middle">flags</text>
+                <rect x="670" y="550" width="90" height="148" rx="12" />
+                <text class="name" transform="translate(722 624) rotate(-90)" text-anchor="middle">Benchdog</text>
+                <text class="job" transform="translate(746 624) rotate(-90)" text-anchor="middle">flags</text>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 786" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry and Joinery with Lattice down to real-enums and Millwork, then harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 834" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry and Joinery with Lattice and Meridian down to real-enums and Millwork, then harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
               <g class="layer" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Generative UI</text>
                 <text class="name" x="18" y="47">Marquetry</text>
               </g>
               <g class="layer" style="--tint: var(--ember-joinery)">
-                <rect x="0" y="68" width="360" height="108" rx="12" />
+                <rect x="0" y="68" width="360" height="156" rx="12" />
                 <text class="job" x="18" y="90">Components</text>
                 <text class="name" x="18" y="115">Joinery</text>
               </g>
@@ -370,47 +385,51 @@
                 <rect x="8" y="128" width="344" height="40" rx="9" />
                 <text class="name" x="18" y="156">Lattice</text>
               </g>
+              <g class="layer" style="--tint: var(--meridian)">
+                <rect x="8" y="176" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="204">Meridian</text>
+              </g>
               <g class="layer" style="--tint: var(--ember-formwright)">
-                <rect x="0" y="186" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="208">Forms</text>
-                <text class="name" x="18" y="233">Formwright</text>
+                <rect x="0" y="234" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="256">Forms</text>
+                <text class="name" x="18" y="281">Formwright</text>
               </g>
               <g class="layer" style="--tint: var(--switchyard)">
-                <rect x="0" y="254" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="276">Behaviour</text>
-                <text class="name" x="18" y="301">switchyard</text>
+                <rect x="0" y="302" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="324">Behaviour</text>
+                <text class="name" x="18" y="349">switchyard</text>
               </g>
               <g class="layer" style="--tint: var(--real-enums)">
-                <rect x="0" y="322" width="360" height="108" rx="12" />
-                <text class="job" x="18" y="344">Domain values</text>
-                <text class="name" x="18" y="369">real-enums</text>
+                <rect x="0" y="370" width="360" height="108" rx="12" />
+                <text class="job" x="18" y="392">Domain values</text>
+                <text class="name" x="18" y="417">real-enums</text>
               </g>
               <g class="layer" style="--tint: var(--millwork)">
-                <rect x="8" y="382" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="410">Millwork</text>
+                <rect x="8" y="430" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="458">Millwork</text>
               </g>
               <g class="layer" style="--tint: var(--harnessed)">
-                <rect x="0" y="448" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="470">Tests · every layer</text>
-                <text class="name" x="18" y="495">harnessed</text>
+                <rect x="0" y="496" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="518">Tests · every layer</text>
+                <text class="name" x="18" y="543">harnessed</text>
               </g>
               <g class="layer" style="--tint: var(--jig)">
-                <rect x="0" y="516" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="538">Workshop · every layer</text>
-                <text class="name" x="18" y="563">Jig</text>
+                <rect x="0" y="564" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="586">Workshop · every layer</text>
+                <text class="name" x="18" y="611">Jig</text>
               </g>
               <g class="base">
-                <rect x="0" y="592" width="360" height="58" rx="12" />
-                <text x="180" y="626" text-anchor="middle">Your Ember app</text>
+                <rect x="0" y="640" width="360" height="58" rx="12" />
+                <text x="180" y="674" text-anchor="middle">Your Ember app</text>
               </g>
               <g class="base">
-                <rect x="0" y="660" width="360" height="58" rx="12" />
-                <text x="180" y="694" text-anchor="middle">Your backend</text>
+                <rect x="0" y="708" width="360" height="58" rx="12" />
+                <text x="180" y="742" text-anchor="middle">Your backend</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="0" y="728" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="750">Flags · app and backend</text>
-                <text class="name" x="18" y="775">Benchdog</text>
+                <rect x="0" y="776" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="798">Flags · app and backend</text>
+                <text class="name" x="18" y="823">Benchdog</text>
               </g>
             </svg>
             <figcaption>A dashed border marks a tool that is still on the bench and not released yet.</figcaption>
@@ -609,6 +628,36 @@
             </div>
           </div>
 
+          <div class="group" data-group="maps">
+            <div class="group-head">
+              <h3>Maps and places</h3>
+              <p>Where things are, and how to get there.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="meridian" data-tool="meridian" style="--tint: var(--meridian)">
+                <a class="hero-link" href="https://joegaudet.com/meridian/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/meridian.webp" alt="Meridian: maps, places and routes for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/meridian.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/meridian/">Meridian</a></h4>
+                  </div>
+                  <p>
+                    Maps, places and routes. One declarative MapLibre map, any tile server, any provider.
+                    Geocoding, places and routing work with Nominatim, Valhalla, Mapbox, Google and more.
+                    It also has place autocomplete, directions, draw tools, deck.gl layers and H3 clusters.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/meridian/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/meridian">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@meridian-ts/ember">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
           <div class="group" data-group="testing">
             <div class="group-head">
               <h3>Testing</h3>
@@ -717,6 +766,8 @@
 npm i @ember-formwright/ember @real-enums/core @millwork-ts/core @millwork-ts/warp-drive @switchyard-ts/core @switchyard-ts/ember
 <span class="c"># generative UI, with the Joinery catalog</span>
 npm i @ember-marquetry/ember @ember-marquetry/joinery
+<span class="c"># maps and places</span>
+npm i @meridian-ts/ember @meridian-ts/core maplibre-gl
 <span class="c"># feature flags</span>
 npm i @benchdog-ts/ember
 <span class="c"># tests</span>

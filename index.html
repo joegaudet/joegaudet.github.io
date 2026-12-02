@@ -244,6 +244,26 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                         <li><a href="https://www.npmjs.com/package/@jig-ts/ember">npm</a></li>
                     </ul>
                 </article>
+
+                <article class="project meridian">
+                    <h3><img src="ember-workbench/images/logos/meridian.svg" alt="" width="28" height="28"/><a href="/meridian/">Meridian</a></h3>
+                    <p>Maps, places and routes for Ember. One declarative MapLibre map, any tile server, and any
+                        provider for geocoding, places and routing. It also has place autocomplete, directions,
+                        draw tools, deck.gl layers and H3 hexagon clusters.</p>
+                    <pre><code>&lt;<span class="k">MeridianMap</span>
+  @mapStyle=<span class="k">"https://tiles.openfreemap.org/styles/liberty"</span>
+  @initialViewState={{hash lng=-123.12 lat=49.28 zoom=11}}
+  <span class="k">as</span> |map|
+&gt;
+  &lt;<span class="k">map.Marker</span> @lngLat={{hash lng=-123.12 lat=49.28}} /&gt;
+  &lt;<span class="k">map.NavigationControl</span> @position=<span class="k">"top-right"</span> /&gt;
+&lt;/<span class="k">MeridianMap</span>&gt;</code></pre>
+                    <ul class="links">
+                        <li><a href="/meridian/">Docs</a></li>
+                        <li><a href="https://github.com/joegaudet/meridian">GitHub</a></li>
+                        <li><a href="https://www.npmjs.com/package/@meridian-ts/ember">npm</a></li>
+                    </ul>
+                </article>
             </div>
         </section>
 

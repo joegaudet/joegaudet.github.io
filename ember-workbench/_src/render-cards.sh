@@ -12,6 +12,7 @@ render marquetry-card.html tools/ember-marquetry.png
 render millwork-card.html tools/millwork.png
 render benchdog-card.html tools/benchdog.png
 render lattice-card.html tools/ember-lattice.png
+render meridian-card.html tools/meridian.png
 for png in tools/*.png; do
   cwebp -quiet -q 82 -resize 800 0 "$png" -o "../images/tools/$(basename "${png%.png}").webp"
 done

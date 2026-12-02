@@ -12,6 +12,8 @@ export const tools = [
   { id: 'ember-joinery', name: 'Joinery', group: 'forms', status: 'shipped',
     links: { docs: 'https://joegaudet.com/ember-joinery/', github: 'https://github.com/joegaudet/ember-joinery', npm: 'https://www.npmjs.com/package/@ember-joinery/ember' } },
   { id: 'ember-lattice', name: 'Lattice', group: 'forms', status: 'bench', links: {} },
+  { id: 'meridian', name: 'Meridian', group: 'maps', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
   { id: 'switchyard', name: 'switchyard', group: 'state', status: 'shipped',
     links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
   { id: 'benchdog', name: 'Benchdog', group: 'release', status: 'shipped', anywhere: true,

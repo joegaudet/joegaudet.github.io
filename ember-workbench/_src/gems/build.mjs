@@ -206,6 +206,28 @@ const gems = {
     ],
     marks: ink('M46.5 17.5 37 27M27 37 17.5 46.5M28.5 15.5 15.5 28.5M48.5 35.5 35.5 48.5'),
   },
+  meridian: {
+    title: 'Meridian',
+    light: ['#f43f5e', '#9f1239', '#4c0519'],
+    dark: ['#fb7185', '#be123c', '#5c0a20'],
+    tint: '#ffe4e6',
+    defs: `
+    <clipPath id="c"><circle cx="31.5" cy="35" r="17"/></clipPath>`,
+    // a globe with one bold meridian line, and a map pin that marks one place on the line
+    layers: [
+      (m, k, side) => `
+      <circle cx="31.5" cy="35" r="17" fill="${m}"/>${
+        side ? '' : '<path class="d" d="M31.5 18a9 17 0 0 1 0 34" fill="none" stroke="currentColor" stroke-opacity="0.85" stroke-width="3.2" clip-path="url(#c)"/>'
+      }`,
+      (m, k, side) => `
+      <path d="M40.5 35.5c-1.6-4.4-7.6-8.2-7.6-15.6a7.6 7.6 0 0 1 15.2 0c0 7.4-6 11.2-7.6 15.6Z" fill="${k}"${
+        side ? '/>' : ' stroke="#b45309" stroke-opacity="0.55" stroke-width="0.7"/><circle cx="40.5" cy="19.9" r="2.7" fill="#fff"/>'
+      }`,
+    ],
+    marks:
+      ink('M16.6 29h13M15.5 35h31M16.6 41h29.8M31.5 19a9 17 0 0 0 0 32', ' clip-path="url(#c)"') +
+      shine('M36.6 15.2a5 5 0 0 1 5-2.4'),
+  },
   switchyard: {
     title: 'switchyard',
     light: ['#4f46e5', '#312e81', '#17153f'],
