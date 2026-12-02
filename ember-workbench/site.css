@@ -673,7 +673,8 @@ main > section + section {
 }
 
 .tag-anywhere,
-.status {
+.status,
+.preview {
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
   font-size: 0.75rem;
@@ -684,6 +685,12 @@ main > section + section {
 .tag-anywhere {
   border: 1px solid var(--line);
   color: var(--muted);
+}
+
+/* The tool tint passes AA on the card in both themes. */
+.preview {
+  border: 1px solid var(--tint);
+  color: var(--tint);
 }
 
 .status {

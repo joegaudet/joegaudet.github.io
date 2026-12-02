@@ -1,6 +1,7 @@
 // The tools on the Ember Workbench page. Tests and the link checker read this list.
 // "shipped" tools have live docs; "bench" tools are not public yet and show no links.
 // Each `name` is the display name: it starts with an uppercase letter. Package names stay as they are.
+// A "preview" tool is shipped as a 0.x release and shows a "Preview" badge.
 export const tools = [
   { id: 'harnessed', name: 'Harnessed', group: 'testing', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/harnessed/', github: 'https://github.com/joegaudet/harnessed', npm: 'https://www.npmjs.com/package/@harnessed-ts/core' } },
@@ -12,7 +13,8 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/ember-formwright/', github: 'https://github.com/joegaudet/ember-formwright', npm: 'https://www.npmjs.com/package/@ember-formwright/ember' } },
   { id: 'ember-joinery', name: 'Joinery', group: 'forms', status: 'shipped',
     links: { docs: 'https://joegaudet.com/ember-joinery/', github: 'https://github.com/joegaudet/ember-joinery', npm: 'https://www.npmjs.com/package/@ember-joinery/ember' } },
-  { id: 'ember-lattice', name: 'Lattice', group: 'forms', status: 'bench', links: {} },
+  { id: 'ember-lattice', name: 'Lattice', group: 'forms', status: 'shipped', preview: true,
+    links: { docs: 'https://joegaudet.com/ember-lattice/', github: 'https://github.com/joegaudet/ember-lattice', npm: 'https://www.npmjs.com/package/@ember-lattice/ember' } },
   { id: 'meridian', name: 'Meridian', group: 'maps', status: 'shipped',
     links: { docs: 'https://joegaudet.com/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
   { id: 'switchyard', name: 'Switchyard', group: 'state', status: 'shipped',
