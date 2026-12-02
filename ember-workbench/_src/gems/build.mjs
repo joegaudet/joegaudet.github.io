@@ -85,6 +85,20 @@ const gem = ({ title, light, dark, tint, accent = AMBER, defs = '', flat = '', l
 const JOINT =
   'M33 12h15a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H33v-6.5L19 49V35l14 3.5v-13L19 29V15l14 3.5Z';
 const STAR = ' transform="translate(2.56 2.56) scale(0.92)"';
+// A saw blade: `teeth` hooked teeth around (32, 32), with an arbor hole of radius `hole`.
+// Each tooth has a steep front from the tip (radius `tip`) to the gullet (radius `root`).
+// Its back is a curve to the next tip, so the blade stays a disc at 16 px and is not a star.
+const blade = (teeth, tip, root, hole) => {
+  const at = (r, turn) => {
+    const a = turn * 2 * Math.PI;
+    return `${+(32 + r * Math.sin(a)).toFixed(2)} ${+(32 - r * Math.cos(a)).toFixed(2)}`;
+  };
+  const rim = Array.from(
+    { length: teeth },
+    (_, i) => `L${at(root, (i + 0.04) / teeth)}Q${at(tip * 1.05, (i + 0.4) / teeth)} ${at(tip, (i + 1) / teeth)}`,
+  ).join('');
+  return `M${at(tip, 0)}${rim}ZM32 ${32 - hole}a${hole} ${hole} 0 1 0 0 ${2 * hole}a${hole} ${hole} 0 1 0 0 ${-2 * hole}Z`;
+};
 
 const gems = {
   'ember-workbench': {
@@ -289,6 +303,18 @@ const gems = {
       <rect x="22.5" y="24.5" width="19" height="6.5" rx="1.5" fill="${m}"/>`,
     ],
     marks: ink('M25.5 36h13M27 39h10M25 42h14M25.5 27.8h13') + shine('M17.4 24.2h2.7M43.9 24.2h2.7'),
+  },
+  skillsaw: {
+    title: 'skillsaw',
+    light: ['#f43f5e', '#9f1239', '#4c0519'],
+    dark: ['#fb7185', '#be123c', '#5e0a22'],
+    tint: '#ffe4e6',
+    // a circular saw blade: a disc with raked teeth and an arbor hole
+    layers: [
+      (m) => `
+      <path d="${blade(8, 21.5, 15, 6)}" fill="${m}" fill-rule="evenodd" stroke="${m}" stroke-width="1" stroke-linejoin="round"/>`,
+    ],
+    marks: ink('M41.5 32a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z'),
   },
 };
 
