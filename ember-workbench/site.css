@@ -17,6 +17,7 @@
   --ember-formwright: #4f46e5;
   --ember-joinery: #b45309;
   --ember-lattice: #a21caf;
+  --meridian: #be123c;
   --switchyard: #2563eb;
   --ember-marquetry: #0f766e;
   --jig: #0369a1;
@@ -44,6 +45,7 @@
     --ember-formwright: #a5b4fc;
     --ember-joinery: #fbbf24;
     --ember-lattice: #e879f9;
+    --meridian: #fb7185;
     --switchyard: #60a5fa;
     --ember-marquetry: #14b8a6;
     --jig: #38bdf8;
@@ -66,6 +68,7 @@
   --ember-formwright: #a5b4fc;
   --ember-joinery: #fbbf24;
   --ember-lattice: #e879f9;
+  --meridian: #fb7185;
   --switchyard: #60a5fa;
   --ember-marquetry: #14b8a6;
   --jig: #38bdf8;
@@ -352,7 +355,7 @@ pre {
   border-color: rgb(255 255 255 / 0.5);
 }
 
-/* The rack: the nine logos hung on the wall over the bench. */
+/* The rack: the logos hung on the wall over the bench. */
 .rack {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -393,16 +396,14 @@ pre {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* Ten logos make two full rows of five. A phone shows five full rows of two. */
+/* Eleven logos and the mark make two full rows of six. A phone shows six full rows of two. */
 @media (min-width: 576px) {
   .rack {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
-/* The mark takes a full row under the logos, so the last row of logos stays full. */
 .rack .bench-mark {
-  grid-column: 1 / -1;
   justify-content: center;
   color: #fdba74;
   font-family: var(--mono);

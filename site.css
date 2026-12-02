@@ -16,6 +16,7 @@
     --marquetry: #0f766e;
     --benchdog: #15803d;
     --jig: #0369a1;
+    --meridian: #be123c;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -39,6 +40,7 @@
         --marquetry: #14b8a6;
         --benchdog: #4ade80;
         --jig: #38bdf8;
+        --meridian: #fb7185;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -62,6 +64,7 @@
     --marquetry: #14b8a6;
     --benchdog: #4ade80;
     --jig: #38bdf8;
+    --meridian: #fb7185;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -365,6 +368,10 @@ code, pre {
 
 .project.jig {
     --tint: var(--jig);
+}
+
+.project.meridian {
+    --tint: var(--meridian);
 }
 
 .project h3 {
