@@ -157,9 +157,11 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Jig",
-            "description": "A component workshop for Ember: stories as .gts files that also run as tests. In development.",
+            "description": "A component workshop for Ember: stories as .gts files that also run as tests.",
+            "url": "https://joegaudet.com/jig/",
+            "codeRepository": "https://github.com/joegaudet/jig",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
@@ -333,7 +335,7 @@
                 <text class="name" transform="translate(612 236) rotate(-90)" text-anchor="middle">harnessed</text>
                 <text class="job" transform="translate(636 236) rotate(-90)" text-anchor="middle">tests</text>
               </g>
-              <g class="layer planned" style="--tint: var(--jig)">
+              <g class="layer" style="--tint: var(--jig)">
                 <rect x="670" y="0" width="90" height="472" rx="12" />
                 <text class="name" transform="translate(722 236) rotate(-90)" text-anchor="middle">Jig</text>
                 <text class="job" transform="translate(746 236) rotate(-90)" text-anchor="middle">workshop</text>
@@ -392,7 +394,7 @@
                 <text class="job" x="18" y="470">Tests · every layer</text>
                 <text class="name" x="18" y="495">harnessed</text>
               </g>
-              <g class="layer planned" style="--tint: var(--jig)">
+              <g class="layer" style="--tint: var(--jig)">
                 <rect x="0" y="516" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="538">Workshop · every layer</text>
                 <text class="name" x="18" y="563">Jig</text>
@@ -645,21 +647,24 @@
             </div>
             <div class="cards">
               <article class="card" id="jig" data-tool="jig" style="--tint: var(--jig)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/jig/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/jig.webp" alt="Jig: a component workshop for Ember" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/jig.svg" alt="" width="28" height="28" />
-                    <h4>Jig</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/jig/">Jig</a></h4>
                   </div>
                   <p>
                     A component workshop for Ember. Write a story as a .gts file and see the component alone,
                     with typed controls, accessibility checks and docs pages. The same stories run as QUnit
                     tests and as screenshots.
                   </p>
-                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/jig/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/jig">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@jig-ts/ember">npm</a></li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -715,10 +720,12 @@ npm i @ember-marquetry/ember @ember-marquetry/joinery
 <span class="c"># feature flags</span>
 npm i @benchdog-ts/ember
 <span class="c"># tests</span>
-npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
+npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support
+<span class="c"># the workshop: stories, controls and docs pages</span>
+npx @jig-ts/cli init</code></pre>
           </div>
           <p class="install-note">
-            Jig and Lattice come to npm with their 1.0 releases. Benchdog also needs a package on your server; its
+            Lattice comes to npm with its 1.0 release. Benchdog also needs a package on your server; its
             <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full set up: see the
             <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
             <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and
