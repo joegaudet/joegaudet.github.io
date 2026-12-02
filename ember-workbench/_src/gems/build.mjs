@@ -31,7 +31,7 @@ const sides = (layers) =>
     })
     .join('');
 
-const gem = ({ title, light, dark, tint, accent = AMBER, defs = '', flat = '', layers, marks = '' }) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+const gem = ({ title, light, dark, tint, accent = AMBER, defs = '', flat = '', layers, marks = '' }, grow = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
   <title id="t">${title}</title>
   <style>
     .a { stop-color: ${light[0]}; }
@@ -73,7 +73,7 @@ const gem = ({ title, light, dark, tint, accent = AMBER, defs = '', flat = '', l
   <rect width="64" height="64" rx="14" fill="url(#g)"/>
   <rect width="64" height="64" rx="14" fill="url(#h)"/>
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="url(#r)" stroke-width="1.5"/>
-  <g transform="${MOVE}">${flat}
+  <g transform="${grow}${MOVE}">${flat}
     <g filter="url(#s)">
       <g class="d" opacity="0.88">${sides(layers)}</g>${layers.map((layer) => layer('url(#f)', 'url(#o)', false)).join('')}
     </g>
@@ -255,15 +255,22 @@ const gems = {
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.
-// The script does not write a favicon: each favicon keeps its own drawing.
 const OUT = {
   'ember-workbench': ['../../images/logo.svg', '../../../images/ember-workbench.svg'],
 };
+// The favicon is the same gem at a lower level of detail: no material marks, and the icon is
+// 12% larger, so it reads at 16 px. The site uses the Workbench one. The others are the
+// source for the copies in each library.
+const GROW = 'translate(32 32) scale(1.12) translate(-32 -32) ';
+const FAVICON = { 'ember-workbench': ['../../images/favicon.svg'] };
 
 for (const [name, spec] of Object.entries(gems)) {
   const svg = gem(spec);
   assert(!svg.includes('undefined'), `${name}: a value is missing from the spec`);
   for (const file of OUT[name] ?? [`../../images/logos/${name}.svg`]) {
     writeFileSync(new URL(file, import.meta.url), svg);
+  }
+  for (const file of FAVICON[name] ?? [`./favicons/${name}.svg`]) {
+    writeFileSync(new URL(file, import.meta.url), gem({ ...spec, marks: '' }, GROW));
   }
 }

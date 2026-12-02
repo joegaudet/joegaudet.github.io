@@ -17,7 +17,13 @@ The script writes these files:
 - `ember-workbench/images/logo.svg` and `images/ember-workbench.svg`, which are two copies
   of the Workbench mark.
 
-The script does not write a favicon. Each favicon keeps the drawing that it has.
+It also writes a favicon for each gem:
+
+- `ember-workbench/images/favicon.svg`, the favicon of the Workbench page.
+- `ember-workbench/_src/gems/favicons/<name>.svg`, the source of the favicon of each library.
+
+A favicon is the same gem at a lower level of detail. It has no material marks, and its icon
+is 12% larger, so it reads at 16 px.
 
 Do not edit the SVG files by hand. The next build writes over them.
 
@@ -98,8 +104,10 @@ A gem keeps the hue of its library. Do not use the same `a` and `b` for two libr
 The library keeps copies of its gem. The file in `ember-workbench/images/logos/` is the
 source, and each copy must be the same file.
 
-1. Find the copies in the library. They are usually `docs/site/logo.svg`,
+1. Find the copies of the logo in the library. They are usually `docs/site/logo.svg`,
    `docs-app/public/logo.svg` and `docs/logo.svg`.
-2. Replace each copy with the new file.
-3. Do not change a favicon. Each `favicon.svg` keeps the drawing that it has.
-4. Make new raster files (a social card, an `og-image`) where the library has them.
+2. Replace each copy with the file from `ember-workbench/images/logos/`.
+3. Find each `favicon.svg` in the library. They are usually in `docs/site`,
+   `docs-app/public` and `test-app/public`.
+4. Replace each one with the file from `ember-workbench/_src/gems/favicons/`.
+5. Make new raster files (a social card, an `og-image`) where the library has them.
