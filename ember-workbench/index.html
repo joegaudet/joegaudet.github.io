@@ -123,9 +123,11 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Marquetry",
-            "description": "Generative UI for Ember, rendered from Joinery components. In development.",
+            "description": "Generative UI for Ember: a model streams a spec, a catalog limits it, and Joinery components render it.",
+            "url": "https://joegaudet.com/ember-marquetry/",
+            "codeRepository": "https://github.com/joegaudet/ember-marquetry",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -254,7 +256,7 @@
                 are real-enums. Two tall columns cross all five layers: harnessed for tests and Jig for
                 the component workshop.
               </desc>
-              <g class="layer planned" style="--tint: var(--ember-marquetry)">
+              <g class="layer" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="38">Generative UI</text>
                 <text class="name" x="230" y="40">Marquetry</text>
@@ -301,7 +303,7 @@
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 550" role="img" aria-labelledby="fit-svg-title-n">
               <title id="fit-svg-title-n">How the Ember Workbench tools fit together: five layers from Marquetry down to real-enums, then harnessed and Jig across every layer, on top of your Ember app</title>
-              <g class="layer planned" style="--tint: var(--ember-marquetry)">
+              <g class="layer" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Generative UI</text>
                 <text class="name" x="18" y="47">Marquetry</text>
@@ -472,21 +474,24 @@
             </div>
             <div class="cards">
               <article class="card" id="ember-marquetry" data-tool="ember-marquetry" style="--tint: var(--ember-marquetry)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/ember-marquetry/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/ember-marquetry.webp" alt="Marquetry: generative UI for Ember, laid in from parts" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/ember-marquetry.svg" alt="" width="28" height="28" />
-                    <h4>Marquetry</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/ember-marquetry/">Marquetry</a></h4>
                   </div>
                   <p>
                     Generative UI for Ember. A model streams a JSON spec, a catalog limits what it can use,
                     and Joinery components render it as it streams: layouts, forms, charts, chat and MCP
                     Apps, with no HTML from the model.
                   </p>
-                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/ember-marquetry/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/ember-marquetry">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@ember-marquetry/ember">npm</a></li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -564,13 +569,16 @@
             <button class="copy" type="button" data-copy="#install-commands" aria-live="polite">Copy</button>
             <pre><code id="install-commands"><span class="c"># forms, values and statecharts</span>
 npm i @ember-formwright/ember @real-enums/core @switchyard-ts/core @switchyard-ts/ember
+<span class="c"># generative UI, with the Joinery catalog</span>
+npm i @ember-marquetry/ember @ember-marquetry/joinery
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
           </div>
           <p class="install-note">
-            Joinery installs from its repo until it is on npm; its
-            <a href="https://joegaudet.com/ember-joinery/">docs</a> show how. Marquetry and Jig come to npm
-            with their 1.0 releases. Each tool's docs have the full set up.
+            Jig comes to npm with its 1.0 release. Each tool's docs have the full set up: see the
+            <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
+            <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and
+            their peer packages.
           </p>
         </div>
       </section>

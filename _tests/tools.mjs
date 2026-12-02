@@ -11,6 +11,7 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/ember-joinery/', github: 'https://github.com/joegaudet/ember-joinery' } },
   { id: 'switchyard', name: 'switchyard', group: 'state', status: 'shipped',
     links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
-  { id: 'ember-marquetry', name: 'Marquetry', group: 'ui', status: 'bench', links: {} },
+  { id: 'ember-marquetry', name: 'Marquetry', group: 'ui', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/ember-marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
   { id: 'jig', name: 'Jig', group: 'workshop', status: 'bench', links: {} },
 ];
