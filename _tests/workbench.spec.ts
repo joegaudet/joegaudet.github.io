@@ -21,7 +21,7 @@ const readableText = () => {
 // (after "/", "@", "." or "-") is not a display name, so it does not count.
 const lowercaseNames = (text: string) =>
   tools.flatMap((tool) => {
-    const word = tool.name.toLowerCase().replace(' ', '[- ]');
+    const word = tool.name.toLowerCase().replaceAll(' ', '[- ]');
     const found = text.match(new RegExp(`(?<![\\w@/.-])${word}(?![\\w/-])`, 'g')) ?? [];
     return found.map((match) => `${tool.name}: "${match}"`);
   });
@@ -168,6 +168,17 @@ test.describe('Ember Workbench page', () => {
     const names = ld.hasPart.map((p: { name: string }) => p.name);
     expect(names).toEqual(tools.map((t) => t.name));
     for (const part of ld.hasPart) expect(part['@type']).toBe('SoftwareSourceCode');
+    tools.forEach((tool, i) => {
+      const part = ld.hasPart[i];
+      if (tool.status === 'shipped') {
+        expect(part.url, tool.id).toMatch(/^https:\/\/joegaudet\.com\//);
+        expect(part.license, tool.id).toBe('https://opensource.org/licenses/MIT');
+        expect(part.creativeWorkStatus, tool.id).toBeUndefined();
+      } else {
+        expect(part.url, tool.id).toBeUndefined();
+        expect(part.creativeWorkStatus, tool.id).toBe('In development');
+      }
+    });
   });
 
   test('loads the analytics script', async ({ page }) => {
@@ -209,10 +220,12 @@ test.describe('homepage and sitemap', () => {
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
   });
-  test('the homepage writes each tool name with an uppercase first letter', async ({ page }) => {
-    await page.goto('/');
-    expect(lowercaseNames(await page.evaluate(readableText))).toEqual([]);
-  });
+  for (const path of ['/', '/cv.html', '/readme.html']) {
+    test(`${path} writes each tool name with an uppercase first letter`, async ({ page }) => {
+      await page.goto(path);
+      expect(lowercaseNames(await page.evaluate(readableText))).toEqual([]);
+    });
+  }
 
   test('the homepage and the sitemap do not link to a tool on the bench', async ({ page, request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
