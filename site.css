@@ -15,6 +15,7 @@
     --switchyard: #2563eb;
     --marquetry: #0f766e;
     --benchdog: #15803d;
+    --skillsaw: #be123c;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -37,6 +38,7 @@
         --switchyard: #60a5fa;
         --marquetry: #14b8a6;
         --benchdog: #4ade80;
+        --skillsaw: #fb7185;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -59,6 +61,7 @@
     --switchyard: #60a5fa;
     --marquetry: #14b8a6;
     --benchdog: #4ade80;
+    --skillsaw: #fb7185;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -342,6 +345,10 @@ code, pre {
 
 .project.benchdog {
     --tint: var(--benchdog);
+}
+
+.project.skillsaw {
+    --tint: var(--skillsaw);
 }
 
 .project.formwright {

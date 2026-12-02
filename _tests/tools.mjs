@@ -18,4 +18,6 @@ export const tools = [
   { id: 'ember-marquetry', name: 'Marquetry', group: 'ui', status: 'shipped',
     links: { docs: 'https://joegaudet.com/ember-marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
   { id: 'jig', name: 'Jig', group: 'workshop', status: 'bench', links: {} },
+  { id: 'skillsaw', name: 'skillsaw', group: 'agents', status: 'shipped', anywhere: true,
+    links: { docs: 'https://joegaudet.com/skillsaw/', guide: 'https://joegaudet.com/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
 ];

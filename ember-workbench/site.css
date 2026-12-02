@@ -20,6 +20,7 @@
   --ember-marquetry: #0f766e;
   --jig: #0369a1;
   --benchdog: #15803d;
+  --skillsaw: #be123c;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -46,6 +47,7 @@
     --ember-marquetry: #14b8a6;
     --jig: #38bdf8;
     --benchdog: #4ade80;
+    --skillsaw: #fb7185;
     color-scheme: dark;
   }
 }
@@ -67,6 +69,7 @@
   --ember-marquetry: #14b8a6;
   --jig: #38bdf8;
   --benchdog: #4ade80;
+  --skillsaw: #fb7185;
   color-scheme: dark;
 }
 
@@ -349,10 +352,10 @@ pre {
   border-color: rgb(255 255 255 / 0.5);
 }
 
-/* The rack: the nine logos hung on the wall over the bench. */
+/* The rack: the ten logos hung on the wall over the bench. */
 .rack {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -390,7 +393,14 @@ pre {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* The mark takes a full row under the logos, so the last row of logos stays full. */
+/* Ten logos make full rows: two columns on a phone, five from 576px. */
+@media (min-width: 576px) {
+  .rack {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* The mark takes a full row under the logos. */
 .rack .bench-mark {
   grid-column: 1 / -1;
   justify-content: center;
