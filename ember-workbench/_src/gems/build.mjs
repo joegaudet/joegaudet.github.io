@@ -119,7 +119,7 @@ const gems = {
     marks: ink('M14 31h18M36 31h14M13 33.2h10M27 33.2h22') + shine('M27.5 17.3h9'),
   },
   harnessed: {
-    title: 'harnessed',
+    title: 'Harnessed',
     light: ['#8b5cf6', '#5b21b6', '#2e1065'],
     dark: ['#a78bfa', '#6d28d9', '#3b0f8c'],
     tint: '#ede9fe',
@@ -136,7 +136,7 @@ const gems = {
     marks: ink('M18.4 15v34M23.6 15v11', ' stroke-dasharray="1.6 1.9"') + shine('M38.6 39.9h9.8'),
   },
   'real-enums': {
-    title: 'real-enums',
+    title: 'Real Enums',
     light: ['#14b8a6', '#115e59', '#042f2e'],
     dark: ['#2dd4bf', '#0f766e', '#073b38'],
     tint: '#ccfbf1',
@@ -243,7 +243,7 @@ const gems = {
       shine('M36.6 15.2a5 5 0 0 1 5-2.4'),
   },
   switchyard: {
-    title: 'switchyard',
+    title: 'Switchyard',
     light: ['#4f46e5', '#312e81', '#17153f'],
     dark: ['#818cf8', '#4338ca', '#25226b'],
     tint: '#e0e7ff',
@@ -274,7 +274,7 @@ const gems = {
     marks: ink('M32 10v44M10 32h44M17.5 17.5l29 29M46.5 17.5l-29 29', STAR),
   },
   jig: {
-    title: 'jig',
+    title: 'Jig',
     light: ['#0ea5e9', '#075985', '#082f49'],
     dark: ['#38bdf8', '#0369a1', '#0a3a5c'],
     tint: '#e0f2fe',
@@ -305,10 +305,11 @@ const gems = {
     marks: ink('M25.5 36h13M27 39h10M25 42h14M25.5 27.8h13') + shine('M17.4 24.2h2.7M43.9 24.2h2.7'),
   },
   skillsaw: {
-    title: 'skillsaw',
-    light: ['#f43f5e', '#9f1239', '#4c0519'],
-    dark: ['#fb7185', '#be123c', '#5e0a22'],
-    tint: '#ffe4e6',
+    title: 'Skillsaw',
+    // steel, as a saw blade is: rose is Meridian's color
+    light: ['#64748b', '#334155', '#0f172a'],
+    dark: ['#94a3b8', '#475569', '#1e293b'],
+    tint: '#f1f5f9',
     // a circular saw blade: a disc with raked teeth and an arbor hole
     layers: [
       (m) => `

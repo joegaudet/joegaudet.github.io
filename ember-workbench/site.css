@@ -22,7 +22,7 @@
   --ember-marquetry: #0f766e;
   --jig: #0369a1;
   --benchdog: #15803d;
-  --skillsaw: #be123c;
+  --skillsaw: #475569;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -51,7 +51,7 @@
     --ember-marquetry: #14b8a6;
     --jig: #38bdf8;
     --benchdog: #4ade80;
-    --skillsaw: #fb7185;
+    --skillsaw: #94a3b8;
     color-scheme: dark;
   }
 }
@@ -75,7 +75,7 @@
   --ember-marquetry: #14b8a6;
   --jig: #38bdf8;
   --benchdog: #4ade80;
-  --skillsaw: #fb7185;
+  --skillsaw: #94a3b8;
   color-scheme: dark;
 }
 
