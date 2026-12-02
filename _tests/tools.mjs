@@ -1,9 +1,10 @@
 // The tools on the Ember Workbench page. Tests and the link checker read this list.
 // "shipped" tools have live docs; "bench" tools are not public yet and show no links.
+// Each `name` is the display name: it starts with an uppercase letter. Package names stay as they are.
 export const tools = [
-  { id: 'harnessed', name: 'harnessed', group: 'testing', status: 'shipped', anywhere: true,
+  { id: 'harnessed', name: 'Harnessed', group: 'testing', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/harnessed/', github: 'https://github.com/joegaudet/harnessed', npm: 'https://www.npmjs.com/package/@harnessed-ts/core' } },
-  { id: 'real-enums', name: 'real-enums', group: 'data', status: 'shipped', anywhere: true,
+  { id: 'real-enums', name: 'Real Enums', group: 'data', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/real-enums/', github: 'https://github.com/joegaudet/real-enums', npm: 'https://www.npmjs.com/package/@real-enums/core' } },
   { id: 'millwork', name: 'Millwork', group: 'data', status: 'shipped',
     links: { docs: 'https://joegaudet.com/millwork/', github: 'https://github.com/joegaudet/millwork', npm: 'https://www.npmjs.com/package/@millwork-ts/core' } },
@@ -14,7 +15,7 @@ export const tools = [
   { id: 'ember-lattice', name: 'Lattice', group: 'forms', status: 'bench', links: {} },
   { id: 'meridian', name: 'Meridian', group: 'maps', status: 'shipped',
     links: { docs: 'https://joegaudet.com/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
-  { id: 'switchyard', name: 'switchyard', group: 'state', status: 'shipped',
+  { id: 'switchyard', name: 'Switchyard', group: 'state', status: 'shipped',
     links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
   { id: 'benchdog', name: 'Benchdog', group: 'release', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/benchdog/guide/', demo: 'https://joegaudet.com/benchdog/#demo-title', github: 'https://github.com/joegaudet/benchdog', npm: 'https://www.npmjs.com/package/@benchdog-ts/core' } },
@@ -22,4 +23,5 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/ember-marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
   { id: 'jig', name: 'Jig', group: 'workshop', status: 'shipped',
     links: { docs: 'https://joegaudet.com/jig/', github: 'https://github.com/joegaudet/jig', npm: 'https://www.npmjs.com/package/@jig-ts/ember' } },
+  { id: 'skillsaw', name: 'Skillsaw', group: 'agents', status: 'bench', anywhere: true, links: {} },
 ];

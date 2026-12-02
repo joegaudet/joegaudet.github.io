@@ -3,6 +3,29 @@ import { tools } from './tools.mjs';
 
 const PAGE = '/ember-workbench/';
 
+// Visible text and text for screen readers and search: the body without code, plus the
+// alt, title and aria-label attributes, the SVG titles, and the description metadata.
+const readableText = () => {
+  const body = document.body.cloneNode(true) as HTMLElement;
+  body.querySelectorAll('pre, code, script, style').forEach((el) => el.remove());
+  const attrs = [...document.querySelectorAll('[alt], [title], [aria-label]')].flatMap((el) =>
+    ['alt', 'title', 'aria-label'].map((name) => el.getAttribute(name) ?? ''),
+  );
+  const meta = [...document.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]')].map(
+    (el) => el.getAttribute('content') ?? '',
+  );
+  return [document.title, body.textContent ?? '', ...attrs, ...meta].join('\n');
+};
+
+// A tool name in lowercase, as a word of its own. A name in a URL, a package name or an id
+// (after "/", "@", "." or "-") is not a display name, so it does not count.
+const lowercaseNames = (text: string) =>
+  tools.flatMap((tool) => {
+    const word = tool.name.toLowerCase().replaceAll(' ', '[- ]');
+    const found = text.match(new RegExp(`(?<![\\w@/.-])${word}(?![\\w/-])`, 'g')) ?? [];
+    return found.map((match) => `${tool.name}: "${match}"`);
+  });
+
 test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
@@ -116,6 +139,27 @@ test.describe('Ember Workbench page', () => {
     expect(box!.height).toBeLessThan(40);
   });
 
+  test('writes each tool name with an uppercase first letter', async ({ page }) => {
+    for (const tool of tools) expect(tool.name[0], tool.id).toMatch(/[A-Z]/);
+    await page.goto(PAGE);
+    expect(lowercaseNames(await page.evaluate(readableText))).toEqual([]);
+    for (const tool of tools) {
+      await expect(page.locator(`[data-tool="${tool.id}"] img.hero-img`)).toHaveAttribute('alt', new RegExp(`^${tool.name}: `));
+      await expect(page.locator(`.rack a[href="#${tool.id}"]`)).toHaveText(tool.name);
+    }
+  });
+
+  test('shows each tool in both diagrams, with the tools on the bench as planned', async ({ page }) => {
+    await page.goto(PAGE);
+    for (const tool of tools) {
+      for (const fit of ['.fit-wide', '.fit-narrow']) {
+        const layer = page.locator(`${fit} .layer[style*="--${tool.id})"]`);
+        await expect(layer.locator('text.name'), `${tool.id} in ${fit}`).toHaveText([tool.name]);
+        if (tool.status === 'bench') await expect(layer).toHaveClass(/planned/);
+      }
+    }
+  });
+
   test('has share metadata and JSON-LD for every tool', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://joegaudet.com/ember-workbench/images/og-image.png');
@@ -124,6 +168,17 @@ test.describe('Ember Workbench page', () => {
     const names = ld.hasPart.map((p: { name: string }) => p.name);
     expect(names).toEqual(tools.map((t) => t.name));
     for (const part of ld.hasPart) expect(part['@type']).toBe('SoftwareSourceCode');
+    tools.forEach((tool, i) => {
+      const part = ld.hasPart[i];
+      if (tool.status === 'shipped') {
+        expect(part.url, tool.id).toMatch(/^https:\/\/joegaudet\.com\//);
+        expect(part.license, tool.id).toBe('https://opensource.org/licenses/MIT');
+        expect(part.creativeWorkStatus, tool.id).toBeUndefined();
+      } else {
+        expect(part.url, tool.id).toBeUndefined();
+        expect(part.creativeWorkStatus, tool.id).toBe('In development');
+      }
+    });
   });
 
   test('loads the analytics script', async ({ page }) => {
@@ -164,5 +219,21 @@ test.describe('homepage and sitemap', () => {
     await page.goto('/');
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
+  });
+  for (const path of ['/', '/cv.html', '/readme.html']) {
+    test(`${path} writes each tool name with an uppercase first letter`, async ({ page }) => {
+      await page.goto(path);
+      expect(lowercaseNames(await page.evaluate(readableText))).toEqual([]);
+    });
+  }
+
+  test('the homepage and the sitemap do not link to a tool on the bench', async ({ page, request }) => {
+    const sitemap = await (await request.get('/sitemap.xml')).text();
+    await page.goto('/');
+    const hrefs = await page.locator('.projects .project a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    for (const tool of tools.filter((t) => t.status === 'bench')) {
+      expect(sitemap).not.toContain(`joegaudet.com/${tool.id}/`);
+      expect(hrefs.filter((href) => href?.includes(`/${tool.id}/`))).toEqual([]);
+    }
   });
 });
