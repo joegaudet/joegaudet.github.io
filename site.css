@@ -9,9 +9,12 @@
     --code-bg: #eef2f5;
     --harnessed: #7c3aed;
     --enums: #0d9488;
+    --millwork: #4d7c0f;
     --formwright: #4f46e5;
     --joinery: #b45309;
     --switchyard: #2563eb;
+    --marquetry: #0f766e;
+    --benchdog: #15803d;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -28,9 +31,12 @@
         --code-bg: #0e151d;
         --harnessed: #a78bfa;
         --enums: #2dd4bf;
+    --millwork: #a3e635;
         --formwright: #a5b4fc;
         --joinery: #fbbf24;
         --switchyard: #60a5fa;
+        --marquetry: #14b8a6;
+        --benchdog: #4ade80;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -47,9 +53,12 @@
     --code-bg: #0e151d;
     --harnessed: #a78bfa;
     --enums: #2dd4bf;
+    --millwork: #a3e635;
     --formwright: #a5b4fc;
     --joinery: #fbbf24;
     --switchyard: #60a5fa;
+    --marquetry: #14b8a6;
+    --benchdog: #4ade80;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -327,6 +336,14 @@ code, pre {
     --tint: var(--enums);
 }
 
+.project.millwork {
+    --tint: var(--millwork);
+}
+
+.project.benchdog {
+    --tint: var(--benchdog);
+}
+
 .project.formwright {
     --tint: var(--formwright);
 }
@@ -337,6 +354,10 @@ code, pre {
 
 .project.switchyard {
     --tint: var(--switchyard);
+}
+
+.project.marquetry {
+    --tint: var(--marquetry);
 }
 
 .project h3 {

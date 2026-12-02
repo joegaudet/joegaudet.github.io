@@ -154,4 +154,15 @@ test.describe('homepage and sitemap', () => {
     expect(res.ok()).toBe(true);
     expect(await res.text()).toContain('<loc>https://joegaudet.com/ember-workbench/</loc>');
   });
+
+  test('the sitemap lists the docs of each shipped tool', async ({ request }) => {
+    const text = await (await request.get('/sitemap.xml')).text();
+    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(text).toContain(`<loc>${tool.links.docs}</loc>`);
+  });
+
+  test('the homepage has a project card for each shipped tool', async ({ page }) => {
+    await page.goto('/');
+    const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
+    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
+  });
 });
