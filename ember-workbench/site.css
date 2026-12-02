@@ -13,6 +13,7 @@
   --accent-soft: rgb(234 88 12 / 0.1);
   --harnessed: #7c3aed;
   --real-enums: #0d9488;
+  --millwork: #4d7c0f;
   --ember-formwright: #4f46e5;
   --ember-joinery: #b45309;
   --switchyard: #2563eb;
@@ -37,6 +38,7 @@
     --accent-soft: rgb(251 146 60 / 0.12);
     --harnessed: #a78bfa;
     --real-enums: #2dd4bf;
+    --millwork: #a3e635;
     --ember-formwright: #a5b4fc;
     --ember-joinery: #fbbf24;
     --switchyard: #60a5fa;
@@ -56,6 +58,7 @@
   --accent-soft: rgb(251 146 60 / 0.12);
   --harnessed: #a78bfa;
   --real-enums: #2dd4bf;
+  --millwork: #a3e635;
   --ember-formwright: #a5b4fc;
   --ember-joinery: #fbbf24;
   --switchyard: #60a5fa;
@@ -343,10 +346,10 @@ pre {
   border-color: rgb(255 255 255 / 0.5);
 }
 
-/* The rack: the seven logos hung on the wall over the bench. */
+/* The rack: the eight logos hung on the wall over the bench. */
 .rack {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -526,7 +529,7 @@ main > section + section {
 }
 
 /* Tool cards, grouped by job */
-/* Groups sit in one grid; the two-tool group is two columns wide. */
+/* Groups sit in one grid; the two-tool groups are two columns wide. */
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
@@ -543,7 +546,8 @@ main > section + section {
 }
 
 @media (min-width: 760px) {
-  .group[data-group='forms'] {
+  .group[data-group='forms'],
+  .group[data-group='data'] {
     grid-column: span 2;
   }
 }
