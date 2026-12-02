@@ -13,6 +13,7 @@
     --formwright: #4f46e5;
     --joinery: #b45309;
     --switchyard: #2563eb;
+    --marquetry: #0f766e;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -33,6 +34,7 @@
         --formwright: #a5b4fc;
         --joinery: #fbbf24;
         --switchyard: #60a5fa;
+        --marquetry: #14b8a6;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -53,6 +55,7 @@
     --formwright: #a5b4fc;
     --joinery: #fbbf24;
     --switchyard: #60a5fa;
+    --marquetry: #14b8a6;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -344,6 +347,10 @@ code, pre {
 
 .project.switchyard {
     --tint: var(--switchyard);
+}
+
+.project.marquetry {
+    --tint: var(--marquetry);
 }
 
 .project h3 {

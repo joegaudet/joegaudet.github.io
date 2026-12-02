@@ -40,6 +40,16 @@ test.describe('Ember Workbench page', () => {
       expect(hrefs).toEqual(Object.values(tool.links));
       for (const href of hrefs) expect(href).toMatch(/^https:\/\//);
       if (tool.status === 'bench') await expect(card.locator('.status')).toHaveText(/On the bench/);
+      // A shipped tool has no "On the bench" status and no "Not released yet" note.
+      if (tool.status === 'shipped') await expect(card.locator('.status, .card-note')).toHaveCount(0);
+    }
+  });
+
+  test('draws only the tools on the bench as planned in the diagrams', async ({ page }) => {
+    await page.goto(PAGE);
+    for (const tool of tools) {
+      const planned = page.locator(`.fit .planned[style*="--${tool.id})"]`);
+      if (tool.status === 'shipped') await expect(planned).toHaveCount(0);
     }
   });
 

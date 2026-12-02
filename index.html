@@ -185,6 +185,26 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                         <li><a href="https://www.npmjs.com/package/@switchyard-ts/core">npm</a></li>
                     </ul>
                 </article>
+
+                <article class="project marquetry">
+                    <h3><a href="/ember-marquetry/">Marquetry</a></h3>
+                    <p>Generative UI for Ember. A model streams a JSON spec, a catalog limits what it can use, and
+                        Joinery components render it as it streams: layouts, forms, charts, chat and MCP Apps, with
+                        no HTML from the model.</p>
+                    <pre><code><span class="k">const</span> registry = defineRegistry(catalog, { Text, Stack, Button })
+
+&lt;<span class="k">Render</span>
+  @spec={{this.generation.spec}}
+  @catalog={{catalog}}
+  @registry={{registry}}
+  @streaming={{this.generation.isStreaming}}
+/&gt;</code></pre>
+                    <ul class="links">
+                        <li><a href="/ember-marquetry/">Docs</a></li>
+                        <li><a href="https://github.com/joegaudet/ember-marquetry">GitHub</a></li>
+                        <li><a href="https://www.npmjs.com/package/@ember-marquetry/ember">npm</a></li>
+                    </ul>
+                </article>
             </div>
         </section>
 
