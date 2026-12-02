@@ -4,9 +4,9 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
     <title>Joe Gaudet – Consulting Staff Engineer</title>
-    <meta name="description" content="Joe Gaudet is a consulting Staff Engineer in Vancouver, BC, and the author of harnessed, real-enums, Millwork, Formwright, Joinery and switchyard."/>
+    <meta name="description" content="Joe Gaudet is a consulting Staff Engineer in Vancouver, BC, and the author of harnessed, real-enums, Millwork, Formwright, Joinery, switchyard and Benchdog."/>
     <meta property="og:title" content="Joe Gaudet – Consulting Staff Engineer"/>
-    <meta property="og:description" content="Twenty years shipping software, two acquisitions, and open source: harnessed, real-enums, Millwork, Formwright, Joinery and switchyard."/>
+    <meta property="og:description" content="Twenty years shipping software, two acquisitions, and open source: harnessed, real-enums, Millwork, Formwright, Joinery, switchyard and Benchdog."/>
     <meta property="og:image" content="https://joegaudet.com/images/background-1200.jpg"/>
     <meta property="og:url" content="https://joegaudet.com/"/>
     <meta name="twitter:card" content="summary_large_image"/>
@@ -183,6 +183,24 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                         <li><a href="/switchyard/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/switchyard">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@switchyard-ts/core">npm</a></li>
+                    </ul>
+                </article>
+
+                <article class="project benchdog">
+                    <h3><a href="/benchdog/guide/">Benchdog</a></h3>
+                    <p>Feature flags for Ember, Rails, Django and Node. Flipper-style gates and rollouts, variants,
+                        a hash-chained audit log and a control dashboard, with the same answer in every language.</p>
+                    <pre><code><span class="k">import</span> { Flag } <span class="k">from</span> <span class="k">'@benchdog-ts/ember'</span>
+
+&lt;<span class="k">Flag</span> @key=<span class="k">"new-checkout"</span>&gt;
+  &lt;<span class="k">:default</span>&gt;&lt;NewCheckout /&gt;&lt;/<span class="k">:default</span>&gt;
+  &lt;<span class="k">:off</span>&gt;&lt;OldCheckout /&gt;&lt;/<span class="k">:off</span>&gt;
+&lt;/<span class="k">Flag</span>&gt;</code></pre>
+                    <ul class="links">
+                        <li><a href="/benchdog/guide/">Docs</a></li>
+                        <li><a href="/benchdog/#demo-title">Demo</a></li>
+                        <li><a href="https://github.com/joegaudet/benchdog">GitHub</a></li>
+                        <li><a href="https://www.npmjs.com/package/@benchdog-ts/core">npm</a></li>
                     </ul>
                 </article>
 
