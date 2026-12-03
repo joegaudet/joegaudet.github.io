@@ -6,7 +6,7 @@
     <title>Ember Workbench: the tools on my bench for ambitious Ember apps</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Lattice grids, Meridian maps, Formwright forms, Real Enums values, Millwork shapes, Switchyard statecharts, Harnessed tests, Benchdog feature flags, Marquetry generative UI, the Jig workshop and Skillsaw skills for AI coding agents."
+      content="Ember Workbench is a set of open source tools for ambitious Ember apps: Joinery components, Lattice grids, Meridian maps, Formwright forms, Real Enums values, Millwork shapes and codegen, Switchyard statecharts, Harnessed tests, Benchdog feature flags, Marquetry generative UI, the Jig workshop and Skillsaw skills for AI coding agents."
     />
     <link rel="canonical" href="https://joegaudet.com/ember-workbench/" />
     <meta property="og:type" content="website" />
@@ -96,7 +96,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Millwork",
-            "description": "Shapes, values and wire codecs for WarpDrive and ember-data.",
+            "description": "Shapes, values and wire codecs for WarpDrive and ember-data, and codegen that writes them from an OpenAPI, JSON:API or GraphQL contract.",
             "url": "https://joegaudet.com/millwork/",
             "codeRepository": "https://github.com/joegaudet/millwork",
             "programmingLanguage": "TypeScript",
@@ -303,19 +303,24 @@
               the app and your backend, so a flag gives the same answer on both sides. Skillsaw is
               not a library in the app. It is the set of skills that an AI agent uses for work on
               each tool: plans, decisions, reviews and walkthroughs. It ships the Switchyard
-              skills, and its state machine and enum rules name Switchyard and Real Enums.
+              skills, and its state machine and enum rules name Switchyard and Real Enums. One
+              contract ties the set together: Millwork codegen reads your OpenAPI, JSON:API or GraphQL
+              contract and writes the WarpDrive schemas, Millwork shapes, Real Enums, Formwright
+              validators and Harnessed mocks.
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 782" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
-              <title id="fit-svg-title">How the Ember Workbench tools fit together</title>
+            <svg class="fit fit-wide" viewBox="0 0 760 866" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+              <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
                 tool. It is not a layer of the app. Under it are five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all five layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for feature flags,
-                crosses both the app and the backend.
+                crosses both the app and the backend. Between the app and the backend is your contract:
+                OpenAPI, JSON:API or GraphQL. Millwork codegen reads it and feeds the WarpDrive, Millwork,
+                Real Enums, Formwright and Harnessed layers from that one source.
               </desc>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -383,19 +388,24 @@
                 <rect x="0" y="550" width="650" height="64" rx="12" />
                 <text x="325" y="588" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
               </g>
-              <g class="base">
+              <g class="base contract">
                 <rect x="0" y="634" width="650" height="64" rx="12" />
-                <text x="325" y="672" text-anchor="middle">Your backend · Rails, Django or Node</text>
+                <text x="325" y="660" text-anchor="middle">Your contract · OpenAPI, JSON:API or GraphQL</text>
+                <text class="note" x="325" y="684" text-anchor="middle">codegen feeds WarpDrive, Millwork, Real Enums, Formwright and Harnessed</text>
+              </g>
+              <g class="base">
+                <rect x="0" y="718" width="650" height="64" rx="12" />
+                <text x="325" y="756" text-anchor="middle">Your backend · Rails, Django or Node</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="670" y="550" width="90" height="148" rx="12" />
-                <text class="name" transform="translate(722 624) rotate(-90)" text-anchor="middle">Benchdog</text>
-                <text class="job" transform="translate(746 624) rotate(-90)" text-anchor="middle">flags</text>
+                <rect x="670" y="550" width="90" height="232" rx="12" />
+                <text class="name" transform="translate(722 666) rotate(-90)" text-anchor="middle">Benchdog</text>
+                <text class="job" transform="translate(746 666) rotate(-90)" text-anchor="middle">flags</text>
               </g>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 910" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice and Meridian, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 978" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice and Meridian, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, and Benchdog across the app and the backend</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -453,14 +463,19 @@
                 <rect x="0" y="640" width="360" height="58" rx="12" />
                 <text x="180" y="674" text-anchor="middle">Your Ember app</text>
               </g>
-              <g class="base">
+              <g class="base contract">
                 <rect x="0" y="708" width="360" height="58" rx="12" />
-                <text x="180" y="742" text-anchor="middle">Your backend</text>
+                <text x="180" y="732" text-anchor="middle">Your contract</text>
+                <text class="note" x="180" y="753" text-anchor="middle">codegen feeds every layer</text>
+              </g>
+              <g class="base">
+                <rect x="0" y="776" width="360" height="58" rx="12" />
+                <text x="180" y="810" text-anchor="middle">Your backend</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="0" y="776" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="798">Flags · app and backend</text>
-                <text class="name" x="18" y="823">Benchdog</text>
+                <rect x="0" y="844" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="866">Flags · app and backend</text>
+                <text class="name" x="18" y="891">Benchdog</text>
               </g>
               </g>
             </svg>
@@ -629,10 +644,12 @@
                     Money, dates, decimals, phone numbers, colors and nested shapes, milled from the wire
                     into real objects that compare by value. Shapes track their own changes and roll back.
                     Codecs plug into WarpDrive and ember-data, with adapters for Temporal, luxon, date-fns,
-                    dinero.js and more.
+                    dinero.js and more. Generate models, enums, validators and mocks from OpenAPI, JSON:API
+                    or GraphQL.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/millwork/">Docs</a></li>
+                    <li><a href="https://joegaudet.com/millwork/codegen/">Codegen</a></li>
                     <li><a href="https://github.com/joegaudet/millwork">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@millwork-ts/core">npm</a></li>
                   </ul>

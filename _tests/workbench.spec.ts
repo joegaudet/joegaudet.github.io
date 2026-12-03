@@ -169,6 +169,18 @@ test.describe('Ember Workbench page', () => {
     }
   });
 
+  test('shows Millwork codegen on the card and the contract in the diagrams', async ({ page }) => {
+    await page.goto(PAGE);
+    const card = page.locator('[data-tool="millwork"]');
+    await expect(card).toContainText('from OpenAPI, JSON:API or GraphQL');
+    await expect(card.getByRole('link', { name: 'Codegen' })).toHaveAttribute('href', 'https://joegaudet.com/millwork/codegen/');
+    for (const fit of ['.fit-wide', '.fit-narrow']) {
+      await expect(page.locator(`${fit} .contract text`).first(), fit).toContainText('contract');
+      await expect(page.locator(`${fit} title`), fit).toContainText('contract');
+    }
+    await expect(page.locator('#fit-svg-desc')).toContainText('contract');
+  });
+
   test('has share metadata and JSON-LD for every tool', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://joegaudet.com/ember-workbench/images/og-image.png');
