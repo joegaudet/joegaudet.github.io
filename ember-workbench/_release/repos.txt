@@ -1,0 +1,16 @@
+# The Ember Workbench repos that release-workbench.sh releases, one per line:
+#   <owner/repo>:<any local checkout of it>
+# release.sh only makes temporary worktrees from the checkout, so its branch does not matter.
+joegaudet/harnessed:~/dev/harnessed
+joegaudet/real-enums:~/dev/real-enums
+joegaudet/millwork:~/dev/millwork
+joegaudet/ember-formwright:~/dev/ember-formwright-skills
+joegaudet/ember-joinery:~/code/ember-joinery
+joegaudet/meridian:~/dev/meridian
+joegaudet/switchyard:~/dev/switchyard
+joegaudet/benchdog:~/dev/benchdog
+joegaudet/ember-marquetry:~/dev/ember-marquetry
+joegaudet/jig:~/dev/jig
+# Add these lines when their GitHub repos exist:
+# joegaudet/ember-lattice:~/dev/ember-lattice
+# joegaudet/skillsaw:~/dev/skillsaw
