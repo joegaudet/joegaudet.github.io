@@ -117,7 +117,8 @@
                     <h3><img src="ember-workbench/images/logos/millwork.svg" alt="" width="28" height="28"/><a href="/millwork/">Millwork</a></h3>
                     <p>Shapes, values and wire codecs for WarpDrive and ember-data. Money, dates, decimals, phone
                         numbers, colors and nested shapes come off the wire as real objects that compare by value;
-                        shapes track their own changes and roll back.</p>
+                        shapes track their own changes and roll back. Codegen writes models, enums, validators
+                        and mocks from one OpenAPI, JSON:API or GraphQL contract.</p>
                     <pre><code><span class="k">export const</span> InvoiceSchema = withDefaults({
   type: <span class="k">'invoice'</span>,
   fields: [
@@ -130,6 +131,7 @@ invoice.total.toDecimalString() <span class="c">// "19.99"</span>
 invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                     <ul class="links">
                         <li><a href="/millwork/">Docs</a></li>
+                        <li><a href="/millwork/codegen/">Codegen</a></li>
                         <li><a href="https://github.com/joegaudet/millwork">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@millwork-ts/core">npm</a></li>
                     </ul>

@@ -548,6 +548,11 @@ main > section + section {
   font: 600 15px var(--font);
 }
 
+.fit .base .note {
+  fill: var(--muted);
+  font: 500 13px var(--font);
+}
+
 /* Tool cards, grouped by job */
 /* Groups sit in one grid; the two-tool group is two columns wide, and the three-tool group is a full row. */
 .groups {
