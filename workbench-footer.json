@@ -1,0 +1,8 @@
+{
+  "slug": null,
+  "hub": true,
+  "name": "Ember Workbench",
+  "logo": "images/logo.svg",
+  "links": [["GitHub", "https://github.com/joegaudet"]],
+  "targets": [{ "type": "html", "root": "ember-workbench", "pages": ["index.html"] }]
+}

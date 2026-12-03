@@ -554,7 +554,9 @@ main > section + section {
 }
 
 /* Tool cards, grouped by job */
-/* Groups sit in one grid; the two-tool group is two columns wide, and the three-tool group is a full row. */
+/* Groups sit in one grid; the two-tool group is two columns wide, and the three-tool group is a full row.
+   Each group takes two rows of that grid (its head, then its cards) through subgrid, so the heads
+   of one row share a height, and the cards of one row start on one line with one height. */
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
@@ -562,12 +564,18 @@ main > section + section {
 }
 
 .group {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
 }
 
-.group .cards {
-  flex: 1;
+/* With three groups in a row, each row of cards has the height of the tallest one. Narrower, a
+   group can stack its cards, so each row keeps its own height there. */
+@media (min-width: 1120px) {
+  .groups {
+    grid-auto-rows: auto 1fr;
+  }
 }
 
 @media (min-width: 760px) {
@@ -600,7 +608,6 @@ main > section + section {
 }
 
 .group-head {
-  min-height: 3.5rem;
   flex-direction: column;
   flex-wrap: nowrap;
 }
@@ -812,16 +819,10 @@ main > section + section {
   }
 }
 
-/* Footer */
-body > footer {
-  padding-block: 2.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-body > footer a {
-  color: inherit;
+/* Footer: the shared Workbench footer (workbench-footer.css) takes the accent of the page. */
+.wb-footer {
+  --wb-accent: var(--accent);
+  --wb-max: 1200px;
 }
 
 @media (prefers-reduced-motion: reduce) {
