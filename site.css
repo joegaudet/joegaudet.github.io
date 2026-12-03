@@ -17,6 +17,7 @@
     --benchdog: #15803d;
     --jig: #0369a1;
     --meridian: #be123c;
+    --scribe: #1e40af;
     --skillsaw: #475569;
     --lattice: #a21caf;
     --photo-filter: none;
@@ -43,6 +44,7 @@
         --benchdog: #4ade80;
         --jig: #38bdf8;
         --meridian: #fb7185;
+        --scribe: #93c5fd;
         --skillsaw: #94a3b8;
         --lattice: #e879f9;
         --photo-filter: brightness(0.45) contrast(1.15);
@@ -69,6 +71,7 @@
     --benchdog: #4ade80;
     --jig: #38bdf8;
     --meridian: #fb7185;
+    --scribe: #93c5fd;
     --skillsaw: #94a3b8;
     --lattice: #e879f9;
     --photo-filter: brightness(0.45) contrast(1.15);
@@ -378,6 +381,10 @@ code, pre {
 
 .project.meridian {
     --tint: var(--meridian);
+}
+
+.project.scribe {
+    --tint: var(--scribe);
 }
 
 .project.lattice {

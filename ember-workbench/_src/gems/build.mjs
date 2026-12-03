@@ -85,6 +85,8 @@ const gem = ({ title, light, dark, tint, accent = AMBER, defs = '', flat = '', l
 const JOINT =
   'M33 12h15a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H33v-6.5L19 49V35l14 3.5v-13L19 29V15l14 3.5Z';
 const STAR = ' transform="translate(2.56 2.56) scale(0.92)"';
+// The Scribe knife leans 40 degrees to the right. Its blade point is at (0, 0).
+const KNIFE = ' transform="translate(26 46.5) rotate(40)"';
 // A saw blade: `teeth` hooked teeth around (32, 32), with an arbor hole of radius `hole`.
 // Each tooth has a steep front from the tip (radius `tip`) to the gullet (radius `root`).
 // Its back is a curve to the next tip, so the blade stays a disc at 16 px and is not a star.
@@ -241,6 +243,24 @@ const gems = {
     marks:
       ink('M16.6 29h13M15.5 35h31M16.6 41h29.8M31.5 19a9 17 0 0 0 0 32', ' clip-path="url(#c)"') +
       shine('M36.6 15.2a5 5 0 0 1 5-2.4'),
+  },
+  scribe: {
+    title: 'Scribe',
+    // blue: no other gem uses it
+    light: ['#3b82f6', '#1e40af', '#172554'],
+    dark: ['#60a5fa', '#2563eb', '#1e3a8a'],
+    tint: '#dbeafe',
+    // a marking knife (a scribe): its bevelled blade point touches the dashed line that it scribes
+    layers: [
+      (m, k) => `
+      <path d="M12.5 47.5H51.5" fill="none" stroke="${k}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4.4 4.2"/>`,
+      (m) => `
+      <g${KNIFE}>
+        <path d="M0 0V-21H-7V-5.25Z" fill="${m}" stroke="${m}" stroke-width="0.8" stroke-linejoin="round"/>
+        <rect x="-9" y="-38" width="11" height="19" rx="3" fill="${m}"/>
+      </g>`,
+    ],
+    marks: ink('M-7-10.5 0-5.25M-6.5-35v13M-3.5-36v15M-0.5-34.5v12', KNIFE),
   },
   switchyard: {
     title: 'Switchyard',

@@ -13,6 +13,7 @@ render millwork-card.html tools/millwork.png
 render benchdog-card.html tools/benchdog.png
 render lattice-card.html tools/ember-lattice.png
 render meridian-card.html tools/meridian.png
+render scribe-card.html tools/scribe.png
 render skillsaw-card.html tools/skillsaw.png
 render switchyard-card.html tools/switchyard.png
 render real-enums-card.html tools/real-enums.png
