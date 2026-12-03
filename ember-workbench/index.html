@@ -175,9 +175,11 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Skillsaw",
-            "description": "Skills for AI coding agents: code quality, ADR, PRD, feature one-pager, walkthrough and polish, each with an adaptive interview and an HTML page in the livery of your repo. In development.",
+            "description": "Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR, walkthrough with a narrated video, and polish. Each skill has an adaptive interview and makes an HTML page in the livery of your repo.",
+            "url": "https://joegaudet.com/skillsaw/",
+            "codeRepository": "https://github.com/joegaudet/skillsaw",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
@@ -313,7 +315,7 @@
                 the component workshop. Under the app is your backend, and Benchdog, for feature flags,
                 crosses both the app and the backend.
               </desc>
-              <g class="layer planned" style="--tint: var(--skillsaw)">
+              <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent skills</text>
                 <text class="name" x="230" y="40">Skillsaw</text>
@@ -392,7 +394,7 @@
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 910" role="img" aria-labelledby="fit-svg-title-n">
               <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice and Meridian, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your backend under it and Benchdog across the app and the backend</title>
-              <g class="layer planned" style="--tint: var(--skillsaw)">
+              <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
                 <text class="name" x="18" y="47">Skillsaw</text>
@@ -790,21 +792,27 @@
             </div>
             <div class="cards">
               <article class="card" id="skillsaw" data-tool="skillsaw" style="--tint: var(--skillsaw)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/skillsaw/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/skillsaw.webp" alt="Skillsaw: skills for AI coding agents" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/skillsaw.svg" alt="" width="28" height="28" />
-                    <h4>Skillsaw</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/skillsaw/">Skillsaw</a></h4>
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Skills for AI coding agents: code quality, ADR, PRD, feature one-pager, walkthrough and
-                    polish, each with an adaptive interview and an HTML page in the livery of your repo.
+                    Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR,
+                    walkthrough with a narrated video, polish, tickets and backlog triage for Linear, Jira or
+                    GitHub Issues. Each skill has an adaptive interview and makes an HTML page in the livery of
+                    your repo. It works in any repo and with any agent.
                   </p>
-                  <p class="card-note">Not released yet. The docs, code and package come with the first release.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/skillsaw/">Docs</a></li>
+                    <li><a href="https://joegaudet.com/skillsaw/guide/">Guide</a></li>
+                    <li><a href="https://github.com/joegaudet/skillsaw">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@skillsaw/cli">npm</a></li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -833,14 +841,17 @@ npm i @benchdog-ts/ember
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support
 <span class="c"># the workshop: stories, controls and docs pages</span>
-npx @jig-ts/cli init</code></pre>
+npx @jig-ts/cli init
+<span class="c"># skills for your AI coding agent</span>
+npx @skillsaw/cli install</code></pre>
           </div>
           <p class="install-note">
             Lattice comes to npm with its 1.0 release. Benchdog also needs a package on your server; its
             <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full set up: see the
             <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
             <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and
-            their peer packages.
+            their peer packages. Skillsaw is also a Claude Code plugin: its
+            <a href="https://joegaudet.com/skillsaw/guide/">guide</a> shows how to install it.
           </p>
         </div>
       </section>
