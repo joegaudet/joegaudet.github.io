@@ -38,7 +38,8 @@ Do not release, merge, tag or publish yourself. If the script cannot do a step, 
 Claude drafts the notes in STE from the commits since the last tag, and the user edits them in
 `$EDITOR`. The notes become a changeset, so they go into the CHANGELOG and the GitHub release.
 
-- `workbench status`: the npm version, the last tag and the new commits of each tool.
+- `workbench status`: the npm version, the last tag and the new commits of each tool. For each
+  gem, it also shows the RubyGems version, or `unreleased`.
 - `workbench notes <tool> [--dry-run]`: only the notes PR (`--dry-run` pushes nothing).
 - `workbench release <tool>`: the notes, the release, then the site update.
 - `workbench release --all`: the notes for each changed tool, then the release of all of them,
@@ -46,6 +47,20 @@ Claude drafts the notes in STE from the commits since the last tag, and the user
   (`bench-<date>`) and to the Workbench Releases page (`releases-prompt.md`).
 
 Give the user the command for their own terminal tab, the same as for the script.
+
+### Gems
+
+A tool can also have Ruby gems, in `ruby/<gem>/<gem>.gemspec` on `main`. The CLI reads the name
+and the version from the gemspec. When the version is a constant (`Benchdog::VERSION`), it reads
+the constant from the file that the gemspec requires, or from `lib/<gem>/version.rb`.
+
+- A gem version on `main` that RubyGems does not list is work to release. `workbench release
+  <tool>` and `workbench release --all` release that tool, also when npm has no change.
+  `release.sh` pushes the gems after the npm release.
+- `release-all.sh` looks only at npm. Thus `release --all` runs `release.sh` again for each tool
+  that still has a gem version that RubyGems does not list.
+- A tool with no `v*` tag yet (a first release) works in `status`, `notes` and `release`. The
+  notes then use all of the commits on `main`.
 
 ## Add a tool
 
