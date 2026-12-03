@@ -150,6 +150,12 @@ describe('stampPage and squash', () => {
   })
 })
 
+describe('footer.css', () => {
+  it('removes the bullets of a site style for list items (Pico)', () => {
+    assert.match(readFileSync(join(kit, 'footer.css'), 'utf8'), /\.wb-links li,\s*\.wb-tools li \{[^}]*list-style: none/)
+  })
+})
+
 describe('gtsComponent', () => {
   it('escapes the curly braces of Glimmer', () => {
     assert.match(gtsComponent('<p>{{x}}</p>'), /<p>\\\{\{x\}\}<\/p>/)
@@ -172,6 +178,13 @@ describe('a repo', () => {
     assert.deepEqual(check(root), [])
     assert.ok(existsSync(join(root, 'docs/site/workbench-footer.css')))
     assert.match(readFileSync(join(root, 'docs/site/guide/index.html'), 'utf8'), /href="\.\.\/workbench-footer\.css"/)
+
+    // A formatter changes only the layout: a new write keeps its layout.
+    const pagePath = join(root, 'docs/site/index.html')
+    const formatted = readFileSync(pagePath, 'utf8').replace(/<li>/g, '<li>\n  ')
+    writeFileSync(pagePath, formatted)
+    assert.deepEqual(write(root), [])
+    assert.equal(readFileSync(pagePath, 'utf8'), formatted)
 
     writeFileSync(join(root, 'scripts/workbench-footer/footer.css'), 'x')
     assert.match(check(root).join('\n'), /footer\.css has a hand edit/)
