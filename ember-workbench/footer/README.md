@@ -10,6 +10,27 @@ Each Workbench site has the same footer. The footer has these parts:
 This folder is the source. Each Workbench repo has a copy at `scripts/workbench-footer/`, and its
 own settings in `workbench-footer.json` at its root. `footer.mjs` tells the settings.
 
+## A site that a script builds
+
+When a script writes the pages (for example `scripts/build-site.mjs`), do not use an `html`
+target: the next build writes over it. Let the script do the work:
+
+1. Import `renderFooter` from `scripts/workbench-footer/footer.mjs`, and the family from
+   `scripts/workbench-footer/family.json`.
+2. Put the output of `renderFooter(config, family, { up, page })` in each page.
+3. Copy `scripts/workbench-footer/footer.css` to `workbench-footer.css` in the output, and link it in
+   the head of each page.
+
+Keep `workbench-footer.json` with `"targets": []`, so that `--check` still finds a hand edit of
+the copy.
+
+## Prettier and lint
+
+Add `scripts/workbench-footer/` and each written copy (`workbench-footer.css`, the `.gts`
+component) to `.prettierignore` and to the lint ignores. A formatter that changes the copy of
+the kit makes the lock fail. In a page, the footer has `<!-- prettier-ignore -->`, and `--check`
+ignores the layout whitespace.
+
 ## Change the footer
 
 1. Change a file in this folder: `family.json` (the tools), `footer.css` or `footer.mjs`.

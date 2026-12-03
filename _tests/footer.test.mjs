@@ -110,10 +110,22 @@ describe('renderFooter', () => {
     assert.match(list, /href="\.\.\/llms\.txt"/)
   })
 
-  it('on a site that is not on the bench: marks no tool', () => {
+  it('on a site that is not on the bench: marks no tool, and does not say "Part of"', () => {
     const other = renderFooter({ slug: null, name: 'change-set', logo: 'favicon.svg', links: [] }, family)
     assert.doesNotMatch(other, /aria-current/)
+    assert.doesNotMatch(other, /Part of Ember Workbench/)
+    assert.match(other, /More from Ember Workbench<\/a>/)
     assert.match(other, /<img src="favicon\.svg"/)
+  })
+
+  it('with indexFile: names the file of each relative folder link, for file://', () => {
+    const cfg = { ...config, indexFile: 'index.html' }
+    const top = renderFooter(cfg, family)
+    assert.match(top, /class="wb-name" href="index\.html"/)
+    assert.match(top, /<a href="guide\/index\.html">Guide<\/a>/)
+    const sub = renderFooter(cfg, family, { up: '../', page: 'guide/tree.html' })
+    assert.match(sub, /<a href="\.\.\/index\.html">Home<\/a>/)
+    assert.match(sub, /<a href="\.\.\/guide\/index\.html">Guide<\/a>/)
   })
 
   it('on the Workbench page: names the bench, with no badge', () => {

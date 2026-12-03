@@ -16,7 +16,9 @@
 //   hub      true only for the Workbench page itself
 //   holders  more licence holders, after Joe Gaudet
 //   links    [label, href] pairs; a relative href is relative to the site root
-//   notice   HTML for the credits and the notices (for a port of other work)
+//   notice   HTML for the credits and the notices (for a port of other work); one <p>, so
+//            join two paragraphs with <br>
+//   indexFile  "index.html" to name the file of each relative folder link (for file://)
 //   targets  where to write the footer:
 //            { "type": "html", "root": "docs/site", "pages": ["index.html", "guide/index.html"] }
 //            { "type": "gts", "file": "docs-app/app/components/workbench-footer.gts",
@@ -65,8 +67,7 @@ const esc = text =>
 
 const absolute = href => /^(https?:|mailto:|#)/.test(href)
 
-/** The directory of a page, for a compare with a link: `guide/index.html` → `guide/`. */
-const pageDir = page => (posix.dirname(page) === '.' ? '' : `${posix.dirname(page)}/`)
+/** A link or a page path with no `index.html` and no `./`: `guide/index.html` → `guide/`. */
 const normal = href => href.replace(/index\.html$/, '').replace(/^\.\//, '')
 
 /**
@@ -79,14 +80,17 @@ export function renderFooter(config, family, { up = '', page = 'index.html' } = 
   if (config.slug && !tool) throw new Error(`no tool "${config.slug}" in family.json`)
   const name = config.name ?? tool?.name
   if (!name) throw new Error('workbench-footer.json needs a name or a slug')
-  const at = href => (absolute(href) ? href : `${up}${href}`)
+  // With indexFile, a link to a folder names its file, so the pages also open from file://.
+  const file = href =>
+    config.indexFile && (href === '' || href.endsWith('/')) ? `${href}${config.indexFile}` : href
+  const at = href => (absolute(href) ? href : file(`${up}${href}`))
   const logo = config.logo ? at(config.logo) : `${family.workbench.url}images/logos/${tool.slug}.svg`
-  const home = up === '' ? './' : up
+  const home = at('') || './'
 
   const links = [...(config.links ?? [])]
   for (const [label] of links)
     if (!ORDER.includes(label)) throw new Error(`unknown link "${label}": use one of ${ORDER.join(', ')}`)
-  const here = absolute(up) ? null : normal(pageDir(page))
+  const here = absolute(up) || page === null ? null : normal(page)
   const shown = links.filter(([, href]) => absolute(href) || normal(href) !== here)
   if (up !== '' && !shown.some(([label]) => label === 'Home')) shown.push(['Home', ''])
   shown.sort(([a], [b]) => ORDER.indexOf(a) - ORDER.indexOf(b))
@@ -97,9 +101,11 @@ export function renderFooter(config, family, { up = '', page = 'index.html' } = 
     const current = t.slug === config.slug ? ' aria-current="page"' : ''
     return `<li><a href="${t.url}"${current}><img src="${family.workbench.url}images/logos/${t.slug}.svg" alt="" width="16" height="16">${esc(t.name)}</a></li>`
   })
+  const badge = text =>
+    `<a href="${family.workbench.url}"><img src="${family.workbench.url}images/logo.svg" alt="" width="16" height="16"> ${text}</a>`
   const lead = config.hub
     ? '<strong>The tools on the bench</strong>'
-    : `<a href="${family.workbench.url}"><img src="${family.workbench.url}images/logo.svg" alt="" width="16" height="16"> Part of Ember Workbench</a>`
+    : badge(tool ? 'Part of Ember Workbench' : 'More from Ember Workbench')
 
   return `<footer class="wb-footer">
 <div class="wb-inner">
