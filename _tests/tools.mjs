@@ -1,7 +1,7 @@
 // The tools on the Ember Workbench page. Tests and the link checker read this list.
 // "shipped" tools have live docs; "bench" tools are not public yet and show no links.
 // Each `name` is the display name: it starts with an uppercase letter. Package names stay as they are.
-// A "preview" tool is shipped as a 0.x release and shows a "Preview" badge.
+// A "preview" tool is shipped but new, so its API can change; it shows a "Preview" badge.
 export const tools = [
   { id: 'harnessed', name: 'Harnessed', group: 'testing', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/harnessed/', github: 'https://github.com/joegaudet/harnessed', npm: 'https://www.npmjs.com/package/@harnessed-ts/core' } },
