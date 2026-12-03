@@ -186,9 +186,11 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Dovetail",
-            "description": "Live and offline sync for Ember: live store updates in WarpDrive, optimistic writes, an offline write queue, CRDT co-edit in Tiptap, presence and notifications. In development.",
+            "description": "Live and offline sync for Ember: live store updates in WarpDrive, optimistic writes, an offline write queue, CRDT co-edit in Tiptap, presence and notifications.",
+            "url": "https://joegaudet.com/dovetail/",
+            "codeRepository": "https://github.com/joegaudet/dovetail",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
@@ -309,8 +311,8 @@
               the parts, Lattice shows every collection, and Meridian draws the map. Domain values hold two: Real Enums names
               the words, and Millwork shapes the values. Two tools work across all the layers:
               Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
-              the app and your backend, so a flag gives the same answer on both sides. Dovetail, still
-              on the bench, crosses them too: it pushes server changes into the WarpDrive store and keeps
+              the app and your backend, so a flag gives the same answer on both sides. Dovetail
+              crosses them too: it pushes server changes into the WarpDrive store and keeps
               writes in a queue while the app is offline. Skillsaw is
               not a library in the app. It is the set of skills that an AI agent uses for work on
               each tool: plans, decisions, reviews and walkthroughs. It ships the Switchyard
@@ -330,7 +332,7 @@
                 are Real Enums and Millwork. Two tall columns cross all five layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for feature flags,
                 crosses both the app and the backend. Dovetail, for live and offline sync, also crosses
-                both, and it is not released yet. Between the app and the backend is your contract:
+                both. Between the app and the backend is your contract:
                 OpenAPI, JSON:API or GraphQL. Millwork codegen reads it and feeds the WarpDrive, Millwork,
                 Real Enums, Formwright and Harnessed layers from that one source.
               </desc>
@@ -409,7 +411,7 @@
                 <rect x="0" y="718" width="540" height="64" rx="12" />
                 <text x="270" y="756" text-anchor="middle">Your backend · Rails, Django or Node</text>
               </g>
-              <g class="layer planned" style="--tint: var(--dovetail)">
+              <g class="layer" style="--tint: var(--dovetail)">
                 <rect x="560" y="550" width="90" height="232" rx="12" />
                 <text class="name" transform="translate(612 666) rotate(-90)" text-anchor="middle">Dovetail</text>
                 <text class="job" transform="translate(636 666) rotate(-90)" text-anchor="middle">sync</text>
@@ -422,7 +424,7 @@
               </g>
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 1046" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice and Meridian, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, and Dovetail, not released yet, for live and offline sync across the app and the backend</title>
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice and Meridian, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, and Dovetail for live and offline sync across the app and the backend</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -494,7 +496,7 @@
                 <text class="job" x="18" y="866">Flags · app and backend</text>
                 <text class="name" x="18" y="891">Benchdog</text>
               </g>
-              <g class="layer planned" style="--tint: var(--dovetail)">
+              <g class="layer" style="--tint: var(--dovetail)">
                 <rect x="0" y="912" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="934">Sync · app and backend</text>
                 <text class="name" x="18" y="959">Dovetail</text>
@@ -687,14 +689,13 @@
             </div>
             <div class="cards">
               <article class="card" id="dovetail" data-tool="dovetail" style="--tint: var(--dovetail)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/dovetail/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/dovetail.webp" alt="Dovetail: live and offline sync for Ember" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/dovetail.svg" alt="" width="28" height="28" />
-                    <h4>Dovetail</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/dovetail/">Dovetail</a></h4>
                   </div>
                   <p>
                     Live and offline sync for Ember. Server changes go into the WarpDrive store, writes are
@@ -702,7 +703,13 @@
                     Loro or Automerge, with presence, status components and notifications. A Node server and a
                     Rails gem come with it.
                   </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with 1.0.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/dovetail/">Docs</a></li>
+                    <li><a href="https://joegaudet.com/dovetail/guide/">Guide</a></li>
+                    <li><a href="https://joegaudet.com/dovetail/stories/">Stories</a></li>
+                    <li><a href="https://github.com/joegaudet/dovetail">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@dovetail-ts/core">npm</a></li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -916,6 +923,8 @@ npm i @meridian-ts/ember @meridian-ts/core maplibre-gl
 npm i @ember-lattice/core @ember-lattice/ember
 <span class="c"># feature flags</span>
 npm i @benchdog-ts/ember
+<span class="c"># live and offline sync</span>
+npm i @dovetail-ts/core @dovetail-ts/ember
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support
 <span class="c"># the workshop: stories, controls and docs pages</span>
@@ -924,9 +933,10 @@ npx @jig-ts/cli init
 npx @skillsaw/cli install</code></pre>
           </div>
           <p class="install-note">
-            Lattice 1.0 is new, so it is marked as a preview. Dovetail comes to npm with its 1.0
-            release. Benchdog also needs a package on your server; its
-            <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full set up: see the
+            Lattice 1.0 is new, so it is marked as a preview. Benchdog also needs a package on your server; its
+            <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Dovetail also needs a
+            server: a Node server or the <code>dovetail-rails</code> gem. Its
+            <a href="https://joegaudet.com/dovetail/guide/">guide</a> shows how to install them. Each tool's docs have the full set up: see the
             <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
             <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and
             their peer packages, and the <a href="https://joegaudet.com/ember-lattice/guide/">Lattice</a>
@@ -970,6 +980,7 @@ npx @skillsaw/cli install</code></pre>
 <li><a href="https://joegaudet.com/switchyard/"><img src="https://joegaudet.com/ember-workbench/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
 <li><a href="https://joegaudet.com/real-enums/"><img src="https://joegaudet.com/ember-workbench/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
 <li><a href="https://joegaudet.com/millwork/"><img src="https://joegaudet.com/ember-workbench/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://joegaudet.com/dovetail/"><img src="https://joegaudet.com/ember-workbench/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
 <li><a href="https://joegaudet.com/ember-marquetry/"><img src="https://joegaudet.com/ember-workbench/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
 <li><a href="https://joegaudet.com/meridian/"><img src="https://joegaudet.com/ember-workbench/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
 <li><a href="https://joegaudet.com/harnessed/"><img src="https://joegaudet.com/ember-workbench/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>

@@ -27,5 +27,6 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/jig/', github: 'https://github.com/joegaudet/jig', npm: 'https://www.npmjs.com/package/@jig-ts/ember' } },
   { id: 'skillsaw', name: 'Skillsaw', group: 'agents', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/skillsaw/', guide: 'https://joegaudet.com/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
-  { id: 'dovetail', name: 'Dovetail', group: 'sync', status: 'bench', links: {} },
+  { id: 'dovetail', name: 'Dovetail', group: 'sync', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/dovetail/', guide: 'https://joegaudet.com/dovetail/guide/', stories: 'https://joegaudet.com/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
 ];
