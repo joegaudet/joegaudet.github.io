@@ -812,16 +812,10 @@ main > section + section {
   }
 }
 
-/* Footer */
-body > footer {
-  padding-block: 2.5rem;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-body > footer a {
-  color: inherit;
+/* Footer: the shared Workbench footer (workbench-footer.css) takes the accent of the page. */
+.wb-footer {
+  --wb-accent: var(--accent);
+  --wb-max: 1200px;
 }
 
 @media (prefers-reduced-motion: reduce) {
