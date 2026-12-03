@@ -1,0 +1,54 @@
+You are in a fresh worktree of joegaudet.github.io, the static site at joegaudet.com, on a new
+branch. `release-workbench.sh` just released the Ember Workbench packages to npm. Make the site
+match what is now on npm and on the live docs sites. Do not commit, push or open a PR: the script
+does that after it runs the tests itself.
+
+## What to compare
+
+`_tests/tools.mjs` lists each tool, with its `status` ("shipped" or "bench") and its links. The
+tests in `_tests/workbench.spec.ts` read this file, so change it first and see the tests fail.
+
+For each tool:
+
+1. Find its main npm package. For a shipped tool, it is in `links.npm`. For a tool on the bench,
+   use this list:
+   - Lattice: `ember-lattice`, docs at https://joegaudet.com/ember-lattice/,
+     repo https://github.com/joegaudet/ember-lattice
+   - Skillsaw: `@skillsaw/cli`, docs at https://joegaudet.com/skillsaw/,
+     repo https://github.com/joegaudet/skillsaw
+2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
+
+A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only
+then, change it to shipped everywhere, the same way as the other shipped tools:
+
+- `_tests/tools.mjs`: `status: 'shipped'` and its `links` (docs, guide if there is one, GitHub,
+  npm). Run the tests and make sure that they fail.
+- `ember-workbench/index.html`: the card gets its links and loses the "On the bench" status and
+  the "Not released yet" note; both diagrams (`.fit-wide` and `.fit-narrow`) lose the `planned`
+  class and the "dashed border" note, if no tool on the bench is left; the JSON-LD entry gets
+  `url`, `codeRepository` and `license` and loses `creativeWorkStatus`; the install section
+  gets the package, if the other released tools are there.
+- `index.html` (the homepage): a project card, like the other tool cards.
+- `sitemap.xml`: the docs and guide URLs.
+- If the card hero image or the share image (`ember-workbench/_src/*-card.html`,
+  `social-card.html`) says that the tool is not released, change the source and run
+  `bash ember-workbench/_src/render-cards.sh`.
+
+Also look for text that is now wrong for the released tools, for example a "1.0 is coming" note
+or a version number. Change only what npm or the live docs show to be wrong.
+
+Do not add a new tool, remove a tool, or change text that is still correct. If a package or a
+docs URL does not answer, leave that tool as it is and say so.
+
+## Rules
+
+- Write in ASD-STE100 Simplified Technical English, as the other text on the site does.
+- Keep every local link and asset inside its own folder (a test checks this).
+- Run the gates: `cd _tests && npx playwright test && node check-links.mjs`. They must pass.
+- If nothing must change, change no files.
+
+## Your reply
+
+The script uses your reply as the commit message body and the PR description. Write it in
+Markdown, in STE, with no heading: one line for each tool that changed and what changed, then
+the test counts (passed and failed). If nothing changed, say "The site already matches npm."
