@@ -1,0 +1,68 @@
+name: publish-workbench
+
+# Copies ember-workbench/ to the root of joegaudet/ember-workbench. GitHub Pages publishes that
+# repo at https://ember-workbench.com/. See "Ember Workbench domain" in the README.
+on:
+  push:
+    branches: [master]
+    paths: ['ember-workbench/**', '.github/workflows/publish-workbench.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-workbench
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: site
+
+      - name: Clone joegaudet/ember-workbench with the deploy key
+        env:
+          DEPLOY_KEY: ${{ secrets.WORKBENCH_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::The WORKBENCH_DEPLOY_KEY secret is missing. See 'Ember Workbench domain' in the README."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          # The GitHub host key, from https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
+          git clone --depth 1 git@github.com:joegaudet/ember-workbench.git out
+
+      - name: Copy the folder, without the "_" folders
+        run: |
+          rsync -a --delete --exclude='/.git/' --exclude='_*' --exclude='.*' site/ember-workbench/ out/
+          # The files are ready to serve, so GitHub Pages does not need to run Jekyll.
+          touch out/.nojekyll
+          cat > out/README.md <<'README'
+          # ember-workbench
+
+          The Ember Workbench page, at https://ember-workbench.com/.
+
+          Do not change the files here. The source is `ember-workbench/` in
+          [joegaudet.github.io](https://github.com/joegaudet/joegaudet.github.io), and its
+          `publish-workbench` workflow replaces the files in this repo.
+          README
+
+      - name: Commit and push
+        working-directory: out
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "joegaudet/ember-workbench already has these files."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -q -m "Publish ember-workbench/ from joegaudet.github.io@${GITHUB_SHA::7}" \
+              -m "https://github.com/${GITHUB_REPOSITORY}/commit/${GITHUB_SHA}"
+          git push origin HEAD:refs/heads/main

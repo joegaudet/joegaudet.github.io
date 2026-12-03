@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const pages = ['index.html', 'ember-workbench/index.html'];
-// Pages on this site that other repos publish. Check them over the network.
+// Hosts that this repo publishes, and the folder of each one. A URL on these hosts is checked on
+// disk when this repo has the file, so a new page does not fail before it goes live. The other
+// pages on joegaudet.com come from other repos; check them over the network.
+const ownHosts = { 'https://joegaudet.com': '', 'https://ember-workbench.com': 'ember-workbench' };
 const ownHost = 'https://joegaudet.com';
 // Hosts that refuse automated requests; a 403 or 429 from them is not a dead link.
 const botWalls = ['linkedin.com', 'x.com', 'instagram.com'];
@@ -54,7 +57,8 @@ for (const pagePath of pages) {
     if (/^(mailto:|#|data:)/.test(ref) || !/^(https?:|\/|\.|[\w-]+[/.])/.test(ref)) continue;
     if (/^https?:\/\/(fonts\.(googleapis|gstatic)\.com)\/?$/.test(ref)) continue; // preconnect origins
     let error;
-    const ownLocal = ref.startsWith(ownHost + '/') ? localPath(ref.slice(ownHost.length)) : null;
+    const host = Object.keys(ownHosts).find((h) => ref.startsWith(h + '/'));
+    const ownLocal = host ? localPath(join('/', ownHosts[host], ref.slice(host.length))) : null;
     if (ownLocal) {
       // This repo publishes the URL; the file on disk is what will go live.
     } else if (npmPage.test(ref)) {

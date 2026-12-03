@@ -1,5 +1,5 @@
 You are in a fresh worktree of joegaudet.github.io, the static site at joegaudet.com, on a new
-branch. `release-workbench.sh` just released the Ember Workbench packages to npm. Make the site
+branch. The Workbench page (`ember-workbench/`) is published at https://ember-workbench.com/. `release-workbench.sh` just released the Ember Workbench packages to npm. Make the site
 match what is now on npm and on the live docs sites. Do not commit, push or open a PR: the script
 does that after it runs the tests itself.
 
