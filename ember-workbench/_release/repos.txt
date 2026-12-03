@@ -14,4 +14,4 @@ joegaudet/jig:~/dev/jig
 # Add these lines when their GitHub repos exist:
 # joegaudet/ember-lattice:~/dev/ember-lattice
 # joegaudet/skillsaw:~/dev/skillsaw
-# joegaudet/dovetail:~/dev/dovetail
+joegaudet/dovetail:~/dev/dovetail
