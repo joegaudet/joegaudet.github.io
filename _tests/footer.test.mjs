@@ -1,0 +1,167 @@
+// Tests for the Workbench footer kit (ember-workbench/footer/).
+// Run with `node --test _tests/footer.test.mjs` from the repo root.
+import assert from 'node:assert/strict'
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { describe, it } from 'node:test'
+
+import {
+  check,
+  copyKit,
+  gtsComponent,
+  renderFooter,
+  squash,
+  stampPage,
+  write,
+} from '../ember-workbench/footer/footer.mjs'
+import { tools } from './tools.mjs'
+
+const kit = new URL('../ember-workbench/footer/', import.meta.url).pathname
+const family = JSON.parse(readFileSync(join(kit, 'family.json'), 'utf8'))
+const page = readFileSync(new URL('../ember-workbench/index.html', import.meta.url), 'utf8')
+
+const config = {
+  slug: 'switchyard',
+  links: [
+    ['GitHub', 'https://github.com/joegaudet/switchyard'],
+    ['Guide', 'guide/'],
+    ['llms.txt', 'llms.txt'],
+  ],
+}
+
+describe('family.json', () => {
+  it('lists each shipped tool of tools.mjs, with the same name and URL', () => {
+    const shipped = tools.filter(t => t.status === 'shipped')
+    assert.deepEqual(
+      family.tools.map(t => t.slug).sort(),
+      shipped.map(t => t.id).sort(),
+    )
+    for (const t of family.tools) {
+      const tool = tools.find(x => x.id === t.slug)
+      assert.equal(t.name, tool.name, t.slug)
+      assert.equal(t.url, `https://joegaudet.com/${t.slug}/`)
+    }
+  })
+
+  it('lists the tools in the order of the catalog on the Workbench page', () => {
+    const catalog = page.slice(page.indexOf('id="tools-title"'))
+    const order = [...catalog.matchAll(/href="https:\/\/joegaudet\.com\/([a-z-]+)\/"/g)]
+      .map(m => m[1])
+      .filter((slug, i, all) => all.indexOf(slug) === i && family.tools.some(t => t.slug === slug))
+    assert.deepEqual(
+      family.tools.map(t => t.slug),
+      order,
+    )
+  })
+
+  it('has a gem for each tool', () => {
+    for (const t of family.tools)
+      assert.ok(existsSync(new URL(`../ember-workbench/images/logos/${t.slug}.svg`, import.meta.url)), t.slug)
+  })
+})
+
+describe('renderFooter', () => {
+  const html = renderFooter(config, family)
+
+  it('gives the licence, the holder and the photo of the holder', () => {
+    assert.match(
+      html,
+      /MIT © <a class="wb-holder" href="https:\/\/joegaudet\.com\/"><img src="https:\/\/joegaudet\.com\/ember-workbench\/images\/joe\.webp" alt="" width="22" height="22">Joe Gaudet<\/a>/,
+    )
+  })
+
+  it('puts the links in the fixed order', () => {
+    const list = /<ul class="wb-links">([\s\S]*?)<\/ul>/.exec(html)[1]
+    assert.deepEqual(
+      [...list.matchAll(/>([^<]+)<\/a>/g)].map(m => m[1]),
+      ['Guide', 'GitHub', 'llms.txt'],
+    )
+  })
+
+  it('refuses a link that is not in the order', () => {
+    assert.throws(() => renderFooter({ ...config, links: [['Blog', 'blog/']] }, family), /unknown link/)
+  })
+
+  it('keeps the badge markup that the badge tests of the repos look for', () => {
+    assert.match(html, /<a href="https:\/\/joegaudet\.com\/ember-workbench\/"[\s\S]*?Part of Ember Workbench<\/a/)
+    assert.match(html, /<img\s+src="https:\/\/joegaudet\.com\/ember-workbench\/images\/logo\.svg"\s+alt=""/)
+  })
+
+  it('lists each tool once, and marks only the current tool', () => {
+    const list = /<ul class="wb-tools">([\s\S]*?)<\/ul>/.exec(html)[1]
+    assert.deepEqual(
+      [...list.matchAll(/>([^<>]+)<\/a>/g)].map(m => m[1]),
+      family.tools.map(t => t.name),
+    )
+    assert.equal(html.match(/aria-current/g).length, 1)
+    assert.match(html, /href="https:\/\/joegaudet\.com\/switchyard\/" aria-current="page"/)
+  })
+
+  it('adds a co-holder after the holder', () => {
+    assert.match(renderFooter({ ...config, holders: ['Jay Seo'] }, family), /Joe Gaudet<\/a> <span>and Jay Seo<\/span>/)
+  })
+
+  it('on a page below the root: prefixes the relative links, adds Home and drops the page itself', () => {
+    const sub = renderFooter(config, family, { up: '../', page: 'guide/index.html' })
+    const list = /<ul class="wb-links">([\s\S]*?)<\/ul>/.exec(sub)[1]
+    assert.match(list, /<a href="\.\.\/">Home<\/a>/)
+    assert.doesNotMatch(list, />Guide</)
+    assert.match(list, /href="\.\.\/llms\.txt"/)
+  })
+
+  it('on a site that is not on the bench: marks no tool', () => {
+    const other = renderFooter({ slug: null, name: 'change-set', logo: 'favicon.svg', links: [] }, family)
+    assert.doesNotMatch(other, /aria-current/)
+    assert.match(other, /<img src="favicon\.svg"/)
+  })
+
+  it('on the Workbench page: names the bench, with no badge', () => {
+    const hub = renderFooter({ slug: null, hub: true, name: 'Ember Workbench', logo: 'images/logo.svg', links: [] }, family)
+    assert.match(hub, /The tools on the bench/)
+    assert.doesNotMatch(hub, /Part of Ember Workbench/)
+  })
+})
+
+describe('stampPage and squash', () => {
+  const before = '<html><head><title>x</title></head><body><footer><p>old</p></footer></body></html>'
+
+  it('replaces the last footer, adds the CSS link, and writes the same page again', () => {
+    const once = stampPage(before, '<footer class="wb-footer">new</footer>', '')
+    assert.doesNotMatch(once, /old/)
+    assert.match(once, /<link rel="stylesheet" href="workbench-footer\.css">\n<\/head>/)
+    assert.equal(stampPage(once, '<footer class="wb-footer">new</footer>', ''), once)
+  })
+
+  it('ignores the layout whitespace and the self-closing slashes of a formatter', () => {
+    assert.equal(squash('<p>\n  <img src="a" alt="" />\n  x</p>'), squash('<p><img src="a" alt="">x</p>'))
+  })
+})
+
+describe('gtsComponent', () => {
+  it('escapes the curly braces of Glimmer', () => {
+    assert.match(gtsComponent('<p>{{x}}</p>'), /<p>\\\{\{x\}\}<\/p>/)
+  })
+})
+
+describe('a repo', () => {
+  it('writes the footers, and then check finds no problem', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'wb-footer-'))
+    mkdirSync(join(root, 'docs/site/guide'), { recursive: true })
+    writeFileSync(join(root, 'docs/site/index.html'), '<html><head></head><body><footer>a</footer></body></html>')
+    writeFileSync(join(root, 'docs/site/guide/index.html'), '<html><head></head><body><footer>b</footer></body></html>')
+    writeFileSync(
+      join(root, 'workbench-footer.json'),
+      JSON.stringify({ ...config, targets: [{ type: 'html', root: 'docs/site', pages: ['index.html', 'guide/index.html'] }, { type: 'gts', file: 'app/footer.gts', base: 'https://joegaudet.com/switchyard/' }] }),
+    )
+    await copyKit(root, kit)
+    assert.ok(check(root).length > 0, 'the footers are old before the write')
+    write(root)
+    assert.deepEqual(check(root), [])
+    assert.ok(existsSync(join(root, 'docs/site/workbench-footer.css')))
+    assert.match(readFileSync(join(root, 'docs/site/guide/index.html'), 'utf8'), /href="\.\.\/workbench-footer\.css"/)
+
+    writeFileSync(join(root, 'scripts/workbench-footer/footer.css'), 'x')
+    assert.match(check(root).join('\n'), /footer\.css has a hand edit/)
+  })
+})
