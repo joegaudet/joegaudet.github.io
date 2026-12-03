@@ -23,5 +23,6 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/ember-marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
   { id: 'jig', name: 'Jig', group: 'workshop', status: 'shipped',
     links: { docs: 'https://joegaudet.com/jig/', github: 'https://github.com/joegaudet/jig', npm: 'https://www.npmjs.com/package/@jig-ts/ember' } },
-  { id: 'skillsaw', name: 'Skillsaw', group: 'agents', status: 'bench', anywhere: true, links: {} },
+  { id: 'skillsaw', name: 'Skillsaw', group: 'agents', status: 'shipped', anywhere: true,
+    links: { docs: 'https://joegaudet.com/skillsaw/', guide: 'https://joegaudet.com/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
 ];
