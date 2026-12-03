@@ -1,7 +1,7 @@
 name: publish-workbench
 
 # Copies ember-workbench/ to the root of joegaudet/ember-workbench. GitHub Pages publishes that
-# repo at https://ember-workbench.com/. See "Ember Workbench domain" in the README.
+# repo at https://ember-workbench.dev/. See "Ember Workbench domain" in the README.
 on:
   push:
     branches: [master]
@@ -46,7 +46,7 @@ jobs:
           cat > out/README.md <<'README'
           # ember-workbench
 
-          The Ember Workbench page, at https://ember-workbench.com/.
+          The Ember Workbench page, at https://ember-workbench.dev/.
 
           Do not change the files here. The source is `ember-workbench/` in
           [joegaudet.github.io](https://github.com/joegaudet/joegaudet.github.io), and its

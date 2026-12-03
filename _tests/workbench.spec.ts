@@ -3,7 +3,7 @@ import { tools } from './tools.mjs';
 
 const PAGE = '/ember-workbench/';
 // The Workbench has its own domain. A workflow publishes the folder there (see the README).
-const SITE = 'https://ember-workbench.com/';
+const SITE = 'https://ember-workbench.dev/';
 
 // Visible text and text for screen readers and search: the body without code, plus the
 // alt, title and aria-label attributes, the SVG titles, and the description metadata.

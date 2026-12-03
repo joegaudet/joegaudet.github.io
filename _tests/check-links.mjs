@@ -9,7 +9,7 @@ const pages = ['index.html', 'ember-workbench/index.html'];
 // Hosts that this repo publishes, and the folder of each one. A URL on these hosts is checked on
 // disk when this repo has the file, so a new page does not fail before it goes live. The other
 // pages on joegaudet.com come from other repos; check them over the network.
-const ownHosts = { 'https://joegaudet.com': '', 'https://ember-workbench.com': 'ember-workbench' };
+const ownHosts = { 'https://joegaudet.com': '', 'https://ember-workbench.dev': 'ember-workbench' };
 const ownHost = 'https://joegaudet.com';
 // Hosts that refuse automated requests; a 403 or 429 from them is not a dead link.
 const botWalls = ['linkedin.com', 'x.com', 'instagram.com'];

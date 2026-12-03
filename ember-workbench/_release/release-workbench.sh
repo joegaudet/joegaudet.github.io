@@ -108,4 +108,4 @@ gh pr merge "$PR" --repo "$SITE_REPO" --squash
 rm -f "$SUMMARY" "$SUMMARY.body"
 cleanup
 
-printf '\n\033[1;32mDone.\033[0m GitHub Pages publishes master in a few minutes: https://ember-workbench.com/\n'
+printf '\n\033[1;32mDone.\033[0m GitHub Pages publishes master in a few minutes: https://ember-workbench.dev/\n'
