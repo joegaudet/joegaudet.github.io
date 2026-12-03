@@ -32,5 +32,5 @@ The footer of the Workbench page is written by `node ember-workbench/footer/foot
 The tool list for the checks is in `_tests/tools.mjs`. When a tool on the bench ships, change
 its card in `ember-workbench/index.html` and its entry in `tools.mjs`.
 
-The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Skillsaw, Switchyard, Real Enums and Harnessed cards come from `ember-workbench/_src/`. Run
+The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Skillsaw, Switchyard, Real Enums, Harnessed and Dovetail cards come from `ember-workbench/_src/`. Run
 `ember-workbench/_src/render-cards.sh` after you change them.

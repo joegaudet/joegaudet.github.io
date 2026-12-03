@@ -317,6 +317,22 @@ const gems = {
     ],
     marks: ink('M41.5 32a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z'),
   },
+  dovetail: {
+    title: 'Dovetail',
+    // cyan, as a live wire is: sky is Jig's color and teal is Real Enums' color
+    light: ['#06b6d4', '#155e75', '#083344'],
+    dark: ['#22d3ee', '#0e7490', '#0b3b4a'],
+    tint: '#cffafe',
+    // a dovetail joint seen from the end: the top board, and the bottom board's one tail locked
+    // into it. A small gap shows that each board keeps its own shape.
+    layers: [
+      (m) => `
+      <path d="M16 13H48a4 4 0 0 1 4 4V35.2H39.14L44.14 21.2H19.86L24.86 35.2H12V17a4 4 0 0 1 4-4Z" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M12 36.8H27.14L22.14 22.8H41.86L36.86 36.8H52V47a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="${k}"/>`,
+    ],
+    marks: ink('M16 17h12M32 17h16M15.5 27h4.5M45 27h4M15.5 31.5h6M43.5 31.5h5M28.5 26.5v20M35.5 26.5v20M18 40.5v7M46 40.5v7') + shine('M25 24.2h14'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.
