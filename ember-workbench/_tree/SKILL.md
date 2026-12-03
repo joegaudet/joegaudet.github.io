@@ -1,0 +1,106 @@
+---
+name: workbench-tree
+description: "Build one Skillsaw knowledge base for the whole Ember Workbench: Ember Workbench at the top, each project (Joinery, Formwright, Lattice, Switchyard, Real Enums, Millwork, Marquetry, Meridian, Harnessed, Jig, Benchdog, Skillsaw) under it, and under each project its skillsaw tree of one-pagers, PRDs, ADRs, design reviews, walkthroughs, quality reports and triage runs. Use when the user asks for the Workbench knowledge base, the tree or a map of the docs of all the projects or tools, to run the skillsaw tree for all projects, or where a PRD, ADR or other skillsaw page of a Workbench tool is."
+---
+
+# The Workbench tree
+
+**Language.** Write all text in ASD-STE100 Simplified Technical English.
+
+The `tree` skill of skillsaw makes the knowledge base of one repo. This skill puts the trees of
+all the Workbench projects on one page:
+
+```
+Ember Workbench
+  Harnessed                      ← a project (projects.txt)
+    Billing export               ← a group of its tree.json, or "Not placed"
+      One-pager  Billing export
+        PRD  Billing export
+          ADR  Use CSV for the export
+```
+
+The tree of each project comes from `skillsaw tree show` in its checkout. Thus it is the same
+tree as the knowledge base of that project. The page has the search, the filters and the
+What's new feed of the skillsaw knowledge base, and the livery of the Workbench.
+
+This skill is only for us. It is not in the skillsaw repo, and the site does not publish it
+(Jekyll and the `publish-workbench` workflow skip the `_` folders).
+
+| File | Contents |
+|------|----------|
+| `workbench-tree.mjs` | The CLI. `node workbench-tree.mjs --help` prints its usage. |
+| `projects.txt` | The projects: `<owner/repo>:<local checkout>`. The names and the order come from `../footer/family.json`. |
+| `template.html` | The Workbench page. It uses the CSS and the scripts of the skillsaw knowledge base. |
+| `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
+| `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
+
+## Set up (one time)
+
+```sh
+cd ~/dev/joegaudet.github.io/ember-workbench/_tree   # your checkout of the site
+npm install
+ln -s "$PWD" ~/.claude/skills/workbench-tree
+```
+
+`npm install` gets `@skillsaw/cli`. The script uses its library and its CLI. After a skillsaw
+release, run `npm install @skillsaw/cli@latest` here, so that this tree and the trees of the
+projects come from the same version.
+
+## Commands
+
+Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
+
+| Command | What it does |
+|---------|--------------|
+| `build` | Writes `out/index.html` and prints the count of pages in each project. It writes nothing into a project. |
+| `show [--links]` | Prints the tree. `--links` adds the claude.ai link, the `pagesUrl` link or the path of each page. |
+| `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
+| `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
+| `publish-record <project> <key> --url URL` | Records a claude.ai link: for a page of a project, with `skillsaw tree publish-record` in its checkout; for the Workbench page, with `workbench tree`. Then it builds. |
+
+`--projects FILE` and `--out FILE` change the project list and the page.
+
+## Procedure
+
+1. Run `show`. Find the problems:
+   - A project with `no checkout`: ask the user for the path, and change `projects.txt`.
+   - A project with pages under *Not placed*, or with no groups.
+2. For each project with pages under *Not placed*: do steps 2 to 4 of the skillsaw `tree`
+   skill in its checkout (`.claude/skills/tree/SKILL.md` of the checkout, or the skillsaw plugin).
+   Ask only for the gaps, and one project at a time. When the user says that the pages can
+   stay, go to the next project.
+3. Run `build`, then `check`. Fix each problem in the `tree.json` of that project. Then run
+   `build` again.
+4. If the user asks for a link, or to publish or share the tree, **and** the agent has a tool
+   that publishes an HTML page to claude.ai (for example the `Artifact` tool of Claude Code):
+   1. Run `stale`. When it prints `none`, stop.
+   2. Publish the file of each row, in the printed order. When the page has a link, publish to
+      that link, so that the link stays the same: the link of a project page is in
+      `published` of the `tree.json` of the project, and the link of the Workbench page is in
+      `out/workbench-tree.json`.
+   3. After each publish, run `publish-record <project> <key> --url <link>` before the next
+      publish. Then go to step 1. The first publish takes two passes, as in skillsaw: the
+      breadcrumbs link to the knowledge base of the project, which gets its link last.
+
+   Without such a tool, or with no request to publish: the page stays at `out/index.html`.
+   Its links are relative paths to the checkouts, so they open only on this computer.
+5. Tell the user the link or the path of the Workbench page, and the count of pages in each
+   project (`build` prints it).
+
+## Where is a document?
+
+When the user asks for a document of a Workbench tool, run `show --links` and give the link
+of the page, or its path.
+
+## Checklist
+
+- [ ] `check` prints `ok` for each project, or the user knows which checkouts are missing.
+- [ ] *Not placed* is empty in each project, or the user said that the pages there can stay.
+- [ ] `stale` prints `none`, or the user did not ask to publish, or the agent has no tool to publish.
+
+## Add a project
+
+Add `<owner/repo>:<local checkout>` to `projects.txt`. When the tool is in
+`../footer/family.json`, the page uses its name and its place in the Workbench order. Else the
+project goes last, with a name from its repo name. The logo is `../images/logos/<repo>.svg`,
+when it is there.
