@@ -156,6 +156,15 @@ describe('footer.css', () => {
   })
 })
 
+describe('footer.css on a phone', () => {
+  it('fills the width with as many tool columns as fit, not a fixed two', () => {
+    const css = readFileSync(join(kit, 'footer.css'), 'utf8')
+    const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(css)[1]
+    assert.match(phone, /grid-template-columns: repeat\(auto-fill, minmax\(/)
+    assert.doesNotMatch(phone, /repeat\(2,/)
+  })
+})
+
 describe('gtsComponent', () => {
   it('escapes the curly braces of Glimmer', () => {
     assert.match(gtsComponent('<p>{{x}}</p>'), /<p>\\\{\{x\}\}<\/p>/)
