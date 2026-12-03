@@ -18,6 +18,7 @@
     --jig: #0369a1;
     --meridian: #be123c;
     --skillsaw: #475569;
+    --lattice: #a21caf;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -43,6 +44,7 @@
         --jig: #38bdf8;
         --meridian: #fb7185;
         --skillsaw: #94a3b8;
+        --lattice: #e879f9;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -68,6 +70,7 @@
     --jig: #38bdf8;
     --meridian: #fb7185;
     --skillsaw: #94a3b8;
+    --lattice: #e879f9;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -375,6 +378,10 @@ code, pre {
 
 .project.meridian {
     --tint: var(--meridian);
+}
+
+.project.lattice {
+    --tint: var(--lattice);
 }
 
 .project.skillsaw {

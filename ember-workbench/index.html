@@ -123,9 +123,11 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Lattice",
-            "description": "One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember. In development.",
+            "description": "One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember. A preview release.",
+            "url": "https://joegaudet.com/ember-lattice/",
+            "codeRepository": "https://github.com/joegaudet/ember-lattice",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -334,7 +336,7 @@
                 <text class="name" x="230" y="114">Joinery</text>
                 <text class="note" x="364" y="113">shadcn/ui, accessible</text>
               </g>
-              <g class="layer planned" style="--tint: var(--ember-lattice)">
+              <g class="layer" style="--tint: var(--ember-lattice)">
                 <rect x="212" y="132" width="320" height="50" rx="9" />
                 <text class="name" x="230" y="165">Lattice</text>
                 <text class="note" x="364" y="164">lists, tables, boards</text>
@@ -410,7 +412,7 @@
                 <text class="job" x="18" y="90">Components</text>
                 <text class="name" x="18" y="115">Joinery</text>
               </g>
-              <g class="layer planned" style="--tint: var(--ember-lattice)">
+              <g class="layer" style="--tint: var(--ember-lattice)">
                 <rect x="8" y="128" width="344" height="40" rx="9" />
                 <text class="name" x="18" y="156">Lattice</text>
               </g>
@@ -530,20 +532,26 @@
               </article>
 
               <article class="card" id="ember-lattice" data-tool="ember-lattice" style="--tint: var(--ember-lattice)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/ember-lattice/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/ember-lattice.webp" alt="Lattice: one grid for every collection" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/ember-lattice.svg" alt="" width="28" height="28" />
-                    <h4>Lattice</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/ember-lattice/">Lattice</a></h4>
+                    <span class="preview">Preview</span>
                   </div>
                   <p>
-                    One grid for every collection. Lists, feeds, tables, boards and spreadsheets come from
-                    one Ember engine, with AG Grid's full feature set under MIT.
+                    One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember.
+                    A headless engine ported from TanStack, under MIT, with 80 of the 81 AG Grid features in its parity matrix. A server
+                    protocol comes with Node, Rails and Python servers, and sheets run on
+                    IronCalc with live collaboration.
                   </p>
-                  <p class="card-note">Not released yet. The docs, code and package come with 1.0.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/ember-lattice/">Docs</a></li>
+                    <li><a href="https://github.com/joegaudet/ember-lattice">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@ember-lattice/ember">npm</a></li>
+                  </ul>
                 </div>
               </article>
             </div>
@@ -836,6 +844,8 @@ npm i @ember-formwright/ember @real-enums/core @millwork-ts/core @millwork-ts/wa
 npm i @ember-marquetry/ember @ember-marquetry/joinery
 <span class="c"># maps and places</span>
 npm i @meridian-ts/ember @meridian-ts/core maplibre-gl
+<span class="c"># grids, lists, boards and sheets (preview)</span>
+npm i @ember-lattice/core @ember-lattice/ember
 <span class="c"># feature flags</span>
 npm i @benchdog-ts/ember
 <span class="c"># tests</span>
@@ -846,11 +856,12 @@ npx @jig-ts/cli init
 npx @skillsaw/cli install</code></pre>
           </div>
           <p class="install-note">
-            Lattice comes to npm with its 1.0 release. Benchdog also needs a package on your server; its
+            Lattice 1.0 is new, so it is marked as a preview. Benchdog also needs a package on your server; its
             <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full set up: see the
             <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
             <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and
-            their peer packages. Skillsaw is also a Claude Code plugin: its
+            their peer packages, and the <a href="https://joegaudet.com/ember-lattice/guide/">Lattice</a>
+            guide for its theme and its server packages. Skillsaw is also a Claude Code plugin: its
             <a href="https://joegaudet.com/skillsaw/guide/">guide</a> shows how to install it.
           </p>
         </div>

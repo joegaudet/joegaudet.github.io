@@ -76,6 +76,15 @@ test.describe('Ember Workbench page', () => {
     }
   });
 
+  test('shows a Preview badge on the tools in preview, and on no other tool', async ({ page }) => {
+    await page.goto(PAGE);
+    for (const tool of tools) {
+      const badge = page.locator(`[data-tool="${tool.id}"] .preview`);
+      await expect(badge).toHaveCount(tool.preview ? 1 : 0);
+      if (tool.preview) await expect(badge).toHaveText('Preview');
+    }
+  });
+
   test('tags the tools that work outside Ember', async ({ page }) => {
     await page.goto(PAGE);
     for (const tool of tools) {
