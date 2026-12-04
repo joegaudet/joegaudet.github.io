@@ -6,8 +6,54 @@ joegaudet.com
 ## Pages
 
 - `/` is the personal homepage.
-- `/ember-workbench/` is the Ember Workbench page. The folder has no links to the rest of the
-  site, so it can move to its own domain as one folder.
+- `ember-workbench/` is the Ember Workbench page, at https://ember-workbench.dev/. The folder has
+  no links to the rest of the site, and it has its own `CNAME`, `robots.txt` and `sitemap.xml`.
+- `ember-workbench/BRAND.md` gives the brand rules of the Workbench sites: the bar, the hero,
+  the wood grain, the hero picture and the copy. Read it before you make or change a tool site.
+  It is published with the page, so it is also in joegaudet/ember-workbench and at
+  https://ember-workbench.dev/BRAND.md.
+
+## Ember Workbench domain
+
+GitHub Pages gives one custom domain to each repo, and this repo has joegaudet.com. So the
+`publish-workbench` workflow copies `ember-workbench/` to the root of
+[joegaudet/ember-workbench](https://github.com/joegaudet/ember-workbench), and GitHub Pages
+publishes that repo at ember-workbench.dev. The workflow runs on each push to `master` that
+changes `ember-workbench/`, and you can also run it by hand. It does not copy the `_` folders.
+
+- Change the Workbench in this repo. The workflow replaces the files of joegaudet/ember-workbench.
+- The workflow pushes with a deploy key. The private key is the `WORKBENCH_DEPLOY_KEY` secret of
+  this repo. The public key is a deploy key, with write access, on joegaudet/ember-workbench.
+- Old links to joegaudet.com/ember-workbench/ continue to work. The canonical URL of the page
+  tells search engines to use ember-workbench.dev.
+- Vercel is the registrar and the DNS host for ember-workbench.dev. Its DNS has four `A` records
+  (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), four `AAAA` records
+  (2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153), and
+  `www` as a `CNAME` to joegaudet.github.io. Vercel's default `ALIAS` and `HTTPS` records for the
+  root are removed, because they send browsers to Vercel. Keep the `CAA` record for
+  letsencrypt.org: GitHub Pages gets its certificate there.
+- ember-workbench.com is also on Vercel. A Vercel project, `ember-workbench-redirect`, sends it
+  (and www) to ember-workbench.dev with a permanent redirect.
+
+## The Workbench tree
+
+`ember-workbench/_tree/` is a Claude Code skill that is only for us (`workbench-tree`). It makes one
+Skillsaw knowledge base for all the Workbench projects: Ember Workbench at the top, each project
+under it, and under each project its one-pagers, PRDs, ADRs and other skillsaw pages. It reads
+the local checkouts in `projects.txt`. Its `SKILL.md` tells how to set it up.
+
+The public copy is `ember-workbench/knowledge-base/index.html`
+(https://ember-workbench.dev/knowledge-base/). Each link on it goes to a page on the docs site of
+a tool. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
+Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the plan of each repo.
+
+```bash
+cd ember-workbench/_tree
+npm install
+npm test                                   # unit tests, and a test with real skillsaw projects
+node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
+```
 
 ## Checks
 
@@ -19,10 +65,15 @@ npm install
 npx playwright install chromium-headless-shell
 npm test              # Playwright spec for the Workbench page, the homepage link and the sitemap
 npm run links         # fails on a dead link in index.html or ember-workbench/index.html
+npm run test:footer   # the Workbench footer kit (ember-workbench/footer/)
 node serve.mjs &      # a local server on port 4173, with gzip like GitHub Pages
 npm run lighthouse    # fails below 95 for performance or accessibility
 npm run screenshots   # desktop and phone, light and dark, into _tests/out/
 ```
+
+The Workbench footer of each tool site comes from `ember-workbench/footer/`; see its README.
+The footer of the Workbench page is written by `node ember-workbench/footer/footer.mjs`
+(settings: `workbench-footer.json`).
 
 The tool list for the checks is in `_tests/tools.mjs`. When a tool on the bench ships, change
 its card in `ember-workbench/index.html` and its entry in `tools.mjs`.

@@ -2,7 +2,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
-  benchNotes, changeset, findTool, gemspecPaths, parseDraft, parseGemspec, parseRepos, pendingGems, ranges, rubygemsLatest,
+  benchNotes, changeset, findTool, fixPrompt, gemspecPaths, parseDraft, parseGemspec, parseRepos, pendingGems, proseProblems,
+  ranges, rubygemsLatest, steComments,
 } from './workbench.mjs'
 
 const REPOS = `# a comment
@@ -104,4 +105,19 @@ test('parseGemspec follows a require_relative into a sibling gem folder', () => 
     '  spec.name = "benchdog-flipper"\n  spec.version = Benchdog::VERSION\nend\n'
   const files = { '../benchdog/lib/benchdog/version.rb': 'VERSION = "0.4.0"' }
   assert.deepEqual(parseGemspec(spec, (f) => files[f] ?? ''), { name: 'benchdog-flipper', version: '0.4.0' })
+})
+
+test('proseProblems reads each problem line of prose check', () => {
+  const out = 'stdin: 2 problems\n  - line 1: STE-CONTRAST "A, not B.": say what it is\n  - line 3: STE-DASH "a — b": write two sentences\n'
+  assert.deepEqual(proseProblems(out), ['line 1: STE-CONTRAST "A, not B.": say what it is', 'line 3: STE-DASH "a — b": write two sentences'])
+  assert.deepEqual(proseProblems('stdin: ok\n'), [])
+})
+
+test('fixPrompt gives the problems and the draft, and steComments makes help lines that parseDraft drops', () => {
+  const prompt = fixPrompt('bump: minor\n\n- Add `Story`, not `Tale`.\n', ['line 3: STE-CONTRAST'])
+  assert.match(prompt, /- line 3: STE-CONTRAST/)
+  assert.match(prompt, /bump: minor\n\n- Add `Story`, not `Tale`\.$/)
+  const file = `${steComments(['line 3: STE-CONTRAST'])}bump: minor\n\n- Add \`Story\`.`
+  assert.equal(file.split('\n')[0], '# STE: line 3: STE-CONTRAST')
+  assert.deepEqual(parseDraft(file), { bump: 'minor', notes: '- Add `Story`.' })
 })

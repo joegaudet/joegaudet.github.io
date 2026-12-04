@@ -1,5 +1,5 @@
 You are in a fresh worktree of joegaudet.github.io, the static site at joegaudet.com, on a new
-branch. `release-workbench.sh` just released the Ember Workbench packages to npm. Make the site
+branch. The Workbench page (`ember-workbench/`) is published at https://ember-workbench.dev/. `release-workbench.sh` just released the Ember Workbench packages to npm. Make the site
 match what is now on npm and on the live docs sites. Do not commit, push or open a PR: the script
 does that after it runs the tests itself.
 
@@ -43,6 +43,8 @@ docs URL does not answer, leave that tool as it is and say so.
 ## Rules
 
 - Write in ASD-STE100 Simplified Technical English, as the other text on the site does.
+- Run `npx --yes @skillsaw/cli prose check <page>` on each page that you change. Fix each problem
+  in the text that you wrote. Leave the problems of text that you did not change.
 - Keep every local link and asset inside its own folder (a test checks this).
 - Run the gates: `cd _tests && npx playwright test && node check-links.mjs`. They must pass.
 - If nothing must change, change no files.

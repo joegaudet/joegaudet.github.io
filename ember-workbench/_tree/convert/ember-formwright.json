@@ -1,0 +1,21 @@
+{
+  "repo": "joegaudet/ember-formwright",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/ember-formwright",
+  "livery": { "name": "Formwright", "logo": "docs/site/logo.svg", "accent": "#4f46e5", "accentDark": "#a5b4fc" },
+  "up": { "title": "Ember Workbench", "url": "https://ember-workbench.dev/knowledge-base/" },
+  "tree": {
+    "title": "Formwright knowledge base",
+    "groups": [{ "id": "plan", "title": "Plan", "summary": "The plan that rebuilt ember-foxy-forms as Formwright." }]
+  },
+  "prd": [
+    {
+      "from": "FORMWRIGHT_PLAN.md",
+      "slug": "formwright-plan",
+      "status": "shipped",
+      "lead": "Status: implemented 2026-10-14 (phases 0–7; phase 8 is ready but not published).",
+      "statusWhy": "Status Shipped: @ember-formwright/ember 4.0.0 is on npm. The Markdown file says \"Status: implemented 2026-10-14 (phases 0–7; phase 8 is ready but not published)\"."
+    }
+  ]
+}

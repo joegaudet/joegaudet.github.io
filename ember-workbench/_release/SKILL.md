@@ -35,8 +35,9 @@ Do not release, merge, tag or publish yourself. If the script cannot do a step, 
 ## The `workbench` CLI (release notes)
 
 `workbench.mjs` (linked as `workbench` in `~/.local/bin`) adds release notes to the same flow.
-Claude drafts the notes in STE from the commits since the last tag, and the user edits them in
-`$EDITOR`. The notes become a changeset, so they go into the CHANGELOG and the GitHub release.
+Claude drafts the notes in STE from the commits since the last tag. `prose check` of
+`@skillsaw/cli` checks the draft, and Claude fixes each problem. A problem that is left shows as a
+`# STE:` line in `$EDITOR`, where the user edits the notes. The notes become a changeset, so they go into the CHANGELOG and the GitHub release.
 
 - `workbench status`: the npm version, the last tag and the new commits of each tool. For each
   gem, it also shows the RubyGems version, or `unreleased`.
