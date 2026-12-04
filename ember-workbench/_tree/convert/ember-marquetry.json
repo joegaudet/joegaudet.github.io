@@ -1,0 +1,34 @@
+{
+  "repo": "joegaudet/ember-marquetry",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/ember-marquetry",
+  "livery": {
+    "name": "Marquetry",
+    "logo": "docs/site/logo.svg",
+    "accent": "#0f766e",
+    "accentDark": "#2dd4bf"
+  },
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  },
+  "tree": {
+    "title": "Marquetry knowledge base",
+    "groups": [
+      {
+        "id": "plan",
+        "title": "Plan",
+        "summary": "The plan of Marquetry 1.0 and each decision behind it."
+      }
+    ]
+  },
+  "prd": [
+    {
+      "from": "MARQUETRY_PLAN.md",
+      "slug": "marquetry-plan",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: @ember-marquetry/core 1.0.0 and @ember-marquetry/ember 1.0.0 are on npm. The Markdown file says that the precondition for release was met on 2026-12-01."
+    }
+  ]
+}

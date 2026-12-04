@@ -1,0 +1,74 @@
+{
+  "repo": "joegaudet/harnessed",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/harnessed",
+  "livery": {
+    "name": "harnessed",
+    "logo": "docs/site/logo.svg",
+    "accent": "#7c3aed",
+    "accentDark": "#a78bfa"
+  },
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  },
+  "tree": {
+    "title": "harnessed knowledge base",
+    "groups": [
+      {
+        "id": "feature-plans",
+        "title": "Feature plans",
+        "summary": "The plans of the features of harnessed: the runners, the frameworks, API mocking, should assertions, the website and the guide."
+      }
+    ]
+  },
+  "prd": [
+    {
+      "from": "docs/plans/multi-runner-support.md",
+      "slug": "harnessed-multi-runner-support",
+      "lead": "A harness written once runs unchanged under every runner a team is likely to use: Ember (QUnit, Mocha, Vitest browser mode, ember-exam), Cypress (e2e and component), Gherkin (playwright-bdd, cucumber-js, Cypress cucumber, ember-cli-yadda), WebdriverIO, Vitest browser mode, Puppeteer, and TestCafe.",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: release 0.4.0 (#56, \"release: 0.4.0, multi-runner support\") added the Ember, Cypress, Gherkin, WebdriverIO, Vitest browser, Puppeteer and TestCafe drivers (packages/), and their conformance workflows run on each PR (.github/workflows/). The Markdown file says \"Status: draft\". This line was not changed after the release."
+    },
+    {
+      "from": "docs/plans/github-pages-homepage.md",
+      "slug": "harnessed-github-pages-homepage",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: docs/site/index.html is the page, and .github/workflows/pages.yml deploys it to https://joegaudet.com/harnessed/. The Markdown file has no status line."
+    },
+    {
+      "from": "docs/plans/missing-libraries.md",
+      "slug": "harnessed-missing-libraries",
+      "lead": "Each new library runs the whole `@harnessed-ts/conformance` catalog (guarantees 1–13 plus `pageSpecs`, and `urlSpecs` where the driver navigates) with no opt-outs, on every PR.",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: #82 merged the Vue, Solid, Svelte and Angular ports and the node:test, Bun and Nightwatch runners (test-apps/), and each has a conformance workflow (.github/workflows/). The Markdown file says \"implemented on this branch\". Detox is not done: it is the follow-up in the plan."
+    },
+    {
+      "from": "docs/plans/api-mocking.md",
+      "slug": "harnessed-api-mocking",
+      "lead": "One way to mock HTTP APIs that runs unchanged under every runner harnessed supports: Testing Library (jsdom), Playwright, Ember (ember-qunit, ember-exam, Vitest browser), Cypress (e2e and component), WebdriverIO, Vitest browser mode, Puppeteer, TestCafe and Storybook, with Gherkin on top.",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: #85 merged @harnessed-ts/mock (packages/mock), and npm has version 0.10.0 of it. The Markdown file says \"implemented\"."
+    },
+    {
+      "from": "docs/plans/guide.md",
+      "slug": "harnessed-guide",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: docs-app/ is the guide, and .github/workflows/pages.yml builds it into https://joegaudet.com/harnessed/guide/. The Markdown file has no status line."
+    },
+    {
+      "from": "docs/plans/should-assertions.md",
+      "slug": "harnessed-should-assertions",
+      "lead": "It ships as its own package and works the same under every driver harnessed supports (Vitest browser, Playwright, Cypress, WebdriverIO, Nightwatch, Puppeteer, TestCafe, node:test, bun, testing-library/dom, Ember).",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: #117 merged @harnessed-ts/should (packages/should), and npm has version 0.10.0 of it. The Markdown file says \"implemented\". The plan \"should on the harness member\" (method-should.md) replaces decision #1 and the first non-goal only. The other parts of this plan are current, thus the status is not Superseded."
+    },
+    {
+      "from": "docs/plans/method-should.md",
+      "slug": "harnessed-method-should",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: #119 merged it, and release 0.10.0 of @harnessed-ts/should removed form.should.<member> (packages/should/CHANGELOG.md). The Markdown file has no status line."
+    }
+  ]
+}

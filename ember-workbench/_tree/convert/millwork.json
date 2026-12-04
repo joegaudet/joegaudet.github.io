@@ -1,0 +1,21 @@
+{
+  "repo": "joegaudet/millwork",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/millwork",
+  "livery": { "name": "Millwork", "logo": "docs/site/logo.svg", "accent": "#4d7c0f", "accentDark": "#a3e635" },
+  "up": { "title": "Ember Workbench", "url": "https://ember-workbench.dev/knowledge-base/" },
+  "tree": {
+    "title": "Millwork knowledge base",
+    "groups": [{ "id": "plan", "title": "Plan", "summary": "The plan of Millwork and the decisions that it gave." }]
+  },
+  "prd": [
+    {
+      "from": "docs/plan.md",
+      "slug": "millwork-plan",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: the packages of Millwork are at version 1.1.0 (packages/core/package.json). The Markdown file says \"draft plan, no code yet\" (2026-12-01)."
+    }
+  ],
+  "adr": { "from": "docs/adr", "prd": "docs/plan.md" }
+}

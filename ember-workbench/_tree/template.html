@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+__MARK__
+<title>__TITLE__: knowledge base</title>
+__HEAD__
+<!-- skillsaw:style --><!-- /skillsaw:style -->
+</head>
+<body class="kb">
+__CRUMBS__
+<!-- workbench-tree.mjs writes this page from the skillsaw pages of each project. Do not edit it: build it again. -->
+<main class="sheet kb-main">
+<header>
+  <div class="overline">Knowledge base</div>
+  <h1>__TITLE__</h1>
+  <p class="lead">__LEAD__</p>
+  <dl class="meta">
+  <div><dt>Status</dt><dd data-meta="status" data-status="current"><span class="tag">Current</span></dd></div>
+  <div><dt>Owner</dt><dd data-meta="owner">__OWNER__</dd></div>
+  <div><dt>Last change</dt><dd data-meta="date">__CHANGED__</dd></div>
+  </dl>
+</header>
+<nav class="kb-kinds wb-projects" aria-label="Projects"><ul>__PROJECTS__</ul></nav>
+<section id="tree" class="wide">
+  <h2>The tree</h2>
+  <div class="kb-controls" hidden>
+    <label>Search <input type="search" name="q" autocomplete="off"></label>
+    <label>Status <select name="status"><option value="">All</option>__STATUSES__</select></label>
+    <label>Kind <select name="kind"><option value="">All</option>__KINDOPTIONS__</select></label>
+    <button type="button" data-open="1">Expand all</button>
+    <button type="button" data-open="">Collapse all</button>
+  </div>
+__TREE__
+</section>
+<section id="whats-new">
+  <h2>What's new</h2>
+  <p class="kb-note">The changes in all projects in the 30 days up to the newest change, newest first.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>Project</th><th>Page</th><th>Author</th><th>Change</th></tr></thead>
+    <tbody>
+__FEED__
+    </tbody>
+  </table></div>
+</section>
+<section id="changelog">
+  <h2>Changes</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead>
+    <tbody>
+<tr><td>__CHANGED__</td><td>__OWNER__</td><td>Built from __COUNT__.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<p class="foot">Built by workbench-tree from the skillsaw pages of each project.</p>
+</main>
+<!-- skillsaw:script --><!-- /skillsaw:script -->
+</body>
+</html>

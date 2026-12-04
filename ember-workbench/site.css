@@ -203,6 +203,12 @@ pre {
   }
 }
 
+@media (max-width: 767px) {
+  .wider-only {
+    display: none;
+  }
+}
+
 @media (max-width: 359px) {
   .roomy-only {
     display: none;

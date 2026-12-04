@@ -35,6 +35,26 @@ changes `ember-workbench/`, and you can also run it by hand. It does not copy th
 - ember-workbench.com is also on Vercel. A Vercel project, `ember-workbench-redirect`, sends it
   (and www) to ember-workbench.dev with a permanent redirect.
 
+## The Workbench tree
+
+`ember-workbench/_tree/` is a Claude Code skill that is only for us (`workbench-tree`). It makes one
+Skillsaw knowledge base for all the Workbench projects: Ember Workbench at the top, each project
+under it, and under each project its one-pagers, PRDs, ADRs and other skillsaw pages. It reads
+the local checkouts in `projects.txt`. Its `SKILL.md` tells how to set it up.
+
+The public copy is `ember-workbench/knowledge-base/index.html`
+(https://ember-workbench.dev/knowledge-base/). Each link on it goes to a page on the docs site of
+a tool. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
+Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the plan of each repo.
+
+```bash
+cd ember-workbench/_tree
+npm install
+npm test                                   # unit tests, and a test with real skillsaw projects
+node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
+```
+
 ## Checks
 
 The checks are in `_tests/`. Jekyll does not publish folders that start with `_`.

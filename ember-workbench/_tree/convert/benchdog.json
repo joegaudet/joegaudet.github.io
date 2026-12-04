@@ -1,0 +1,27 @@
+{
+  "repo": "joegaudet/benchdog",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/benchdog",
+  "livery": { "name": "Benchdog", "logo": "docs/site/logo.svg", "accent": "#15803d", "accentDark": "#4ade80" },
+  "up": { "title": "Ember Workbench", "url": "https://ember-workbench.dev/knowledge-base/" },
+  "tree": {
+    "title": "Benchdog knowledge base",
+    "groups": [{ "id": "plan", "title": "Plan", "summary": "The plan of Benchdog, and the specification of flag data and flag evaluation." }]
+  },
+  "prd": [
+    {
+      "from": "BENCHDOG_PLAN.md",
+      "slug": "benchdog-plan",
+      "status": "building",
+      "statusWhy": "Status Building: the packages are at version 0.4.0 (packages/core/package.json), and the last phase (Phase 18, 0.x to 1.0) is not done. The Markdown file has no status line."
+    },
+    {
+      "from": "spec/SPEC.md",
+      "slug": "benchdog-spec",
+      "parent": "BENCHDOG_PLAN.md",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: spec/VERSION is 1, and the TypeScript, Ruby and Python cores that follow it are on npm, RubyGems and PyPI (README.md). The Markdown file has no status line."
+    }
+  ]
+}
