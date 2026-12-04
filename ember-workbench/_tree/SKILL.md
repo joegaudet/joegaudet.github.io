@@ -20,8 +20,14 @@ Ember Workbench
 ```
 
 The tree of each project comes from `skillsaw tree show` in its checkout. Thus it is the same
-tree as the knowledge base of that project. The page has the search, the filters and the
-What's new feed of the skillsaw knowledge base, and the livery of the Workbench.
+tree as the knowledge base of that project. The page uses the frame of the skillsaw knowledge
+base, with the livery of the Workbench:
+
+- The top bar has the logo, the crumbs, a search of the pages and the theme button.
+- The side column shows each project, its root pages and the documents under each root page.
+- The main column shows one pane at a time. The first pane shows each project, also a project
+  with no pages. Each root page has a pane, with one row for each kind of document. The last
+  pane is the What's new feed.
 
 The tree has three layers, and each layer links to the next:
 
@@ -60,6 +66,15 @@ ln -s "$PWD" ~/.claude/skills/workbench-tree
 `npm install` gets `@skillsaw/cli`. The script uses its library and its CLI. After a skillsaw
 release, run `npm install @skillsaw/cli@latest` here, so that this tree and the trees of the
 projects come from the same version.
+
+The page frame is in skillsaw 0.5.0. Until that release is on npm, build skillsaw from `main`
+and link it here. `npm install` puts the npm release back.
+
+```sh
+cd ~/dev/skillsaw && git pull && pnpm install && pnpm --filter @skillsaw/cli build
+cd ~/dev/joegaudet.github.io/ember-workbench/_tree
+rm -rf node_modules/@skillsaw/cli && ln -s ~/dev/skillsaw/packages/cli node_modules/@skillsaw/cli
+```
 
 ## Commands
 

@@ -224,13 +224,13 @@ test.describe('Ember Workbench knowledge base', () => {
     await expect(page.locator('nav a[href="knowledge-base/"]')).toHaveText('Knowledge base');
   });
 
-  test('has a section for each tool, and crumbs back to the Workbench', async ({ page }) => {
+  test('has a row for each tool, and crumbs back to the Workbench', async ({ page }) => {
     await page.goto(KB);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}knowledge-base/`);
     const crumbs = page.locator('nav.sk-crumbs');
     await expect(crumbs.locator('a')).toHaveAttribute('href', '../');
     await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Knowledge base');
-    for (const tool of tools) await expect(page.locator(`#project-${tool.id} > h3`), tool.id).toHaveText(tool.name);
+    for (const tool of tools) await expect(page.locator(`#tools #t-${tool.id} > h3`), tool.id).toHaveText(tool.name);
   });
 
   test('links each page with an absolute URL, so the page works on its own domain', async ({ page }) => {
@@ -239,10 +239,22 @@ test.describe('Ember Workbench knowledge base', () => {
     expect(hrefs.length).toBeGreaterThan(tools.length);
     const bad = hrefs.filter((href) => !/^(https:\/\/|#|\.\.\/$)/.test(href));
     expect(bad).toEqual([]);
-    const pages = page.locator('.kb-node > summary > a');
+    // the documents of each project pane, and of the tree in the side column (base.js of skillsaw draws it)
+    const pages = page.locator('.kb-pane .kb-row[data-kind] li > a, nav.toc .sk-doc > a');
     expect(await pages.count()).toBeGreaterThan(0);
     for (const href of await pages.evaluateAll((els) => els.map((el) => el.getAttribute('href')!)))
       expect(href).toMatch(/^https:\/\/(joegaudet\.com\/[\w-]+\/|claude\.ai\/)/);
+  });
+
+  test('shows one pane at a time, and the side column opens the pane of a project', async ({ page }) => {
+    await page.goto(KB);
+    await expect(page.locator('.kb-pane:visible')).toHaveCount(1);
+    await expect(page.locator('#tools')).toBeVisible();
+    const project = page.locator('nav.toc a.sk-project-link[href^="#p-"]').first();
+    const href = (await project.getAttribute('href'))!;
+    await project.click();
+    await expect(page.locator(href)).toBeVisible();
+    await expect(page.locator('#tools')).toBeHidden();
   });
 
   test('is in the sitemap of the Workbench domain', async ({ request }) => {
