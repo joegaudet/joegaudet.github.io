@@ -43,3 +43,6 @@ ignores the layout whitespace.
 
 Add the tool to `family.json` in the order of the catalog on the Workbench page, and add its gem
 to `ember-workbench/images/logos/<slug>.svg`. Then update each repo.
+
+A tool on the bench goes in `family.json` only when it has a public site, so that the site can
+show this footer. Give it a `site` in `_tests/tools.mjs`.
