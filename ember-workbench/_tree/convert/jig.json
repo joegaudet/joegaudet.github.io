@@ -1,0 +1,21 @@
+{
+  "repo": "joegaudet/jig",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/jig",
+  "livery": { "name": "Jig", "logo": "docs/site/logo.svg", "accent": "#0369a1", "accentDark": "#38bdf8" },
+  "up": { "title": "Ember Workbench", "url": "https://ember-workbench.dev/knowledge-base/" },
+  "tree": {
+    "title": "Jig knowledge base",
+    "groups": [{ "id": "plan", "title": "Plan", "summary": "The plan of Jig, with the decisions of the intake and the changes during the build." }]
+  },
+  "prd": [
+    {
+      "from": "JIG_PLAN.md",
+      "slug": "jig-plan",
+      "status": "building",
+      "statusWhy": "Status Building: the packages are at version 0.2.0 (packages/core/package.json), and the README says \"Status: 0.x\". The Markdown file has no status line.",
+      "map": { "Changes during the build": "alternatives" }
+    }
+  ]
+}

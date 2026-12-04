@@ -8,6 +8,10 @@ joegaudet.com
 - `/` is the personal homepage.
 - `ember-workbench/` is the Ember Workbench page, at https://ember-workbench.dev/. The folder has
   no links to the rest of the site, and it has its own `CNAME`, `robots.txt` and `sitemap.xml`.
+- `ember-workbench/BRAND.md` gives the brand rules of the Workbench sites: the bar, the hero,
+  the wood grain, the hero picture and the copy. Read it before you make or change a tool site.
+  It is published with the page, so it is also in joegaudet/ember-workbench and at
+  https://ember-workbench.dev/BRAND.md.
 
 ## Ember Workbench domain
 
@@ -17,7 +21,7 @@ GitHub Pages gives one custom domain to each repo, and this repo has joegaudet.c
 publishes that repo at ember-workbench.dev. The workflow runs on each push to `master` that
 changes `ember-workbench/`, and you can also run it by hand. It does not copy the `_` folders.
 
-- Change the Workbench here, not in joegaudet/ember-workbench. The workflow replaces that repo.
+- Change the Workbench in this repo. The workflow replaces the files of joegaudet/ember-workbench.
 - The workflow pushes with a deploy key. The private key is the `WORKBENCH_DEPLOY_KEY` secret of
   this repo. The public key is a deploy key, with write access, on joegaudet/ember-workbench.
 - Old links to joegaudet.com/ember-workbench/ continue to work. The canonical URL of the page
@@ -30,6 +34,26 @@ changes `ember-workbench/`, and you can also run it by hand. It does not copy th
   letsencrypt.org: GitHub Pages gets its certificate there.
 - ember-workbench.com is also on Vercel. A Vercel project, `ember-workbench-redirect`, sends it
   (and www) to ember-workbench.dev with a permanent redirect.
+
+## The Workbench tree
+
+`ember-workbench/_tree/` is a Claude Code skill that is only for us (`workbench-tree`). It makes one
+Skillsaw knowledge base for all the Workbench projects: Ember Workbench at the top, each project
+under it, and under each project its one-pagers, PRDs, ADRs and other skillsaw pages. It reads
+the local checkouts in `projects.txt`. Its `SKILL.md` tells how to set it up.
+
+The public copy is `ember-workbench/knowledge-base/index.html`
+(https://ember-workbench.dev/knowledge-base/). Each link on it goes to a page on the docs site of
+a tool. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
+Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the plan of each repo.
+
+```bash
+cd ember-workbench/_tree
+npm install
+npm test                                   # unit tests, and a test with real skillsaw projects
+node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
+```
 
 ## Checks
 

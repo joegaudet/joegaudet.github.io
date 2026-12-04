@@ -1,0 +1,21 @@
+{
+  "repo": "joegaudet/meridian",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/meridian",
+  "livery": { "name": "Meridian", "logo": "docs/site/logo.svg", "accent": "#be123c", "accentDark": "#fb7185" },
+  "up": { "title": "Ember Workbench", "url": "https://ember-workbench.dev/knowledge-base/" },
+  "tree": {
+    "title": "Meridian knowledge base",
+    "groups": [{ "id": "plan", "title": "Plan", "summary": "The plan of Meridian and the decisions that it gave." }]
+  },
+  "prd": [
+    {
+      "from": "docs/plan.md",
+      "slug": "meridian-plan",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: version 1.1.0 of the Meridian packages is on npm (@meridian-ts/core 1.1.0, tag v1.1.0). The Markdown file says \"Status: built\" (2026-12-02)."
+    }
+  ],
+  "adr": { "from": "docs/adr", "prd": "docs/plan.md" }
+}
