@@ -35,8 +35,9 @@ Do not release, merge, tag or publish yourself. If the script cannot do a step, 
 ## The `workbench` CLI (release notes)
 
 `workbench.mjs` (linked as `workbench` in `~/.local/bin`) adds release notes to the same flow.
-Claude drafts the notes in STE from the commits since the last tag. `prose check` of
-`@skillsaw/cli` checks the draft, and Claude fixes each problem. A problem that is left shows as a
+Claude drafts the notes in STE from the commits since the last tag. `prose check` of skillsaw
+checks the draft, and Claude fixes each problem. It is the skillsaw of the checkout in
+`../_tree/projects.txt` (or `SKILLSAW_REPO`), not of npm: see `../_tree/skillsaw.mjs`. A problem that is left shows as a
 `# STE:` line in `$EDITOR`, where the user edits the notes. The notes become a changeset, so they go into the CHANGELOG and the GitHub release.
 
 - `workbench status`: the npm version, the last tag and the new commits of each tool.
