@@ -23,13 +23,14 @@
 //
 // The subtree of each project comes from `skillsaw tree show` in its checkout, so it is the same
 // tree as the knowledge base of the project. Only publish-record writes into a project.
+// Skillsaw itself comes from its checkout, not from npm: see skillsaw.mjs.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { importSkillsaw, skillsawCli } from './skillsaw.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const SITE = resolve(HERE, '../..')
@@ -56,11 +57,14 @@ const SCHEME = /^[a-z][a-z0-9+.-]*:/i
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const DAY = 86_400_000
 
+// Skillsaw comes from its checkout, not from npm (skillsaw.mjs).
 let sk
+let CLI
 try {
-  sk = await import('@skillsaw/cli')
-} catch {
-  console.error(`✗ @skillsaw/cli is not installed: run \`npm install\` in ${HERE}`)
+  CLI = skillsawCli()
+  sk = await importSkillsaw()
+} catch (e) {
+  console.error(`✗ ${e.message}`)
   process.exit(1)
 }
 
@@ -248,13 +252,7 @@ export function findProject(projects, name) {
 
 // ---- read the projects ----
 
-const require = createRequire(import.meta.url)
-const CLI = (() => {
-  const pkg = require.resolve('@skillsaw/cli/package.json')
-  return join(dirname(pkg), JSON.parse(readFileSync(pkg, 'utf8')).bin.skillsaw)
-})()
-
-/** Runs the skillsaw CLI of this folder in `cwd`. */
+/** Runs the skillsaw CLI of the checkout in `cwd`. */
 function skillsaw(cwd, args) {
   const r = spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' })
   return { status: r.status ?? 1, out: (r.stdout ?? '').trimEnd(), err: (r.stderr ?? '').trim() || r.error?.message || '' }

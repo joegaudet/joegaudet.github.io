@@ -12,10 +12,10 @@
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { dirname, join, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { Lexer, Parser, Renderer, TextRenderer } from 'marked'
+import { skillsawCli } from './skillsaw.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 export const GAP = { adr: 'Not recorded in the original ADR.', prd: 'Not recorded in the original plan.' }
@@ -465,11 +465,10 @@ function readTemplate(cli, kind) {
 
 const run = (cli, root, ...args) => execFileSync(process.execPath, [cli, ...args], { cwd: root, encoding: 'utf8' })
 
-/** The skillsaw CLI: `SKILLSAW_CLI`, else the one that this folder installs. */
+/** The skillsaw CLI: `SKILLSAW_CLI`, else the CLI of the skillsaw checkout (skillsaw.mjs). */
 export function defaultCli() {
   if (process.env.SKILLSAW_CLI) return resolve(process.env.SKILLSAW_CLI)
-  const pkg = createRequire(import.meta.url).resolve('@skillsaw/cli/package.json')
-  return join(dirname(pkg), JSON.parse(readFileSync(pkg, 'utf8')).bin.skillsaw)
+  return skillsawCli()
 }
 
 /**
@@ -719,12 +718,19 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     args.splice(i, 2)
     return v
   }
-  const cli = opt('--cli') ?? defaultCli()
+  const cliOpt = opt('--cli')
   const today = opt('--today') ?? new Date().toISOString().slice(0, 10)
   const [root, planFile] = args
   if (!root || !planFile) {
     console.error('usage: node convert-md.mjs <repo root> <plan.json> [--cli <skillsaw cli.js>] [--today YYYY-MM-DD]')
     process.exit(2)
+  }
+  let cli
+  try {
+    cli = cliOpt ? resolve(cliOpt) : defaultCli()
+  } catch (e) {
+    console.error(`✗ ${e.message}`)
+    process.exit(1)
   }
   const plan = JSON.parse(readFileSync(planFile, 'utf8'))
   const { pages, warnings } = convert(root, plan, { cli, today })
