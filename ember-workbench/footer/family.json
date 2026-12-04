@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "workbench": {
     "name": "Ember Workbench",
     "url": "https://joegaudet.com/ember-workbench/"
@@ -21,6 +21,7 @@
     { "slug": "harnessed", "name": "Harnessed", "url": "https://joegaudet.com/harnessed/" },
     { "slug": "jig", "name": "Jig", "url": "https://joegaudet.com/jig/" },
     { "slug": "benchdog", "name": "Benchdog", "url": "https://joegaudet.com/benchdog/" },
-    { "slug": "skillsaw", "name": "Skillsaw", "url": "https://joegaudet.com/skillsaw/" }
+    { "slug": "skillsaw", "name": "Skillsaw", "url": "https://joegaudet.com/skillsaw/" },
+    { "slug": "foreman", "name": "Foreman", "url": "https://joegaudet.com/foreman/" }
   ]
 }

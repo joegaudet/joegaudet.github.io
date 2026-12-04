@@ -7,17 +7,24 @@
 //   workbench release <tool>             notes, then release the tool, then update the site
 //   workbench release --all              notes for each changed tool, release all of them, then the
 //                                        bench notes: a GitHub release and the site's Releases page
+//   workbench foreman <args>             the foreman CLI, from @foreman-ts/cli in the current folder
 //
 //   --no-notes   release with the changesets that are already on main
 //   --admin      merge PRs as an admin, past a required review
+//
+// A plugin adds the commands of a tool as `workbench <name> <args>`. PLUGINS names the module of
+// each plugin. The module is found from the current folder up, so install the tool in the repo
+// where you use it. Its default export has the contract version 1 (Foreman ADR 0058):
+//   { apiVersion: 1, name, version, summary, commands(), run(argv, io?) => exit code }
 //
 // The tools are the repos in repos.txt. The release itself is release.sh and release-all.sh from
 // the oss-release skill; the site update is release-workbench.sh next to this file.
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createRequire } from 'node:module'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OSS = join(homedir(), '.claude/skills/oss-release')
@@ -25,6 +32,8 @@ const GH_USER = 'joegaudet'
 const SITE_REPO = 'joegaudet/joegaudet.github.io'
 const BUMPS = ['patch', 'minor', 'major']
 const NAMES = { harnessed: 'Harnessed', 'real-enums': 'Real Enums' }
+export const PLUGINS = { foreman: '@foreman-ts/cli/workbench' }
+const PLUGIN_API = 1
 
 // ---- pure helpers (tested in workbench.test.mjs) ----
 
@@ -69,6 +78,33 @@ export function benchNotes(date, entries) {
   const count = entries.length === 1 ? '1 tool changed' : `${entries.length} tools changed`
   const sections = entries.map((e) => `## ${e.name} ${e.version}\n\n${e.notes.trim()}`)
   return [`Ember Workbench release of ${date}. ${count}.`, ...sections].join('\n\n') + '\n'
+}
+
+// The plugin in a module, or an error that says what is wrong with its shape.
+export function checkPlugin(mod, name) {
+  const p = mod?.default
+  if (!p) throw new Error(`the ${name} plugin has no default export`)
+  if (p.apiVersion !== PLUGIN_API) {
+    throw new Error(`the ${name} plugin has apiVersion ${p.apiVersion}, but workbench needs ${PLUGIN_API}`)
+  }
+  if (p.name !== name) throw new Error(`the plugin has the name "${p.name}", but workbench needs "${name}"`)
+  for (const fn of ['commands', 'run']) {
+    if (typeof p[fn] !== 'function') throw new Error(`the ${name} plugin has no ${fn}()`)
+  }
+  return p
+}
+
+// Finds the module of a plugin from the folder `from` up, then loads and checks it.
+export async function loadPlugin(name, from = process.cwd()) {
+  const spec = PLUGINS[name]
+  const pkg = spec.split('/').slice(0, 2).join('/')
+  let file
+  try {
+    file = createRequire(join(from, 'workbench.cjs')).resolve(spec)
+  } catch {
+    throw new Error(`no ${spec} in ${from} or a folder above it. Install it: npm i -D ${pkg}`)
+  }
+  return checkPlugin(await import(pathToFileURL(file).href), name)
 }
 
 // ---- commands ----
@@ -255,7 +291,12 @@ function releaseAll(opts) {
   rmSync(dir, { recursive: true, force: true })
 }
 
-function main(argv) {
+async function main(argv) {
+  // A plugin gets all of its arguments, flags too, and needs no GitHub token.
+  if (Object.hasOwn(PLUGINS, argv[0])) {
+    process.exitCode = await (await loadPlugin(argv[0])).run(argv.slice(1))
+    return
+  }
   const flags = new Set(argv.filter((a) => a.startsWith('--')))
   const [cmd, name] = argv.filter((a) => !a.startsWith('--'))
   const known = new Set(['--all', '--no-notes', '--admin', '--dry-run'])
@@ -275,5 +316,5 @@ function main(argv) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === (await import('node:fs')).realpathSync(process.argv[1])) {
-  try { main(process.argv.slice(2)) } catch (e) { console.error(`\x1b[1;31m✗ ${e.message}\x1b[0m`); process.exit(1) }
+  try { await main(process.argv.slice(2)) } catch (e) { console.error(`\x1b[1;31m✗ ${e.message}\x1b[0m`); process.exit(1) }
 }
