@@ -1,0 +1,43 @@
+{
+  "repo": "joegaudet/ember-lattice",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/ember-lattice",
+  "livery": { "name": "Lattice", "logo": "docs/site/logo.svg", "accent": "#a21caf", "accentDark": "#f0abfc" },
+  "up": { "title": "Ember Workbench", "url": "https://ember-workbench.dev/knowledge-base/" },
+  "tree": {
+    "title": "Lattice knowledge base",
+    "groups": [{ "id": "plan", "title": "Plan", "summary": "The plan of Lattice, its milestone contracts and the decisions that it gave." }]
+  },
+  "prd": [
+    {
+      "from": "docs/plan.md",
+      "slug": "lattice-plan",
+      "status": "shipped",
+      "statusWhy": "Status Shipped: version 1.0.0 of the Lattice packages is on npm (@ember-lattice/core 1.0.0, tag v1.0.0). The Markdown file says \"M0 in progress\" (2026-12-01).",
+      "map": {
+        "6. State and views (decision 17)": "proposed",
+        "7. Editing (decisions 19 and 20)": "proposed",
+        "9. Performance gates (decision 25)": "requirements",
+        "15. Docs and demos (decision 30)": "ui"
+      }
+    },
+    {
+      "from": "docs/m2-grid-contract.md",
+      "slug": "m2-grid-contract",
+      "status": "shipped",
+      "parent": "docs/plan.md",
+      "order": 1,
+      "statusWhy": "Status Shipped: the Grid surface of this contract is in version 1.0.0 of @ember-lattice/ember on npm (tag v1.0.0)."
+    },
+    {
+      "from": "docs/m3-list-board-contract.md",
+      "slug": "m3-list-board-contract",
+      "status": "shipped",
+      "parent": "docs/plan.md",
+      "order": 2,
+      "statusWhy": "Status Shipped: the List and Board surfaces of this contract are in version 1.0.0 of @ember-lattice/ember on npm (tag v1.0.0)."
+    }
+  ],
+  "adr": { "from": "docs/adr", "prd": "docs/plan.md" }
+}

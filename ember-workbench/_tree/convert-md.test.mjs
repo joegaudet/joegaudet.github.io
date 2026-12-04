@@ -13,6 +13,7 @@ import {
   githubSlug,
   linkAdrMentions,
   placeSections,
+  prdPage,
   rewriteHref,
   rewriteRefs,
   splitDoc,
@@ -146,6 +147,35 @@ describe('the lead', () => {
   it('is the first sentence, not a line of dates', () => {
     const doc = splitDoc('Date: 2026-12-01. Status: draft.\n\nMillwork turns `a<b>` into parts. It gives two things.\n')
     assert.equal(firstSentence(doc.preamble, ctx()), 'Millwork turns <code>a&lt;b&gt;</code> into parts.')
+  })
+
+  it('is not a label paragraph or the list under it', () => {
+    const doc = splitDoc('Date: 2026-12-01.\n\n**Changes**\n\n- 2026-12-02: A change.\n\nLattice is one grid. More.\n')
+    assert.equal(firstSentence(doc.preamble, ctx()), 'Lattice is one grid.')
+    assert.equal(firstSentence(splitDoc('- Use X. Then Y.\n').preamble, ctx()), 'Use X.')
+  })
+})
+
+describe('a named lead', () => {
+  it('uses a sentence that the plan names, and refuses one that is not text of the file', () => {
+    const doc = splitDoc('# Plan\n\nStatus: built.\n\n## The idea\n\nYou own the `code`. More.\n')
+    const template = '<title>T</title>\n<h1>T</h1>\n<p class="lead">{{L}}</p>\n<section id="summary">\n  <h2>Summary</h2>\n  <p>x</p>\n</section>'
+    const page = lead =>
+      prdPage({ template, titleText: 'Plan', titleTokens: doc.title.tokens, doc, state: 'shipped', owner: 'Sam', created: '2026-12-01', updated: '2026-12-01', related: 'None', changes: [], from: 'docs/plan.md', commit: 'abc', ctx: ctx({ from: 'docs/plan.md' }), lead })
+    assert.match(page('You own the `code`.'), /<p class="lead">You own the <code>code<\/code>\.<\/p>/)
+    assert.match(page(undefined), /<p class="lead">Not recorded in the original plan\.<\/p>/)
+
+    const root = mkdtempSync(join(tmpdir(), 'convert-lead-'))
+    try {
+      mkdirSync(join(root, 'docs'))
+      writeFileSync(join(root, 'docs/plan.md'), '# Plan\n\nYou own the\n`code`.\n')
+      execFileSync('git', ['-C', root, 'init', '-q'])
+      execFileSync('git', ['-C', root, '-c', 'user.name=S', '-c', 'user.email=s@example.com', 'commit', '-q', '--allow-empty', '-m', 'x'])
+      const plan = lead => ({ repo: 'me/tool', owner: 'Sam', prd: [{ from: 'docs/plan.md', slug: 'plan', status: 'shipped', lead }] })
+      assert.throws(() => convert(root, plan('Not in the file.'), { today: '2026-12-04' }), /the lead is not text of the file/)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
   })
 })
 

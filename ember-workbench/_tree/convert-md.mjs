@@ -330,7 +330,13 @@ export function sectionHtml(doc, placed, sectionTitles, ctx, top) {
 
 /** The first sentence of the first paragraph or list item, as inline HTML, or ''. */
 export function firstSentence(tokens, ctx) {
+  let label = false
   for (const t of tokens) {
+    if (t.type === 'space') continue
+    // A label paragraph ("**Changes**") and the list under it are not the lead.
+    const underLabel = label && t.type === 'list'
+    label = t.type === 'paragraph' && /^(\*\*|__)[^*_]+\1:?$/.test(t.text.trim())
+    if (label || underLabel) continue
     const text = t.type === 'paragraph' ? t.text : t.type === 'list' ? t.items[0]?.text : undefined
     // A line of dates and statuses ("Date: 2026-12-01. Status: draft.") is not the lead.
     if (!text || /^(date|status|updated|created)\s*:/i.test(text.trim())) continue
@@ -416,7 +422,9 @@ export function prdPage(p) {
   const titles = sectionTitles(template)
   const placed = placeSections('prd', p.doc.sections, p.map)
   const bodies = sectionHtml(p.doc, placed, titles, p.ctx, 'summary')
-  const lead = firstSentence(p.doc.preamble, p.ctx) || esc(GAP.prd)
+  // `p.lead`: a sentence of the plan (the spec can name one when the first sentence is not a summary).
+  const named = p.lead && new Parser({ renderer: renderer({ ...p.ctx, slugger: new Slugger(), shift: 1 }) }).parseInline(Lexer.lexInline(p.lead, { gfm: true }))
+  const lead = named || firstSentence(p.doc.preamble, p.ctx) || esc(GAP.prd)
   const title = new Parser({ renderer: renderer({ ...p.ctx, slugger: new Slugger(), shift: 0 }) }).parseInline(p.titleTokens)
   let text = template
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(p.titleText)}</title>`)
@@ -481,7 +489,10 @@ export function convert(root, plan, { cli = defaultCli(), today } = {}) {
   // The docs, their pages and their anchors.
   const items = []
   for (const p of plan.prd ?? []) {
-    const doc = splitDoc(readFileSync(join(root, p.from), 'utf8'))
+    const md = readFileSync(join(root, p.from), 'utf8')
+    const doc = splitDoc(md)
+    const flat = s => s.replace(/\s+/g, ' ')
+    if (p.lead && !flat(md).includes(flat(p.lead))) throw new Error(`${p.from}: the lead is not text of the file: ${p.lead}`)
     const log = history(root, p.from)
     const said = doc.preamble.map(t => /^date\s*:\s*(\d{4}-\d{2}-\d{2})/im.exec(t.raw)?.[1]).find(Boolean)
     const created = p.created ?? said ?? log[0]?.date ?? today
@@ -561,7 +572,7 @@ export function convert(root, plan, { cli = defaultCli(), today } = {}) {
       it.html = prdPage({
         template: templates.prd, titleText: plain(titleTokens), titleTokens, doc: it.doc, state: state, owner,
         created: it.created, updated: updated < it.created ? it.created : updated, related, changes,
-        from: it.spec.from, commit, ctx, map: it.spec.map,
+        from: it.spec.from, commit, ctx, map: it.spec.map, lead: it.spec.lead,
       })
     }
     // Link "ADR 0002" in the text of the sections (not in the header, which names the ADR itself).
