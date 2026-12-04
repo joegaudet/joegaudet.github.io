@@ -214,6 +214,43 @@ test.describe('Ember Workbench page', () => {
   });
 });
 
+test.describe('Ember Workbench knowledge base', () => {
+  // ember-workbench/_tree/workbench-tree.mjs writes this page with `build --public`.
+  const KB = `${PAGE}knowledge-base/`;
+
+  test('the Workbench page links to the knowledge base from the tools section and the nav', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#tools a[href="knowledge-base/"]')).toHaveText('knowledge base');
+    await expect(page.locator('nav a[href="knowledge-base/"]')).toHaveText('Knowledge base');
+  });
+
+  test('has a section for each tool, and crumbs back to the Workbench', async ({ page }) => {
+    await page.goto(KB);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}knowledge-base/`);
+    const crumbs = page.locator('nav.sk-crumbs');
+    await expect(crumbs.locator('a')).toHaveAttribute('href', '../');
+    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Knowledge base');
+    for (const tool of tools) await expect(page.locator(`#project-${tool.id} > h3`), tool.id).toHaveText(tool.name);
+  });
+
+  test('links each page with an absolute URL, so the page works on its own domain', async ({ page }) => {
+    await page.goto(KB);
+    const hrefs = await page.locator('a[href]').evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
+    expect(hrefs.length).toBeGreaterThan(tools.length);
+    const bad = hrefs.filter((href) => !/^(https:\/\/|#|\.\.\/$)/.test(href));
+    expect(bad).toEqual([]);
+    const pages = page.locator('.kb-node > summary > a');
+    expect(await pages.count()).toBeGreaterThan(0);
+    for (const href of await pages.evaluateAll((els) => els.map((el) => el.getAttribute('href')!)))
+      expect(href).toMatch(/^https:\/\/(joegaudet\.com\/[\w-]+\/|claude\.ai\/)/);
+  });
+
+  test('is in the sitemap of the Workbench domain', async ({ request }) => {
+    const sitemap = await (await request.get(`${PAGE}sitemap.xml`)).text();
+    expect(sitemap).toContain(`<loc>${SITE}knowledge-base/</loc>`);
+  });
+});
+
 test.describe('homepage and sitemap', () => {
   test('the homepage banner does not load files from the workbench folder', async ({ page }) => {
     await page.goto('/');

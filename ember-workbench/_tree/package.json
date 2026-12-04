@@ -1,0 +1,16 @@
+{
+  "name": "workbench-tree",
+  "private": true,
+  "description": "One Skillsaw knowledge base for all the Ember Workbench projects. Jekyll and the publish-workbench workflow do not publish folders that start with \"_\".",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@skillsaw/cli": "^0.4.0",
+    "marked": "^18.4.0"
+  }
+}
