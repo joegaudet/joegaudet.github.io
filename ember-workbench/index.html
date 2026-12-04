@@ -6,7 +6,7 @@
     <title>Ember Workbench: the twelve tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of twelve open-source tools for Ember apps: Joinery components, Lattice grids, Meridian maps, Formwright forms, Real Enums values, Millwork shapes and codegen, Switchyard statecharts, Harnessed tests, Benchdog feature flags, Marquetry generative UI, the Jig workshop and Skillsaw skills for AI coding agents."
+      content="Ember Workbench is a set of twelve open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog feature flags, Marquetry generative UI, the Jig workshop and Skillsaw skills for AI coding agents."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
@@ -238,7 +238,7 @@
           <h1>The twelve tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, enums, value objects, statecharts, test
-            harnesses, a component workshop, feature flags and skills for AI agents. I
+            harnesses, a component workshop, feature flags and AI agent skills. I
             made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
@@ -274,7 +274,7 @@
             <h2 id="pitch-title">Three rules that each tool follows</h2>
             <p>
               A workbench is not one big machine. It is a set of tools that each do one job well and
-              that fit together without a fight. These tools follow the same three rules.
+              fit together without conflict. These tools follow the same three rules.
             </p>
           </div>
           <ul class="principles">
@@ -289,14 +289,14 @@
               <h3>Tested the way users use it</h3>
               <p>
                 Every component ships with a harness. The same harness drives it in QUnit, in
-                Playwright and in a Jig story, so one test reads the same everywhere.
+                Playwright and in a Jig story. As a result, one test reads the same everywhere.
               </p>
             </li>
             <li>
               <h3>Accessible by default</h3>
               <p>
-                Labels, ids, focus and ARIA come for free. Joinery runs an axe audit in every test
-                and meets WCAG 2.2 AA, so the forms built on it do too.
+                Labels, ids, focus and ARIA need no extra work. Joinery runs an axe audit in every test
+                and meets WCAG 2.2 AA. Thus the forms that use Joinery also meet WCAG 2.2 AA.
               </p>
             </li>
           </ul>
@@ -309,17 +309,22 @@
             <p class="eyebrow">How they fit</p>
             <h2 id="fit-title">Each tool owns one layer of the app</h2>
             <p>
-              Each tool owns one job in one layer of an Ember app. Components hold three: Joinery gives
-              the parts, Lattice shows every collection, and Meridian draws the map. Domain values hold two: Real Enums names
-              the words, and Millwork shapes the values. Two tools work across all the layers:
+              Each tool owns one job in one layer of an Ember app. The components layer holds three
+              tools: Joinery gives the parts, Lattice shows every collection, and Meridian draws the
+              map. The domain values layer holds two: Real Enums names the words, and Millwork shapes
+              the values. Two tools work across all the layers:
               Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
-              the app and your backend, so a flag gives the same answer on both sides. Skillsaw is
-              not a library in the app. It is the set of skills that an AI agent uses for work on
-              each tool: plans, decisions, reviews and walkthroughs. It ships the Switchyard
-              skills, and its state machine and enum rules name Switchyard and Real Enums. One
-              contract ties the set together: Millwork codegen reads your OpenAPI, JSON:API or GraphQL
-              contract and writes the WarpDrive schemas, Millwork shapes, Real Enums, Formwright
-              validators and Harnessed mocks.
+              the app and your backend, so a flag gives the same answer on both sides.
+            </p>
+            <p>
+              Skillsaw is not a library in the app. It is a set of skills. An AI agent uses them for
+              plans, decisions, reviews and walkthroughs on each tool. Skillsaw ships the Switchyard
+              skills, and its state machine and enum rules name Switchyard and Real Enums.
+            </p>
+            <p>
+              One contract connects the tools. Millwork codegen reads your OpenAPI, JSON:API or
+              GraphQL contract. It then writes the WarpDrive schemas, Millwork shapes, Real Enums,
+              Formwright validators and Harnessed mocks.
             </p>
           </div>
           <figure class="fit-figure">
@@ -494,7 +499,7 @@
             </svg>
             <figcaption>
               A dashed border marks a tool that is still on the bench and not released yet. Skillsaw is
-              not a part of the app: an AI agent uses it when it works on the layers below.
+              not a part of the app. An AI agent uses it for work on the layers below.
             </figcaption>
           </figure>
         </div>
@@ -505,7 +510,7 @@
           <div class="section-head">
             <p class="eyebrow">The tools</p>
             <h2 id="tools-title">The tools, by job</h2>
-            <p>Grouped by the job each one does. Each card links to the tool's own docs, its code and its package. The plans and the design decisions of all the tools are in one <a href="knowledge-base/">knowledge base</a>.</p>
+            <p>This page groups the tools by the job that each one does. Each card links to the tool's own docs, its code and its package. The plans and the design decisions of all the tools are in one <a href="knowledge-base/">knowledge base</a>.</p>
           </div>
 
           <div class="groups">
@@ -525,10 +530,11 @@
                     <h4><a href="https://joegaudet.com/ember-joinery/">Joinery</a></h4>
                   </div>
                   <p>
-                    shadcn/ui for Ember: every component and example, accessible to WCAG 2.2 AA, with an
-                    axe audit in every test and a harness for each one. shadcn's styles, Tailwind optional.
-                    Application shells for web, macOS, iPadOS and iOS layouts, with glass materials, for
-                    PWAs and Electron apps.
+                    shadcn/ui for Ember: every component and example. Each one is accessible to WCAG 2.2
+                    AA. Every test runs an axe audit, and each component has a harness. Joinery uses
+                    shadcn's styles, and Tailwind is optional. Joinery also has application shells for
+                    web, macOS, iPadOS and iOS layouts, with glass materials. The shells are for PWAs and
+                    Electron apps.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/ember-joinery/">Docs</a></li>
@@ -548,8 +554,9 @@
                     <h4><a href="https://joegaudet.com/ember-formwright/">Formwright</a></h4>
                   </div>
                   <p>
-                    Declarative, accessible forms for Ember. Labels, ids, errors, aria-invalid, dirty state
-                    and nested saves are done for you. Bring any Standard Schema validator and any data layer.
+                    Declarative, accessible forms for Ember. Formwright handles labels, ids, errors,
+                    aria-invalid, dirty state and nested saves. You can use any Standard Schema validator
+                    and any data layer.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/ember-formwright/">Docs</a></li>
@@ -571,9 +578,9 @@
                   </div>
                   <p>
                     One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember.
-                    A headless engine ported from TanStack, under MIT, with 80 of the 81 AG Grid features in its parity matrix. A server
-                    protocol comes with Node, Rails and Python servers, and sheets run on
-                    IronCalc with live collaboration.
+                    The headless engine is a port of TanStack, under MIT. Lattice has 80 of the 81 AG Grid
+                    features in its parity matrix. A server protocol comes with Node, Rails and Python
+                    servers. Sheets run on IronCalc, with live collaboration.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/ember-lattice/">Docs</a></li>
@@ -602,8 +609,8 @@
                   </div>
                   <p>
                     Statecharts for Ember, written as classes. States are Real Enums values, events are
-                    decorated methods, context is tracked fields. Everything xstate does, with the diagram
-                    drawn from the code.
+                    decorated methods, and context is tracked fields. Switchyard does everything that
+                    xstate does. It draws the diagram from the code.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/switchyard/">Docs</a></li>
@@ -618,7 +625,7 @@
           <div class="group" data-group="data">
             <div class="group-head">
               <h3>Domain values</h3>
-              <p>The words and values your app is built from.</p>
+              <p>The words and values that make up your app.</p>
             </div>
             <div class="cards">
               <article class="card" id="real-enums" data-tool="real-enums" style="--tint: var(--real-enums)">
@@ -632,9 +639,9 @@
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Enums that are real classes. The label, the CSS class, or what comes next lives on the
-                    value, not in an if/else ladder in every template. Adapters for WarpDrive, TanStack
-                    Query, SWR, RTK Query, Apollo and urql.
+                    Enums that are real classes. The label, the CSS class and the next state live on the
+                    value. They are not in an if/else ladder in every template. Adapters for WarpDrive,
+                    TanStack Query, SWR, RTK Query, Apollo and urql.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/real-enums/">Docs</a></li>
@@ -654,11 +661,11 @@
                     <h4><a href="https://joegaudet.com/millwork/">Millwork</a></h4>
                   </div>
                   <p>
-                    Money, dates, decimals, phone numbers, colors and nested shapes, milled from the wire
-                    into real objects that compare by value. Shapes track their own changes and roll back.
-                    Codecs plug into WarpDrive and ember-data, with adapters for Temporal, luxon, date-fns,
-                    dinero.js and more. Generate models, enums, validators and mocks from OpenAPI, JSON:API
-                    or GraphQL.
+                    Millwork turns money, dates, decimals, phone numbers, colors and nested shapes from the
+                    wire into real objects. The objects compare by value. Shapes track their own changes
+                    and roll back. Codecs plug into WarpDrive and ember-data, with adapters for Temporal,
+                    luxon, date-fns, dinero.js and other libraries. Generate models, enums, validators and
+                    mocks from OpenAPI, JSON:API or GraphQL.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/millwork/">Docs</a></li>
@@ -687,9 +694,9 @@
                     <h4><a href="https://joegaudet.com/ember-marquetry/">Marquetry</a></h4>
                   </div>
                   <p>
-                    Generative UI for Ember. A model streams a JSON spec, a catalog limits what it can use,
-                    and Joinery components render it as it streams: layouts, forms, charts, chat and MCP
-                    Apps, with no HTML from the model.
+                    Generative UI for Ember. A model streams a JSON spec. A catalog limits what the model
+                    can use. Joinery components render the spec while it streams: layouts, forms, charts,
+                    chat and MCP Apps. Marquetry renders no HTML from the model.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/ember-marquetry/">Docs</a></li>
@@ -718,8 +725,9 @@
                   </div>
                   <p>
                     Maps, places and routes. One declarative MapLibre map, any tile server, any provider.
-                    Geocoding, places and routing work with Nominatim, Valhalla, Mapbox, Google and more.
-                    It also has place autocomplete, directions, draw tools, deck.gl layers and H3 clusters.
+                    Geocoding, places and routing work with Nominatim, Valhalla, Mapbox, Google and other
+                    providers. Meridian also has place autocomplete, directions, draw tools, deck.gl layers
+                    and H3 clusters.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/meridian/">Docs</a></li>
@@ -748,9 +756,9 @@
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Test harnesses for components and pages. Write one once and it drives your component in
-                    QUnit, jsdom, Playwright, Cypress, WebdriverIO and more, with adapters for Ember, React
-                    and Angular.
+                    Test harnesses for components and pages. Write a harness once. It drives your component
+                    in QUnit, jsdom, Playwright, Cypress, WebdriverIO and other test tools. Harnessed has
+                    adapters for Ember, React and Angular.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/harnessed/">Docs</a></li>
@@ -778,9 +786,9 @@
                     <h4><a href="https://joegaudet.com/jig/">Jig</a></h4>
                   </div>
                   <p>
-                    A component workshop for Ember. Write a story as a .gts file and see the component alone,
-                    with typed controls, accessibility checks and docs pages. The same stories run as QUnit
-                    tests and as screenshots.
+                    A component workshop for Ember. Write a story as a .gts file. Jig shows the component
+                    alone, with typed controls, accessibility checks and docs pages. The same stories run as
+                    QUnit tests and as screenshots.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/jig/">Docs</a></li>
@@ -795,7 +803,7 @@
           <div class="group" data-group="release">
             <div class="group-head">
               <h3>Release</h3>
-              <p>Ship a change to some users first, and turn it off in one click.</p>
+              <p>Ship a change to some users first. Turn it off in one click.</p>
             </div>
             <div class="cards">
               <article class="card" id="benchdog" data-tool="benchdog" style="--tint: var(--benchdog)">
@@ -809,8 +817,9 @@
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Feature flags for Ember, Rails, Django and Node. Flipper-style gates and rollouts, variants,
-                    a hash-chained audit log and a control dashboard, with the same answer in every language.
+                    Feature flags for Ember, Rails, Django and Node. Benchdog has Flipper-style gates and
+                    rollouts, variants, a hash-chained audit log and a control dashboard. A flag gives the
+                    same answer in every language.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/benchdog/guide/">Docs</a></li>
@@ -840,11 +849,12 @@
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR,
-                    walkthrough with a narrated video, polish, tickets and backlog triage for Linear, Jira or
-                    GitHub Issues, and a knowledge base of all the pages, with a way back from each one. Each skill
-                    has an adaptive interview and makes an HTML page in the livery of your repo. It works in any
-                    repo and with any agent, and you can install it only for you, with no change for your team.
+                    Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR
+                    and polish. Other skills cover walkthroughs with a narrated video, and tickets and
+                    backlog triage in Linear, Jira or GitHub Issues. A knowledge base shows all the pages,
+                    and each page links back to it. Each skill has an adaptive interview and makes an HTML
+                    page in the livery of your repo. Skillsaw works in any repo and with any agent. You can
+                    install it only for you, with no change for your team.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/skillsaw/">Docs</a></li>
@@ -887,12 +897,12 @@ npx @jig-ts/cli init
 npx @skillsaw/cli install</code></pre>
           </div>
           <p class="install-note">
-            Lattice 1.0 is new, so it is marked as a preview. Benchdog also needs a package on your server; its
-            <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full set up: see the
+            Lattice 1.0 is new, so I mark it as a preview. Benchdog also needs a package on your server, and its
+            <a href="https://joegaudet.com/benchdog/guide/">guide</a> shows which one. Each tool's docs have the full setup. See the
             <a href="https://joegaudet.com/ember-joinery/">Joinery</a> and
             <a href="https://joegaudet.com/ember-marquetry/guide/">Marquetry</a> guides for their CSS and
-            their peer packages, and the <a href="https://joegaudet.com/ember-lattice/guide/">Lattice</a>
-            guide for its theme and its server packages. Skillsaw is also a Claude Code plugin: its
+            their peer packages. See the <a href="https://joegaudet.com/ember-lattice/guide/">Lattice</a>
+            guide for its theme and its server packages. Skillsaw is also a Claude Code plugin, and its
             <a href="https://joegaudet.com/skillsaw/guide/">guide</a> shows how to install it.
           </p>
         </div>
