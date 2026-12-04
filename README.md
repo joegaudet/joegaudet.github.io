@@ -8,6 +8,10 @@ joegaudet.com
 - `/` is the personal homepage.
 - `ember-workbench/` is the Ember Workbench page, at https://ember-workbench.dev/. The folder has
   no links to the rest of the site, and it has its own `CNAME`, `robots.txt` and `sitemap.xml`.
+- `ember-workbench/BRAND.md` gives the brand rules of the Workbench sites: the bar, the hero,
+  the wood grain, the hero picture and the copy. Read it before you make or change a tool site.
+  It is published with the page, so it is also in joegaudet/ember-workbench and at
+  https://ember-workbench.dev/BRAND.md.
 
 ## Ember Workbench domain
 
