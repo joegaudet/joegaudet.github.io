@@ -12,6 +12,7 @@ import {
   build,
   check,
   childCounts,
+  factsOf,
   findProject,
   hrefFor,
   parseProjects,
@@ -92,6 +93,13 @@ test('childCounts counts the children by kind, in the order of the kinds', () =>
   assert.equal(childCounts({ children: [] }), '')
 })
 
+test('factsOf gives the counts of a page by kind, as the knowledge base of skillsaw does', () => {
+  assert.equal(factsOf('prd', parse('<p id="FR-1"></p><p id="FR-2"></p><p id="NFR-1"></p><p id="WI-1"></p><p id="FR-x"></p>')), '2 FRs · 1 NFR · 1 work item')
+  const adr = '<section id="options"><article class="option" id="opt-1"><h3>OPT-1 Use CSV</h3></article><article class="option" id="opt-2"><h3>OPT-2 Use XML</h3></article></section><section id="decision"><p class="chosen" data-option="opt-1"></p></section>'
+  assert.equal(factsOf('adr', parse(adr)), '2 options · chose Use CSV')
+  assert.equal(factsOf('triage', parse('<p id="FR-1"></p>')), '')
+})
+
 test('findProject accepts the slug, the repo, the name or the short name', () => {
   const projects = withFamily(parseProjects('joegaudet/ember-joinery:/a\njoegaudet/real-enums:/b', '/h'), {
     tools: [{ slug: 'ember-joinery', name: 'Joinery' }, { slug: 'real-enums', name: 'Real Enums' }],
@@ -146,37 +154,69 @@ function fixture() {
   return { tmp, harnessed, projects, out: join(tmp, 'out/index.html') }
 }
 
-const kindsUp = (node) => {
-  const out = []
-  for (let n = node; n; n = n.parent) {
-    if (n.tag === 'details') out.push(n.attrs['data-kind'])
-    if (n.tag === 'section') out.push(n.attrs.id)
-  }
-  return out
-}
+/** The tree of the side column: the JSON that base.js of skillsaw draws into nav.toc. */
+const navOf = (doc) => JSON.parse(doc.findAll('script').find((s) => s.attrs.class === 'sk-nav').text())
+const pane = (doc, id) => doc.findAll('section').find((s) => s.attrs.class === 'kb-pane' && s.attrs.id === id)
+const rowsOf = (section) =>
+  Object.fromEntries(section.findAll('div', 'kb-row').map((r) => [r.attrs['data-kind'] ?? r.attrs['data-project'], r.findAll('li').map((li) => li.findAll('a')[0].text())]))
 
 test('build, show, stale, publish-record and check on real skillsaw projects', () => {
   const fx = fixture()
   const opts = { projects: fx.projects, out: fx.out }
 
-  // build: the Workbench, then each project in the order of family.json, then its groups and pages
+  // build: the frame of skillsaw. The panes are the tools, then the root pages of each project in
+  // the order of family.json, then What's new
   const built = build(opts)
   assert.equal(built.pages, 5)
   const text = readFileSync(fx.out, 'utf8')
   const doc = parse(text)
-  const ids = doc.findAll('section').map((s) => s.attrs.id).filter((id) => id?.startsWith('project-') && !id.includes('-group-'))
-  assert.deepEqual(ids, ['project-millwork', 'project-meridian', 'project-harnessed', 'project-jig'])
-  const csv = doc.findAll('details').find((d) => d.findAll('summary')[0].text().includes('Use CSV'))
-  assert.deepEqual(kindsUp(csv), ['adr', 'prd', 'one-pager', 'project-harnessed-group-export', 'project-harnessed', 'tree'])
-  const node = doc.findAll('details').find((d) => d.findAll('summary')[0].text().includes('Pin the Node'))
-  assert.equal(kindsUp(node)[1], 'project-harnessed-group-not-placed')
-  assert.match(text, /The export of invoices\./)
-  assert.match(text, /<p class="kb-gsum">No skillsaw pages yet\.<\/p>/)
-  assert.match(text, /<p class="kb-gsum">Not read: no checkout at [^<]*missing\.<\/p>/)
+  assert.ok(doc.findAll('nav').some((n) => n.attrs.class === 'toc'), 'no nav.toc for the side column')
+  const panes = doc.findAll('section').filter((s) => s.attrs.class === 'kb-pane').map((s) => s.attrs.id)
+  assert.deepEqual(panes, [
+    'tools',
+    'p-millwork-prd-2026-11-20-codegen',
+    'p-harnessed-one-pager-2026-11-02-export',
+    'p-harnessed-adr-0002-node',
+    'whats-new',
+  ])
+
+  // the tools pane: one row for each project, also with no pages or no checkout
+  const tools = pane(doc, 'tools')
+  assert.deepEqual(tools.findAll('div', 'kb-row').map((r) => r.attrs.id), ['t-millwork', 't-meridian', 't-harnessed', 't-jig'])
+  const none = tools.findAll('p', 'kb-none').map((p) => p.text())
+  assert.equal(none.length, 2)
+  assert.match(none[0], /^Not read: no checkout at .*missing\.$/)
+  assert.equal(none[1], 'No skillsaw pages yet.')
+  assert.deepEqual(rowsOf(tools)['harnessed'], ['Billing export', 'Pin the Node version'])
+
+  // a project pane: the project and group as its path, and its documents in one row for each kind
+  const exp = pane(doc, 'p-harnessed-one-pager-2026-11-02-export')
+  assert.match(exp.findAll('p', 'kb-path')[0].text(), /Harnessed\s*›\s*Billing export/)
+  assert.deepEqual(rowsOf(exp), {
+    'one-pager': ['Billing export'],
+    prd: ['Billing export'],
+    adr: ['Use CSV for the export'],
+    walkthrough: [],
+  })
+  assert.match(pane(doc, 'p-harnessed-adr-0002-node').findAll('p', 'kb-path')[0].text(), /Harnessed\s*›\s*Not placed/)
+
+  // the side column: each project with pages, its root pages, and the documents under each
+  const nav = navOf(doc)
+  assert.equal(nav.here, 'tree')
+  assert.equal(nav.kb, '#')
+  assert.deepEqual(nav.groups.map((g) => g.title), ['Millwork', 'Harnessed'])
+  const harnessed = nav.groups[1].projects
+  assert.deepEqual(harnessed.map((p) => [p.title, p.href]), [
+    ['Billing export', '#p-harnessed-one-pager-2026-11-02-export'],
+    ['Pin the Node version', '#p-harnessed-adr-0002-node'],
+  ])
+  assert.deepEqual(harnessed[0].docs.map((d) => `${d.label} ${d.title}`), ['One-pager Billing export', 'PRD Billing export', 'ADR Use CSV for the export'])
+
   assert.match(text, /<td>Millwork<\/td><td><a href="[^"]*">Codegen from one contract<\/a><\/td><td>Bo<\/td>/)
 
   // each relative link opens a file that is there
-  const hrefs = doc.findAll('a').map((a) => a.attrs.href).filter((h) => h && !/^(https?:|#)/.test(h))
+  const navHrefs = nav.groups.flatMap((g) => g.projects.flatMap((p) => [p.href, ...p.docs.map((d) => d.href)]))
+  const hrefs = [...doc.findAll('a').map((a) => a.attrs.href), ...navHrefs].filter((h) => h && !/^(https?:|#)/.test(h))
   assert.ok(hrefs.length >= 8)
   for (const h of hrefs) assert.ok(existsSync(join(dirname(fx.out), h.split('#')[0])), `no file for ${h}`)
 
@@ -253,6 +293,8 @@ test('build --public needs a URL for each page, and writes no local path', () =>
   const doc = parse(text)
   const hrefs = doc.findAll('a').map((a) => a.attrs.href)
   for (const h of hrefs) assert.match(h, /^(https:\/\/|#|\.\.\/$)/)
+  for (const g of navOf(doc).groups)
+    for (const p of g.projects) for (const h of [p.href, ...p.docs.map((d) => d.href)]) assert.match(h, /^(https:\/\/|#)/)
   assert.ok(hrefs.includes('https://example.com/millwork/docs/prd/2026-11-20-codegen/index.html'))
   assert.ok(hrefs.includes('https://example.com/harnessed/docs/index.html'))
 
