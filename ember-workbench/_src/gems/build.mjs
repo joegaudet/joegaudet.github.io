@@ -317,6 +317,24 @@ const gems = {
     ],
     marks: ink('M41.5 32a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z'),
   },
+  foreman: {
+    title: 'Foreman',
+    // blue, as a blueprint is: sky is Jig's color and indigo is Switchyard's
+    light: ['#3b82f6', '#1e3a8a', '#172554'],
+    dark: ['#60a5fa', '#1e40af', '#1c2d6b'],
+    tint: '#dbeafe',
+    // a foreman's clipboard: the board, its clip, two open tasks, and one task checked off
+    flat: `
+    <g opacity="0.5"><path d="M21.5 26h21M21.5 31.5h13" fill="none" stroke="url(#f)" stroke-width="3" stroke-linecap="round"/></g>`,
+    layers: [
+      (m, k, side) => `
+      <rect x="15" y="16.5" width="34" height="36" rx="5" fill="${side ? 'none' : '#fff'}" fill-opacity="0.16" stroke="${m}" stroke-width="3.5"/>
+      <rect x="24" y="11" width="16" height="9" rx="2.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M22 42 27 47l11-11.5" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+    ],
+    marks: ink('M28 15.5h8') + shine('M32.4 36.7l4.2-4.4'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.
