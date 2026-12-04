@@ -1,7 +1,7 @@
 // Tests for the pure helpers of the workbench CLI. Run: node --test ember-workbench/_release/
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { benchNotes, changeset, findTool, parseDraft, parseRepos } from './workbench.mjs'
+import { benchNotes, changeset, findTool, fixPrompt, parseDraft, parseRepos, proseProblems, steComments } from './workbench.mjs'
 
 const REPOS = `# a comment
 joegaudet/jig:~/dev/jig
@@ -49,4 +49,19 @@ test('benchNotes makes one section per released tool, with its version', () => {
   assert.match(md, /^Ember Workbench release of 2026-12-03\. 2 tools changed\./)
   assert.match(md, /## Jig 0\.3\.0\n\nAdd the `Story` export\./)
   assert.match(md, /## Joinery 1\.1\.1\n\nFix the focus ring\./)
+})
+
+test('proseProblems reads each problem line of prose check', () => {
+  const out = 'stdin: 2 problems\n  - line 1: STE-CONTRAST "A, not B.": say what it is\n  - line 3: STE-DASH "a — b": write two sentences\n'
+  assert.deepEqual(proseProblems(out), ['line 1: STE-CONTRAST "A, not B.": say what it is', 'line 3: STE-DASH "a — b": write two sentences'])
+  assert.deepEqual(proseProblems('stdin: ok\n'), [])
+})
+
+test('fixPrompt gives the problems and the draft, and steComments makes help lines that parseDraft drops', () => {
+  const prompt = fixPrompt('bump: minor\n\n- Add `Story`, not `Tale`.\n', ['line 3: STE-CONTRAST'])
+  assert.match(prompt, /- line 3: STE-CONTRAST/)
+  assert.match(prompt, /bump: minor\n\n- Add `Story`, not `Tale`\.$/)
+  const file = `${steComments(['line 3: STE-CONTRAST'])}bump: minor\n\n- Add \`Story\`.`
+  assert.equal(file.split('\n')[0], '# STE: line 3: STE-CONTRAST')
+  assert.deepEqual(parseDraft(file), { bump: 'minor', notes: '- Add `Story`.' })
 })

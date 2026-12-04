@@ -21,7 +21,7 @@ GitHub Pages gives one custom domain to each repo, and this repo has joegaudet.c
 publishes that repo at ember-workbench.dev. The workflow runs on each push to `master` that
 changes `ember-workbench/`, and you can also run it by hand. It does not copy the `_` folders.
 
-- Change the Workbench here, not in joegaudet/ember-workbench. The workflow replaces that repo.
+- Change the Workbench in this repo. The workflow replaces the files of joegaudet/ember-workbench.
 - The workflow pushes with a deploy key. The private key is the `WORKBENCH_DEPLOY_KEY` secret of
   this repo. The public key is a deploy key, with write access, on joegaudet/ember-workbench.
 - Old links to joegaudet.com/ember-workbench/ continue to work. The canonical URL of the page
