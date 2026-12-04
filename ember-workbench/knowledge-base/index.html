@@ -1,0 +1,940 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="workbench-tree" content="1">
+<title>Ember Workbench: knowledge base</title>
+<link rel="canonical" href="https://ember-workbench.dev/knowledge-base/">
+<meta name="description" content="The plans, the PRDs and the architecture decisions of each Ember Workbench tool, in one tree.">
+<!-- skillsaw:style --><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+RW1iZXIgV29ya2JlbmNoPC90aXRsZT4KICA8c3R5bGU+CiAgICAuYSB7IHN0b3AtY29sb3I6ICNmOTczMTY7IH0KICAgIC5iIHsgc3RvcC1jb2xvcjogIzlhMzQxMjsgfQogICAgLmQgeyBjb2xvcjogIzVhMWMwODsgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICAuYSB7IHN0b3AtY29sb3I6ICNmYjkyM2M7IH0KICAgICAgLmIgeyBzdG9wLWNvbG9yOiAjYzI0MTBjOyB9CiAgICAgIC5kIHsgY29sb3I6ICM2YjIxMGE7IH0KICAgIH0KICA8L3N0eWxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIGNsYXNzPSJhIiBvZmZzZXQ9IjAiLz4KICAgICAgPHN0b3AgY2xhc3M9ImIiIG9mZnNldD0iMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjE2IiBjeT0iNCIgcj0iNTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNiIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmVkZDUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im8iIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE1MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMS44IiBzdGREZXZpYXRpb249IjEuNSIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuMyIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8cGF0aCBkPSJNMTguNiA0NUg0NS40IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuNTUiLz4KICAgIDxnIGZpbHRlcj0idXJsKCNzKSI+CiAgICAgIDxnIGNsYXNzPSJkIiBvcGFjaXR5PSIwLjg4Ij48ZyBpZD0iZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cGF0aCBkPSJNMjAgMzYgMTYuNSA1Mk00NCAzNmwzLjUgMTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC40MyAwLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNjQgMC43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC44NiAxKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjA3IDEuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMjkgMS41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjUgMS43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS43MSAyKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjkzIDIuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMTQgMi41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjM2IDIuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNTcgMykiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi43OSAzLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMuNSkiLz48ZyBpZD0iZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cmVjdCB4PSIxMCIgeT0iMjguNSIgd2lkdGg9IjQ0IiBoZWlnaHQ9IjciIHJ4PSIyLjUiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8cmVjdCB4PSIyNSIgeT0iMTUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMSIgcng9IjIuNSIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9nPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjwvZz4KICAgICAgPHBhdGggZD0iTTIwIDM2IDE2LjUgNTJNNDQgMzZsMy41IDE2IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICAgIDxyZWN0IHg9IjEwIiB5PSIyOC41IiB3aWR0aD0iNDQiIGhlaWdodD0iNyIgcng9IjIuNSIgZmlsbD0idXJsKCNmKSIvPgogICAgICA8cmVjdCB4PSIyNSIgeT0iMTUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMSIgcng9IjIuNSIgZmlsbD0idXJsKCNvKSIvPgogICAgPC9nPgogICAgPHBhdGggY2xhc3M9ImQiIGQ9Ik0xNCAzMWgxOE0zNiAzMWgxNE0xMyAzMy4yaDEwTTI3IDMzLjJoMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0yNy41IDE3LjNoOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC43IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+"><style>
+:root{--accent:#c2410c;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--font-serif:"Iowan Old Style", Georgia, serif;--font-mono:ui-monospace, "SF Mono", Menlo, monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#fb923c}}
+:root[data-theme="dark"]{--accent:#fb923c}
+/* skillsaw base styles. `skillsaw <kind> build` inlines this file into each artifact, after the
+   livery variables (--accent and the three font stacks). Each tint comes from --accent, so one
+   colour themes the page. Layout: a paper canvas, one document sheet, a sticky contents rail. */
+:root{
+  --paper:#f4f3f0;--surface:#ffffff;--surface-2:#faf9f7;--line:#eceae6;--line-strong:#dcdad5;
+  --muted:#5b5b5b;--text:#2e2e2e;--ink:#181818;
+  --accent-soft:color-mix(in oklab,var(--accent) 12%,var(--surface));
+  --accent-line:color-mix(in oklab,var(--accent) 38%,var(--surface));
+  --accent-strong:color-mix(in oklab,var(--accent) 86%,var(--ink));
+  --accent-ink:color-mix(in oklab,var(--accent) 62%,var(--ink));
+  --ok-bg:#e6f4ec;--ok:#157347;--warn-bg:#fbf1dd;--warn:#a05a12;--bad-bg:#fbeae8;--bad:#b42318;--info-bg:#e6eefb;--info:#1f5bb8;
+  --shadow-subtle:0 1px 0 rgba(24,24,24,.04),0 1px 2px rgba(24,24,24,.06);
+  --shadow-pop:0 1px 0 rgba(24,24,24,.06),0 12px 32px rgba(24,24,24,.12);
+  --focus-ring:0 0 0 2px var(--surface),0 0 0 4px var(--accent);
+  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-10:40px;--space-12:48px;
+  --radius-sm:4px;--radius-md:8px;--radius-pill:9999px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#141416;--surface:#1f1f23;--surface-2:#18181b;--line:#2a2a2f;--line-strong:#3a3a42;
+  --muted:#a0a0a6;--text:#d4d4d8;--ink:#ededee;
+  --ok-bg:#16301f;--ok:#6fcf97;--warn-bg:#33240f;--warn:#e8a65e;--bad-bg:#3a1a18;--bad:#f28b82;--info-bg:#1c2a42;--info:#8db4f5;
+  --shadow-subtle:0 1px 2px rgba(0,0,0,.4);--shadow-pop:0 1px 0 rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#141416;--surface:#1f1f23;--surface-2:#18181b;--line:#2a2a2f;--line-strong:#3a3a42;
+  --muted:#a0a0a6;--text:#d4d4d8;--ink:#ededee;
+  --ok-bg:#16301f;--ok:#6fcf97;--warn-bg:#33240f;--warn:#e8a65e;--bad-bg:#3a1a18;--bad:#f28b82;--info-bg:#1c2a42;--info:#8db4f5;
+  --shadow-subtle:0 1px 2px rgba(0,0,0,.4);--shadow-pop:0 1px 0 rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.5);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--text);font:400 16px/1.5 var(--font-sans);-webkit-font-smoothing:antialiased}
+
+.shell{max-width:1180px;margin:0 auto;padding-block:var(--space-10);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-8);align-items:start}
+.shell.single{grid-template-columns:minmax(0,1fr)}
+.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--space-6));display:flex;flex-direction:column;gap:var(--space-1);max-height:calc(100vh - var(--space-12));overflow-y:auto}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr);padding-block:var(--space-4)}.toc{display:none}}
+.toc .overline{margin-bottom:var(--space-2)}
+.toc a{font-size:14px;color:var(--text);text-decoration:none;padding:6px var(--space-3);border-radius:var(--radius-sm)}
+.toc a:hover{background:var(--accent-soft);color:var(--accent-strong)}
+.toc a.sub{padding-left:var(--space-6);font-size:13px}
+.toc a.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.toc a:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);box-shadow:var(--shadow-subtle);padding:var(--space-12) var(--space-12) var(--space-10);min-width:0}
+@media (max-width:640px){.sheet{padding:var(--space-6) var(--space-4)}}
+.sheet section>*{max-width:740px}
+.sheet section>.wide,.sheet section>figure,.sheet section>.table-wrap,.sheet section>.grid,.sheet section>.tabs,.sheet section>.tab-panel{max-width:none}
+
+/* brand bar: the livery logo and the light / dark toggle */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);margin-bottom:var(--space-8);padding-bottom:var(--space-4);border-bottom:1px solid var(--line)}
+.brand-logo{display:inline-flex;align-items:center;gap:var(--space-3);color:var(--ink);min-width:0}
+.brand-mark{display:inline-flex}
+.brand-mark svg,.brand-mark img{height:28px;width:auto;display:block}
+.brand-name{font-weight:700;font-size:16px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-toggle{font:500 13px/1 var(--font-sans);color:var(--text);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-pill);padding:7px 12px;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--accent-line);color:var(--accent-strong)}
+
+.overline{font:500 12px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:32px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin:var(--space-2) 0 var(--space-3);text-wrap:balance}
+h2{font-size:24px;line-height:1.3;font-weight:600;color:var(--ink);margin:var(--space-12) 0 var(--space-3);padding-top:var(--space-8);border-top:1px solid var(--line);text-wrap:balance;scroll-margin-top:var(--space-6)}
+h3{font-size:19px;line-height:1.4;font-weight:600;color:var(--ink);margin:var(--space-8) 0 var(--space-2);text-wrap:balance;scroll-margin-top:var(--space-6)}
+h4{font-size:15px;line-height:1.4;font-weight:600;color:var(--ink);margin:var(--space-6) 0 var(--space-2)}
+p,li{margin:0 0 var(--space-4)}
+li{margin-bottom:var(--space-2)}
+strong{color:var(--ink);font-weight:600}
+a{color:var(--accent-strong)}
+a:hover{color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+code{font:400 .86em/1.4 var(--font-mono);background:var(--line);color:var(--ink);padding:1px 5px;border-radius:var(--radius-sm);overflow-wrap:anywhere}
+pre{font:400 13px/1.5 var(--font-mono);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);overflow-x:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.lead{font-size:18px;color:var(--text)}
+.foot{margin-top:var(--space-12);padding-top:var(--space-4);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+
+/* header metadata */
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3) var(--space-6);margin:var(--space-6) 0 0;padding:var(--space-4) 0 0;border-top:1px solid var(--line)}
+.meta div{min-width:0}
+.meta dt{font:500 11px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.meta dd{margin:2px 0 0;font-size:14px;color:var(--ink);overflow-wrap:anywhere}
+.meta dd a{display:inline-block;margin-right:var(--space-2)}
+
+/* status tags: put data-status on the tag's parent */
+.tag{display:inline-block;font-size:12px;line-height:1.5;padding:1px 10px;border-radius:24px;white-space:nowrap;font-weight:600;background:var(--line);color:var(--text)}
+[data-status="in-review"] .tag,[data-status="proposed"] .tag,[data-status="open"] .tag{background:var(--info-bg);color:var(--info)}
+[data-status="approved"] .tag{background:var(--accent-soft);color:var(--accent-ink)}
+[data-status="building"] .tag,[data-status="warn"] .tag,[data-status="closed"] .tag{background:var(--warn-bg);color:var(--warn)}
+[data-status="shipped"] .tag,[data-status="accepted"] .tag,[data-status="applied"] .tag,[data-status="pass"] .tag,[data-status="up"] .tag{background:var(--ok-bg);color:var(--ok)}
+[data-status="superseded"] .tag,[data-status="fail"] .tag,[data-status="down"] .tag{background:var(--bad-bg);color:var(--bad)}
+
+/* callouts and state markers */
+.state{display:inline-block;font:500 11px/1.5 var(--font-sans);letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:var(--radius-sm);vertical-align:2px;margin-right:var(--space-2)}
+.state.current{background:var(--line);color:var(--muted)}
+.state.proposed{background:var(--accent-soft);color:var(--accent-strong)}
+.callout{border:1px solid var(--line-strong);border-left:4px solid var(--accent);border-radius:var(--radius-md);padding:var(--space-3) var(--space-4);margin:var(--space-4) 0;background:var(--surface-2)}
+.callout.warn{border-left-color:var(--warn)}
+.callout.bad{border-left-color:var(--bad)}
+.callout.ok{border-left-color:var(--ok)}
+.callout>:last-child{margin-bottom:0}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line-strong);border-radius:var(--radius-md);margin:var(--space-4) 0 var(--space-6)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--surface-2);color:var(--muted);font-weight:600;text-align:left;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line-strong);white-space:nowrap}
+td{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* The interview record on a phone: each row is a small card, with the question, then the answer,
+   then the source. Three columns do not fit in 390 px. */
+@media (max-width:640px){
+  table.interview,table.interview tbody,table.interview tr,table.interview td{display:block}
+  table.interview thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  table.interview tr{padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--line)}
+  table.interview tr:last-child{border-bottom:0}
+  table.interview td{padding:0;border:0;overflow-wrap:anywhere}
+  table.interview td:first-child{font-weight:600;color:var(--ink);margin-bottom:var(--space-1)}
+  table.interview td:nth-child(3){margin-top:var(--space-2);font-size:13px;color:var(--muted)}
+  table.interview td:nth-child(3)::before{content:"Source: ";font-weight:600}
+}
+
+/* cards and grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3);margin:var(--space-4) 0 var(--space-6)}
+.card{border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:var(--space-4);background:var(--surface);min-width:0;scroll-margin-top:var(--space-6)}
+.card>:last-child{margin-bottom:0}
+.card h3,.card h4{margin-top:0}
+.card:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.id{font:600 12px/1.5 var(--font-mono);background:var(--accent-soft);color:var(--accent-ink);padding:2px 8px;border-radius:var(--radius-sm);margin-right:var(--space-2);vertical-align:1px;white-space:nowrap}
+
+/* tabs: .tabs > button[data-tab="x"], then .tab-panel[data-tab="x"] */
+.tabs{display:flex;flex-wrap:wrap;gap:var(--space-1);border-bottom:1px solid var(--line-strong);margin:var(--space-6) 0 var(--space-4)}
+.tabs button{font:500 14px/1 var(--font-sans);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;padding:10px 12px;margin-bottom:-1px;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--accent-ink);border-bottom-color:var(--accent);font-weight:600}
+
+/* form controls for filters */
+.filter,select.filter{font:400 14px/1.4 var(--font-sans);color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-md);padding:8px 12px;max-width:100%}
+
+figure{margin:var(--space-6) 0}
+figcaption{font-size:13px;color:var(--muted);margin-top:var(--space-2)}
+img{max-width:100%;height:auto}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media print{.toc,.theme-toggle,.tabs{display:none}.shell{display:block;padding:0}.sheet{border:0;box-shadow:none;padding:0}body{background:#fff}}
+
+/* Knowledge base styles. `skillsaw tree build` inlines this file after base.css. Colour comes from
+   --accent and its tints only. */
+.kb-main{max-width:1040px;margin:var(--space-8) auto}
+.kb-kinds ul{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);list-style:none;margin:0 0 var(--space-6);padding:0;font-size:14px}
+.kb-note,.kb-gsum{color:var(--muted);font-size:14px}
+.kb-controls{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);align-items:end;margin:0 0 var(--space-4);font-size:14px}
+.kb-controls label{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
+.kb-group{margin:var(--space-6) 0}
+.kb-group h3{border-bottom:1px solid var(--line);padding-bottom:var(--space-1)}
+.kb-node{margin:var(--space-1) 0;border-left:3px solid var(--accent-soft);padding-left:var(--space-3)}
+.kb-node>summary{cursor:pointer;line-height:1.6}
+.kb-node>summary a{font-weight:600;color:var(--ink);text-decoration:none}
+.kb-node>summary a:hover{color:var(--accent-strong);text-decoration:underline}
+.kb-kind{font:500 12px/1.5 var(--font-mono);color:var(--accent-ink);background:var(--accent-soft);border-radius:var(--radius-sm);padding:0 6px}
+.kb-sub,.kb-count{font-size:13px;color:var(--muted);margin-left:var(--space-2)}
+.kb-body{padding-left:var(--space-4)}
+.kb-lead,.kb-also,.kb-replaced{margin:var(--space-1) 0;font-size:14px;max-width:740px}
+.kb-also,.kb-replaced{color:var(--muted)}
+.kb-node[data-old]>summary,.kb-node[data-old]>.kb-body>.kb-lead{opacity:.6}
+.kb-node[hidden],.kb-group[hidden]{display:none}
+
+.wb-logo{display:inline-block;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-4px;background:center/contain no-repeat}
+.wb-projects{margin-top:var(--space-8)}
+.wb-projects .kb-count{margin-left:var(--space-1)}
+.wb-project{margin:var(--space-8) 0}
+.wb-project>h3{display:flex;align-items:center}
+.wb-group{margin:var(--space-4) 0 var(--space-4) var(--space-2)}
+.wb-group>h4{margin:var(--space-3) 0 var(--space-1);font-size:15px}
+.wb-group>h4 a{color:var(--ink);text-decoration:none}
+.wb-group>h4 a:hover{color:var(--accent-strong);text-decoration:underline}
+.wb-empty>h3{color:var(--muted)}
+.wb-empty[hidden]{display:none}
+#whats-new td:nth-child(2){white-space:nowrap}
+.sk-crumbs{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 0;font-size:13px;color:var(--muted)}
+.sk-crumbs ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.sk-crumbs li+li::before{content:"\203A";margin-right:4px;color:var(--muted)}
+.sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}
+.sk-crumbs [aria-current]{color:var(--muted)}
+.wb-logo[data-project="ember-joinery"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+Sm9pbmVyeTwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjZjU5ZTBiOyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICM3YzJkMTI7IH0KICAgIC5kIHsgY29sb3I6ICM0MzE0MDc7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjZmJiZjI0OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzlhMzQxMjsgfQogICAgICAuZCB7IGNvbG9yOiAjNGExNjA4OyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmVmM2M3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogICAgPG1hc2sgaWQ9ImsiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+CiAgICAgIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJNMzMgMTJoMTVhNCA0IDAgMCAxIDQgNHYzMmE0IDQgMCAwIDEtNCA0SDMzdi02LjVMMTkgNDlWMzVsMTQgMy41di0xM0wxOSAyOVYxNWwxNCAzLjVaIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8L21hc2s+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8cGF0aCBkPSJNMTYgMTJoMTd2NDBIMTZhNCA0IDAgMCAxLTQtNFYxNmE0IDQgMCAwIDEgNC00WiIgZmlsbD0idXJsKCNmKSIgb3BhY2l0eT0iMC41NSIgbWFzaz0idXJsKCNrKSIvPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxwYXRoIGQ9Ik0zMyAxMmgxNWE0IDQgMCAwIDEgNCA0djMyYTQgNCAwIDAgMS00IDRIMzN2LTYuNUwxOSA0OVYzNWwxNCAzLjV2LTEzTDE5IDI5VjE1bDE0IDMuNVoiIGZpbGw9ImN1cnJlbnRDb2xvciIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjwvZz4KICAgICAgPHBhdGggZD0iTTMzIDEyaDE1YTQgNCAwIDAgMSA0IDR2MzJhNCA0IDAgMCAxLTQgNEgzM3YtNi41TDE5IDQ5VjM1bDE0IDMuNXYtMTNMMTkgMjlWMTVsMTQgMy41WiIgZmlsbD0idXJsKCNmKSIgc3Ryb2tlPSJ1cmwoI2YpIiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPC9nPgogICAgPHBhdGggY2xhc3M9ImQiIGQ9Ik0zNiAxN2gxMk0zNyAyMS41aDlNMzYgMjdoMTJNMzYgMzJoMTNNMzcgMzdoMTBNMzYgNDJoMTJNMzcgNDdoMTBNMjIgMjBoOU0yMiAyNC41aDhNMjIgNDBoOU0yMiA0NC41aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+")}
+.wb-logo[data-project="ember-formwright"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+Rm9ybXdyaWdodDwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjNjM2NmYxOyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICMzNzMwYTM7IH0KICAgIC5kIHsgY29sb3I6ICMxZTFiNGI7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjODE4Y2Y4OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzQzMzhjYTsgfQogICAgICAuZCB7IGNvbG9yOiAjMjUyMjZiOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTBlN2ZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZlY2RkMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmYjcxODUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2gpIi8+CiAgPHJlY3QgeD0iMC43NSIgeT0iMC43NSIgd2lkdGg9IjYyLjUiIGhlaWdodD0iNjIuNSIgcng9IjEzLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEuNSAtMS43NSkiPgogICAgPHJlY3QgeD0iMTMiIHk9IjEzLjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI2LjUiIHJ4PSIzLjI1IiBmaWxsPSJ1cmwoI2YpIiBvcGFjaXR5PSIwLjUiLz4KICAgIDxnIGZpbHRlcj0idXJsKCNzKSI+CiAgICAgIDxnIGNsYXNzPSJkIiBvcGFjaXR5PSIwLjg4Ij48ZyBpZD0iZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cmVjdCB4PSIxMyIgeT0iMjYiIHdpZHRoPSIzOCIgaGVpZ2h0PSIyMi41IiByeD0iNS41IiBmaWxsPSJub25lIiBmaWxsLW9wYWNpdHk9IjAuMTYiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjMuNSIvPjwvZz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC40MyAwLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNjQgMC43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC44NiAxKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjA3IDEuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMjkgMS41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjUgMS43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS43MSAyKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjkzIDIuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMTQgMi41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjM2IDIuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNTcgMykiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi43OSAzLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMuNSkiLz48ZyBpZD0iZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cGF0aCBkPSJNMjEuNSAzNy41IDI3IDQzbDEwLjUtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjwvZz4KICAgICAgPHJlY3QgeD0iMTMiIHk9IjI2IiB3aWR0aD0iMzgiIGhlaWdodD0iMjIuNSIgcng9IjUuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yMS41IDM3LjUgMjcgNDNsMTAuNS0xMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI28pIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8L2c+CiAgICA8cGF0aCBjbGFzcz0iZCIgZD0iTTE3LjUgMjkuN2gyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4=")}
+.wb-logo[data-project="ember-lattice"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+TGF0dGljZTwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjZDk0NmVmOyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICM3MDFhNzU7IH0KICAgIC5kIHsgY29sb3I6ICM0YTA0NGU7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjZTg3OWY5OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzg2MTk4ZjsgfQogICAgICAuZCB7IGNvbG9yOiAjNTgwYTVlOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmFlOGZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2gpIi8+CiAgPHJlY3QgeD0iMC43NSIgeT0iMC43NSIgd2lkdGg9IjYyLjUiIGhlaWdodD0iNjIuNSIgcng9IjEzLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEuNSAtMS43NSkiPgogICAgPGcgb3BhY2l0eT0iMC40NSI+PHBhdGggZD0iTTE1IDE1IDQ5IDQ5TTM0IDE0IDUwIDMwTTE0IDM0IDMwIDUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxwYXRoIGQ9Ik00OSAxNSAxNSA0OU0zMCAxNCAxNCAzME01MCAzNCAzNCA1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjxnIGlkPSJlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxyZWN0IHg9IjI3IiB5PSIyNyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMzIgMzIpIiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cGF0aCBkPSJNNDkgMTUgMTUgNDlNMzAgMTQgMTQgMzBNNTAgMzQgMzQgNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIyIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAzMiAzMikiIGZpbGw9InVybCgjbykiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNNDYuNSAxNy41IDM3IDI3TTI3IDM3IDE3LjUgNDYuNU0yOC41IDE1LjUgMTUuNSAyOC41TTQ4LjUgMzUuNSAzNS41IDQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+")}
+.wb-logo[data-project="switchyard"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+U3dpdGNoeWFyZDwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjNGY0NmU1OyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICMzMTJlODE7IH0KICAgIC5kIHsgY29sb3I6ICMxNzE1M2Y7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjODE4Y2Y4OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzQzMzhjYTsgfQogICAgICAuZCB7IGNvbG9yOiAjMjUyMjZiOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTBlN2ZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2gpIi8+CiAgPHJlY3QgeD0iMC43NSIgeT0iMC43NSIgd2lkdGg9IjYyLjUiIGhlaWdodD0iNjIuNSIgcng9IjEzLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEuNSAtMS43NSkiPgogICAgPGcgb3BhY2l0eT0iMC40NSI+PHBhdGggZD0iTTMyIDM4QzMyIDI3IDIwIDI4IDIwIDE3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMjAiIGN5PSIxNiIgcj0iNS4yNSIgZmlsbD0idXJsKCNmKSIvPjwvZz4KICAgIDxnIGZpbHRlcj0idXJsKCNzKSI+CiAgICAgIDxnIGNsYXNzPSJkIiBvcGFjaXR5PSIwLjg4Ij48ZyBpZD0iZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cGF0aCBkPSJNMzIgNTBWMzhDMzIgMjcgNDQgMjggNDQgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjQ5LjUiIHI9IjUuMjUiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8Y2lyY2xlIGN4PSI0NCIgY3k9IjE2IiByPSI1LjI1IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cGF0aCBkPSJNMzIgNTBWMzhDMzIgMjcgNDQgMjggNDQgMTciIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPGNpcmNsZSBjeD0iMzIiIGN5PSI0OS41IiByPSI1LjI1IiBmaWxsPSJ1cmwoI2YpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ0IiBjeT0iMTYiIHI9IjUuMjUiIGZpbGw9InVybCgjZikiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNNDYuMiAxNmEyLjIgMi4yIDAgMSAxLTQuNCAwIDIuMiAyLjIgMCAwIDEgNC40IDBaTTM0LjIgNDkuNWEyLjIgMi4yIDAgMSAxLTQuNCAwIDIuMiAyLjIgMCAwIDEgNC40IDBaIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLW9wYWNpdHk9IjAuMjYiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==")}
+.wb-logo[data-project="real-enums"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+UmVhbCBFbnVtczwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjMTRiOGE2OyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICMxMTVlNTk7IH0KICAgIC5kIHsgY29sb3I6ICMwNDJmMmU7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjMmRkNGJmOyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzBmNzY2ZTsgfQogICAgICAuZCB7IGNvbG9yOiAjMDczYjM4OyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjY2NmYmYxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2gpIi8+CiAgPHJlY3QgeD0iMC43NSIgeT0iMC43NSIgd2lkdGg9IjYyLjUiIGhlaWdodD0iNjIuNSIgcng9IjEzLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEuNSAtMS43NSkiPgogICAgPHJlY3QgeD0iMTQiIHk9IjEzLjUiIHdpZHRoPSIzNiIgaGVpZ2h0PSI4LjUiIHJ4PSI0LjI1IiBmaWxsPSJ1cmwoI2YpIiBvcGFjaXR5PSIwLjQiLz4KICAgIDxyZWN0IHg9IjE0IiB5PSI0MiIgd2lkdGg9IjM2IiBoZWlnaHQ9IjguNSIgcng9IjQuMjUiIGZpbGw9InVybCgjZikiIG9wYWNpdHk9IjAuNCIvPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxyZWN0IHg9IjExIiB5PSIyNi4yNSIgd2lkdGg9IjQyIiBoZWlnaHQ9IjExLjUiIHJ4PSI1Ljc1IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cmVjdCB4PSIxMSIgeT0iMjYuMjUiIHdpZHRoPSI0MiIgaGVpZ2h0PSIxMS41IiByeD0iNS43NSIgZmlsbD0idXJsKCNmKSIvPjxjaXJjbGUgY3g9IjE3Ljc1IiBjeT0iMzIiIHI9IjMiIGZpbGw9InVybCgjbykiIHN0cm9rZT0iI2I0NTMwOSIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIgc3Ryb2tlLXdpZHRoPSIwLjYiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNMTcuNSAxNC43aDI5TTE3LjUgNDMuMmgyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PGNpcmNsZSBjeD0iMTYuOCIgY3k9IjMxIiByPSIwLjkiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC44NSIvPgogIDwvZz4KPC9zdmc+")}
+.wb-logo[data-project="millwork"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+TWlsbHdvcms8L3RpdGxlPgogIDxzdHlsZT4KICAgIC5hIHsgc3RvcC1jb2xvcjogIzg0Y2MxNjsgfQogICAgLmIgeyBzdG9wLWNvbG9yOiAjM2Y2MjEyOyB9CiAgICAuZCB7IGNvbG9yOiAjMWEyZTA1OyB9CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIC5hIHsgc3RvcC1jb2xvcjogI2EzZTYzNTsgfQogICAgICAuYiB7IHN0b3AtY29sb3I6ICM0ZDdjMGY7IH0KICAgICAgLmQgeyBjb2xvcjogIzIxM2EwNzsgfQogICAgfQogIDwvc3R5bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3AgY2xhc3M9ImEiIG9mZnNldD0iMCIvPgogICAgICA8c3RvcCBjbGFzcz0iYiIgb2Zmc2V0PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iMTYiIGN5PSI0IiByPSI1NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC42NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuMzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2VjZmNjYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibyIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU2OGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTUwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxLjgiIHN0ZERldmlhdGlvbj0iMS41IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC4zIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNoKSIvPgogIDxyZWN0IHg9IjAuNzUiIHk9IjAuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxMy4yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3IpIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xLjUgLTEuNzUpIj4KICAgIDxnIG9wYWNpdHk9IjAuNSI+PHBhdGggZD0iTTE0IDE0LjUgMjAgMTIuNWw2IDMuNSA2LTMuNSA2IDMuNSA2LTMgNiAyVjIyLjVIMTRaIiBmaWxsPSJ1cmwoI2YpIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxyZWN0IHg9IjEzLjI1IiB5PSIyOCIgd2lkdGg9IjM3LjUiIGhlaWdodD0iOS41IiByeD0iMi41IiBmaWxsPSJjdXJyZW50Q29sb3IiLz4KICAgICAgPHJlY3QgeD0iMTMuMjUiIHk9IjQxLjUiIHdpZHRoPSIyMy4yNSIgaGVpZ2h0PSI5LjUiIHJ4PSIyLjUiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8cmVjdCB4PSI0MCIgeT0iNDEuNSIgd2lkdGg9IjEwLjc1IiBoZWlnaHQ9IjkuNSIgcng9IjIuNSIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjwvZz4KICAgICAgPHJlY3QgeD0iMTMuMjUiIHk9IjI4IiB3aWR0aD0iMzcuNSIgaGVpZ2h0PSI5LjUiIHJ4PSIyLjUiIGZpbGw9InVybCgjZikiLz4KICAgICAgPHJlY3QgeD0iMTMuMjUiIHk9IjQxLjUiIHdpZHRoPSIyMy4yNSIgaGVpZ2h0PSI5LjUiIHJ4PSIyLjUiIGZpbGw9InVybCgjZikiLz4KICAgICAgPHJlY3QgeD0iNDAiIHk9IjQxLjUiIHdpZHRoPSIxMC43NSIgaGVpZ2h0PSI5LjUiIHJ4PSIyLjUiIGZpbGw9InVybCgjbykiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNMTcgMzEuNGgyMk00MyAzMS40aDRNMTYuNSAzNC4yaDEyTTMyIDM0LjJoMTVNMTYuNSA0NWg5TTI4IDQ1aDVNMTYuNSA0OGgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTQyLjIgNDMuNWg2LjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==")}
+.wb-logo[data-project="ember-marquetry"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+TWFycXVldHJ5PC90aXRsZT4KICA8c3R5bGU+CiAgICAuYSB7IHN0b3AtY29sb3I6ICMwZjc2NmU7IH0KICAgIC5iIHsgc3RvcC1jb2xvcjogIzEzNGU0YTsgfQogICAgLmQgeyBjb2xvcjogIzA0MmYyZTsgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICAuYSB7IHN0b3AtY29sb3I6ICMxNGI4YTY7IH0KICAgICAgLmIgeyBzdG9wLWNvbG9yOiAjMTE1ZTU5OyB9CiAgICAgIC5kIHsgY29sb3I6ICMwNzNiMzg7IH0KICAgIH0KICA8L3N0eWxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIGNsYXNzPSJhIiBvZmZzZXQ9IjAiLz4KICAgICAgPHN0b3AgY2xhc3M9ImIiIG9mZnNldD0iMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjE2IiBjeT0iNCIgcj0iNTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNiIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNjY2ZiZjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im8iIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE1MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMS44IiBzdGREZXZpYXRpb249IjEuNSIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuMyIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgICA8ZyBjbGFzcz0iZCIgb3BhY2l0eT0iMC44OCI+PGcgaWQ9ImUwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjIxIDAuMjUpIj4KICAgICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NiAyLjU2KSBzY2FsZSgwLjkyKSI+CiAgICAgICAgPHBhdGggZD0iTTQ5IDE1IDM3IDMxbC01IDEgMS01Wk00OSA0OSAzMyAzN2wtMS01IDUgMVpNMTUgNDkgMjcgMzNsNS0xLTEgNVpNMTUgMTUgMzEgMjdsMSA1LTUtMVoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICAgIDxwYXRoIGQ9Ik0zMiA4bDQgMjAtNCA0LTQtNFpNNTYgMzIgMzYgMzZsLTQtNCA0LTRaTTMyIDU2IDI4IDM2bDQtNCA0IDRaTTggMzJsMjAtNCA0IDQtNCA0WiIgZmlsbD0iY3VycmVudENvbG9yIi8+CiAgICAgIDwvZz48L2c+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU2IDIuNTYpIHNjYWxlKDAuOTIpIj4KICAgICAgICA8cGF0aCBkPSJNNDkgMTUgMzcgMzFsLTUgMSAxLTVaTTQ5IDQ5IDMzIDM3bC0xLTUgNSAxWk0xNSA0OSAyNyAzM2w1LTEtMSA1Wk0xNSAxNSAzMSAyN2wxIDUtNS0xWiIgZmlsbD0iIzVlZWFkNCIvPgogICAgICAgIDxwYXRoIGQ9Ik0zMiA4bDQgMjAtNCA0LTQtNFpNNTYgMzIgMzYgMzZsLTQtNCA0LTRaTTMyIDU2IDI4IDM2bDQtNCA0IDRaTTggMzJsMjAtNCA0IDQtNCA0WiIgZmlsbD0idXJsKCNmKSIvPgogICAgICA8L2c+CiAgICA8L2c+CiAgICA8cGF0aCBjbGFzcz0iZCIgZD0iTTMyIDEwdjQ0TTEwIDMyaDQ0TTE3LjUgMTcuNWwyOSAyOU00Ni41IDE3LjVsLTI5IDI5IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLW9wYWNpdHk9IjAuMjYiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNTYgMi41Nikgc2NhbGUoMC45MikiLz4KICA8L2c+Cjwvc3ZnPg==")}
+.wb-logo[data-project="meridian"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+TWVyaWRpYW48L3RpdGxlPgogIDxzdHlsZT4KICAgIC5hIHsgc3RvcC1jb2xvcjogI2Y0M2Y1ZTsgfQogICAgLmIgeyBzdG9wLWNvbG9yOiAjOWYxMjM5OyB9CiAgICAuZCB7IGNvbG9yOiAjNGMwNTE5OyB9CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIC5hIHsgc3RvcC1jb2xvcjogI2ZiNzE4NTsgfQogICAgICAuYiB7IHN0b3AtY29sb3I6ICNiZTEyM2M7IH0KICAgICAgLmQgeyBjb2xvcjogIzVjMGEyMDsgfQogICAgfQogIDwvc3R5bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3AgY2xhc3M9ImEiIG9mZnNldD0iMCIvPgogICAgICA8c3RvcCBjbGFzcz0iYiIgb2Zmc2V0PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iMTYiIGN5PSI0IiByPSI1NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC42NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuMzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZTRlNiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibyIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU2OGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTUwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxLjgiIHN0ZERldmlhdGlvbj0iMS41IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC4zIi8+CiAgICA8L2ZpbHRlcj4KICAgIDxjbGlwUGF0aCBpZD0iYyI+PGNpcmNsZSBjeD0iMzEuNSIgY3k9IjM1IiByPSIxNyIvPjwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgICA8ZyBjbGFzcz0iZCIgb3BhY2l0eT0iMC44OCI+PGcgaWQ9ImUwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjIxIDAuMjUpIj4KICAgICAgPGNpcmNsZSBjeD0iMzEuNSIgY3k9IjM1IiByPSIxNyIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjxnIGlkPSJlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxwYXRoIGQ9Ik00MC41IDM1LjVjLTEuNi00LjQtNy42LTguMi03LjYtMTUuNmE3LjYgNy42IDAgMCAxIDE1LjIgMGMwIDcuNC02IDExLjItNy42IDE1LjZaIiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8Y2lyY2xlIGN4PSIzMS41IiBjeT0iMzUiIHI9IjE3IiBmaWxsPSJ1cmwoI2YpIi8+PHBhdGggY2xhc3M9ImQiIGQ9Ik0zMS41IDE4YTkgMTcgMCAwIDEgMCAzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjg1IiBzdHJva2Utd2lkdGg9IjMuMiIgY2xpcC1wYXRoPSJ1cmwoI2MpIi8+CiAgICAgIDxwYXRoIGQ9Ik00MC41IDM1LjVjLTEuNi00LjQtNy42LTguMi03LjYtMTUuNmE3LjYgNy42IDAgMCAxIDE1LjIgMGMwIDcuNC02IDExLjItNy42IDE1LjZaIiBmaWxsPSJ1cmwoI28pIiBzdHJva2U9IiNiNDUzMDkiIHN0cm9rZS1vcGFjaXR5PSIwLjU1IiBzdHJva2Utd2lkdGg9IjAuNyIvPjxjaXJjbGUgY3g9IjQwLjUiIGN5PSIxOS45IiByPSIyLjciIGZpbGw9IiNmZmYiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNMTYuNiAyOWgxM00xNS41IDM1aDMxTTE2LjYgNDFoMjkuOE0zMS41IDE5YTkgMTcgMCAwIDAgMCAzMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBjbGlwLXBhdGg9InVybCgjYykiLz48cGF0aCBkPSJNMzYuNiAxNS4yYTUgNSAwIDAgMSA1LTIuNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC43IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+")}
+.wb-logo[data-project="harnessed"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+SGFybmVzc2VkPC90aXRsZT4KICA8c3R5bGU+CiAgICAuYSB7IHN0b3AtY29sb3I6ICM4YjVjZjY7IH0KICAgIC5iIHsgc3RvcC1jb2xvcjogIzViMjFiNjsgfQogICAgLmQgeyBjb2xvcjogIzJlMTA2NTsgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICAuYSB7IHN0b3AtY29sb3I6ICNhNzhiZmE7IH0KICAgICAgLmIgeyBzdG9wLWNvbG9yOiAjNmQyOGQ5OyB9CiAgICAgIC5kIHsgY29sb3I6ICMzYjBmOGM7IH0KICAgIH0KICA8L3N0eWxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIGNsYXNzPSJhIiBvZmZzZXQ9IjAiLz4KICAgICAgPHN0b3AgY2xhc3M9ImIiIG9mZnNldD0iMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjE2IiBjeT0iNCIgcj0iNTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNiIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlZGU5ZmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im8iIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE1MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMS44IiBzdGREZXZpYXRpb249IjEuNSIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuMyIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8ZyBmaWx0ZXI9InVybCgjcykiPgogICAgICA8ZyBjbGFzcz0iZCIgb3BhY2l0eT0iMC44OCI+PGcgaWQ9ImUwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjIxIDAuMjUpIj4KICAgICAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiPgogICAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iOSIgZD0iTTIxIDEyLjVWNTEuNU0yMSAzN2ExMS4yNSAxMS4yNSAwIDAgMSAyMi41IDB2MyIvPgogICAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0zOS42IDQ2djUuMk00My41IDQ2djUuMk00Ny40IDQ2djUuMiIvPgogICAgICA8L2c+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjxnIGlkPSJlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxyZWN0IHg9IjM2LjUiIHk9IjM4LjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSI1IiByeD0iMS44IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZikiPgogICAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iOSIgZD0iTTIxIDEyLjVWNTEuNU0yMSAzN2ExMS4yNSAxMS4yNSAwIDAgMSAyMi41IDB2MyIvPgogICAgICAgIDxwYXRoIHN0cm9rZS13aWR0aD0iMi40IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGQ9Ik0zOS42IDQ2djUuMk00My41IDQ2djUuMk00Ny40IDQ2djUuMiIvPgogICAgICA8L2c+CiAgICAgIDxyZWN0IHg9IjM2LjUiIHk9IjM4LjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSI1IiByeD0iMS44IiBmaWxsPSJ1cmwoI28pIi8+CiAgICA8L2c+CiAgICA8cGF0aCBjbGFzcz0iZCIgZD0iTTE4LjQgMTV2MzRNMjMuNiAxNXYxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIxLjYgMS45Ii8+PHBhdGggZD0iTTM4LjYgMzkuOWg5LjgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLW9wYWNpdHk9IjAuNyIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==")}
+.wb-logo[data-project="jig"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+SmlnPC90aXRsZT4KICA8c3R5bGU+CiAgICAuYSB7IHN0b3AtY29sb3I6ICMwZWE1ZTk7IH0KICAgIC5iIHsgc3RvcC1jb2xvcjogIzA3NTk4NTsgfQogICAgLmQgeyBjb2xvcjogIzA4MmY0OTsgfQogICAgQG1lZGlhIChwcmVmZXJzLWNvbG9yLXNjaGVtZTogZGFyaykgewogICAgICAuYSB7IHN0b3AtY29sb3I6ICMzOGJkZjg7IH0KICAgICAgLmIgeyBzdG9wLWNvbG9yOiAjMDM2OWExOyB9CiAgICAgIC5kIHsgY29sb3I6ICMwYTNhNWM7IH0KICAgIH0KICA8L3N0eWxlPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIGNsYXNzPSJhIiBvZmZzZXQ9IjAiLz4KICAgICAgPHN0b3AgY2xhc3M9ImIiIG9mZnNldD0iMSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iaCIgY3g9IjE2IiBjeT0iNCIgcj0iNTQiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuMjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InIiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAuNjUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjQiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNiIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwMCIgc3RvcC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJmIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMGYyZmUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im8iIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmRlNjhhIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2Y1OWUwYiIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxmaWx0ZXIgaWQ9InMiIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE1MCUiPgogICAgICA8ZmVEcm9wU2hhZG93IGR4PSIwIiBkeT0iMS44IiBzdGREZXZpYXRpb249IjEuNSIgZmxvb2QtY29sb3I9IiMwMDAiIGZsb29kLW9wYWNpdHk9IjAuMyIvPgogICAgPC9maWx0ZXI+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8ZyBvcGFjaXR5PSIwLjYiPjxwYXRoIGQ9Ik0yMyAzOS41VjUzTTE3IDUzSDI5TTE5LjUgMzlIMjYuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2YpIiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxwYXRoIGQ9Ik0yMyAyMS41VjEzLjVINDZWNDUuNUgyMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICAgIDxyZWN0IHg9IjE1IiB5PSIyNS43NSIgd2lkdGg9IjE2IiBoZWlnaHQ9IjEwIiByeD0iMi41IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cGF0aCBkPSJNMjMgMjEuNVYxMy41SDQ2VjQ1LjVIMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAgICAgPHJlY3QgeD0iMTUiIHk9IjI1Ljc1IiB3aWR0aD0iMTYiIGhlaWdodD0iMTAiIHJ4PSIyLjUiIGZpbGw9InVybCgjbykiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNMjEuNSA0Mi40bDMtMU0yMS41IDQ5LjJsMy0xTTIxLjUgNTEuNGwzLTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNy42IDI3LjloMTAuOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iMC43IiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+")}
+.wb-logo[data-project="benchdog"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+QmVuY2hkb2c8L3RpdGxlPgogIDxzdHlsZT4KICAgIC5hIHsgc3RvcC1jb2xvcjogIzIyYzU1ZTsgfQogICAgLmIgeyBzdG9wLWNvbG9yOiAjMTQ1MzJkOyB9CiAgICAuZCB7IGNvbG9yOiAjMDUyZTE2OyB9CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIC5hIHsgc3RvcC1jb2xvcjogIzRhZGU4MDsgfQogICAgICAuYiB7IHN0b3AtY29sb3I6ICMxNTgwM2Q7IH0KICAgICAgLmQgeyBjb2xvcjogIzA3MzkxYzsgfQogICAgfQogIDwvc3R5bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3AgY2xhc3M9ImEiIG9mZnNldD0iMCIvPgogICAgICA8c3RvcCBjbGFzcz0iYiIgb2Zmc2V0PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iMTYiIGN5PSI0IiByPSI1NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC42NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuMzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2RjZmNlNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibyIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU2OGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTUwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxLjgiIHN0ZERldmlhdGlvbj0iMS41IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC4zIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNoKSIvPgogIDxyZWN0IHg9IjAuNzUiIHk9IjAuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxMy4yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3IpIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xLjUgLTEuNzUpIj4KICAgIDxnIGZpbHRlcj0idXJsKCNzKSI+CiAgICAgIDxnIGNsYXNzPSJkIiBvcGFjaXR5PSIwLjg4Ij48ZyBpZD0iZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cmVjdCB4PSIxNiIgeT0iMjIiIHdpZHRoPSI1LjUiIGhlaWdodD0iMjMuNSIgcng9IjEuMyIgZmlsbD0iY3VycmVudENvbG9yIi8+CiAgICAgIDxyZWN0IHg9IjQyLjUiIHk9IjIyIiB3aWR0aD0iNS41IiBoZWlnaHQ9IjIzLjUiIHJ4PSIxLjMiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvZz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC40MyAwLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNjQgMC43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC44NiAxKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjA3IDEuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMjkgMS41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjUgMS43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS43MSAyKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjkzIDIuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMTQgMi41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjM2IDIuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNTcgMykiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi43OSAzLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMuNSkiLz48ZyBpZD0iZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cGF0aCBkPSJNMTIgMzJoM3YxMy41aC0zYTIuNSAyLjUgMCAwIDEtMi41LTIuNXYtOC41YTIuNSAyLjUgMCAwIDEgMi41LTIuNVpNMjIuNSAzMmgxOXYxMy41aC0xOVpNNDkgMzJoM2EyLjUgMi41IDAgMCAxIDIuNSAyLjV2OC41YTIuNSAyLjUgMCAwIDEtMi41IDIuNWgtM1oiIGZpbGw9ImN1cnJlbnRDb2xvciIvPgogICAgICA8cmVjdCB4PSIyMi41IiB5PSIyNC41IiB3aWR0aD0iMTkiIGhlaWdodD0iNi41IiByeD0iMS41IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cmVjdCB4PSIxNiIgeT0iMjIiIHdpZHRoPSI1LjUiIGhlaWdodD0iMjMuNSIgcng9IjEuMyIgZmlsbD0idXJsKCNvKSIvPgogICAgICA8cmVjdCB4PSI0Mi41IiB5PSIyMiIgd2lkdGg9IjUuNSIgaGVpZ2h0PSIyMy41IiByeD0iMS4zIiBmaWxsPSJ1cmwoI28pIi8+CiAgICAgIDxwYXRoIGQ9Ik0xMiAzMmgzdjEzLjVoLTNhMi41IDIuNSAwIDAgMS0yLjUtMi41di04LjVhMi41IDIuNSAwIDAgMSAyLjUtMi41Wk0yMi41IDMyaDE5djEzLjVoLTE5Wk00OSAzMmgzYTIuNSAyLjUgMCAwIDEgMi41IDIuNXY4LjVhMi41IDIuNSAwIDAgMS0yLjUgMi41aC0zWiIgZmlsbD0idXJsKCNmKSIvPgogICAgICA8cmVjdCB4PSIyMi41IiB5PSIyNC41IiB3aWR0aD0iMTkiIGhlaWdodD0iNi41IiByeD0iMS41IiBmaWxsPSJ1cmwoI2YpIi8+CiAgICA8L2c+CiAgICA8cGF0aCBjbGFzcz0iZCIgZD0iTTI1LjUgMzZoMTNNMjcgMzloMTBNMjUgNDJoMTRNMjUuNSAyNy44aDEzIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLW9wYWNpdHk9IjAuMjYiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cGF0aCBkPSJNMTcuNCAyNC4yaDIuN000My45IDI0LjJoMi43IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIwLjciIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4=")}
+.wb-logo[data-project="skillsaw"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+U2tpbGxzYXc8L3RpdGxlPgogIDxzdHlsZT4KICAgIC5hIHsgc3RvcC1jb2xvcjogIzY0NzQ4YjsgfQogICAgLmIgeyBzdG9wLWNvbG9yOiAjMzM0MTU1OyB9CiAgICAuZCB7IGNvbG9yOiAjMGYxNzJhOyB9CiAgICBAbWVkaWEgKHByZWZlcnMtY29sb3Itc2NoZW1lOiBkYXJrKSB7CiAgICAgIC5hIHsgc3RvcC1jb2xvcjogIzk0YTNiODsgfQogICAgICAuYiB7IHN0b3AtY29sb3I6ICM0NzU1Njk7IH0KICAgICAgLmQgeyBjb2xvcjogIzFlMjkzYjsgfQogICAgfQogIDwvc3R5bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3AgY2xhc3M9ImEiIG9mZnNldD0iMCIvPgogICAgICA8c3RvcCBjbGFzcz0iYiIgb2Zmc2V0PSIxIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJoIiBjeD0iMTYiIGN5PSI0IiByPSI1NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC4yNiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iciIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiIHN0b3Atb3BhY2l0eT0iMC42NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42IiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDAwIiBzdG9wLW9wYWNpdHk9IjAuMzQiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImYiIHgxPSIwIiB5MT0iMTIiIHgyPSIwIiB5Mj0iNTIiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YxZjVmOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibyIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZGU2OGEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjU5ZTBiIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGZpbHRlciBpZD0icyIgeD0iLTIwJSIgeT0iLTIwJSIgd2lkdGg9IjE0MCUiIGhlaWdodD0iMTUwJSI+CiAgICAgIDxmZURyb3BTaGFkb3cgZHg9IjAiIGR5PSIxLjgiIHN0ZERldmlhdGlvbj0iMS41IiBmbG9vZC1jb2xvcj0iIzAwMCIgZmxvb2Qtb3BhY2l0eT0iMC4zIi8+CiAgICA8L2ZpbHRlcj4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjZykiLz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNoKSIvPgogIDxyZWN0IHg9IjAuNzUiIHk9IjAuNzUiIHdpZHRoPSI2Mi41IiBoZWlnaHQ9IjYyLjUiIHJ4PSIxMy4yNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI3IpIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xLjUgLTEuNzUpIj4KICAgIDxnIGZpbHRlcj0idXJsKCNzKSI+CiAgICAgIDxnIGNsYXNzPSJkIiBvcGFjaXR5PSIwLjg4Ij48ZyBpZD0iZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cGF0aCBkPSJNMzIgMTAuNUwzMi40NyAxNy4wMVEzOC45OCAxMC41MyA0Ny4yIDE2LjhMNDIuOTMgMjEuNzNRNTIuMTEgMjEuNzUgNTMuNSAzMkw0Ni45OSAzMi40N1E1My40NyAzOC45OCA0Ny4yIDQ3LjJMNDIuMjcgNDIuOTNRNDIuMjUgNTIuMTEgMzIgNTMuNUwzMS41MyA0Ni45OVEyNS4wMiA1My40NyAxNi44IDQ3LjJMMjEuMDcgNDIuMjdRMTEuODkgNDIuMjUgMTAuNSAzMkwxNy4wMSAzMS41M1ExMC41MyAyNS4wMiAxNi44IDE2LjhMMjEuNzMgMjEuMDdRMjEuNzUgMTEuODkgMzIgMTAuNVpNMzIgMjZhNiA2IDAgMSAwIDAgMTJhNiA2IDAgMSAwIDAgLTEyWiIgZmlsbD0iY3VycmVudENvbG9yIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L2c+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cGF0aCBkPSJNMzIgMTAuNUwzMi40NyAxNy4wMVEzOC45OCAxMC41MyA0Ny4yIDE2LjhMNDIuOTMgMjEuNzNRNTIuMTEgMjEuNzUgNTMuNSAzMkw0Ni45OSAzMi40N1E1My40NyAzOC45OCA0Ny4yIDQ3LjJMNDIuMjcgNDIuOTNRNDIuMjUgNTIuMTEgMzIgNTMuNUwzMS41MyA0Ni45OVEyNS4wMiA1My40NyAxNi44IDQ3LjJMMjEuMDcgNDIuMjdRMTEuODkgNDIuMjUgMTAuNSAzMkwxNy4wMSAzMS41M1ExMC41MyAyNS4wMiAxNi44IDE2LjhMMjEuNzMgMjEuMDdRMjEuNzUgMTEuODkgMzIgMTAuNVpNMzIgMjZhNiA2IDAgMSAwIDAgMTJhNiA2IDAgMSAwIDAgLTEyWiIgZmlsbD0idXJsKCNmKSIgZmlsbC1ydWxlPSJldmVub2RkIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPC9nPgogICAgPHBhdGggY2xhc3M9ImQiIGQ9Ik00MS41IDMyYTkuNSA5LjUgMCAxIDEtMTkgMCA5LjUgOS41IDAgMCAxIDE5IDBaIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLW9wYWNpdHk9IjAuMjYiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPg==")}</style><!-- /skillsaw:style -->
+</head>
+<body class="kb">
+<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="../">Ember Workbench</a></li><li><span aria-current="page">Knowledge base</span></li></ol></nav>
+<!-- workbench-tree.mjs writes this page from the skillsaw pages of each project. Do not edit it: build it again. -->
+<main class="sheet kb-main">
+<header>
+  <div class="overline">Knowledge base</div>
+  <h1>Ember Workbench</h1>
+  <p class="lead">79 pages in 11 projects. 1 more project has no pages yet.</p>
+  <dl class="meta">
+  <div><dt>Status</dt><dd data-meta="status" data-status="current"><span class="tag">Current</span></dd></div>
+  <div><dt>Owner</dt><dd data-meta="owner">Joe Gaudet</dd></div>
+  <div><dt>Last change</dt><dd data-meta="date">2026-12-04</dd></div>
+  </dl>
+</header>
+<nav class="kb-kinds wb-projects" aria-label="Projects"><ul><li><a href="#project-ember-joinery"><span class="wb-logo" data-project="ember-joinery"></span>Joinery</a><span class="kb-count">2</span></li><li><a href="#project-ember-formwright"><span class="wb-logo" data-project="ember-formwright"></span>Formwright</a><span class="kb-count">1</span></li><li><a href="#project-ember-lattice"><span class="wb-logo" data-project="ember-lattice"></span>Lattice</a><span class="kb-count">30</span></li><li><a href="#project-switchyard"><span class="wb-logo" data-project="switchyard"></span>Switchyard</a><span class="kb-count">1</span></li><li><a href="#project-real-enums"><span class="wb-logo" data-project="real-enums"></span>Real Enums</a><span class="kb-count">0</span></li><li><a href="#project-millwork"><span class="wb-logo" data-project="millwork"></span>Millwork</a><span class="kb-count">19</span></li><li><a href="#project-ember-marquetry"><span class="wb-logo" data-project="ember-marquetry"></span>Marquetry</a><span class="kb-count">1</span></li><li><a href="#project-meridian"><span class="wb-logo" data-project="meridian"></span>Meridian</a><span class="kb-count">14</span></li><li><a href="#project-harnessed"><span class="wb-logo" data-project="harnessed"></span>Harnessed</a><span class="kb-count">7</span></li><li><a href="#project-jig"><span class="wb-logo" data-project="jig"></span>Jig</a><span class="kb-count">1</span></li><li><a href="#project-benchdog"><span class="wb-logo" data-project="benchdog"></span>Benchdog</a><span class="kb-count">2</span></li><li><a href="#project-skillsaw"><span class="wb-logo" data-project="skillsaw"></span>Skillsaw</a><span class="kb-count">1</span></li></ul></nav>
+<section id="tree" class="wide">
+  <h2>The tree</h2>
+  <div class="kb-controls" hidden>
+    <label>Search <input type="search" name="q" autocomplete="off"></label>
+    <label>Status <select name="status"><option value="">All</option><option value="accepted">accepted</option><option value="building">building</option><option value="closed">closed</option><option value="proposed">proposed</option><option value="shipped">shipped</option></select></label>
+    <label>Kind <select name="kind"><option value="">All</option><option value="adr">ADR</option><option value="prd">PRD</option><option value="design-review">Design review</option></select></label>
+    <button type="button" data-open="1">Expand all</button>
+    <button type="button" data-open="">Collapse all</button>
+  </div>
+<section class="kb-group wb-project" id="project-ember-joinery" aria-labelledby="project-ember-joinery-h">
+<h3 id="project-ember-joinery-h"><span class="wb-logo" data-project="ember-joinery"></span>Joinery</h3>
+<p class="kb-gsum">2 pages in 1 group. <a href="https://joegaudet.com/ember-joinery/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/ember-joinery/">Docs</a></p>
+<section class="kb-group wb-group" id="project-ember-joinery-group-plan" aria-labelledby="project-ember-joinery-group-plan-h">
+<h4 id="project-ember-joinery-group-plan-h"><a href="https://joegaudet.com/ember-joinery/docs/index.html#group-plan">Plans</a></h4>
+<p class="kb-gsum">The plan of Joinery, and the plan of the copy CLI (npx ember-joinery add).</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="joinery joinery: shadcn/ui for ember, as a formwright sibling joinery follows the formwright methodology: v2 addons in a pnpm monorepo, strict typescript and glint, .gts everywhere, a harness class for every component, a kolay guide whose examples are all…">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-joinery/docs/prd/2026-11-11-joinery-plan/index.html">Joinery: shadcn/ui for Ember, as a Formwright sibling</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Joinery follows the Formwright methodology: v2 addons in a pnpm monorepo, strict TypeScript and Glint, .gts everywhere, a harness class for every component, a Kolay guide whose examples are all…</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="joinery plan: copy components into your app (npx ember-joinery add) joinery ships only as npm add-ons today.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-joinery/docs/prd/2026-11-20-copy-components-cli/index.html">Plan: copy components into your app (npx ember-joinery add)</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Joinery ships only as npm add-ons today.</p>
+</div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-ember-formwright" aria-labelledby="project-ember-formwright-h">
+<h3 id="project-ember-formwright-h"><span class="wb-logo" data-project="ember-formwright"></span>Formwright</h3>
+<p class="kb-gsum">1 page in 1 group. <a href="https://joegaudet.com/ember-formwright/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/ember-formwright/">Docs</a></p>
+<section class="kb-group wb-group" id="project-ember-formwright-group-plan" aria-labelledby="project-ember-formwright-group-plan-h">
+<h4 id="project-ember-formwright-group-plan-h"><a href="https://joegaudet.com/ember-formwright/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan that rebuilt ember-foxy-forms as Formwright.</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="formwright formwright — modernization plan for ember-foxy-forms status: implemented 2026-10-14 (phases 0–7; phase 8 is ready but not published).">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-formwright/docs/prd/2026-10-14-formwright-plan/index.html">Formwright — modernization plan for ember-foxy-forms</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Status: implemented 2026-10-14 (phases 0–7; phase 8 is ready but not published).</p>
+</div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-ember-lattice" aria-labelledby="project-ember-lattice-h">
+<h3 id="project-ember-lattice-h"><span class="wb-logo" data-project="ember-lattice"></span>Lattice</h3>
+<p class="kb-gsum">30 pages in 1 group. <a href="https://joegaudet.com/ember-lattice/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/ember-lattice/">Docs</a></p>
+<section class="kb-group wb-group" id="project-ember-lattice-group-plan" aria-labelledby="project-ember-lattice-group-plan-h">
+<h4 id="project-ember-lattice-group-plan-h"><a href="https://joegaudet.com/ember-lattice/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Lattice, its milestone contracts and the decisions that it gave.</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="lattice lattice: plan lattice is one ember grid for every collection: lists, feeds, tables, boards and spreadsheets.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-lattice-plan/index.html">Lattice: plan</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span> <span class="kb-count">2 PRDs · 27 ADRs</span></summary>
+<div class="kb-body"><p class="kb-lead">Lattice is one Ember grid for every collection: lists, feeds, tables, boards and spreadsheets.</p>
+<div class="kb-children">
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="lattice m2 contract: the grid surface this file is the contract between the three m2 tracks: the grid surface (@ember-lattice/ember), the theme (@ember-lattice/theme) and the harnesses (@ember-lattice/test-support).">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-m2-grid-contract/index.html">M2 contract: the Grid surface</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">This file is the contract between the three M2 tracks: the Grid surface (@ember-lattice/ember), the theme (@ember-lattice/theme) and the harnesses (@ember-lattice/test-support).</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="lattice m3 contract: the list and board surfaces this file is the contract for the two m3 tracks: the list surface and the board surface, both in @ember-lattice/ember.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-m3-list-board-contract/index.html">M3 contract: the List and Board surfaces</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">This file is the contract for the two M3 tracks: the List surface and the Board surface, both in @ember-lattice/ember.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice reactivity atoms (spike s1) the writable atom holds one raw glimmer tag (createtag, consumetag, dirtytag from @glimmer/validator).">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0001-reactivity-atoms/index.html">Reactivity atoms (spike S1)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The writable Atom holds one raw Glimmer tag (createTag, consumeTag, dirtyTag from @glimmer/validator).</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice row recycling (spike s2) use the hybrid renderer.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0002-row-recycling/index.html">Row recycling (spike S2)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Use the hybrid renderer.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice scaled scroll (spike s3) safe_max is 10,000,000 px.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0003-scaled-scroll/index.html">Scaled scroll (spike S3)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">SAFE_MAX is 10,000,000 px.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice pinned columns, column virtualization, rtl and sticky group rows (spike s4) use one scroll container.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0004-pinned-columns-rtl/index.html">Pinned columns, column virtualization, RTL and sticky group rows (spike S4)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Use one scroll container.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice the lattice wire protocol, version 1 the package exports typescript types for rowsrequest, rowsresponse, filternode, rowop, transaction, mutateresult and columnschema.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0005-wire-protocol/index.html">The Lattice wire protocol, version 1</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The package exports TypeScript types for RowsRequest, RowsResponse, FilterNode, RowOp, Transaction, MutateResult and ColumnSchema.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice client formula engine: ironcalc (spike s5) keep ironcalc as the default engine (formula-ironcalc).">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0006-formula-engine-ironcalc/index.html">Client formula engine: IronCalc (spike S5)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Keep IronCalc as the default engine (formula-ironcalc).</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice server formula runtime: one ironcalc wasi module (spike s6) the server packages run one ironcalc module built for wasm32-wasip1.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0007-server-formula-runtime/index.html">Server formula runtime: one IronCalc WASI module (spike S6)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The server packages run one IronCalc module built for wasm32-wasip1.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice the bench harness (spike s11) bench/run.mjs is a playwright script (the library, not the test runner).">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0008-bench-harness/index.html">The bench harness (spike S11)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">bench/run.mjs is a Playwright script (the library, not the test runner).</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice the upstream diff (spike s12) pnpm upstream:diff runs scripts/upstream-diff.mjs.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0009-upstream-diff/index.html">The upstream diff (spike S12)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">pnpm upstream:diff runs scripts/upstream-diff.mjs.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice row models and block loading datasource&lt;row&gt; is the interface of plan 5.1.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0010-row-models/index.html">Row models and block loading</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">DataSource&lt;Row&gt; is the interface of plan 5.1.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice state and views (milestone m5) the state is json with a version.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0011-state-and-views/index.html">State and views (milestone M5)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The state is JSON with a version.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice editing (milestone m6) the grid has one plug-in seam, @editing.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0012-editing/index.html">Editing (milestone M6)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The Grid has one plug-in seam, @editing.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice grid ui (milestone m7, part 1) each filter value is a filternode.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0013-grid-ui/index.html">Grid UI (milestone M7, part 1)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Each filter value is a FilterNode.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice export and charts (milestone m8) one model for all writers.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0014-export-and-charts/index.html">Export and charts (milestone M8)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">One model for all writers.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice sheet model, id references and the ironcalc adapter (milestone m10, part 1) @ember-lattice/formula (plain typescript): the formulaengine interface, the op and change types, a1 and r1c1 parsing, the stored id form, and the shared conformance suite.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0015-sheet-model/index.html">Sheet model, ID references and the IronCalc adapter (milestone M10, part 1)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">@ember-lattice/formula (plain TypeScript): the FormulaEngine interface, the op and change types, A1 and R1C1 parsing, the stored ID form, and the shared conformance suite.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice collaboration: the op log server and the client session (milestone m11, part 1) the server (createdocserver in @ember-lattice/server) runs the submits of one doc one at a time.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0016-collaboration/index.html">Collaboration: the op log server and the client session (milestone M11, part 1)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The server (createDocServer in @ember-lattice/server) runs the submits of one doc one at a time.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice the sheet surface (milestone m10, part 2) latticesheet (packages/sheet/src/surface/) takes @workbook, @label, @editing, @collab and @rowheight.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0017-sheet-surface/index.html">The Sheet surface (milestone M10, part 2)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">LatticeSheet (packages/sheet/src/surface/) takes @workbook, @label, @editing, @collab and @rowHeight.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice grid row features one list of rows.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0018-grid-row-features/index.html">Grid row features</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">One list of rows.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice engine parity: column types, flex, auto-size, bigint, group filter, pivot, calculated columns and the value cache @ember-lattice/column-types has no dependency on @ember-lattice/core.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0019-engine-parity/index.html">Engine parity: column types, flex, auto-size, BigInt, group filter, pivot, calculated columns and the value cache</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">@ember-lattice/column-types has no dependency on @ember-lattice/core.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice the ironcalc wasi module: a ci artifact with a batch call the shim is a rust crate in wasm/ironcalc-wasi, not a spike.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0020-ironcalc-wasi-module/index.html">The IronCalc WASI module: a CI artifact with a batch call</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The shim is a Rust crate in wasm/ironcalc-wasi, not a spike.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice the marquetry catalog entries (@ember-lattice/marquetry) @ember-lattice/marquetry (packages/marquetry) holds the entries.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0021-marquetry-catalog/index.html">The Marquetry catalog entries (@ember-lattice/marquetry)</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">@ember-lattice/marquetry (packages/marquetry) holds the entries.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="lattice server-side tree data in the wire protocol rowsrequest.tree?: { keys: scalar[] } asks for one level of the tree.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0022-server-tree-data/index.html">Server-side tree data in the wire protocol</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">RowsRequest.tree?: { keys: Scalar[] } asks for one level of the tree.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice grid column sizing, aligned grids, external filter, notes and hooks flex widths.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0023-grid-columns-and-hooks/index.html">Grid column sizing, aligned grids, external filter, notes and hooks</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Flex widths.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice locale text the map is in @ember-lattice/core (src/i18n/).">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0024-locale-text/index.html">Locale text</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The map is in @ember-lattice/core (src/i18n/).</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice the live demos run in the browser the demos run fully in the browser, with no hosted server.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0025-demos-in-the-browser/index.html">The live demos run in the browser</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The demos run fully in the browser, with no hosted server.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice grid hooks, round 2 header slots get a narrow grid api.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0026-grid-hooks-round-2/index.html">Grid hooks, round 2</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Header slots get a narrow grid API.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="lattice column defs of any value type (anyvalue) anyvalue is a brand interface (&#39;~latticeanyvalue&#39;), exported from @ember-lattice/core.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/ember-lattice/docs/adr/0027-column-def-any-value/index.html">Column defs of any value type (AnyValue)</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">AnyValue is a brand interface (&#39;~latticeAnyValue&#39;), exported from @ember-lattice/core.</p>
+</div>
+</details>
+</div></div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-switchyard" aria-labelledby="project-switchyard-h">
+<h3 id="project-switchyard-h"><span class="wb-logo" data-project="switchyard"></span>Switchyard</h3>
+<p class="kb-gsum">1 page in 1 group. <a href="https://joegaudet.com/switchyard/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/switchyard/">Docs</a></p>
+<section class="kb-group wb-group" id="project-switchyard-group-plan" aria-labelledby="project-switchyard-group-plan-h">
+<h4 id="project-switchyard-group-plan-h"><a href="https://joegaudet.com/switchyard/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Switchyard and each design decision.</p>
+<details class="kb-node" open data-kind="prd" data-status="building" data-text="switchyard switchyard: plan a statechart library for ember.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/switchyard/docs/prd/2026-11-21-switchyard-plan/index.html">Switchyard: plan</a> <span class="tag">Building</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A statechart library for Ember.</p>
+</div>
+</details>
+</section>
+</section>
+<section class="wb-project wb-empty" id="project-real-enums" aria-labelledby="project-real-enums-h">
+<h3 id="project-real-enums-h"><span class="wb-logo" data-project="real-enums"></span>Real Enums</h3>
+<p class="kb-gsum">No skillsaw pages yet.</p>
+</section>
+<section class="kb-group wb-project" id="project-millwork" aria-labelledby="project-millwork-h">
+<h3 id="project-millwork-h"><span class="wb-logo" data-project="millwork"></span>Millwork</h3>
+<p class="kb-gsum">19 pages in 1 group. <a href="https://joegaudet.com/millwork/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/millwork/">Docs</a></p>
+<section class="kb-group wb-group" id="project-millwork-group-plan" aria-labelledby="project-millwork-group-plan-h">
+<h4 id="project-millwork-group-plan-h"><a href="https://joegaudet.com/millwork/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Millwork and the decisions that it gave.</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="millwork millwork: plan millwork turns rough wire data into finished, typed parts for warpdrive (ember-data 5.8+).">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/millwork/docs/prd/2026-12-01-millwork-plan/index.html">Millwork: plan</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span> <span class="kb-count">18 ADRs</span></summary>
+<div class="kb-body"><p class="kb-lead">Millwork turns rough wire data into finished, typed parts for WarpDrive (ember-data 5.8+).</p>
+<div class="kb-children">
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork codecs use kind: &#39;field&#39; and kind: &#39;array&#39; each codec registers as a transformation and the field uses kind: &#39;field&#39;.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0001-codec-field-kind/index.html">Codecs use kind: &#39;field&#39; and kind: &#39;array&#39;</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Each codec registers as a Transformation and the field uses kind: &#39;field&#39;.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork the adapter memoizes hydrate per record and field the warpdrive adapter wraps each codec transformation in a memo: weakmap&lt;record, map&lt;field, { raw, value }&gt;&gt;.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0002-memo-cache/index.html">The adapter memoizes hydrate per record and field</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The WarpDrive adapter wraps each codec Transformation in a memo: WeakMap&lt;record, Map&lt;field, { raw, value }&gt;&gt;.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork the legacy door uses withdefaults and plain schema-object millwork uses option b.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0003-legacy-door-base/index.html">The legacy door uses withDefaults and plain schema-object</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Millwork uses option B.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork the floor stays at warpdrive 5.8.0 the peer range stays @warp-drive/core ^5.8.0.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0004-version-floor/index.html">The floor stays at WarpDrive 5.8.0</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The peer range stays @warp-drive/core ^5.8.0.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork shapes write the whole top-level raw value millwork never uses the nested setattr path.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0005-nested-write-strategy/index.html">Shapes write the whole top-level raw value</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Millwork never uses the nested setAttr path.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork temporal-polyfill is an optional peer @millwork-ts/temporal uses the global temporal when it is there.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0006-temporal-browser-support/index.html">temporal-polyfill is an optional peer</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">@millwork-ts/temporal uses the global Temporal when it is there.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork a shape is a kind: &#39;field&#39; with a millwork transformation shapefield, shapearrayfield and the polymorphic forms make a kind: &#39;field&#39; field with type: &#39;millwork:shape&#39;.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0007-shape-field-kind/index.html">A shape is a kind: &#39;field&#39; with a Millwork Transformation</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">shapeField, shapeArrayField and the polymorphic forms make a kind: &#39;field&#39; field with type: &#39;millwork:shape&#39;.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork memo keys, and new raw values a kind: &#39;field&#39; value is memoized by record and field, while the raw value is the same reference.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0008-memo-keys/index.html">Memo keys, and new raw values</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A kind: &#39;field&#39; value is memoized by record and field, while the raw value is the same reference.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork millwork finds the store of a checkout copy the adapter learns the store of each resource key from each record that storefor knows.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0009-checkout-store/index.html">Millwork finds the store of a checkout copy</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The adapter learns the store of each resource key from each record that storeFor knows.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork the class form is the main form; the json form has equal power the class form is the main form: class address extends shape with @field.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0010-declaration-forms/index.html">The class form is the main form; the JSON form has equal power</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The class form is the main form: class Address extends Shape with @field.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork change tracking compares local and remote raw values a shape keeps no change log.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0011-change-tracking/index.html">Change tracking compares local and remote raw values</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A shape keeps no change log.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork the legacy door, and codec registration by name codecs are registered by name.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0012-legacy-door-and-registration/index.html">The legacy door, and codec registration by name</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Codecs are registered by name.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork betterknown for the wkt codec the wkt codec uses betterknown.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0013-wkt-library/index.html">betterknown for the WKT codec</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The wkt codec uses betterknown.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork codegen is a separate package with one intermediate form a new package @millwork-ts/codegen holds the cli millwork-codegen, the readers, the intermediate form (the contract ir), the classifier and the emitters.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0014-codegen-package/index.html">Codegen is a separate package with one intermediate form</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A new package @millwork-ts/codegen holds the CLI millwork-codegen, the readers, the intermediate form (the contract IR), the classifier and the emitters.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork how codegen classifies a contract type the classifier uses these rules in this order:">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0015-codegen-classification/index.html">How codegen classifies a contract type</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The classifier uses these rules in this order:</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork field rules in core a field takes rules (fieldrules) in the class form (@field(ref, { rules })) and in the json form ({ name, rules }).">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0016-field-rules/index.html">Field rules in core</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A field takes rules (FieldRules) in the class form (@field(ref, { rules })) and in the JSON form ({ name, rules }).</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork codegen normalizers for rest and graphql wires for each contract that is not json:api, codegen writes a data map: for each entity, its resource type, its id field, its attributes and its relationships.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0017-normalizers/index.html">Codegen normalizers for REST and GraphQL wires</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">For each contract that is not JSON:API, codegen writes a data map: for each entity, its resource type, its id field, its attributes and its relationships.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="millwork codegen writes standard or legacy decorators the config takes decorators: &#39;standard&#39; | &#39;legacy&#39;.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/millwork/docs/adr/0018-codegen-decorators/index.html">Codegen writes standard or legacy decorators</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">The config takes decorators: &#39;standard&#39; | &#39;legacy&#39;.</p>
+</div>
+</details>
+</div></div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-ember-marquetry" aria-labelledby="project-ember-marquetry-h">
+<h3 id="project-ember-marquetry-h"><span class="wb-logo" data-project="ember-marquetry"></span>Marquetry</h3>
+<p class="kb-gsum">1 page in 1 group. <a href="https://joegaudet.com/ember-marquetry/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/ember-marquetry/">Docs</a></p>
+<section class="kb-group wb-group" id="project-ember-marquetry-group-plan" aria-labelledby="project-ember-marquetry-group-plan-h">
+<h4 id="project-ember-marquetry-group-plan-h"><a href="https://joegaudet.com/ember-marquetry/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Marquetry 1.0 and each decision behind it.</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="marquetry marquetry: generative ui for ember, as a joinery and formwright sibling marquetry lets a model build a user interface from joinery components and formwright forms.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/ember-marquetry/docs/prd/2026-12-01-marquetry-plan/index.html">Marquetry: generative UI for Ember, as a Joinery and Formwright sibling</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Marquetry lets a model build a user interface from Joinery components and Formwright forms.</p>
+</div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-meridian" aria-labelledby="project-meridian-h">
+<h3 id="project-meridian-h"><span class="wb-logo" data-project="meridian"></span>Meridian</h3>
+<p class="kb-gsum">14 pages in 1 group. <a href="https://joegaudet.com/meridian/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/meridian/">Docs</a></p>
+<section class="kb-group wb-group" id="project-meridian-group-plan" aria-labelledby="project-meridian-group-plan-h">
+<h4 id="project-meridian-group-plan-h"><a href="https://joegaudet.com/meridian/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Meridian and the decisions that it gave.</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="meridian meridian: plan meridian is the ember workbench library for maps and locations.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/meridian/docs/prd/2026-12-02-meridian-plan/index.html">Meridian: plan</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span> <span class="kb-count">13 ADRs</span></summary>
+<div class="kb-body"><p class="kb-lead">Meridian is the Ember Workbench library for maps and locations.</p>
+<div class="kb-children">
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian port @vis.gl/react-maplibre with full parity meridian ports @vis.gl/react-maplibre.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0001-source-and-parity/index.html">Port @vis.gl/react-maplibre with full parity</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Meridian ports @vis.gl/react-maplibre.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian yielded components and a yielded map instance &lt;meridianmap as |map|&gt; yields map.source, map.layer, map.marker, map.popup, the controls and map.instance.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0002-yielded-components/index.html">Yielded components and a yielded map instance</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">&lt;MeridianMap as |map|&gt; yields map.Source, map.Layer, map.Marker, map.Popup, the controls and map.instance.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian controlled and uncontrolled view state @initialviewstate applies one time.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0003-view-state/index.html">Controlled and uncontrolled view state</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">@initialViewState applies one time.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian lazy maplibre-gl peer dependency and ssr no-op maplibre-gl is a peer dependency.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0004-engine-load-and-ssr/index.html">Lazy maplibre-gl peer dependency and SSR no-op</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">maplibre-gl is a peer dependency.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian structural coordinate types lnglatlike is { lat, lng }, { lat, lon }, { latitude, longitude } or [lng, lat].">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0005-coordinates/index.html">Structural coordinate types</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">LngLatLike is { lat, lng }, { lat, lon }, { latitude, longitude } or [lng, lat].</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian capability interfaces and definemeridian @meridian-ts/core defines one interface for each capability: geocoding, places, routing, elevation, timezone, staticmap, iplocation.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0006-provider-layer/index.html">Capability interfaces and defineMeridian</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">@meridian-ts/core defines one interface for each capability: geocoding, places, routing, elevation, timezone, staticMap, ipLocation.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian public key or proxy baseurl each adapter factory accepts a key or a baseurl.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0007-keys-and-proxy/index.html">Public key or proxy baseUrl</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Each adapter factory accepts a key or a baseUrl.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian conformance suite on recorded fixtures a private conformance package runs the same tests on each adapter: result shape, coordinate order, empty results, http errors, abort, unsupported capability.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0008-adapter-tests/index.html">Conformance suite on recorded fixtures</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A private conformance package runs the same tests on each adapter: result shape, coordinate order, empty results, HTTP errors, abort, unsupported capability.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian async functions and one reactive resource each capability function is a plain async function that accepts { signal }.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0009-async-resources/index.html">Async functions and one reactive resource</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Each capability function is a plain async function that accepts { signal }.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian clusters, draw, deck.gl and hexagons &lt;map.cluster&gt; is in @meridian-ts/ember.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0010-extras/index.html">Clusters, draw, deck.gl and hexagons</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">&lt;map.Cluster&gt; is in @meridian-ts/ember.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="proposed" data-text="meridian headless components and an optional theme no meridian component has styles by default, other than the necessary maplibre stylesheet.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0011-styles/index.html">Headless components and an optional theme</a> <span class="tag">Proposed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">No Meridian component has styles by default, other than the necessary MapLibre stylesheet.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="meridian results of the build, and changes from the plan s1, engine load.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0012-build-results/index.html">Results of the build, and changes from the plan</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">S1, engine load.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="adr" data-status="accepted" data-text="meridian test harnesses in @meridian-ts/test-support a new package @meridian-ts/test-support has one harness for each html part.">
+<summary><span class="kb-kind">ADR</span> <a href="https://joegaudet.com/meridian/docs/adr/0013-harnesses/index.html">Test harnesses in @meridian-ts/test-support</a> <span class="tag">Accepted</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A new package @meridian-ts/test-support has one harness for each HTML part.</p>
+</div>
+</details>
+</div></div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-harnessed" aria-labelledby="project-harnessed-h">
+<h3 id="project-harnessed-h"><span class="wb-logo" data-project="harnessed"></span>Harnessed</h3>
+<p class="kb-gsum">7 pages in 1 group. <a href="https://joegaudet.com/harnessed/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/harnessed/">Docs</a></p>
+<section class="kb-group wb-group" id="project-harnessed-group-feature-plans" aria-labelledby="project-harnessed-group-feature-plans-h">
+<h4 id="project-harnessed-group-feature-plans-h"><a href="https://joegaudet.com/harnessed/docs/index.html#group-feature-plans">Feature plans</a></h4>
+<p class="kb-gsum">The plans of the features of harnessed: the runners, the frameworks, API mocking, should assertions, the website and the guide.</p>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed plan: ember, qunit/bdd, gherkin, cypress, and the other e2e runners a harness written once runs unchanged under every runner a team is likely to use: ember (qunit, mocha, vitest browser mode, ember-exam), cypress (e2e and component), gherkin (playwright-bdd…">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-10-06-harnessed-multi-runner-support/index.html">Plan: Ember, QUnit/BDD, Gherkin, Cypress, and the other e2e runners</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A harness written once runs unchanged under every runner a team is likely to use: Ember (QUnit, Mocha, Vitest browser mode, ember-exam), Cypress (e2e and component), Gherkin (playwright-bdd…</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed github pages homepage a single landing page at https://joegaudet.com/harnessed/ that shows what harnessed is, every supported runner, and the main use cases, with embedded live examples.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-10-14-harnessed-github-pages-homepage/index.html">GitHub Pages homepage</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A single landing page at https://joegaudet.com/harnessed/ that shows what harnessed is, every supported runner, and the main use cases, with embedded live examples.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed plan: vue, svelte, angular, solid, bun test, node:test, and nightwatch each new library runs the whole @harnessed-ts/conformance catalog (guarantees 1–13 plus pagespecs, and urlspecs where the driver navigates) with no opt-outs, on every pr.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-10-28-harnessed-missing-libraries/index.html">Plan: Vue, Svelte, Angular, Solid, Bun test, node:test, and Nightwatch</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Each new library runs the whole @harnessed-ts/conformance catalog (guarantees 1–13 plus pageSpecs, and urlSpecs where the driver navigates) with no opt-outs, on every PR.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed plan: api mocking, per runner and cross-platform one way to mock http apis that runs unchanged under every runner harnessed supports: testing library (jsdom), playwright, ember (ember-qunit, ember-exam, vitest browser), cypress (e2e and…">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-10-30-harnessed-api-mocking/index.html">Plan: API mocking, per runner and cross-platform</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">One way to mock HTTP APIs that runs unchanged under every runner harnessed supports: Testing Library (jsdom), Playwright, Ember (ember-qunit, ember-exam, Vitest browser), Cypress (e2e and…</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed plan: the harnessed guide a multi-page guide at https://joegaudet.com/harnessed/guide/, built the same way as the formwright guide (ember-formwright/docs-app): an ember app using kolay that turns markdown pages into routes…">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-10-30-harnessed-guide/index.html">Plan: the harnessed guide</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">A multi-page guide at https://joegaudet.com/harnessed/guide/, built the same way as the Formwright guide (ember-formwright/docs-app): an Ember app using Kolay that turns markdown pages into routes…</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed plan: should on the harness member supersedes decision #1 and the first non-goal of should-assertions.md.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-11-22-harnessed-method-should/index.html">Plan: should on the harness member</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Supersedes decision #1 and the first non-goal of should-assertions.md.</p>
+</div>
+</details>
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="harnessed plan: should-style assertions (@harnessed-ts/should) it ships as its own package and works the same under every driver harnessed supports (vitest browser, playwright, cypress, webdriverio, nightwatch, puppeteer, testcafe, node:test, bun…">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/harnessed/docs/prd/2026-11-22-harnessed-should-assertions/index.html">Plan: should-style assertions (@harnessed-ts/should)</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">It ships as its own package and works the same under every driver harnessed supports (Vitest browser, Playwright, Cypress, WebdriverIO, Nightwatch, Puppeteer, TestCafe, node:test, bun…</p>
+</div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-jig" aria-labelledby="project-jig-h">
+<h3 id="project-jig-h"><span class="wb-logo" data-project="jig"></span>Jig</h3>
+<p class="kb-gsum">1 page in 1 group. <a href="https://joegaudet.com/jig/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/jig/">Docs</a></p>
+<section class="kb-group wb-group" id="project-jig-group-plan" aria-labelledby="project-jig-group-plan-h">
+<h4 id="project-jig-group-plan-h"><a href="https://joegaudet.com/jig/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Jig, with the decisions of the intake and the changes during the build.</p>
+<details class="kb-node" open data-kind="prd" data-status="building" data-text="jig jig: plan jig is a component workshop for ember apps: storybook, but only for ember.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/jig/docs/prd/2026-12-01-jig-plan/index.html">Jig: plan</a> <span class="tag">Building</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">Jig is a component workshop for Ember apps: Storybook, but only for Ember.</p>
+</div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-benchdog" aria-labelledby="project-benchdog-h">
+<h3 id="project-benchdog-h"><span class="wb-logo" data-project="benchdog"></span>Benchdog</h3>
+<p class="kb-gsum">2 pages in 1 group. <a href="https://joegaudet.com/benchdog/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/benchdog/">Docs</a></p>
+<section class="kb-group wb-group" id="project-benchdog-group-plan" aria-labelledby="project-benchdog-group-plan-h">
+<h4 id="project-benchdog-group-plan-h"><a href="https://joegaudet.com/benchdog/docs/index.html#group-plan">Plan</a></h4>
+<p class="kb-gsum">The plan of Benchdog, and the specification of flag data and flag evaluation.</p>
+<details class="kb-node" open data-kind="prd" data-status="building" data-text="benchdog benchdog: plan benchdog is a feature flag library for the front end and the back end.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/benchdog/docs/prd/2026-12-01-benchdog-plan/index.html">Benchdog: plan</a> <span class="tag">Building</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span> <span class="kb-count">1 PRD</span></summary>
+<div class="kb-body"><p class="kb-lead">Benchdog is a feature flag library for the front end and the back end.</p>
+<div class="kb-children">
+<details class="kb-node" open data-kind="prd" data-status="shipped" data-text="benchdog benchdog specification this file is the source of truth for flag data and flag evaluation.">
+<summary><span class="kb-kind">PRD</span> <a href="https://joegaudet.com/benchdog/docs/prd/2026-12-01-benchdog-spec/index.html">Benchdog specification</a> <span class="tag">Shipped</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-04</span></summary>
+<div class="kb-body"><p class="kb-lead">This file is the source of truth for flag data and flag evaluation.</p>
+</div>
+</details>
+</div></div>
+</details>
+</section>
+</section>
+<section class="kb-group wb-project" id="project-skillsaw" aria-labelledby="project-skillsaw-h">
+<h3 id="project-skillsaw-h"><span class="wb-logo" data-project="skillsaw"></span>Skillsaw</h3>
+<p class="kb-gsum">1 page in 1 group. <a href="https://joegaudet.com/skillsaw/docs/index.html">Knowledge base</a> · <a href="https://joegaudet.com/skillsaw/">Docs</a></p>
+<section class="kb-group wb-group" id="project-skillsaw-group-design" aria-labelledby="project-skillsaw-group-design-h">
+<h4 id="project-skillsaw-group-design-h"><a href="https://joegaudet.com/skillsaw/docs/index.html#group-design">Design</a></h4>
+<p class="kb-gsum">The design reviews of the skills and the CLI.</p>
+<details class="kb-node" open data-kind="design-review" data-status="closed" data-text="skillsaw polish review voice choose who posts the polish review, how it shows the level, and the emoji for each pass, severity and state.">
+<summary><span class="kb-kind">Design review</span> <a href="https://joegaudet.com/skillsaw/docs/design-reviews/2026-12-03-polish-review-voice/index.html">Polish review voice</a> <span class="tag">Closed</span> <span class="kb-sub">Joe Gaudet · changed 2026-12-03</span></summary>
+<div class="kb-body"><p class="kb-lead">Choose who posts the polish review, how it shows the level, and the emoji for each pass, severity and state.</p>
+</div>
+</details>
+</section>
+</section>
+</section>
+<section id="whats-new">
+  <h2>What's new</h2>
+  <p class="kb-note">The changes in all projects in the 30 days up to the newest change, newest first.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>Project</th><th>Page</th><th>Author</th><th>Change</th></tr></thead>
+    <tbody>
+<tr><td>2026-12-04</td><td>Joinery</td><td><a href="https://joegaudet.com/ember-joinery/docs/prd/2026-11-11-joinery-plan/index.html">Joinery: shadcn/ui for Ember, as a Formwright sibling</a></td><td>Joe Gaudet (agent)</td><td>Converted from JOINERY_PLAN.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Joinery</td><td><a href="https://joegaudet.com/ember-joinery/docs/prd/2026-11-11-joinery-plan/index.html">Joinery: shadcn/ui for Ember, as a Formwright sibling</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: @ember-joinery/ember 1.1.0 is on npm. The Markdown file says &quot;Status: built (2026-11-11)&quot;.</td></tr>
+<tr><td>2026-12-04</td><td>Joinery</td><td><a href="https://joegaudet.com/ember-joinery/docs/prd/2026-11-20-copy-components-cli/index.html">Plan: copy components into your app (npx ember-joinery add)</a></td><td>Joe Gaudet (agent)</td><td>Converted from COPY_PLAN.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Joinery</td><td><a href="https://joegaudet.com/ember-joinery/docs/prd/2026-11-20-copy-components-cli/index.html">Plan: copy components into your app (npx ember-joinery add)</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: the CLI package ember-joinery 1.1.0 is on npm. The Markdown file says &quot;Status: built (2026-11-19)&quot;.</td></tr>
+<tr><td>2026-12-04</td><td>Formwright</td><td><a href="https://joegaudet.com/ember-formwright/docs/prd/2026-10-14-formwright-plan/index.html">Formwright — modernization plan for ember-foxy-forms</a></td><td>Joe Gaudet (agent)</td><td>Converted from FORMWRIGHT_PLAN.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Formwright</td><td><a href="https://joegaudet.com/ember-formwright/docs/prd/2026-10-14-formwright-plan/index.html">Formwright — modernization plan for ember-foxy-forms</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: @ember-formwright/ember 4.0.0 is on npm. The Markdown file says &quot;Status: implemented 2026-10-14 (phases 0–7; phase 8 is ready but not published)&quot;.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-lattice-plan/index.html">Lattice: plan</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/plan.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-lattice-plan/index.html">Lattice: plan</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: version 1.0.0 of the Lattice packages is on npm (@ember-lattice/core 1.0.0, tag v1.0.0). The Markdown file says &quot;M0 in progress&quot; (2026-12-01).</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-m2-grid-contract/index.html">M2 contract: the Grid surface</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/m2-grid-contract.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-m2-grid-contract/index.html">M2 contract: the Grid surface</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: the Grid surface of this contract is in version 1.0.0 of @ember-lattice/ember on npm (tag v1.0.0).</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-m3-list-board-contract/index.html">M3 contract: the List and Board surfaces</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/m3-list-board-contract.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/prd/2026-12-01-m3-list-board-contract/index.html">M3 contract: the List and Board surfaces</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: the List and Board surfaces of this contract are in version 1.0.0 of @ember-lattice/ember on npm (tag v1.0.0).</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0001-reactivity-atoms/index.html">Reactivity atoms (spike S1)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0001-reactivity-atoms.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0002-row-recycling/index.html">Row recycling (spike S2)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0002-row-recycling.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0003-scaled-scroll/index.html">Scaled scroll (spike S3)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0003-scaled-scroll.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0004-pinned-columns-rtl/index.html">Pinned columns, column virtualization, RTL and sticky group rows (spike S4)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0004-pinned-columns-rtl.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0005-wire-protocol/index.html">The Lattice wire protocol, version 1</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0005-wire-protocol.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0006-formula-engine-ironcalc/index.html">Client formula engine: IronCalc (spike S5)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0006-formula-engine-ironcalc.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0007-server-formula-runtime/index.html">Server formula runtime: one IronCalc WASI module (spike S6)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0007-server-formula-runtime.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0008-bench-harness/index.html">The bench harness (spike S11)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0008-bench-harness.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0009-upstream-diff/index.html">The upstream diff (spike S12)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0009-upstream-diff.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0010-row-models/index.html">Row models and block loading</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0010-row-models.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0011-state-and-views/index.html">State and views (milestone M5)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0011-state-and-views.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0012-editing/index.html">Editing (milestone M6)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0012-editing.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0013-grid-ui/index.html">Grid UI (milestone M7, part 1)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0013-grid-ui.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0014-export-and-charts/index.html">Export and charts (milestone M8)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0014-export-and-charts.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0015-sheet-model/index.html">Sheet model, ID references and the IronCalc adapter (milestone M10, part 1)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0015-sheet-model.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0016-collaboration/index.html">Collaboration: the op log server and the client session (milestone M11, part 1)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0016-collaboration.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0017-sheet-surface/index.html">The Sheet surface (milestone M10, part 2)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0017-sheet-surface.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0018-grid-row-features/index.html">Grid row features</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0018-grid-row-features.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0019-engine-parity/index.html">Engine parity: column types, flex, auto-size, BigInt, group filter, pivot, calculated columns and the value cache</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0019-engine-parity.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0020-ironcalc-wasi-module/index.html">The IronCalc WASI module: a CI artifact with a batch call</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0020-ironcalc-wasi-module.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0021-marquetry-catalog/index.html">The Marquetry catalog entries (@ember-lattice/marquetry)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0021-marquetry-catalog.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0022-server-tree-data/index.html">Server-side tree data in the wire protocol</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0022-server-tree-data.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0023-grid-columns-and-hooks/index.html">Grid column sizing, aligned grids, external filter, notes and hooks</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0023-grid-columns-and-hooks.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0024-locale-text/index.html">Locale text</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0024-locale-text.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0025-demos-in-the-browser/index.html">The live demos run in the browser</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0025-demos-in-the-browser.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0026-grid-hooks-round-2/index.html">Grid hooks, round 2</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0026-grid-hooks-round-2.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Lattice</td><td><a href="https://joegaudet.com/ember-lattice/docs/adr/0027-column-def-any-value/index.html">Column defs of any value type (AnyValue)</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0027-column-def-any-value.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Switchyard</td><td><a href="https://joegaudet.com/switchyard/docs/prd/2026-11-21-switchyard-plan/index.html">Switchyard: plan</a></td><td>Joe Gaudet</td><td>Commit ebb5149: Use the skillsaw livery of the repo on the design page (#37)</td></tr>
+<tr><td>2026-12-04</td><td>Switchyard</td><td><a href="https://joegaudet.com/switchyard/docs/prd/2026-11-21-switchyard-plan/index.html">Switchyard: plan</a></td><td>Joe Gaudet (agent)</td><td>Converted from SWITCHYARD_PLAN.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Switchyard</td><td><a href="https://joegaudet.com/switchyard/docs/prd/2026-11-21-switchyard-plan/index.html">Switchyard: plan</a></td><td>Joe Gaudet (agent)</td><td>Status Building: @switchyard-ts/core 0.6.0 is on npm, and 1.0 is not released. Phase 11 says that 1.0 ships when the conformance suite and the xstate feature matrix are fully green.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/prd/2026-12-01-millwork-plan/index.html">Millwork: plan</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/plan.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/prd/2026-12-01-millwork-plan/index.html">Millwork: plan</a></td><td>Joe Gaudet (agent)</td><td>Status Shipped: the packages of Millwork are at version 1.1.0 (packages/core/package.json). The Markdown file says &quot;draft plan, no code yet&quot; (2026-12-01).</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/adr/0001-codec-field-kind/index.html">Codecs use kind: &#39;field&#39; and kind: &#39;array&#39;</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0001-codec-field-kind.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/adr/0002-memo-cache/index.html">The adapter memoizes hydrate per record and field</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0002-memo-cache.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/adr/0003-legacy-door-base/index.html">The legacy door uses withDefaults and plain schema-object</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0003-legacy-door-base.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/adr/0004-version-floor/index.html">The floor stays at WarpDrive 5.8.0</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0004-version-floor.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/adr/0005-nested-write-strategy/index.html">Shapes write the whole top-level raw value</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0005-nested-write-strategy.md to this page. The text is the text of the Markdown file.</td></tr>
+<tr><td>2026-12-04</td><td>Millwork</td><td><a href="https://joegaudet.com/millwork/docs/adr/0006-temporal-browser-support/index.html">temporal-polyfill is an optional peer</a></td><td>Joe Gaudet (agent)</td><td>Converted from docs/adr/0006-temporal-browser-support.md to this page. The text is the text of the Markdown file.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section id="changelog">
+  <h2>Changes</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead>
+    <tbody>
+<tr><td>2026-12-04</td><td>Joe Gaudet</td><td>Built from 79 pages in 12 projects.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<p class="foot">Built by workbench-tree from the skillsaw pages of each project.</p>
+</main>
+<!-- skillsaw:script --><script>
+window.SKILLSAW={"brand":"\u003cspan class=\"brand-mark\">\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\" role=\"img\" aria-labelledby=\"t\">\n  \u003ctitle id=\"t\">Ember Workbench\u003c/title>\n  \u003cstyle>\n    .a { stop-color: #f97316; }\n    .b { stop-color: #9a3412; }\n    .d { color: #5a1c08; }\n    @media (prefers-color-scheme: dark) {\n      .a { stop-color: #fb923c; }\n      .b { stop-color: #c2410c; }\n      .d { color: #6b210a; }\n    }\n  \u003c/style>\n  \u003cdefs>\n    \u003clinearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\">\n      \u003cstop class=\"a\" offset=\"0\"/>\n      \u003cstop class=\"b\" offset=\"1\"/>\n    \u003c/linearGradient>\n    \u003cradialGradient id=\"h\" cx=\"16\" cy=\"4\" r=\"54\" gradientUnits=\"userSpaceOnUse\">\n      \u003cstop offset=\"0\" stop-color=\"#fff\" stop-opacity=\"0.26\"/>\n      \u003cstop offset=\"1\" stop-color=\"#fff\" stop-opacity=\"0\"/>\n    \u003c/radialGradient>\n    \u003clinearGradient id=\"r\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\">\n      \u003cstop offset=\"0\" stop-color=\"#fff\" stop-opacity=\"0.65\"/>\n      \u003cstop offset=\"0.4\" stop-color=\"#fff\" stop-opacity=\"0\"/>\n      \u003cstop offset=\"0.6\" stop-color=\"#000\" stop-opacity=\"0\"/>\n      \u003cstop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0.34\"/>\n    \u003c/linearGradient>\n    \u003clinearGradient id=\"f\" x1=\"0\" y1=\"12\" x2=\"0\" y2=\"52\" gradientUnits=\"userSpaceOnUse\">\n      \u003cstop offset=\"0\" stop-color=\"#fff\"/>\n      \u003cstop offset=\"1\" stop-color=\"#ffedd5\"/>\n    \u003c/linearGradient>\n    \u003clinearGradient id=\"o\" x1=\"0\" y1=\"12\" x2=\"0\" y2=\"52\" gradientUnits=\"userSpaceOnUse\">\n      \u003cstop offset=\"0\" stop-color=\"#fde68a\"/>\n      \u003cstop offset=\"1\" stop-color=\"#f59e0b\"/>\n    \u003c/linearGradient>\n    \u003cfilter id=\"s\" x=\"-20%\" y=\"-20%\" width=\"140%\" height=\"150%\">\n      \u003cfeDropShadow dx=\"0\" dy=\"1.8\" stdDeviation=\"1.5\" flood-color=\"#000\" flood-opacity=\"0.3\"/>\n    \u003c/filter>\n  \u003c/defs>\n  \u003crect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#g)\"/>\n  \u003crect width=\"64\" height=\"64\" rx=\"14\" fill=\"url(#h)\"/>\n  \u003crect x=\"0.75\" y=\"0.75\" width=\"62.5\" height=\"62.5\" rx=\"13.25\" fill=\"none\" stroke=\"url(#r)\" stroke-width=\"1.5\"/>\n  \u003cg transform=\"translate(-1.5 -1.75)\">\n    \u003cpath d=\"M18.6 45H45.4\" fill=\"none\" stroke=\"url(#f)\" stroke-width=\"3.5\" stroke-linecap=\"round\" opacity=\"0.55\"/>\n    \u003cg filter=\"url(#s)\">\n      \u003cg class=\"d\" opacity=\"0.88\">\u003cg id=\"e0\" transform=\"translate(0.21 0.25)\">\n      \u003cpath d=\"M20 36 16.5 52M44 36l3.5 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"5\" stroke-linecap=\"round\"/>\u003c/g>\u003cuse href=\"#e0\" transform=\"translate(0.43 0.5)\"/>\u003cuse href=\"#e0\" transform=\"translate(0.64 0.75)\"/>\u003cuse href=\"#e0\" transform=\"translate(0.86 1)\"/>\u003cuse href=\"#e0\" transform=\"translate(1.07 1.25)\"/>\u003cuse href=\"#e0\" transform=\"translate(1.29 1.5)\"/>\u003cuse href=\"#e0\" transform=\"translate(1.5 1.75)\"/>\u003cuse href=\"#e0\" transform=\"translate(1.71 2)\"/>\u003cuse href=\"#e0\" transform=\"translate(1.93 2.25)\"/>\u003cuse href=\"#e0\" transform=\"translate(2.14 2.5)\"/>\u003cuse href=\"#e0\" transform=\"translate(2.36 2.75)\"/>\u003cuse href=\"#e0\" transform=\"translate(2.57 3)\"/>\u003cuse href=\"#e0\" transform=\"translate(2.79 3.25)\"/>\u003cuse href=\"#e0\" transform=\"translate(3 3.5)\"/>\u003cg id=\"e1\" transform=\"translate(0.21 0.25)\">\n      \u003crect x=\"10\" y=\"28.5\" width=\"44\" height=\"7\" rx=\"2.5\" fill=\"currentColor\"/>\n      \u003crect x=\"25\" y=\"15\" width=\"14\" height=\"11\" rx=\"2.5\" fill=\"currentColor\"/>\u003c/g>\u003cuse href=\"#e1\" transform=\"translate(0.43 0.5)\"/>\u003cuse href=\"#e1\" transform=\"translate(0.64 0.75)\"/>\u003cuse href=\"#e1\" transform=\"translate(0.86 1)\"/>\u003cuse href=\"#e1\" transform=\"translate(1.07 1.25)\"/>\u003cuse href=\"#e1\" transform=\"translate(1.29 1.5)\"/>\u003cuse href=\"#e1\" transform=\"translate(1.5 1.75)\"/>\u003cuse href=\"#e1\" transform=\"translate(1.71 2)\"/>\u003cuse href=\"#e1\" transform=\"translate(1.93 2.25)\"/>\u003cuse href=\"#e1\" transform=\"translate(2.14 2.5)\"/>\u003cuse href=\"#e1\" transform=\"translate(2.36 2.75)\"/>\u003cuse href=\"#e1\" transform=\"translate(2.57 3)\"/>\u003cuse href=\"#e1\" transform=\"translate(2.79 3.25)\"/>\u003cuse href=\"#e1\" transform=\"translate(3 3.5)\"/>\u003c/g>\n      \u003cpath d=\"M20 36 16.5 52M44 36l3.5 16\" fill=\"none\" stroke=\"url(#f)\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n      \u003crect x=\"10\" y=\"28.5\" width=\"44\" height=\"7\" rx=\"2.5\" fill=\"url(#f)\"/>\n      \u003crect x=\"25\" y=\"15\" width=\"14\" height=\"11\" rx=\"2.5\" fill=\"url(#o)\"/>\n    \u003c/g>\n    \u003cpath class=\"d\" d=\"M14 31h18M36 31h14M13 33.2h10M27 33.2h22\" fill=\"none\" stroke=\"currentColor\" stroke-opacity=\"0.26\" stroke-width=\"0.8\" stroke-linecap=\"round\"/>\u003cpath d=\"M27.5 17.3h9\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\"0.7\" stroke-width=\"1\" stroke-linecap=\"round\"/>\n  \u003c/g>\n\u003c/svg>\u003c/span>\u003cspan class=\"brand-name\">Ember Workbench\u003c/span>","name":"Ember Workbench"}</script>
+<script>
+// skillsaw base runtime. `skillsaw <kind> build` inlines this file into each artifact.
+// It adds the brand bar, the light / dark toggle, the contents rail and the tabs.
+// Data comes from window.SKILLSAW = { brand: "<html of the logo>", name: "<project name>" }.
+(() => {
+  const root = document.documentElement;
+  const data = window.SKILLSAW || {};
+
+  // ---------- theme ----------
+  const KEY = 'skillsaw-theme';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  try { const t = localStorage.getItem(KEY); if (t === 'light' || t === 'dark') root.dataset.theme = t; } catch (e) {}
+
+  function themeButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-toggle';
+    const label = () => {
+      btn.textContent = isDark() ? '☀ Light' : '☾ Dark';
+      btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+    btn.addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      root.dataset.theme = next;
+      label();
+      try { localStorage.setItem(KEY, next); } catch (e) {}
+      document.dispatchEvent(new CustomEvent('skillsaw:theme', { detail: next }));
+    });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
+    label();
+    return btn;
+  }
+
+  // ---------- brand bar ----------
+  function brandBar() {
+    const sheet = document.querySelector('main.sheet');
+    if (!sheet || sheet.querySelector(':scope > .brand')) return;
+    const bar = document.createElement('div');
+    bar.className = 'brand';
+    const logo = document.createElement('span');
+    logo.className = 'brand-logo';
+    logo.innerHTML = data.brand || ''; // built by the CLI from the livery; the logo SVG is sanitised there
+    bar.append(logo, themeButton());
+    sheet.prepend(bar);
+  }
+
+  // ---------- contents rail ----------
+  function contents() {
+    const nav = document.querySelector('nav.toc');
+    if (!nav || nav.children.length) return;
+    const heads = [...document.querySelectorAll('main.sheet section[id] > h2')];
+    if (!heads.length) return;
+    const over = document.createElement('div');
+    over.className = 'overline';
+    over.textContent = 'Contents';
+    nav.append(over);
+    const links = heads.map((h) => {
+      const a = document.createElement('a');
+      a.href = '#' + h.parentElement.id;
+      a.textContent = h.textContent;
+      nav.append(a);
+      return a;
+    });
+    if (!('IntersectionObserver' in window)) return;
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) e.isIntersecting ? seen.add(e.target) : seen.delete(e.target);
+      const first = heads.findIndex((h) => seen.has(h.parentElement));
+      links.forEach((a, i) => a.classList.toggle('on', i === first));
+    }, { rootMargin: '-10% 0px -60% 0px' });
+    heads.forEach((h) => io.observe(h.parentElement));
+  }
+
+  // ---------- tabs ----------
+  // <div class="tabs" data-group="g"><button data-tab="a">A</button>…</div>
+  // <div class="tab-panel" data-group="g" data-tab="a">…</div>
+  function tabs() {
+    document.querySelectorAll('.tabs').forEach((bar) => {
+      const group = bar.dataset.group || '';
+      const buttons = [...bar.querySelectorAll('button[data-tab]')];
+      const panels = [...document.querySelectorAll('.tab-panel')].filter((p) => (p.dataset.group || '') === group);
+      bar.setAttribute('role', 'tablist');
+      const show = (name) => {
+        buttons.forEach((b) => { b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(b.dataset.tab === name)); });
+        panels.forEach((p) => { p.hidden = p.dataset.tab !== name; });
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.tab)));
+      const start = buttons.find((b) => b.getAttribute('aria-selected') === 'true') || buttons[0];
+      if (start) show(start.dataset.tab);
+    });
+  }
+
+  const start = () => { brandBar(); contents(); tabs(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+<script>
+// The filters of the knowledge base. With no script, the full tree shows and the controls stay hidden.
+(() => {
+  const tree = document.getElementById('tree');
+  const bar = tree && tree.querySelector('.kb-controls');
+  if (!bar) return;
+  bar.hidden = false;
+  const q = bar.querySelector('[name=q]');
+  const status = bar.querySelector('[name=status]');
+  const kind = bar.querySelector('[name=kind]');
+  const nodes = [...tree.querySelectorAll('details.kb-node')];
+  const childrenOf = n => [...n.querySelectorAll(':scope > .kb-body > .kb-children > details.kb-node')];
+  function apply() {
+    const t = q.value.trim().toLowerCase();
+    const s = status.value;
+    const k = kind.value;
+    const any = Boolean(t || s || k);
+    const hit = n =>
+      (!t || n.dataset.text.includes(t)) && (!s || n.dataset.status === s) && (!k || n.dataset.kind === k);
+    // Reverse document order: each child before its parent, so an ancestor of a match stays visible.
+    for (const n of nodes.slice().reverse()) {
+      const self = hit(n);
+      const below = childrenOf(n).some(c => !c.hidden);
+      n.hidden = !(self || below);
+      if (any && below) n.open = true;
+    }
+    for (const g of tree.querySelectorAll('.kb-group')) g.hidden = !g.querySelector('details.kb-node:not([hidden])');
+  }
+  for (const el of [q, status, kind]) el.addEventListener('input', apply);
+  for (const b of bar.querySelectorAll('button[data-open]'))
+    b.addEventListener('click', () => nodes.forEach(n => (n.open = Boolean(b.dataset.open))));
+})();
+</script>
+<script>
+(() => {
+  const bar = document.querySelector('#tree .kb-controls');
+  if (!bar) return;
+  const empty = [...document.querySelectorAll('#tree .wb-empty')];
+  const fields = [...bar.querySelectorAll('input, select')];
+  const apply = () => { const any = fields.some(f => f.value.trim()); for (const e of empty) e.hidden = any; };
+  for (const f of fields) f.addEventListener('input', apply);
+})();</script><!-- /skillsaw:script -->
+</body>
+</html>
