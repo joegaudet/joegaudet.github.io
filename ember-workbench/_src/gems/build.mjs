@@ -304,6 +304,27 @@ const gems = {
     ],
     marks: ink('M25.5 36h13M27 39h10M25 42h14M25.5 27.8h13') + shine('M17.4 24.2h2.7M43.9 24.2h2.7'),
   },
+  till: {
+    title: 'Till',
+    // brass, as on an old shop till: amber is Joinery's color
+    light: ['#ca8a04', '#713f12', '#422006'],
+    dark: ['#facc15', '#a16207', '#4a2507'],
+    tint: '#fef3c7',
+    // the front of a till drawer with its keyhole: the drawer keeps the values safe. The keyhole
+    // is a hole, so it has no side, and it is in the dark color, so it reads at 16 px.
+    layers: [
+      (m) => `
+      <rect x="11.5" y="19" width="41" height="28" rx="4" fill="${m}"/>`,
+      (m, k, side) =>
+        side
+          ? ''
+          : `
+      <g class="d" fill="currentColor"><circle cx="32" cy="30.6" r="3.4"/><path d="M30.3 32.4h3.4l1 6.6h-5.4Z"/></g>`,
+    ],
+    marks:
+      ink('M17.7 23h28.6a2.2 2.2 0 0 1 2.2 2.2v15.6a2.2 2.2 0 0 1-2.2 2.2H17.7a2.2 2.2 0 0 1-2.2-2.2V25.2a2.2 2.2 0 0 1 2.2-2.2Z') +
+      shine('M14.2 21.2h35.6'),
+  },
   skillsaw: {
     title: 'Skillsaw',
     // steel, as a saw blade is: rose is Meridian's color

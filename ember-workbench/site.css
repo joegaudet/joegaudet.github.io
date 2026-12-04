@@ -23,6 +23,7 @@
   --jig: #0369a1;
   --benchdog: #15803d;
   --skillsaw: #475569;
+  --till: #a16207;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -52,6 +53,7 @@
     --jig: #38bdf8;
     --benchdog: #4ade80;
     --skillsaw: #94a3b8;
+    --till: #facc15;
     color-scheme: dark;
   }
 }
@@ -76,6 +78,7 @@
   --jig: #38bdf8;
   --benchdog: #4ade80;
   --skillsaw: #94a3b8;
+  --till: #facc15;
   color-scheme: dark;
 }
 
@@ -405,16 +408,19 @@ pre {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* Twelve logos make full rows: two columns on a phone, six from 576px. */
+/* Thirteen logos: two columns on a phone, six from 576px. The mark fills the rest of the last
+   row: one cell on a phone, five cells from 576px. */
 @media (min-width: 576px) {
   .rack {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+
+  .rack .bench-mark {
+    grid-column: span 5;
+  }
 }
 
-/* The mark takes a full row under the logos. */
 .rack .bench-mark {
-  grid-column: 1 / -1;
   justify-content: center;
   color: #fdba74;
   font-family: var(--mono);
@@ -744,6 +750,11 @@ main > section + section {
   margin-top: auto !important;
   padding-top: 0.5rem;
   font-size: 0.9rem;
+}
+
+/* A tool on the bench with a public repo: the note sits on the links, at the foot of the card. */
+.card-note + .card-links {
+  margin-top: 0;
 }
 
 /* Install */
