@@ -2,6 +2,8 @@ import { expect, test } from '@playwright/test';
 import { tools } from './tools.mjs';
 
 const PAGE = '/ember-workbench/';
+// The Workbench has its own domain. A workflow publishes the folder there (see the README).
+const SITE = 'https://ember-workbench.dev/';
 
 // Visible text and text for screen readers and search: the body without code, plus the
 // alt, title and aria-label attributes, the SVG titles, and the description metadata.
@@ -30,7 +32,7 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('bench');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('thirteen tools');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
@@ -183,8 +185,9 @@ test.describe('Ember Workbench page', () => {
 
   test('has share metadata and JSON-LD for every tool', async ({ page }) => {
     await page.goto(PAGE);
-    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', 'https://joegaudet.com/ember-workbench/images/og-image.png');
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://joegaudet.com/ember-workbench/');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${SITE}images/og-image.png`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', SITE);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', SITE);
     const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
     const names = ld.hasPart.map((p: { name: string }) => p.name);
     expect(names).toEqual(tools.map((t) => t.name));
@@ -218,17 +221,26 @@ test.describe('homepage and sitemap', () => {
     expect(src).not.toContain('ember-workbench/');
   });
 
-  test('the homepage links to the workbench from the open source section', async ({ page }) => {
+  test('the homepage links to the workbench on its own domain from the open source section', async ({ page }) => {
     await page.goto('/');
     const banner = page.locator('#projects').locator('xpath=..').getByRole('link', { name: /whole workbench/i });
     await expect(banner).toBeVisible();
-    await expect(banner).toHaveAttribute('href', '/ember-workbench/');
+    await expect(banner).toHaveAttribute('href', SITE);
   });
 
-  test('the sitemap lists the workbench', async ({ request }) => {
+  test('the sitemap does not list the workbench, because it has its own domain', async ({ request }) => {
     const res = await request.get('/sitemap.xml');
     expect(res.ok()).toBe(true);
-    expect(await res.text()).toContain('<loc>https://joegaudet.com/ember-workbench/</loc>');
+    expect(await res.text()).not.toContain('ember-workbench');
+  });
+
+  test('the workbench folder has the CNAME, robots.txt and sitemap for its own domain', async ({ request }) => {
+    expect((await (await request.get(`${PAGE}CNAME`)).text()).trim()).toBe(new URL(SITE).hostname);
+    expect(await (await request.get(`${PAGE}robots.txt`)).text()).toContain(`Sitemap: ${SITE}sitemap.xml`);
+    const sitemap = await (await request.get(`${PAGE}sitemap.xml`)).text();
+    const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(locs).toContain(SITE);
+    for (const loc of locs) expect(loc.startsWith(SITE), loc).toBe(true);
   });
 
   test('the sitemap lists the docs of each shipped tool', async ({ request }) => {
