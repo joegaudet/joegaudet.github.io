@@ -46,7 +46,9 @@ The public copy is `ember-workbench/knowledge-base/index.html`
 (https://ember-workbench.dev/knowledge-base/). It uses the frame of the skillsaw knowledge base:
 the tree of pages at the side, and one pane at a time. Each link on it goes to a page on the docs
 site of a tool. Until skillsaw 0.5.0 is on npm, build it with skillsaw from `main`.
-`_tree/SKILL.md` tells how. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
+`_tree/SKILL.md` tells how. The knowledge base of each tool links back up to it.
+The page has a search palette (⌘K): full text and vector search of the text of each page, in the
+browser. `build` writes its files into `knowledge-base/search/`; `_tree/SKILL.md` tells how it works. `convert-md.mjs` changed the
 Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the plan of each repo.
 
 ```bash
@@ -54,7 +56,8 @@ cd ember-workbench/_tree
 npm install
 npm test                                   # unit tests, and a test with real skillsaw projects
 node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
-node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only (and search/)
+node workbench-tree.mjs model              # only to change the search model: writes search/model.bin
 ```
 
 ## Checks

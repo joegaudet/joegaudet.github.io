@@ -23,7 +23,9 @@ The tree of each project comes from `skillsaw tree show` in its checkout. Thus i
 tree as the knowledge base of that project. The page uses the frame of the skillsaw knowledge
 base, with the livery of the Workbench:
 
-- The top bar has the logo, the crumbs, a search of the pages and the theme button.
+- The top bar has the logo, the crumbs, the search button and the theme button. The search button
+  (⌘K, Ctrl+K or `/`) opens the search palette: a full text and vector search of the text of each
+  page (see *Search*).
 - The side column shows each project, its root pages and the documents under each root page.
 - The main column shows one pane at a time. The first pane shows each project, also a project
   with no pages. Each root page has a pane, with one row for each kind of document. The last
@@ -52,6 +54,10 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 | `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
 | `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
 | `../knowledge-base/index.html` | The public Workbench page that `build --public` writes. Git tracks it. |
+| `search-core.js` | The search engine: full text search (BM25), vector search (Model2Vec) and the hybrid of the two. The build and the page use the same file. |
+| `search-build.mjs` | Reads the sections of each page, and writes the search files and the model file. |
+| `palette.js`, `palette.css` | The search palette of the page. |
+| `../knowledge-base/search/` | The search files of the public page: `index.json`, `vectors.bin` and `model.bin`. Git tracks them. |
 | `convert-md.mjs` | Changes the Markdown plans and ADRs of a repo into skillsaw PRD and ADR pages (see *Convert Markdown docs*). |
 | `convert/<repo>.json` | The conversion plan of each repo: the files, the pagesUrl, the livery, the groups and the `up` link. |
 
@@ -88,6 +94,7 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
 | `publish-record <project> <key> --url URL` | Records a claude.ai link: for a page of a project, with `skillsaw tree publish-record` in its checkout; for the Workbench page, with `workbench tree`. Then it builds. |
+| `model [--from DIR]` | Writes `../knowledge-base/search/model.bin`, the int8 table of the search model. It gets the model from Hugging Face, or from `model.safetensors` and `tokenizer.json` (or `vocab.txt`) in `DIR`. Do this only to change the model: git tracks the file. |
 
 `--projects FILE` and `--out FILE` change the project list and the page.
 
@@ -121,6 +128,43 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
    workflow copy `docs/` to `<site>/docs/`.
 6. Tell the user the link or the path of the Workbench page, and the count of pages in each
    project (`build` prints it).
+
+## Search
+
+The search palette finds text in all the pages of all the projects. The page has no server, so the
+browser does the search. `build` writes the files for it into `search/`, next to the page:
+
+| File | Contents | Size |
+|------|----------|------|
+| `index.json` | The projects, the pages, and the text of each section of each page. A long section goes into parts of about 900 characters. A text that is in 4 sections or more (for example "Not recorded in the original plan") is not in it. | About 1 MB (300 KB with gzip) |
+| `vectors.bin` | One vector for each section: 256 int8 values and a scale. | About 450 KB |
+| `model.bin` | The int8 table of the model, for the vector of a query. | 8 MB |
+
+The palette has three modes:
+
+- **Full text.** BM25 on the words of the sections. The title of the page and the heading of the
+  section count more than the text. It finds the forms of a word (Porter stems: "migrating" finds
+  "Migrations"), the start of the last word as you type, and a word with one typo. `"a phrase"` must
+  be in the text.
+- **Vector.** The model is minishlab/potion-base-8M (MIT), a Model2Vec model: each token has a
+  vector, and the vector of a text is the mean of the vectors of its tokens. So a query gets its
+  vector in less than 1 ms, with no ONNX runtime. The palette loads `model.bin` when you open it
+  the first time. When the data saver of the browser is on, it loads the model when you click
+  Hybrid or Vector.
+- **Hybrid** (the default). Reciprocal rank fusion of the two lists. A row has the tag "Text" for a
+  full text match and "≈ 0.52" (the cosine) for a vector match.
+
+`@tool` keeps the pages of one tool, and `#kind` keeps one kind of page (`#adr`, `#prd`). Empty, the
+palette shows the recent pages, the tools and the theme command. `?q=words` in the URL opens the
+palette with a query.
+
+The build and the palette use the same `search-core.js` and the same `model.bin`, so a query and a
+section get their vectors in the same way. The tests compare the token ids and the vectors with
+model2vec in Python. Each URL of a search file has the hash of the file, so a browser does not use a
+new index with old vectors.
+
+A page with no search files (`out/index.html` on claude.ai, or a page that opens from the disk) has
+a palette for the titles of the pages only.
 
 ## Where is a document?
 

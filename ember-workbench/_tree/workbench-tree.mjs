@@ -17,15 +17,21 @@
 //   workbench-tree publish-record <project> <key> --url URL
 //                                     run `skillsaw tree publish-record` in the project, then build. For
 //                                     the Workbench page, <project> is workbench and <key> is tree
+//   workbench-tree model [--from DIR] write the int8 table of the search model (../knowledge-base/search/
+//                                     model.bin) from minishlab/potion-base-8M on Hugging Face, or from
+//                                     model.safetensors and tokenizer.json (or vocab.txt) in DIR
 //
 //   --projects FILE   the project list (default: projects.txt next to this file)
 //   --out FILE        the Workbench page (default: out/index.html next to this file)
 //
 // The subtree of each project comes from `skillsaw tree show` in its checkout, so it is the same
 // tree as the knowledge base of the project. Only publish-record writes into a project.
+//
+// `build` also writes search/ next to the page: the text of each section of each page (index.json) and
+// a vector for each section (vectors.bin), for the search palette of the page (⌘K). See search-build.mjs.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { homedir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
@@ -42,6 +48,10 @@ export const PUBLIC = {
   url: 'https://ember-workbench.dev/knowledge-base/',
   home: '../',
 }
+/** The int8 table of the search model. Git tracks it, and the public page loads it. */
+export const MODEL_FILE = join(SITE, 'ember-workbench/knowledge-base/search/model.bin')
+/** The search files, in the folder `search/` next to the page. */
+const SEARCH_DIR = 'search'
 
 /** The project name of the Workbench page in `stale` and `publish-record`, and its key. */
 export const WORKBENCH = 'workbench'
@@ -63,6 +73,7 @@ try {
   console.error(`✗ @skillsaw/cli is not installed: run \`npm install\` in ${HERE}`)
   process.exit(1)
 }
+const search = await import('./search-build.mjs')
 
 // The parent of a page has a lower rank than the page (src/tree/core.ts of skillsaw).
 const RANK = { 'one-pager': 0, prd: 1, 'design-review': 2, adr: 2, walkthrough: 3, quality: 3, triage: 3 }
@@ -274,7 +285,7 @@ function readJson(file, fallback) {
 /** What the tree needs from one page: the parts that `skillsaw tree` reads too. */
 function readPage(file, node) {
   const kind = node.key.split('/')[0]
-  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '' }
+  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '', sections: [] }
   if (!existsSync(file)) return page
   const doc = sk.parse(readFileSync(file, 'utf8'))
   const cells = doc.findAll('dd').filter((dd) => dd.attrs['data-meta'])
@@ -296,6 +307,7 @@ function readPage(file, node) {
       .map(([date, author, change]) => ({ date, author, change })),
     replacedBy: status?.findAll('a')[0]?.attrs.href,
     facts: factsOf(kind, doc),
+    sections: search.pageSections(doc),
   }
 }
 
@@ -541,24 +553,32 @@ const LIVERY = {
   fontSans: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
 }
 
+/** The search palette: its CSS, and its scripts (the engine, then the palette). */
+const local = (name) => readFileSync(join(HERE, name), 'utf8')
+
 /** Fills the two runtime blocks as `buildText` of skillsaw does, with the livery of the Workbench. */
-function fill(text, projects) {
+function fill(text, projects, searchConf) {
   const logos = projects
     .filter((p) => existsSync(join(LOGOS, `${p.slug}.svg`)))
     .map((p) => {
       const svg = Buffer.from(sk.safeSvg(readFileSync(join(LOGOS, `${p.slug}.svg`), 'utf8'))).toString('base64')
       return `.wb-logo[data-project="${p.slug}"]{background-image:url("data:image/svg+xml;base64,${svg}")}`
     })
-  const css = [sk.liveryCss(LIVERY), asset('runtime', 'base.css'), asset('tree', 'tree.css'), CSS, ...logos]
+  const css = [sk.liveryCss(LIVERY), asset('runtime', 'base.css'), asset('tree', 'tree.css'), CSS, local('palette.css'), ...logos]
   const style = `<!-- skillsaw:style --><link rel="icon" href="${sk.faviconUri(LIVERY, SITE)}"><style>\n${css.join('\n')}</style><!-- /skillsaw:style -->`
   const data = `window.SKILLSAW=${sk.inlineJson({ brand: sk.logoMarkup(LIVERY, SITE), name: LIVERY.name })}`
-  const scripts = [data, asset('runtime', 'base.js'), asset('tree', 'tree.js'), JS]
+  // With no search files (WB_SEARCH), the palette searches the titles of the pages in the side column.
+  const conf = searchConf ? [`window.WB_SEARCH=${sk.inlineJson(searchConf)}`] : []
+  const scripts = [data, asset('runtime', 'base.js'), asset('tree', 'tree.js'), JS, ...conf, local('search-core.js'), local('palette.js')]
   const script = `<!-- skillsaw:script -->${scripts.map((s) => `<script>\n${sk.inlineJs(s)}</script>`).join('\n')}<!-- /skillsaw:script -->`
   return text.replace(STYLE, () => style).replace(SCRIPT, () => script)
 }
 
-/** The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs. */
-export function render(projects, from, family = readJson(FAMILY, {}), pub = false) {
+/**
+ * The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs.
+ * `searchConf` gives the URLs of the search files (see `searchFiles`).
+ */
+export function render(projects, from, family = readJson(FAMILY, {}), pub = false, searchConf = null) {
   const all = projects.flatMap((p) => walk(p.groups).map((n) => ({ p, n })))
   const feed = whatsNew(all.flatMap(({ p, n }) => n.changes.map((c) => ({ ...c, p, n }))))
   const full = projects.filter((p) => walk(p.groups).length)
@@ -598,7 +618,48 @@ ${projects.map((p) => toolRow(p, from)).join('\n')}
   }
   // One pass with a callback: a value that has `__X__` in it is not filled again.
   const text = readFileSync(join(HERE, 'template.html'), 'utf8').replace(/__([A-Z]+)__/g, (all, k) => values[k] ?? all)
-  return fill(text, projects)
+  return fill(text, projects, searchConf)
+}
+
+const hash12 = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12)
+
+/**
+ * The search files of the page, in search/ next to it: index.json, vectors.bin and (for a page that is
+ * not in the folder of the model) a copy of model.bin. Each URL has the hash of the file, so a browser
+ * never mixes a new index with old vectors. With no model, the page has full text search only.
+ */
+export function searchFiles(projects, out, pub = false) {
+  const dir = join(dirname(out), SEARCH_DIR)
+  const pages = projects.flatMap((p) =>
+    walk(p.groups).map((n) => ({ project: p.slug, kind: n.kind, title: n.title, status: n.status, href: pageHref(p, n, out), sections: n.sections ?? [] })),
+  )
+  const kinds = Object.fromEntries(Object.entries(sk.KINDS).map(([k, v]) => [k, v.label ?? k]))
+  const index = search.searchIndex({ projects: projects.map((p) => ({ slug: p.slug, name: p.name, href: `#${toolId(p)}` })), kinds, pages })
+  const files = [['index.json', Buffer.from(JSON.stringify(index))]]
+  const conf = { index: `${SEARCH_DIR}/index.json?v=${hash12(files[0][1])}`, pages: pages.length, sections: index.chunks.length }
+  if (!existsSync(MODEL_FILE)) {
+    if (pub) throw new Error(`no search model at ${MODEL_FILE}: run \`node workbench-tree.mjs model\``)
+    console.error(`warning: no search model at ${tilde(MODEL_FILE)}, so the page has full text search only: run \`node workbench-tree.mjs model\``)
+    return { dir, files, conf, index }
+  }
+  const modelBytes = readFileSync(MODEL_FILE)
+  const vectors = Buffer.from(search.searchVectors(search.loadModel(MODEL_FILE), index))
+  files.push(['vectors.bin', vectors])
+  if (resolve(dir, 'model.bin') !== MODEL_FILE) files.push(['model.bin', modelBytes])
+  Object.assign(conf, {
+    vectors: `${SEARCH_DIR}/vectors.bin?v=${hash12(vectors)}`,
+    model: `${SEARCH_DIR}/model.bin?v=${hash12(modelBytes)}`,
+    modelBytes: modelBytes.length,
+  })
+  return { dir, files, conf, index }
+}
+
+/** Writes a file only when its content changes, so a build with no change changes no file. */
+function writeIfChanged(file, data) {
+  if (existsSync(file) && Buffer.compare(readFileSync(file), Buffer.from(data)) === 0) return false
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, data)
+  return true
 }
 
 // ---- the actions ----
@@ -625,11 +686,19 @@ export function build({ projects: list = DEFAULTS.projects, out, public: pub = f
     if (missing.length)
       throw new Error(`no URL for: ${missing.join(', ')}. Set tracker.pagesUrl in .skillsaw/config.json of the project, or publish the page`)
   } else for (const p of projects) if (p.problem) console.error(`warning: ${p.name}: ${p.problem}`)
-  const text = render(projects, out, undefined, pub)
-  mkdirSync(dirname(out), { recursive: true })
-  if (!existsSync(out) || readFileSync(out, 'utf8') !== text) writeFileSync(out, text)
+  const found = searchFiles(projects, out, pub)
+  const text = render(projects, out, undefined, pub, found.conf)
+  writeIfChanged(out, text)
+  for (const [name, data] of found.files) writeIfChanged(join(found.dir, name), data)
   const pages = projects.reduce((sum, p) => sum + walk(p.groups).length, 0)
-  return { out, projects, pages }
+  return { out, projects, pages, sections: found.index.chunks.length, vectors: Boolean(found.conf.vectors) }
+}
+
+/** Writes model.bin from the files of the model: from Hugging Face, or from the folder `from`. */
+export async function writeModel({ from } = {}) {
+  const bin = search.packModel(await search.fetchModel(from))
+  writeIfChanged(MODEL_FILE, bin)
+  return `${tilde(MODEL_FILE)}: ${search.MODEL.name}, ${(bin.length / 1e6).toFixed(1)} MB`
 }
 
 /** The tree as text: the Workbench, then each project, its groups and `<key>  <state>  <title>`. */
@@ -714,7 +783,7 @@ function parseArgv(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (['--strict', '--links', '--public', '--help', '-h'].includes(a)) flags[a.replace(/^-+/, '')] = true
-    else if (['--projects', '--out', '--url'].includes(a)) {
+    else if (['--projects', '--out', '--url', '--from'].includes(a)) {
       if (argv[i + 1] === undefined) throw new Error(`${a} needs a value`)
       flags[a.slice(2)] = argv[++i]
     } else if (a.startsWith('--')) throw new Error(`unknown option ${a}`)
@@ -723,14 +792,15 @@ function parseArgv(argv) {
   return { flags, rest }
 }
 
-function main(argv) {
+async function main(argv) {
   const { flags, rest } = parseArgv(argv)
   const [action, ...args] = rest
   const opts = { projects: flags.projects ? resolve(flags.projects) : DEFAULTS.projects, out: flags.out ? resolve(flags.out) : DEFAULTS.out }
   if (action === 'build') {
-    const { out, projects, pages } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
+    const { out, projects, pages, sections, vectors } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
     const full = projects.filter((p) => walk(p.groups).length)
     console.log(`${tilde(out)}: ${plural(pages, 'page')} in ${plural(full.length, 'project')}`)
+    console.log(`  search: ${plural(sections, 'section')}, ${vectors ? 'full text and vectors' : 'full text only'}`)
     for (const p of full) console.log(`  ${p.name}: ${walk(p.groups).length}`)
   } else if (action === 'show') console.log(show({ ...opts, links: flags.links }).join('\n'))
   else if (action === 'check') {
@@ -742,6 +812,8 @@ function main(argv) {
     console.log(rows.length ? rows.map((r) => r.join('  ')).join('\n') : 'none')
   } else if (action === 'publish-record') {
     console.log(publishRecord({ ...opts, project: args[0], key: args[1], url: flags.url }))
+  } else if (action === 'model') {
+    console.log(await writeModel({ from: flags.from ? resolve(flags.from) : undefined }))
   } else {
     console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\nimport ')[0].replace(/^#!.*\n/, '').replace(/^\/\/ ?/gm, ''))
     if (action && !flags.help) process.exitCode = 2
@@ -750,7 +822,7 @@ function main(argv) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
   try {
-    main(process.argv.slice(2))
+    await main(process.argv.slice(2))
   } catch (e) {
     console.error(`\x1b[1;31m✗ ${e.message}\x1b[0m`)
     process.exit(1)
