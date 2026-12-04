@@ -4,6 +4,10 @@
 //   workbench-tree build              write the Workbench page (out/index.html): Ember Workbench, then
 //                                     each project, then its groups, then its pages (one-pager › PRD ›
 //                                     ADR, design review, walkthrough …)
+//   workbench-tree build --public     write the public Workbench page of the site
+//                                     (../knowledge-base/index.html, https://ember-workbench.dev/knowledge-base/).
+//                                     Each page link must be a URL: a claude.ai link or a URL under
+//                                     tracker.pagesUrl. A project that cannot be read stops the build
 //   workbench-tree show [--links]     print the same tree. --links adds the link or the path of each page
 //   workbench-tree check [--strict]   run `skillsaw tree check` in each project
 //   workbench-tree stale              build, then print the pages to publish as <project>  <key>  <path>:
@@ -31,6 +35,12 @@ const SITE = resolve(HERE, '../..')
 const FAMILY = join(SITE, 'ember-workbench/footer/family.json')
 const LOGOS = join(SITE, 'ember-workbench/images/logos')
 const DEFAULTS = { projects: join(HERE, 'projects.txt'), out: join(HERE, 'out/index.html') }
+/** The public Workbench page: on the site, with the URL that the `up` link of each project names. */
+export const PUBLIC = {
+  out: join(SITE, 'ember-workbench/knowledge-base/index.html'),
+  url: 'https://ember-workbench.dev/knowledge-base/',
+  home: '../',
+}
 
 /** The project name of the Workbench page in `stale` and `publish-record`, and its key. */
 export const WORKBENCH = 'workbench'
@@ -379,7 +389,12 @@ const CSS = `.wb-logo{display:inline-block;width:20px;height:20px;margin-right:v
 .wb-group>h4 a:hover{color:var(--accent-strong);text-decoration:underline}
 .wb-empty>h3{color:var(--muted)}
 .wb-empty[hidden]{display:none}
-#whats-new td:nth-child(2){white-space:nowrap}`
+#whats-new td:nth-child(2){white-space:nowrap}
+.sk-crumbs{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 0;font-size:13px;color:var(--muted)}
+.sk-crumbs ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.sk-crumbs li+li::before{content:"\\203A";margin-right:4px;color:var(--muted)}
+.sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}
+.sk-crumbs [aria-current]{color:var(--muted)}`
 
 // tree.js of skillsaw hides a group with no match. A project with no pages has no group, so this
 // hides it while a filter is on.
@@ -422,8 +437,8 @@ function fill(text, projects) {
   return text.replace(STYLE, () => style).replace(SCRIPT, () => script)
 }
 
-/** The text of the Workbench page. It writes nothing. */
-export function render(projects, from, family = readJson(FAMILY, {})) {
+/** The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs. */
+export function render(projects, from, family = readJson(FAMILY, {}), pub = false) {
   const all = projects.flatMap((p) => walk(p.groups).map((n) => ({ p, n })))
   const feed = whatsNew(all.flatMap(({ p, n }) => n.changes.map((c) => ({ ...c, p, n }))))
   const full = projects.filter((p) => walk(p.groups).length)
@@ -449,6 +464,12 @@ export function render(projects, from, family = readJson(FAMILY, {})) {
       .join('\n'),
     CHANGED: esc(feed[0]?.date ?? ''),
     COUNT: esc(`${plural(all.length, 'page')} in ${plural(projects.length, 'project')}`),
+    HEAD: pub
+      ? `<link rel="canonical" href="${esc(PUBLIC.url)}">\n<meta name="description" content="${esc(`The plans, the PRDs and the architecture decisions of each ${family.workbench?.name ?? 'Ember Workbench'} tool, in one tree.`)}">`
+      : '',
+    CRUMBS: pub
+      ? `<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="${esc(PUBLIC.home)}">${esc(family.workbench?.name ?? 'Ember Workbench')}</a></li><li><span aria-current="page">Knowledge base</span></li></ol></nav>`
+      : '',
   }
   // One pass with a callback: a value that has `__X__` in it is not filled again.
   const text = readFileSync(join(HERE, 'template.html'), 'utf8').replace(/__([A-Z]+)__/g, (all, k) => values[k] ?? all)
@@ -460,14 +481,26 @@ export function render(projects, from, family = readJson(FAMILY, {})) {
 const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex')
 const statePath = (out) => join(dirname(out), 'workbench-tree.json')
 
-/** Writes the Workbench page. A project that cannot be read gives one warning and an empty section. */
-export function build({ projects: list = DEFAULTS.projects, out = DEFAULTS.out } = {}) {
-  out = resolve(out)
+/**
+ * Writes the Workbench page. A project that cannot be read gives one warning and an empty section.
+ * With `public`, it stops on such a project and on a page with no URL, so the page has no local path.
+ */
+export function build({ projects: list = DEFAULTS.projects, out, public: pub = false } = {}) {
+  out = resolve(out ?? (pub ? PUBLIC.out : DEFAULTS.out))
   if (existsSync(out) && !readFileSync(out, 'utf8').includes(MARK))
     throw new Error(`${out} is not a Workbench page of workbench-tree: give a different --out`)
   const projects = loadProjects(list).map(readProject)
-  for (const p of projects) if (p.problem) console.error(`warning: ${p.name}: ${p.problem}`)
-  const text = render(projects, out)
+  if (pub) {
+    const problems = projects.filter((p) => p.problem).map((p) => `${p.name}: ${p.problem}`)
+    if (problems.length) throw new Error(`not read: ${problems.join('; ')}`)
+    const missing = projects.flatMap((p) => [
+      ...walk(p.groups).filter((n) => !HTTP.test(pageHref(p, n, out))).map((n) => `${p.name} ${n.key}`),
+      ...(p.kb && !HTTP.test(kbHref(p, out)) ? [`${p.name} ${TREE_KEY}`] : []),
+    ])
+    if (missing.length)
+      throw new Error(`no URL for: ${missing.join(', ')}. Set tracker.pagesUrl in .skillsaw/config.json of the project, or publish the page`)
+  } else for (const p of projects) if (p.problem) console.error(`warning: ${p.name}: ${p.problem}`)
+  const text = render(projects, out, undefined, pub)
   mkdirSync(dirname(out), { recursive: true })
   if (!existsSync(out) || readFileSync(out, 'utf8') !== text) writeFileSync(out, text)
   const pages = projects.reduce((sum, p) => sum + walk(p.groups).length, 0)
@@ -555,7 +588,7 @@ function parseArgv(argv) {
   const rest = []
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
-    if (a === '--strict' || a === '--links' || a === '--help' || a === '-h') flags[a.replace(/^-+/, '')] = true
+    if (['--strict', '--links', '--public', '--help', '-h'].includes(a)) flags[a.replace(/^-+/, '')] = true
     else if (['--projects', '--out', '--url'].includes(a)) {
       if (argv[i + 1] === undefined) throw new Error(`${a} needs a value`)
       flags[a.slice(2)] = argv[++i]
@@ -570,7 +603,7 @@ function main(argv) {
   const [action, ...args] = rest
   const opts = { projects: flags.projects ? resolve(flags.projects) : DEFAULTS.projects, out: flags.out ? resolve(flags.out) : DEFAULTS.out }
   if (action === 'build') {
-    const { out, projects, pages } = build(opts)
+    const { out, projects, pages } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
     const full = projects.filter((p) => walk(p.groups).length)
     console.log(`${tilde(out)}: ${plural(pages, 'page')} in ${plural(full.length, 'project')}`)
     for (const p of full) console.log(`  ${p.name}: ${walk(p.groups).length}`)

@@ -225,3 +225,38 @@ test('build, show, stale, publish-record and check on real skillsaw projects', (
   assert.throws(() => build({ projects: fx.projects, out: other }), /is not a Workbench page/)
   assert.equal(readFileSync(other, 'utf8'), '<p>mine</p>')
 })
+
+test('build --public needs a URL for each page, and writes no local path', () => {
+  const fx = fixture()
+  const out = join(fx.tmp, 'site/knowledge-base/index.html')
+  const opts = { projects: fx.projects, out, public: true }
+
+  // a project that cannot be read stops a public build
+  assert.throws(() => build(opts), /not read: Meridian: no checkout/)
+  writeFileSync(fx.projects, readFileSync(fx.projects, 'utf8').replace(/^joegaudet\/meridian:.*$/m, ''))
+
+  // a page with no claude.ai link and no pagesUrl has no URL
+  assert.throws(() => build(opts), /no URL for: Millwork prd\/2026-11-20-codegen, Millwork tree, Harnessed one-pager\/2026-11-02-export, .*Harnessed tree\. Set tracker\.pagesUrl/)
+  for (const [dir, url] of [[fx.harnessed, 'https://example.com/harnessed'], [join(fx.tmp, 'millwork'), 'https://example.com/millwork/']]) {
+    const file = join(dir, '.skillsaw/config.json')
+    const config = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {}
+    mkdirSync(dirname(file), { recursive: true })
+    writeFileSync(file, JSON.stringify({ ...config, tracker: { pagesUrl: url } }))
+  }
+  skillsaw(fx.harnessed, 'tree', 'build')
+
+  build(opts)
+  const text = readFileSync(out, 'utf8')
+  assert.match(text, /<link rel="canonical" href="https:\/\/ember-workbench\.dev\/knowledge-base\/">/)
+  assert.match(text, /<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="\.\.\/">Ember Workbench<\/a><\/li><li><span aria-current="page">Knowledge base<\/span><\/li><\/ol><\/nav>/)
+  assert.ok(!text.includes(fx.tmp), 'the page names a local path')
+  const doc = parse(text)
+  const hrefs = doc.findAll('a').map((a) => a.attrs.href)
+  for (const h of hrefs) assert.match(h, /^(https:\/\/|#|\.\.\/$)/)
+  assert.ok(hrefs.includes('https://example.com/millwork/docs/prd/2026-11-20-codegen/index.html'))
+  assert.ok(hrefs.includes('https://example.com/harnessed/docs/index.html'))
+
+  // a build that is not public has no canonical link and no crumbs
+  build({ projects: fx.projects, out: fx.out })
+  assert.doesNotMatch(readFileSync(fx.out, 'utf8'), /rel="canonical"|<nav class="sk-crumbs"/)
+})

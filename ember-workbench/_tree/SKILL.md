@@ -23,6 +23,18 @@ The tree of each project comes from `skillsaw tree show` in its checkout. Thus i
 tree as the knowledge base of that project. The page has the search, the filters and the
 What's new feed of the skillsaw knowledge base, and the livery of the Workbench.
 
+The tree has three layers, and each layer links to the next:
+
+1. **Ember Workbench.** The public page `ember-workbench/knowledge-base/index.html`, at
+   https://ember-workbench.dev/knowledge-base/. `build --public` writes it. Its crumb links to
+   the Workbench home page.
+2. **Each project.** The knowledge base of the repo (`docs/index.html`), on the docs site of the
+   tool (`tracker.pagesUrl` of its `.skillsaw/config.json`, for example
+   https://joegaudet.com/millwork/docs/index.html). Its `tree.json` has an `up` link to layer 1,
+   so the first crumb of each of its pages is "Ember Workbench".
+3. **Each page.** The PRDs, ADRs and other skillsaw pages of the project. Their crumbs link to
+   layer 2.
+
 This skill is only for us. It is not in the skillsaw repo, and the site does not publish it
 (Jekyll and the `publish-workbench` workflow skip the `_` folders).
 
@@ -33,6 +45,9 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 | `template.html` | The Workbench page. It uses the CSS and the scripts of the skillsaw knowledge base. |
 | `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
 | `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
+| `../knowledge-base/index.html` | The public Workbench page that `build --public` writes. Git tracks it. |
+| `convert-md.mjs` | Changes the Markdown plans and ADRs of a repo into skillsaw PRD and ADR pages (see *Convert Markdown docs*). |
+| `convert/<repo>.json` | The conversion plan of each repo: the files, the pagesUrl, the livery, the groups and the `up` link. |
 
 ## Set up (one time)
 
@@ -53,6 +68,7 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 | Command | What it does |
 |---------|--------------|
 | `build` | Writes `out/index.html` and prints the count of pages in each project. It writes nothing into a project. |
+| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. It stops when a project cannot be read, or when a page has no `http` URL (a claude.ai link or `tracker.pagesUrl`), so the page has no local path. |
 | `show [--links]` | Prints the tree. `--links` adds the claude.ai link, the `pagesUrl` link or the path of each page. |
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
@@ -84,7 +100,11 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 
    Without such a tool, or with no request to publish: the page stays at `out/index.html`.
    Its links are relative paths to the checkouts, so they open only on this computer.
-5. Tell the user the link or the path of the Workbench page, and the count of pages in each
+5. To change the public page: check out the merged `main` of each project, run
+   `build --public`, and commit `ember-workbench/knowledge-base/index.html` in the site repo.
+   When it stops with `no URL for`, set `tracker.pagesUrl` in that project, and make its Pages
+   workflow copy `docs/` to `<site>/docs/`.
+6. Tell the user the link or the path of the Workbench page, and the count of pages in each
    project (`build` prints it).
 
 ## Where is a document?
@@ -97,6 +117,31 @@ of the page, or its path.
 - [ ] `check` prints `ok` for each project, or the user knows which checkouts are missing.
 - [ ] *Not placed* is empty in each project, or the user said that the pages there can stay.
 - [ ] `stale` prints `none`, or the user did not ask to publish, or the agent has no tool to publish.
+
+## Convert Markdown docs
+
+`convert-md.mjs` changes the Markdown plans and ADRs of one repo into skillsaw pages:
+
+```sh
+node convert-md.mjs ~/dev/millwork convert/millwork.json --today 2026-12-04
+```
+
+- It keeps each word of the source. It puts each section into the section of the skillsaw
+  template with the same function. A template section with no source text says "Not recorded
+  in the original plan" (or ADR). Thus `skillsaw adr check` and `prd check` can fail on these
+  gaps: they are gaps of the source, not errors of the conversion.
+- It keeps the git history of each file in the changelog of its page, and adds one row for
+  the conversion.
+- It changes the links between the docs into links to the new pages, and links to other files
+  of the repo into GitHub URLs.
+- It writes `.skillsaw/config.json` (livery and `tracker.pagesUrl`), `docs/tree.json` (groups,
+  places and the `up` link) and builds the tree.
+- Then it deletes the Markdown files and changes the references to them in the other text
+  files of the repo into the Pages URL of the new page. It prints each bare file name that it
+  did not change.
+
+After a conversion, add the copy of `docs/` to the Pages workflow of the repo, run the gates
+of the repo, and open a PR.
 
 ## Add a project
 

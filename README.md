@@ -38,11 +38,17 @@ Skillsaw knowledge base for all the Workbench projects: Ember Workbench at the t
 under it, and under each project its one-pagers, PRDs, ADRs and other skillsaw pages. It reads
 the local checkouts in `projects.txt`. Its `SKILL.md` tells how to set it up.
 
+The public copy is `ember-workbench/knowledge-base/index.html`
+(https://ember-workbench.dev/knowledge-base/). Each link on it goes to a page on the docs site of
+a tool. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
+Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the plan of each repo.
+
 ```bash
 cd ember-workbench/_tree
 npm install
-npm test                          # unit tests, and a test with real skillsaw projects
-node workbench-tree.mjs build     # writes out/index.html (git does not track out/)
+npm test                                   # unit tests, and a test with real skillsaw projects
+node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
 ```
 
 ## Checks
