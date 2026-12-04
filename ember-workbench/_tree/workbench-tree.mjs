@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // workbench-tree: one Skillsaw knowledge base for the whole Ember Workbench.
 //
-//   workbench-tree build              write the Workbench page (out/index.html): Ember Workbench, then
-//                                     each project, then its groups, then its pages (one-pager › PRD ›
-//                                     ADR, design review, walkthrough …)
+//   workbench-tree build              write the Workbench page (out/index.html) in the frame of the
+//                                     skillsaw knowledge base: the side column has each project, its root
+//                                     pages and the documents under each; the main column has one pane for
+//                                     the tools, then one for each root page, with a row for each kind
 //   workbench-tree build --public     write the public Workbench page of the site
 //                                     (../knowledge-base/index.html, https://ember-workbench.dev/knowledge-base/).
 //                                     Each page link must be a URL: a claude.ai link or a URL under
@@ -76,6 +77,8 @@ const NOUNS = {
 }
 /** The statuses of a page that another page replaced or that the team does not use. */
 const OLD_STATES = ['superseded', 'rejected', 'deprecated']
+/** The kinds that each project pane always shows, with "None yet" when it has no page of the kind. */
+const CORE_KINDS = ['one-pager', 'prd', 'adr', 'walkthrough']
 
 // ---- pure helpers (tested in workbench-tree.test.mjs) ----
 
@@ -191,6 +194,40 @@ export function childCounts(node) {
     .join(' · ')
 }
 
+/** The node and each node below it, in tree order. */
+export const flatten = (n) => [n, ...n.children.flatMap(flatten)]
+
+// What each document holds, from its own markup (src/tree/facts.ts of skillsaw): a short line of
+// counts that tells one document from the others of its project.
+const count = (n, one, many = `${one}s`) => (n ? `${n} ${n === 1 ? one : many}` : '')
+const idCount = (doc, prefix) => doc.findAll().filter((n) => new RegExp(`^${prefix}-\\d+$`).test(n.attrs.id ?? '')).length
+const facts = (parts) => parts.filter(Boolean).join(' · ')
+const FACTS = {
+  'one-pager': (doc) =>
+    facts([
+      count(doc.byId('change')?.findAll(undefined, 'card').length ?? 0, 'change'),
+      count(doc.byId('release')?.findAll('h3').length ?? 0, 'release step'),
+      count(doc.byId('risks')?.findAll('tbody')[0]?.findAll('tr').length ?? 0, 'risk'),
+    ]),
+  prd: (doc) =>
+    facts([count(idCount(doc, 'FR'), 'FR'), count(idCount(doc, 'NFR'), 'NFR'), count(idCount(doc, 'WI'), 'work item'), count(idCount(doc, 'FW'), 'future-work item')]),
+  adr: (doc) => {
+    const options = doc.byId('options')?.findAll('article', 'option') ?? []
+    const pick = doc.byId('decision')?.findAll('p', 'chosen')[0]?.attrs['data-option']
+    const name = options.find((o) => o.attrs.id === pick)?.findAll('h3')[0]?.text().replace(/^\s*OPT-\d+\s*/, '').trim()
+    return facts([count(options.length, 'option'), name ? `chose ${name}` : ''])
+  },
+  walkthrough: (doc) => {
+    const steps = new Set(doc.findAll('article', 'wt-step').map((a) => a.attrs['data-step']))
+    const tabs = new Set(doc.findAll().map((n) => n.attrs['data-tab']))
+    const parts = [tabs.has('test') && 'QA script', tabs.has('help') && 'help guide'].filter(Boolean)
+    return facts([count(steps.size, 'step'), parts.join(' and ')])
+  },
+}
+
+/** A line such as "12 FRs · 5 NFRs · 1 work item", or '' for a kind or a page with no facts. */
+export const factsOf = (kind, doc) => FACTS[kind]?.(doc) ?? ''
+
 /** Each node of the groups, parents before children. */
 export function walk(groups) {
   const out = []
@@ -237,7 +274,7 @@ function readJson(file, fallback) {
 /** What the tree needs from one page: the parts that `skillsaw tree` reads too. */
 function readPage(file, node) {
   const kind = node.key.split('/')[0]
-  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [] }
+  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '' }
   if (!existsSync(file)) return page
   const doc = sk.parse(readFileSync(file, 'utf8'))
   const cells = doc.findAll('dd').filter((dd) => dd.attrs['data-meta'])
@@ -258,6 +295,7 @@ function readPage(file, node) {
       .filter((c) => c.length >= 3)
       .map(([date, author, change]) => ({ date, author, change })),
     replacedBy: status?.findAll('a')[0]?.attrs.href,
+    facts: factsOf(kind, doc),
   }
 }
 
@@ -304,7 +342,14 @@ function loadProjects(file) {
 // ---- the Workbench page ----
 
 const esc = (v) => sk.escapeHtml(String(v ?? ''))
-const anchor = (...parts) => parts.map((s) => String(s).replace(/[^\w-]+/g, '-')).join('-')
+/** An id of the page: each run of other characters than letters, digits and `-` gives one `-`. */
+const anchor = (...parts) => parts.join('-').replace(/[^A-Za-z0-9-]+/g, '-')
+/** The pane of a root page. */
+const paneId = (p, n) => anchor('p', p.slug, n.key)
+/** The row of a project in the tools pane. */
+const toolId = (p) => anchor('t', p.slug)
+/** The pane of a root page in the knowledge base of its project (`paneId` of src/tree/tree.ts of skillsaw). */
+const skillsawPane = (key) => anchor('p', key)
 
 /** A link for an http(s) or a relative URL. Any other URL shows as code text, so it cannot run. */
 function link(href, label) {
@@ -318,10 +363,10 @@ const pageHref = (p, n, from) =>
 const kbHref = (p, from) =>
   p.kb ? hrefFor({ url: p.published[TREE_KEY]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: p.kb, from }) : ''
 
-/** The "Replaced by" line of a page that another page replaced. */
-function replacedLine(p, n, from) {
+/** " Replaced by <link>." for a page that another page replaced, else ''. */
+function replacedBy(p, n, from) {
   const href = n.replacedBy
-  if (!href) return ''
+  if (!href || !OLD_STATES.includes(n.state)) return ''
   let target
   if (!SCHEME.test(href) && !href.startsWith('/')) {
     let file = resolve(dirname(n.file), href.split('#')[0].split('?')[0])
@@ -329,82 +374,157 @@ function replacedLine(p, n, from) {
     else if (!file.endsWith('.html')) file = join(file, 'index.html')
     target = walk(p.groups).find((x) => x.file === file)
   }
-  const to = target ? link(pageHref(p, target, from), target.title) : link(href, href)
-  return `<p class="kb-replaced">Replaced by ${to}</p>`
+  return ` Replaced by ${target ? link(pageHref(p, target, from), target.title) : link(href, href)}.`
 }
 
-function nodeHtml(p, n, from) {
-  const old = OLD_STATES.includes(n.state)
-  const updated = n.changes.map((c) => c.date).filter((d) => DATE.test(d)).sort().at(-1)
-  const sub = [n.owner, updated && `changed ${updated}`].filter(Boolean).join(' · ')
-  const counts = childCounts(n)
-  const children = n.children.length
-    ? `<div class="kb-children">\n${n.children.map((c) => nodeHtml(p, c, from)).join('\n')}\n</div>`
-    : ''
-  return `<details class="kb-node" open data-kind="${esc(n.kind)}" data-status="${esc(n.state)}" data-text="${esc(`${p.name} ${n.title} ${n.summary}`.toLowerCase())}"${old ? ' data-old' : ''}>
-<summary><span class="kb-kind">${esc(sk.KINDS[n.kind]?.label ?? n.kind)}</span> ${link(pageHref(p, n, from), n.title)} <span class="tag">${esc(n.status)}</span>${sub ? ` <span class="kb-sub">${esc(sub)}</span>` : ''}${counts ? ` <span class="kb-count">${esc(counts)}</span>` : ''}</summary>
-<div class="kb-body">${n.summary ? `<p class="kb-lead">${esc(n.summary)}</p>` : ''}${old ? replacedLine(p, n, from) : ''}
-${children}</div>
-</details>`
+const lastChange = (n) => n.changes.map((c) => c.date).filter((d) => DATE.test(d)).sort().at(-1)
+const sentence = (parts) => {
+  const text = parts.filter(Boolean).join(' · ')
+  return text ? `${text[0].toUpperCase()}${text.slice(1)}.` : ''
 }
-
 const logo = (p) => (existsSync(join(LOGOS, `${p.slug}.svg`)) ? `<span class="wb-logo" data-project="${esc(p.slug)}"></span>` : '')
 
-function projectHtml(p, from) {
-  const id = anchor('project', p.slug)
-  const pages = walk(p.groups).length
-  const head = `<h3 id="${id}-h">${logo(p)}${esc(p.name)}</h3>`
-  if (!pages) {
-    const why = p.problem ? `Not read: ${p.problem}.` : 'No skillsaw pages yet.'
-    return `<section class="wb-project wb-empty" id="${id}" aria-labelledby="${id}-h">\n${head}\n<p class="kb-gsum">${esc(why)}</p>\n</section>`
-  }
+/** The kinds in the order of the rows of a pane: the parents first, then the core kinds. */
+const kindOrder = () =>
+  Object.keys(sk.KINDS).sort((a, b) => (RANK[a] ?? 99) - (RANK[b] ?? 99) || CORE_KINDS.indexOf(b) - CORE_KINDS.indexOf(a))
+
+/** The pane of one root page: its documents in one row for each kind, as in the skillsaw knowledge base. */
+function paneHtml(p, g, n, from) {
+  const docs = flatten(n)
   const kb = kbHref(p, from)
-  const links = [kb && link(kb, 'Knowledge base'), p.url && link(p.url, 'Docs')].filter(Boolean)
-  const lead = `${plural(pages, 'page')} in ${plural(p.groups.length, 'group')}.`
-  const groups = p.groups.map((g) => {
-    const gid = anchor(id, 'group', g.id || 'not-placed')
-    const title = kb ? link(`${kb}#group-${g.id || 'not-placed'}`, g.title) : esc(g.title)
-    return `<section class="kb-group wb-group" id="${gid}" aria-labelledby="${gid}-h">
-<h4 id="${gid}-h">${title}</h4>${g.summary ? `\n<p class="kb-gsum">${esc(g.summary)}</p>` : ''}
-${g.nodes.map((n) => nodeHtml(p, n, from)).join('\n')}
-</section>`
-  })
-  return `<section class="kb-group wb-project" id="${id}" aria-labelledby="${id}-h">
-${head}
-<p class="kb-gsum">${esc(lead)}${links.length ? ` ${links.join(' · ')}` : ''}</p>
-${groups.join('\n')}
+  const tags = [
+    `<span class="tag">${esc(n.status)}</span>`,
+    n.owner && `<span>${esc(n.owner)}</span>`,
+    lastChange(n) && `<span>Changed ${esc(lastChange(n))}</span>`,
+    kb && `<span>${link(`${kb}#${skillsawPane(n.key)}`, 'Knowledge base')}</span>`,
+    p.url && `<span>${link(p.url, 'Docs')}</span>`,
+  ].filter(Boolean)
+  const rows = kindOrder()
+    .map((kind) => {
+      const of = docs.filter((d) => d.kind === kind)
+      if (!of.length && !CORE_KINDS.includes(kind)) return ''
+      const items = of.map((d) => {
+        // The lead of a page often repeats the lead of its project: show it only when it differs.
+        const lead = d.summary && d.summary !== n.summary ? d.summary : ''
+        const sub = [lead, sentence([d.facts, lastChange(d) && `changed ${lastChange(d)}`])].filter(Boolean).join(' ')
+        const replaced = replacedBy(p, d, from)
+        const old = OLD_STATES.includes(d.state)
+        return `<li${old ? ' data-old' : ''}>${link(pageHref(p, d, from), d.title)} <span class="tag">${esc(d.status)}</span>${sub || replaced ? `<p>${esc(sub)}${replaced}</p>` : ''}</li>`
+      })
+      const body = items.length ? `<ul>${items.join('')}</ul>` : '<p class="kb-none">None yet</p>'
+      return `<div class="kb-row" data-kind="${esc(kind)}"><h3>${esc(sk.KINDS[kind].title)}</h3>${body}</div>`
+    })
+    .filter(Boolean)
+    .join('\n')
+  const id = paneId(p, n)
+  return `<section class="kb-pane" id="${esc(id)}" aria-labelledby="${esc(id)}-h">
+<p class="kb-path"><a href="#${esc(toolId(p))}">${logo(p)}${esc(p.name)}</a> › ${esc(g.title)}</p>
+<h2 id="${esc(id)}-h">${esc(n.title)}</h2>
+<p class="kb-tags">${tags.join('')}</p>${n.summary ? `\n<p class="kb-lead">${esc(n.summary)}</p>` : ''}
+${rows}
 </section>`
 }
 
-const options = (values) => values.map(([v, label]) => `<option value="${esc(v)}">${esc(label)}</option>`).join('')
+/** The row of one project in the tools pane: its root pages, or why it has none. */
+function toolRow(p, from) {
+  const roots = p.groups.flatMap((g) => g.nodes)
+  const kb = kbHref(p, from)
+  let body
+  if (!roots.length) {
+    const why = p.problem ? `Not read: ${p.problem}.` : 'No skillsaw pages yet.'
+    body = `<p class="kb-none">${esc(why)}</p>${p.url ? `\n<p class="kb-note">${link(p.url, 'Docs')}</p>` : ''}`
+  } else {
+    const items = roots.map((n) => {
+      const sub = [n.summary, sentence([childCounts({ children: flatten(n) }), lastChange(n) && `changed ${lastChange(n)}`])]
+      return `<li>${link(`#${paneId(p, n)}`, n.title)} <span class="tag">${esc(n.status)}</span><p>${esc(sub.filter(Boolean).join(' '))}</p></li>`
+    })
+    const links = [plural(walk(p.groups).length, 'page'), kb && link(kb, 'Knowledge base'), p.url && link(p.url, 'Docs')]
+    body = `<ul>${items.join('')}</ul>\n<p class="kb-note">${links.filter(Boolean).join(' · ')}</p>`
+  }
+  return `<div class="kb-row wb-tool" id="${esc(toolId(p))}" data-project="${esc(p.slug)}"><h3>${logo(p)}${esc(p.name)}</h3><div>
+${body}
+</div></div>`
+}
 
-const CSS = `.wb-logo{display:inline-block;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-4px;background:center/contain no-repeat}
-.wb-projects{margin-top:var(--space-8)}
-.wb-projects .kb-count{margin-left:var(--space-1)}
-.wb-project{margin:var(--space-8) 0}
-.wb-project>h3{display:flex;align-items:center}
-.wb-group{margin:var(--space-4) 0 var(--space-4) var(--space-2)}
-.wb-group>h4{margin:var(--space-3) 0 var(--space-1);font-size:15px}
-.wb-group>h4 a{color:var(--ink);text-decoration:none}
-.wb-group>h4 a:hover{color:var(--accent-strong);text-decoration:underline}
-.wb-empty>h3{color:var(--muted)}
-.wb-empty[hidden]{display:none}
+/** The tree of the side column, which base.js of skillsaw draws into nav.toc: each project with pages,
+ * its root pages, and the documents under each. `tool` and `logo` are for the JS of this page. */
+function navData(projects, from) {
+  return {
+    here: TREE_KEY,
+    kb: '#',
+    groups: projects
+      .filter((p) => walk(p.groups).length)
+      .map((p) => ({
+        title: p.name,
+        tool: toolId(p),
+        logo: Boolean(logo(p)),
+        slug: p.slug,
+        projects: p.groups.flatMap((g) =>
+          g.nodes.map((n) => ({
+            title: n.title,
+            href: `#${paneId(p, n)}`,
+            docs: flatten(n).map((d) => ({
+              key: `${p.slug}/${d.key}`,
+              label: sk.KINDS[d.kind]?.label ?? d.kind,
+              title: d.title,
+              href: pageHref(p, d, from),
+            })),
+          })),
+        ),
+      })),
+  }
+}
+
+const CSS = `.wb-logo{display:inline-block;flex:0 0 auto;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-5px;background:center/contain no-repeat}
+.kb-path a{color:var(--muted);text-decoration:none}.kb-path a:hover{color:var(--accent-strong);text-decoration:underline}
+.kb-path .wb-logo{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
+.kb-pane,.wb-tool{scroll-margin-top:96px}
+.wb-tool>h3{display:flex;align-items:flex-start}
+.wb-tool .kb-note{margin:var(--space-2) 0 0}
+.toc .sk-tree .sk-group-title a{display:flex;align-items:center;padding:0;font:inherit;color:inherit;text-decoration:none}
+.toc .sk-tree .sk-group-title a:hover{color:var(--accent-strong)}
+.sk-group-title .wb-logo{width:14px;height:14px;margin-right:6px}
 #whats-new td:nth-child(2){white-space:nowrap}
 .sk-crumbs{max-width:1180px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 0;font-size:13px;color:var(--muted)}
 .sk-crumbs ol{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
 .sk-crumbs li+li::before{content:"\\203A";margin-right:4px;color:var(--muted)}
 .sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}
-.sk-crumbs [aria-current]{color:var(--muted)}`
+.sk-crumbs [aria-current]{color:var(--muted)}
+.sk-top .sk-crumbs{max-width:none;margin:0;padding:0;min-width:0}`
 
-// tree.js of skillsaw hides a group with no match. A project with no pages has no group, so this
-// hides it while a filter is on.
+// base.js of skillsaw draws the side column on DOMContentLoaded, and tree.js shows one pane by the
+// #hash. This script comes after both: it gives each project of the side column its logo and a link
+// to its row in the tools pane. A #hash of a row shows the tools pane (tree.js), then the row.
 const JS = `(() => {
-  const bar = document.querySelector('#tree .kb-controls');
-  if (!bar) return;
-  const empty = [...document.querySelectorAll('#tree .wb-empty')];
-  const fields = [...bar.querySelectorAll('input, select')];
-  const apply = () => { const any = fields.some(f => f.value.trim()); for (const e of empty) e.hidden = any; };
-  for (const f of fields) f.addEventListener('input', apply);
+  function start() {
+    const data = document.querySelector('script.sk-nav');
+    const heads = [...document.querySelectorAll('nav.toc .sk-group-title')];
+    if (data && heads.length) {
+      const groups = JSON.parse(data.textContent).groups;
+      heads.forEach((h, i) => {
+        const g = groups[i];
+        if (!g || !g.tool) return;
+        const a = document.createElement('a');
+        a.href = '#' + g.tool;
+        if (g.logo) {
+          const logo = document.createElement('span');
+          logo.className = 'wb-logo';
+          logo.dataset.project = g.slug;
+          a.append(logo);
+        }
+        a.append(h.textContent);
+        h.replaceChildren(a);
+      });
+    }
+    const row = () => {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (el && !el.classList.contains('kb-pane')) el.scrollIntoView();
+    };
+    addEventListener('hashchange', row);
+    row();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();`
 
 const STYLE = /<!-- skillsaw:style -->[\s\S]*?<!-- \/skillsaw:style -->/
@@ -443,33 +563,38 @@ export function render(projects, from, family = readJson(FAMILY, {}), pub = fals
   const feed = whatsNew(all.flatMap(({ p, n }) => n.changes.map((c) => ({ ...c, p, n }))))
   const full = projects.filter((p) => walk(p.groups).length)
   const empty = projects.length - full.length
-  const kinds = Object.keys(sk.KINDS).filter((k) => all.some(({ n }) => n.kind === k))
+  const name = family.workbench?.name ?? 'Ember Workbench'
   const owner = family.holder?.name ?? 'Ember Workbench'
+  const changed = feed[0]?.date ?? ''
+  const lead =
+    `${plural(all.length, 'page')} in ${plural(full.length, 'project')}.` +
+    (empty ? ` ${empty} more ${empty === 1 ? 'project has' : 'projects have'} no pages yet.` : '')
+  const tools = `<section class="kb-pane" id="tools" aria-labelledby="tools-h">
+<p class="kb-path">Knowledge base</p>
+<h2 id="tools-h">${esc(name)}</h2>
+<p class="kb-tags"><span class="tag">Current</span><span>${esc(owner)}</span>${changed ? `<span>Changed ${esc(changed)}</span>` : ''}</p>
+<p class="kb-lead">${esc(lead)}</p>
+${projects.map((p) => toolRow(p, from)).join('\n')}
+</section>`
+  const panes = projects.flatMap((p) => p.groups.flatMap((g) => g.nodes.map((n) => paneHtml(p, g, n, from))))
+  const crumbs = pub
+    ? `<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="${esc(PUBLIC.home)}">${esc(name)}</a></li><li><span aria-current="page">Knowledge base</span></li></ol></nav>`
+    : ''
   const values = {
     MARK,
-    TITLE: esc(family.workbench?.name ?? 'Ember Workbench'),
-    LEAD: esc(
-      `${plural(all.length, 'page')} in ${plural(full.length, 'project')}.` +
-        (empty ? ` ${empty} more ${empty === 1 ? 'project has' : 'projects have'} no pages yet.` : ''),
-    ),
+    TITLE: esc(name),
+    LEAD: esc(lead),
     OWNER: esc(owner),
-    PROJECTS: projects
-      .map((p) => `<li><a href="#${anchor('project', p.slug)}">${logo(p)}${esc(p.name)}</a><span class="kb-count">${walk(p.groups).length}</span></li>`)
-      .join(''),
-    STATUSES: options([...new Set(all.map(({ n }) => n.state))].sort().map((s) => [s, s])),
-    KINDOPTIONS: options(kinds.map((k) => [k, sk.KINDS[k].label])),
-    TREE: projects.map((p) => projectHtml(p, from)).join('\n'),
+    PANES: [tools, ...panes].join('\n'),
     FEED: feed
       .map((r) => `<tr><td>${esc(r.date)}</td><td>${esc(r.p.name)}</td><td>${link(pageHref(r.p, r.n, from), r.n.title)}</td><td>${esc(r.author)}</td><td>${esc(r.change)}</td></tr>`)
       .join('\n'),
-    CHANGED: esc(feed[0]?.date ?? ''),
+    CHANGED: esc(changed),
     COUNT: esc(`${plural(all.length, 'page')} in ${plural(projects.length, 'project')}`),
     HEAD: pub
-      ? `<link rel="canonical" href="${esc(PUBLIC.url)}">\n<meta name="description" content="${esc(`The plans, the PRDs and the architecture decisions of each ${family.workbench?.name ?? 'Ember Workbench'} tool, in one tree.`)}">`
+      ? `<link rel="canonical" href="${esc(PUBLIC.url)}">\n<meta name="description" content="${esc(`The plans, the PRDs and the architecture decisions of each ${name} tool, in one tree.`)}">`
       : '',
-    CRUMBS: pub
-      ? `<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="${esc(PUBLIC.home)}">${esc(family.workbench?.name ?? 'Ember Workbench')}</a></li><li><span aria-current="page">Knowledge base</span></li></ol></nav>`
-      : '',
+    CRUMBS: `<!-- skillsaw:crumbs -->${crumbs}<script type="application/json" class="sk-nav">${sk.inlineJson(navData(projects, from))}</script><!-- /skillsaw:crumbs -->`,
   }
   // One pass with a callback: a value that has `__X__` in it is not filled again.
   const text = readFileSync(join(HERE, 'template.html'), 'utf8').replace(/__([A-Z]+)__/g, (all, k) => values[k] ?? all)
