@@ -105,6 +105,18 @@ publish job does not run.
    })
    ```
 
+## Release with no laptop
+
+Each repo needs the release App: the variable `RELEASE_APP_CLIENT_ID` and the secret
+`RELEASE_APP_PRIVATE_KEY`. `~/dev/setup-remote-shipping.sh` makes the App and sets both in each
+repo. Then a release needs only GitHub:
+
+1. Merge the "chore: version packages" PR. The `version` job opens it after each push to `main`.
+2. Open Actions > release > Run workflow, on `main`. The `release` job pushes the tag
+   `v<version>` with the App, and the tag starts the publish jobs.
+
+A new npm name publishes from CI only with the `NPM_TOKEN` secret (see `token.mjs`).
+
 ## Set trust (on your laptop)
 
 `npm trust` needs npm 11.15.0 or later, your npm login and 2FA.

@@ -57,7 +57,7 @@ const uncommented = text =>
 describe('render', () => {
   it('gives the version, tag and npm jobs, and nothing else, for a repo with only npm', () => {
     const text = render(TEMPLATE, small)
-    assert.deepEqual(jobs(text), ['version', 'tag', 'npm'])
+    assert.deepEqual(jobs(text), ['version', 'release', 'tag', 'npm'])
     assert.doesNotMatch(text, /@@|kit:/)
     assert.match(text, /node-version: 24$/m)
     assert.match(text, /fs\.readdirSync\('packages'\)/)
@@ -66,7 +66,7 @@ describe('render', () => {
 
   it('adds the pages job and one build line for each Python package and gem', () => {
     const text = render(TEMPLATE, full)
-    assert.deepEqual(jobs(text), ['version', 'tag', 'npm', 'pages', 'pypi-build', 'pypi', 'rubygems-build', 'rubygems'])
+    assert.deepEqual(jobs(text), ['version', 'release', 'tag', 'npm', 'pages', 'pypi-build', 'pypi', 'rubygems-build', 'rubygems'])
     assert.doesNotMatch(text, /@@|kit:/)
     assert.match(text, /node-version: 24\.11\.1$/m)
     assert.match(text, /^ {8}run: pnpm clean && pnpm build$/m)
@@ -119,13 +119,27 @@ describe('render', () => {
     assert.match(job(text, 'rubygems-build'), /^ {4}needs: tag$/m)
     assert.match(job(text, 'pypi'), /^ {4}needs: pypi-build$/m)
     assert.match(job(text, 'rubygems'), /^ {4}needs: rubygems-build$/m)
-    assert.match(job(text, 'version'), /^ {4}if: github\.ref == 'refs\/heads\/main' && vars\.RELEASE_APP_CLIENT_ID != ''$/m)
+    assert.match(job(text, 'version'), /^ {4}if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main' && vars\.RELEASE_APP_CLIENT_ID != ''$/m)
     assert.doesNotMatch(uncommented(job(text, 'version')), PUBLISHES)
     // changesets/action publishes only when it has a publish script.
     assert.doesNotMatch(uncommented(job(text, 'version')), /publish/)
     // The publish jobs run only when the build job found a new version.
     assert.match(job(text, 'pypi'), /if: needs\.pypi-build\.outputs\.publish == 'true'/)
     assert.match(job(text, 'rubygems'), /if: needs\.rubygems-build\.outputs\.publish == 'true'/)
+  })
+
+  it('tags main from the Run workflow button, with the release App, so the tag starts the publish', () => {
+    const text = render(TEMPLATE, small)
+    assert.match(text, /^on:\n {2}workflow_dispatch:\n/m)
+    const release = job(text, 'release')
+    assert.match(release, /^ {4}if: github\.event_name == 'workflow_dispatch' && github\.ref == 'refs\/heads\/main'$/m)
+    // A tag that GITHUB_TOKEN pushes starts no workflow, so the App token pushes it.
+    assert.match(release, /client-id: \$\{\{ vars\.RELEASE_APP_CLIENT_ID \}\}/)
+    assert.match(release, /token: \$\{\{ steps\.app-token\.outputs\.token \}\}/)
+    assert.match(release, /^ {6}contents: read$/m)
+    assert.match(release, /git push origin "refs\/tags\/v\$version"/)
+    assert.match(release, /fs\.readdirSync\('packages'\)/)
+    assert.doesNotMatch(uncommented(release), PUBLISHES)
   })
 
   it('pins each action by commit SHA, with the version in a comment', () => {
