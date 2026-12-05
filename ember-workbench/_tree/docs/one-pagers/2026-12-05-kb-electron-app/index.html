@@ -520,7 +520,7 @@ img{max-width:100%;height:auto}
     <li>
       <h3>Signed builds and updates</h3>
       <dl class="parts">
-        <dt>Ships</dt><dd data-part="ships">Signed and notarized builds, automatic updates from GitHub Releases, and the end-to-end and speed tests in CI.</dd>
+        <dt>Ships</dt><dd data-part="ships">Signed and notarized builds, automatic updates from the GitHub Releases of a public releases repo, and the end-to-end and speed tests in CI.</dd>
         <dt>Rollback</dt><dd data-part="rollback">Publish a new version with the old code.</dd>
       </dl>
     </li>
@@ -569,7 +569,7 @@ img{max-width:100%;height:auto}
     <li>Two new private GitHub repos: <code>joegaudet/workbench-desktop</code> and <code>joegaudet/workbench-comments</code>.</li>
     <li>A GitHub OAuth app with device flow. The app keeps only the client id; there is no client secret.</li>
     <li>An Apple Developer ID for signing and notarization, and a Windows code-signing certificate (step 8).</li>
-    <li>GitHub Releases as the update feed. There is no server of ours.</li>
+    <li>A public releases repo: its GitHub Releases are the update feed. The app repo stays private. There is no server of ours.</li>
   </ul>
 </section>
 
@@ -588,8 +588,9 @@ img{max-width:100%;height:auto}
       <tr><td>Which needs does no tool of ours cover?</td><td>Electron itself, an MCP server, packaging and signing, a speed benchmark tool, and a GitHub client as a package.</td><td>Code (a search of all checkouts)</td></tr>
       <tr><td>Does the Joinery Electron example run?</td><td>Its README says that nobody ran the Electron scripts.</td><td>Code (<code>examples/ember-electron/README.md</code>)</td></tr>
       <tr><td>Is the Claude Desktop link of the artifact app correct?</td><td>No. <code>claude://code/new</code> needs <code>ssh_host</code>. <code>claude-cli://open</code> takes <code>repo</code> and <code>q</code>.</td><td>Claude Code deep-link docs</td></tr>
-      <tr><td>Where do the comments live?</td><td>A private git repo, one file for each thread. The owner confirms it before step 3.</td><td>Assumption</td></tr>
-      <tr><td>What is the name of the app?</td><td>Workbench Desktop. The owner confirms it.</td><td>Assumption</td></tr>
+      <tr><td>Where do the comments live?</td><td>One private git repo for the threads of all tools, one file for each thread.</td><td>User</td></tr>
+      <tr><td>What is the name of the app?</td><td>Workbench Desktop.</td><td>User</td></tr>
+      <tr><td>Where do the builds and the update feed go?</td><td>A separate public releases repo. The app repo stays private.</td><td>User</td></tr>
       <tr><td>Which design system do the mock-ups use?</td><td>None is set for this repo, so the mock-ups use the livery of skillsaw and the Joinery parts.</td><td>Code (<code>.skillsaw/config.json</code>)</td></tr>
     </tbody>
   </table></div>
@@ -601,6 +602,7 @@ img{max-width:100%;height:auto}
     <thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead>
     <tbody>
       <tr><td>2026-12-05</td><td>Joe Gaudet (agent)</td><td>Draft.</td></tr>
+      <tr><td>2026-12-05</td><td>Joe Gaudet (agent)</td><td>The owner confirmed the name, one comment repo and a public releases repo.</td></tr>
     </tbody>
   </table></div>
 </section>

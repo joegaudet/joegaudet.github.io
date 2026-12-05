@@ -26,22 +26,22 @@
   "published": {
     "tree": {
       "url": "https://claude.ai/artifact/RXnUv91WgJqutuKzK13NhK",
-      "hash": "418b3035a4d0654b1c064903a9a82901c399d6c0eed5bb6ab68ca58c171349f6",
+      "hash": "71169fa8f3d2947c47bd6d6dd7e8c08dd9d7cc32049e36a46c9ca2391691e426",
       "pages": {
         "adr/0001-kb-app-is-an-installed-artifact": "781cdf120cc97673601780fcdb257c7fce452aa05a314f70767eba05ac5ef524",
         "adr/0002-comments-anchor-to-parts-by-name": "453fd5aeafdb0aba7a0e638cad6ec4e24f9e527b3b4dd1b43052c091238e23aa",
-        "adr/0003-kb-app-is-electron-with-mcp": "65d4fc014c5517cda385ef94d081246a045a28a3f289584528fdaa7397e7207a",
+        "adr/0003-kb-app-is-electron-with-mcp": "ea3d4729103ef2e3536c52d700dbe3c699a40321f50eeafc64e13ed08c63e229",
         "adr/0004-agents-read-markdown-parts": "7dd34ca7011da062f3de752316a1890fa5a1f701aa8aeb56455ad24f052e26d4",
-        "adr/0005-comments-in-a-git-repo": "b137b4ccfd796d88e0a96063bc25895f0f3f1abf6ad29a43344c5f406ea027e2",
+        "adr/0005-comments-in-a-git-repo": "1148c301782a871f0566abe7e9a81c0bbb0558b843976a6a1c45bccdd68c8dcd",
         "adr/0006-code-loads-at-the-page-commit": "a7a5c688780f003daa022387487bd0f0b5fa3d6fa4bb584170afbcdd0c518863",
-        "adr/index": "6b3e76e93df0d8d0d589108d5014f8dd4f031d1f372b113d4f88c732252970bc",
+        "adr/index": "84b7ad2d053cbf74dd921ce9de6fef350d64499185d776fea0fd8a33b48cd14d",
         "one-pager/2026-12-05-kb-desktop-comments": "2cefaa3106395e48ce872629bd4c84f6f797ee100718e0d5b02f601921393923",
-        "one-pager/2026-12-05-kb-electron-app": "64a46b0e57a06d4234a28efeafc7212ed46efc57553998b4f86faf12556be111",
-        "one-pager/index": "7d64815d9f614a8c5453a14e03d50953d88fe9a2667d28edab9e3eec21a90b12",
+        "one-pager/2026-12-05-kb-electron-app": "fb1c4679c7f795719003d89afc123bea8120da24c17a1b7888807dbffe200c93",
+        "one-pager/index": "bdaa069aa7774e90c030002eb70bf9fd7a0e875b383d5e407c906a10d5f88ee4",
         "prd/2026-12-05-kb-desktop-comments": "0193b5f0ee1328ff51b2842549830ac2e0fe6d5e91022df5334d91dbbd85409c",
-        "prd/2026-12-05-kb-electron-app": "48243d7ec11c0f93aaed826f4321f03c235b28f21276d6560e7dcef386664007",
-        "prd/index": "2519ad3fe650c69af921b9d1b5b95d827e9adfe205d58ada67fcbdde039a1131",
-        "tree": "0321fc73fcb75eb17aba50d42dd4854659520f58559823d8711aa99c08a72a77"
+        "prd/2026-12-05-kb-electron-app": "9130dad511f0e62a7be9731d73357ed1d6aaf7a9dfc51bbe41b2142a2f48a829",
+        "prd/index": "d5f3d129effb53d6b8fdc92d1252bccae5e9032c3e1745cdb7bfcb945f0fda99",
+        "tree": "dfd48d12b85cf1a153b69c32efb2ae36063b12c58c405c3f93b9625dadf7154c"
       },
       "assets": [
         "077982ba9d15.js",

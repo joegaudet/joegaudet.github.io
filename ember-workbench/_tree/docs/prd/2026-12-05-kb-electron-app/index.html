@@ -597,7 +597,7 @@ ul.assumptions li::marker{color:var(--accent-strong)}
        "WD": {"title": "Workbench Desktop", "summary": "The Electron app", "body": "The main process reads the checkouts, git and GitHub, and keeps the index. The renderer is an Ember app of Joinery parts.", "reqs": ["FR-1", "FR-16"]},
        "CO": {"title": "Checkouts", "summary": "Git clones in ~/dev", "body": "The app reads tree.json and the docs of each, and watches them.", "reqs": ["FR-1", "FR-3"]},
        "SR": {"title": "Source repos", "summary": "No change", "body": "The skillsaw pages of each tool. The pages can now hold code samples (FR-13)."},
-       "GS": {"title": "Comment repo", "summary": "One JSON file for each thread", "body": "A private git repo. The app and the MCP server read and write it.", "reqs": ["FR-5", "FR-9"]},
+       "GS": {"title": "Comment repo", "summary": "One JSON file for each thread", "body": "One private git repo for the threads of all tools. The app and the MCP server read and write it.", "reqs": ["FR-5", "FR-9"]},
        "GH": {"title": "GitHub API", "summary": "Code with no checkout, and the author name", "body": "The app signs in with the device flow and reads code at a commit.", "reqs": ["FR-11", "FR-12"]},
        "AG": {"title": "Agent", "summary": "Claude Code or Claude Desktop", "body": "Reads Markdown parts and answers threads through MCP."},
        "MC": {"title": "workbench mcp", "summary": "The MCP server on stdio", "body": "Uses the index of the open app, or reads the checkouts itself.", "reqs": ["FR-8", "FR-9", "FR-10"]},
@@ -956,7 +956,7 @@ ul.assumptions li::marker{color:var(--accent-strong)}
   </article>
   <article class="req" id="NFR-7">
     <h3><span class="req-id">NFR-7</span>Signed builds and safe updates</h3>
-    <p>The macOS build is signed and notarized, the Windows build is signed, and Linux has an AppImage and a deb. Updates come from GitHub Releases, and the app checks the signature before it installs one.</p>
+    <p>The macOS build is signed and notarized, the Windows build is signed, and Linux has an AppImage and a deb. Updates come from the GitHub Releases of a separate public releases repo. The app repo stays private. The app checks the signature before it installs an update.</p>
     <ul class="ac">
       <li><b>Given</b> a release with a changed file<br><b>When</b> the app checks for updates<br><b>Then</b> the app refuses the update and keeps the version that it has<br></li>
     </ul>
@@ -1018,7 +1018,7 @@ ul.assumptions li::marker{color:var(--accent-strong)}
          "GITHUB_ACCOUNT": {"title": "GitHub account (new)", "summary": "The author of a comment", "body": "The login from the device flow. The token is in the keychain, not in the model.", "why": "The comments need an author name that the team knows.", "reqs": ["FR-11"]}}
       </script>
     </figure>
-    <p>There is no database and no migration. The index is in memory and is built again at each start (NFR-3). A thread file is JSON with a <code>version</code> key, so a later format can read an old file. The comment repo is private: its access is the access to the threads.</p>
+    <p>There is no database and no migration. The index is in memory and is built again at each start (NFR-3). A thread file is JSON with a <code>version</code> key, so a later format can read an old file. One private comment repo keeps the threads of all tools: its access is the access to the threads.</p>
   </div>
   <div class="api">
     <h3 id="api">API</h3>
@@ -1488,7 +1488,7 @@ Authorization: Bearer wb_…
   </article>
   <article class="work" id="WI-14" data-depends="WI-3 WI-9 WI-11 WI-12" data-reqs="NFR-3 NFR-7 NFR-8" data-estimate="8" data-team="Workbench" data-issue="">
     <h3><span class="work-id">WI-14</span>Packaging, signing, updates, the speed script and the allowlist check</h3>
-    <p>electron-builder for macOS, Windows and Linux, with signing and notarization, and electron-updater with GitHub Releases. Also the Playwright <code>_electron</code> speed script, the end-to-end tests, and the allowlist check of NFR-8.</p>
+    <p>electron-builder for macOS, Windows and Linux, with signing and notarization, and electron-updater with the GitHub Releases of a new public releases repo. The app repo stays private. Also the Playwright <code>_electron</code> speed script, the end-to-end tests, and the allowlist check of NFR-8.</p>
   </article>
 </section>
 
@@ -1544,7 +1544,8 @@ Authorization: Bearer wb_…
     <div class="table-wrap"><table class="options">
       <thead><tr><th>Option</th><th>Cost</th><th>Verdict</th></tr></thead>
       <tbody>
-        <tr class="chosen"><td>A private git repo, one JSON file for each thread</td><td>A sync to write; merge by comment id</td><td>Works offline, has history, and needs no server. <a href="#data-model">Data model</a></td></tr>
+        <tr class="chosen"><td>One private git repo for all tools, one JSON file for each thread</td><td>A sync to write; merge by comment id</td><td>Works offline, has history, and needs no server. The owner chose one repo for all tools. <a href="#data-model">Data model</a></td></tr>
+        <tr><td>A comments folder in each tool repo</td><td>A clone and a sync for each repo; comment commits in the history of each tool</td><td>Access follows each repo, but there are more clones to keep.</td></tr>
         <tr class="do-nothing"><td>Do nothing: the store of the artifact</td><td>Only Claude can read it</td><td>The app cannot show threads.</td></tr>
         <tr><td>GitHub Issues in each tool repo</td><td>An issue for each comment; anchors in the body text</td><td>Fills the trackers with comments, and does not work offline.</td></tr>
         <tr><td>Only on this computer</td><td>No sync</td><td>The team cannot see the threads.</td></tr>
@@ -1630,8 +1631,8 @@ Authorization: Bearer wb_…
     <div class="table-wrap"><table class="options">
       <thead><tr><th>Option</th><th>Cost</th><th>Verdict</th></tr></thead>
       <tbody>
-        <tr class="chosen"><td>electron-builder and electron-updater, with GitHub Releases</td><td>Two outside packages on the allowlist</td><td>All three systems, with a hash check of each update. <a href="#WI-14">WI-14</a></td></tr>
-        <tr><td>Electron Forge with update.electronjs.org</td><td>Needs a public repo; no Linux updates</td><td>The repo is private.</td></tr>
+        <tr class="chosen"><td>electron-builder and electron-updater, with the GitHub Releases of a public releases repo</td><td>Two outside packages on the allowlist</td><td>All three systems, with a hash check of each update. <a href="#WI-14">WI-14</a></td></tr>
+        <tr><td>Electron Forge with update.electronjs.org</td><td>Needs a public repo; no Linux updates</td><td>No Linux updates.</td></tr>
         <tr><td>No automatic update</td><td>Manual downloads</td><td>Old versions stay in use.</td></tr>
       </tbody>
     </table></div>
@@ -1658,10 +1659,7 @@ Authorization: Bearer wb_…
 <section id="open-questions">
   <h2>Open questions</h2>
   <ul>
-    <li>Is "Workbench Desktop" the name of the app? Joe Gaudet, before WI-2.</li>
-    <li>One comment repo for all tools, or a comments folder in each tool repo? Joe Gaudet, before WI-6.</li>
-    <li>The app repo is private: does the update feed use a separate public releases repo? Joe Gaudet, before WI-14.</li>
-    <li>Does an app that gives Claude an MCP server, and has no Claude sign-in, need anything from Anthropic? The assumption is no. Joe Gaudet checks the terms before WI-14.</li>
+    <li>Does an app that gives Claude an MCP server, and has no Claude sign-in, need anything from Anthropic? The assumption is no. Joe Gaudet reads the Claude Code legal and compliance page and the rules for Desktop extensions before WI-14. The result goes here.</li>
     <li>Do channels (FW-1) need a Team or Enterprise plan for this use? Joe Gaudet, after FW-1.</li>
   </ul>
 </section>
@@ -1686,8 +1684,10 @@ Authorization: Bearer wb_…
       <tr><td>Which tools have parts for the app?</td><td>Joinery: desktop shell parts, Command, code-block (Shiki, no WASM), an Electron example. Lattice: grids, list, board, state, export. Formwright: forms. Switchyard: statecharts. Marquetry: Markdown and Chat. Jig: stories. Harnessed: tests and mocks. Benchdog: feature flags. Millwork and real-enums: codecs and enums.</td><td>Code (the READMEs and PRDs of the tools)</td></tr>
       <tr><td>Which needs does no tool cover?</td><td>Electron, an MCP server, packaging and signing, a speed tool, and a GitHub client as a package. Benchdog is feature flags, not benchmarks.</td><td>Code (a search of all checkouts)</td></tr>
       <tr><td>Did anybody run the Joinery Electron example?</td><td>No: its README says so.</td><td>Code (<code>examples/ember-electron/README.md</code> in ember-joinery)</td></tr>
-      <tr><td>Where do the comments live?</td><td>A private git repo, one file for each thread.</td><td>Assumption (open question)</td></tr>
-      <tr><td>What is the name of the app?</td><td>Workbench Desktop.</td><td>Assumption (open question)</td></tr>
+      <tr><td>Where do the comments live?</td><td>One private git repo for the threads of all tools, one JSON file for each thread.</td><td>User</td></tr>
+      <tr><td>What is the name of the app?</td><td>Workbench Desktop.</td><td>User</td></tr>
+      <tr><td>Where do the builds and the update feed go?</td><td>The GitHub Releases of a separate public releases repo. The app repo stays private.</td><td>User</td></tr>
+      <tr><td>How is the assumption about the terms checked?</td><td>The owner reads the terms before WI-14.</td><td>User</td></tr>
       <tr><td>Which tokenizer does the app use?</td><td>None: bytes divided by 4. FW-5 gives exact counts.</td><td>Assumption</td></tr>
     </tbody>
   </table></div>
@@ -1697,7 +1697,8 @@ Authorization: Bearer wb_…
   <h2>Changelog</h2>
   <div class="table-wrap"><table>
     <thead><tr><th>Date</th><th>Author</th><th>Change</th></tr></thead>
-    <tbody><tr><td class="num">2026-12-05</td><td>Joe Gaudet (agent)</td><td>First draft.</td></tr></tbody>
+    <tbody><tr><td class="num">2026-12-05</td><td>Joe Gaudet (agent)</td><td>First draft.</td></tr>
+    <tr><td class="num">2026-12-05</td><td>Joe Gaudet (agent)</td><td>Three open questions answered: the name is Workbench Desktop, one comment repo keeps the threads of all tools, and a public repo keeps the releases. The owner reads the terms before WI-14.</td></tr></tbody>
   </table></div>
 </section>
 
