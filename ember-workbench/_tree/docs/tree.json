@@ -3,6 +3,11 @@
   "owner": "Joe Gaudet",
   "groups": [
     {
+      "id": "kb-electron",
+      "title": "Workbench Desktop",
+      "summary": "Our own Electron app for the knowledge base: Markdown parts for agents through MCP, comments in a git repo, planning grids, and the cited code from GitHub."
+    },
+    {
       "id": "kb-app",
       "title": "The knowledge base app",
       "summary": "The knowledge base as one claude.ai artifact, installed as a desktop app, with comments that Claude Code answers."
@@ -12,21 +17,31 @@
     "one-pager/2026-12-05-kb-desktop-comments": {
       "group": "kb-app",
       "order": 1
+    },
+    "one-pager/2026-12-05-kb-electron-app": {
+      "group": "kb-electron",
+      "order": 1
     }
   },
   "published": {
     "tree": {
       "url": "https://claude.ai/artifact/RXnUv91WgJqutuKzK13NhK",
-      "hash": "63486994fd812c3eaf99a42800c03478cccb9bdd26bd62253ba914a739e460f7",
+      "hash": "418b3035a4d0654b1c064903a9a82901c399d6c0eed5bb6ab68ca58c171349f6",
       "pages": {
-        "adr/0001-kb-app-is-an-installed-artifact": "01c7f169569375c1d762e98bf95aa1931ae73d7316c2196f24a0044f3e319da7",
-        "adr/0002-comments-anchor-to-parts-by-name": "054bd5ea0567bae4e51fbf41d39b2ea61e18463ffd1321b3451e1e36dde56ead",
-        "adr/index": "dcee7e439693bb57a46791b637aa99928460f5d60e54ef66858b96f30c6fb028",
+        "adr/0001-kb-app-is-an-installed-artifact": "781cdf120cc97673601780fcdb257c7fce452aa05a314f70767eba05ac5ef524",
+        "adr/0002-comments-anchor-to-parts-by-name": "453fd5aeafdb0aba7a0e638cad6ec4e24f9e527b3b4dd1b43052c091238e23aa",
+        "adr/0003-kb-app-is-electron-with-mcp": "65d4fc014c5517cda385ef94d081246a045a28a3f289584528fdaa7397e7207a",
+        "adr/0004-agents-read-markdown-parts": "7dd34ca7011da062f3de752316a1890fa5a1f701aa8aeb56455ad24f052e26d4",
+        "adr/0005-comments-in-a-git-repo": "b137b4ccfd796d88e0a96063bc25895f0f3f1abf6ad29a43344c5f406ea027e2",
+        "adr/0006-code-loads-at-the-page-commit": "a7a5c688780f003daa022387487bd0f0b5fa3d6fa4bb584170afbcdd0c518863",
+        "adr/index": "6b3e76e93df0d8d0d589108d5014f8dd4f031d1f372b113d4f88c732252970bc",
         "one-pager/2026-12-05-kb-desktop-comments": "2cefaa3106395e48ce872629bd4c84f6f797ee100718e0d5b02f601921393923",
-        "one-pager/index": "cadea03a31811c733a8aab629d7b1210dd210b032f941f6c37bcb43c8d8973b7",
-        "prd/2026-12-05-kb-desktop-comments": "29ac928e5d37e329eebc245b09e47a0e18c3d267e0ffc53b4cec3512658b329e",
-        "prd/index": "e8a079195012436f6a957f96f04c742f1ab692ab59354e4e5bace6fd05383181",
-        "tree": "0763251a7847f0e2405a0bf7e33bed9dac46419ad86d46ce4f95564d4578cebf"
+        "one-pager/2026-12-05-kb-electron-app": "64a46b0e57a06d4234a28efeafc7212ed46efc57553998b4f86faf12556be111",
+        "one-pager/index": "7d64815d9f614a8c5453a14e03d50953d88fe9a2667d28edab9e3eec21a90b12",
+        "prd/2026-12-05-kb-desktop-comments": "0193b5f0ee1328ff51b2842549830ac2e0fe6d5e91022df5334d91dbbd85409c",
+        "prd/2026-12-05-kb-electron-app": "48243d7ec11c0f93aaed826f4321f03c235b28f21276d6560e7dcef386664007",
+        "prd/index": "2519ad3fe650c69af921b9d1b5b95d827e9adfe205d58ada67fcbdde039a1131",
+        "tree": "0321fc73fcb75eb17aba50d42dd4854659520f58559823d8711aa99c08a72a77"
       },
       "assets": [
         "077982ba9d15.js",
@@ -48,7 +63,7 @@
         "cd10ad4c74f6.css",
         "cf0857cb4a15.css"
       ],
-      "root": "6147a1856cef7a4a9a2201951e766599fa6100b696d2b3c064351c7c6b3190d7",
+      "root": "797f71444395298417cdc498b34593350b3e490f0a810e6ebeb03aa36a124e37",
       "cli": "0.5.0",
       "mode": "files"
     }
