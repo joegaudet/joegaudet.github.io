@@ -500,7 +500,7 @@
         groups.set(ch.d, (g = { doc: ch.d, title: d.t, kind: d.k, kindLabel: kindLabel(index, d.k), status: d.s, project: p.name, slug: p.slug, href: d.u, score: s, hits: [] }))
       }
       if (g.hits.length >= sections || g.hits.some((h) => h.anchor === ch.a && h.heading === ch.h)) continue
-      g.hits.push({ chunk: c, heading: ch.h, anchor: ch.a, href: ch.a ? `${g.href.split('#')[0]}#${ch.a}` : g.href, text: ch.x, score: s, match: { text: inText.has(c), vector: inVector.has(c) }, cosine: inVector.get(c) ?? null })
+      g.hits.push({ chunk: c, heading: ch.h, anchor: ch.a, href: ch.a ? (index.part ? `${g.href}${index.part}${ch.a}` : `${g.href.split('#')[0]}#${ch.a}`) : g.href, text: ch.x, score: s, match: { text: inText.has(c), vector: inVector.has(c) }, cosine: inVector.get(c) ?? null })
     }
     const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now()
     return {

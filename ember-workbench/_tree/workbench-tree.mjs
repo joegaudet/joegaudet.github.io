@@ -17,6 +17,20 @@
 //   workbench-tree publish-record <project> <key> --url URL
 //                                     run `skillsaw tree publish-record` in the project, then build. For
 //                                     the Workbench page, <project> is workbench and <key> is tree
+//   workbench-tree bundle [--out DIR] [--json] [--vectors]
+//                                     write the knowledge base as one claude.ai artifact (bundle.mjs): the
+//                                     viewer of skillsaw with the app layer (the desktop app, the comments,
+//                                     Open in app and Open in Claude Code), the Workbench page as the
+//                                     overview, and the pages of each project. --json prints each file with
+//                                     its path and `changed`, and the files to remove, for the publish tool.
+//                                     --vectors adds the model and the vectors of the vector search (9 MB)
+//   workbench-tree publish-record workbench bundle --url URL [--slug UUID]
+//                                     record the link of the published bundle and the hash of each file
+//                                     (bundle-record.json), so the next publish goes to the same artifact
+//   workbench-tree where <anchor>     print the repo, the file and the part of a comment anchor, such as
+//                                     skillsaw/prd/2026-12-04-kb-bundle#FR-4, as JSON (the kb-comments skill)
+//   workbench-tree joinery --from DIR write joinery-parts.css, the Joinery parts of the app, from a Joinery
+//                                     checkout (run `node build-css.mjs` in its packages/ember first)
 //   workbench-tree model [--from DIR] write the int8 table of the search model (../knowledge-base/search/
 //                                     model.bin) from minishlab/potion-base-8M on Hugging Face, or from
 //                                     model.safetensors and tokenizer.json (or vocab.txt) in DIR
@@ -37,11 +51,11 @@ import { homedir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
-const SITE = resolve(HERE, '../..')
-const FAMILY = join(SITE, 'ember-workbench/footer/family.json')
+export const HERE = dirname(fileURLToPath(import.meta.url))
+export const SITE = resolve(HERE, '../..')
+export const FAMILY = join(SITE, 'ember-workbench/footer/family.json')
 const LOGOS = join(SITE, 'ember-workbench/images/logos')
-const DEFAULTS = { projects: join(HERE, 'projects.txt'), out: join(HERE, 'out/index.html') }
+export const DEFAULTS = { projects: join(HERE, 'projects.txt'), out: join(HERE, 'out/index.html') }
 /** The public Workbench page: on the site, with the URL that the `up` link of each project names. */
 export const PUBLIC = {
   out: join(SITE, 'ember-workbench/knowledge-base/index.html'),
@@ -94,7 +108,7 @@ const CORE_KINDS = ['one-pager', 'prd', 'adr', 'walkthrough']
 // ---- pure helpers (tested in workbench-tree.test.mjs) ----
 
 const flat = (text) => String(text ?? '').split(/\s+/).filter(Boolean).join(' ')
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 const posixPath = (path) => path.split(sep).join('/')
 
 /** The projects of a project list: one `<owner/repo>:<checkout>` on each line, `#` for a comment. */
@@ -266,14 +280,14 @@ const CLI = (() => {
 })()
 
 /** Runs the skillsaw CLI of this folder in `cwd`. */
-function skillsaw(cwd, args) {
+export function skillsaw(cwd, args) {
   const r = spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' })
   return { status: r.status ?? 1, out: (r.stdout ?? '').trimEnd(), err: (r.stderr ?? '').trim() || r.error?.message || '' }
 }
 
-const tilde = (path) => (path.startsWith(homedir() + sep) ? `~${path.slice(homedir().length)}` : path)
+export const tilde = (path) => (path.startsWith(homedir() + sep) ? `~${path.slice(homedir().length)}` : path)
 
-function readJson(file, fallback) {
+export function readJson(file, fallback) {
   if (!existsSync(file)) return fallback
   try {
     return JSON.parse(readFileSync(file, 'utf8'))
@@ -312,7 +326,7 @@ function readPage(file, node) {
 }
 
 /** One project: its groups, with the pages as nodes, and the files and links of its knowledge base. */
-function readProject(p) {
+export function readProject(p) {
   const project = { ...p, groups: [], problem: '', published: {}, pagesUrl: '', kb: '' }
   if (!existsSync(p.checkout)) return { ...project, problem: `no checkout at ${tilde(p.checkout)}` }
   try {
@@ -346,7 +360,7 @@ function readProject(p) {
   }
 }
 
-function loadProjects(file) {
+export function loadProjects(file) {
   if (!existsSync(file)) throw new Error(`no project list at ${file}`)
   return withFamily(parseProjects(readFileSync(file, 'utf8')), readJson(FAMILY, { tools: [] }))
 }
@@ -357,9 +371,9 @@ const esc = (v) => sk.escapeHtml(String(v ?? ''))
 /** An id of the page: each run of other characters than letters, digits and `-` gives one `-`. */
 const anchor = (...parts) => parts.join('-').replace(/[^A-Za-z0-9-]+/g, '-')
 /** The pane of a root page. */
-const paneId = (p, n) => anchor('p', p.slug, n.key)
+export const paneId = (p, n) => anchor('p', p.slug, n.key)
 /** The row of a project in the tools pane. */
-const toolId = (p) => anchor('t', p.slug)
+export const toolId = (p) => anchor('t', p.slug)
 /** The pane of a root page in the knowledge base of its project (`paneId` of src/tree/tree.ts of skillsaw). */
 const skillsawPane = (key) => anchor('p', key)
 
@@ -370,10 +384,12 @@ function link(href, label) {
   return href ? `${esc(label)} <code>${esc(href)}</code>` : esc(label)
 }
 
+// In the bundle (bundle.mjs), each project carries `bundle`: the path of each page in the bundle,
+// relative to the overview at its root. Then each link to a page opens it in the viewer.
 const pageHref = (p, n, from) =>
-  hrefFor({ url: p.published[n.key]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: n.file, from })
+  p.bundle?.pages[n.key] ?? hrefFor({ url: p.published[n.key]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: n.file, from })
 const kbHref = (p, from) =>
-  p.kb ? hrefFor({ url: p.published[TREE_KEY]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: p.kb, from }) : ''
+  p.bundle ? p.bundle.kb : p.kb ? hrefFor({ url: p.published[TREE_KEY]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: p.kb, from }) : ''
 
 /** " Replaced by <link>." for a page that another page replaced, else ''. */
 function replacedBy(p, n, from) {
@@ -487,7 +503,7 @@ function navData(projects, from) {
   }
 }
 
-const CSS = `.wb-logo{display:inline-block;flex:0 0 auto;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-5px;background:center/contain no-repeat}
+export const CSS = `.wb-logo{display:inline-block;flex:0 0 auto;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-5px;background:center/contain no-repeat}
 .kb-path a{color:var(--muted);text-decoration:none}.kb-path a:hover{color:var(--accent-strong);text-decoration:underline}
 .kb-path .wb-logo{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
 .kb-pane,.wb-tool{scroll-margin-top:96px}
@@ -544,7 +560,7 @@ const SCRIPT = /<!-- skillsaw:script -->[\s\S]*?<!-- \/skillsaw:script -->/
 const asset = (...parts) => readFileSync(sk.assetDir(...parts), 'utf8')
 
 /** The livery of the Workbench: the name, the logo and the accent of ember-workbench/site.css. */
-const LIVERY = {
+export const LIVERY = {
   ...sk.DEFAULT_LIVERY,
   name: 'Ember Workbench',
   logo: 'ember-workbench/images/logo.svg',
@@ -557,19 +573,27 @@ const LIVERY = {
 const local = (name) => readFileSync(join(HERE, name), 'utf8')
 
 /** Fills the two runtime blocks as `buildText` of skillsaw does, with the livery of the Workbench. */
-function fill(text, projects, searchConf) {
-  const logos = projects
+/** The logo of each project, for `.wb-logo[data-project]` in the side column and the palette. */
+export function logoCss(projects) {
+  return projects
     .filter((p) => existsSync(join(LOGOS, `${p.slug}.svg`)))
     .map((p) => {
       const svg = Buffer.from(sk.safeSvg(readFileSync(join(LOGOS, `${p.slug}.svg`), 'utf8'))).toString('base64')
       return `.wb-logo[data-project="${p.slug}"]{background-image:url("data:image/svg+xml;base64,${svg}")}`
     })
-  const css = [sk.liveryCss(LIVERY), asset('runtime', 'base.css'), asset('tree', 'tree.css'), CSS, local('palette.css'), ...logos]
-  const style = `<!-- skillsaw:style --><link rel="icon" href="${sk.faviconUri(LIVERY, SITE)}"><style>\n${css.join('\n')}</style><!-- /skillsaw:style -->`
+}
+
+function fill(text, projects, searchConf, embed = false) {
+  const logos = logoCss(projects)
+  // In the bundle the overview is a page of the viewer, which has the search palette: the page has
+  // none, and it marks embed mode in its head, as each skillsaw page of the bundle does.
+  const css = [sk.liveryCss(LIVERY), asset('runtime', 'base.css'), asset('tree', 'tree.css'), CSS, ...(embed ? [] : [local('palette.css')]), ...logos]
+  const head = embed ? `<script>\n${sk.inlineJs(asset('runtime', 'embed-head.js'))}</script>` : ''
+  const style = `<!-- skillsaw:style --><link rel="icon" href="${sk.faviconUri(LIVERY, SITE)}">${head}<style>\n${css.join('\n')}</style><!-- /skillsaw:style -->`
   const data = `window.SKILLSAW=${sk.inlineJson({ brand: sk.logoMarkup(LIVERY, SITE), name: LIVERY.name })}`
   // With no search files (WB_SEARCH), the palette searches the titles of the pages in the side column.
   const conf = searchConf ? [`window.WB_SEARCH=${sk.inlineJson(searchConf)}`] : []
-  const scripts = [data, asset('runtime', 'base.js'), asset('tree', 'tree.js'), JS, ...conf, local('search-core.js'), local('palette.js')]
+  const scripts = [data, asset('runtime', 'base.js'), asset('tree', 'tree.js'), JS, ...(embed ? [] : [...conf, local('search-core.js'), local('palette.js')])]
   const script = `<!-- skillsaw:script -->${scripts.map((s) => `<script>\n${sk.inlineJs(s)}</script>`).join('\n')}<!-- /skillsaw:script -->`
   return text.replace(STYLE, () => style).replace(SCRIPT, () => script)
 }
@@ -578,7 +602,7 @@ function fill(text, projects, searchConf) {
  * The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs.
  * `searchConf` gives the URLs of the search files (see `searchFiles`).
  */
-export function render(projects, from, family = readJson(FAMILY, {}), pub = false, searchConf = null) {
+export function render(projects, from, family = readJson(FAMILY, {}), pub = false, searchConf = null, { embed = false } = {}) {
   const all = projects.flatMap((p) => walk(p.groups).map((n) => ({ p, n })))
   const feed = whatsNew(all.flatMap(({ p, n }) => n.changes.map((c) => ({ ...c, p, n }))))
   const full = projects.filter((p) => walk(p.groups).length)
@@ -618,7 +642,7 @@ ${projects.map((p) => toolRow(p, from)).join('\n')}
   }
   // One pass with a callback: a value that has `__X__` in it is not filled again.
   const text = readFileSync(join(HERE, 'template.html'), 'utf8').replace(/__([A-Z]+)__/g, (all, k) => values[k] ?? all)
-  return fill(text, projects, searchConf)
+  return fill(text, projects, searchConf, embed)
 }
 
 const hash12 = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12)
@@ -782,8 +806,8 @@ function parseArgv(argv) {
   const rest = []
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
-    if (['--strict', '--links', '--public', '--help', '-h'].includes(a)) flags[a.replace(/^-+/, '')] = true
-    else if (['--projects', '--out', '--url', '--from'].includes(a)) {
+    if (['--strict', '--links', '--public', '--json', '--vectors', '--help', '-h'].includes(a)) flags[a.replace(/^-+/, '')] = true
+    else if (['--projects', '--out', '--url', '--from', '--slug'].includes(a)) {
       if (argv[i + 1] === undefined) throw new Error(`${a} needs a value`)
       flags[a.slice(2)] = argv[++i]
     } else if (a.startsWith('--')) throw new Error(`unknown option ${a}`)
@@ -810,6 +834,32 @@ async function main(argv) {
   } else if (action === 'stale') {
     const rows = stale(opts)
     console.log(rows.length ? rows.map((r) => r.join('  ')).join('\n') : 'none')
+  } else if (action === 'bundle') {
+    const b = await import('./bundle.mjs')
+    const dir = flags.out ? resolve(flags.out) : b.BUNDLE_DIR
+    const plan = b.planBundle({ projects: opts.projects, vectors: !!flags.vectors })
+    b.writeBundle(dir, plan)
+    const list = b.listing(dir, plan)
+    if (flags.json) console.log(JSON.stringify(list, null, 2))
+    else {
+      const changed = list.files.filter((f) => f.changed).length
+      console.log(`${tilde(dir)}: ${plural(plan.pages, 'page')}, ${plural(list.files.length, 'file')}, ${(list.bytes / 1e6).toFixed(1)} MB`)
+      console.log(list.url ? `  ${changed} changed since the publish at ${list.url}, ${list.remove.length} to remove` : '  not published yet: publish all files as a new artifact')
+    }
+    for (const w of plan.warnings) console.error(`warning: ${w}`)
+  } else if (action === 'where') {
+    const b = await import('./bundle.mjs')
+    console.log(JSON.stringify(b.whereIs(args[0], { projects: opts.projects }), null, 2))
+  } else if (action === 'joinery') {
+    if (!flags.from) throw new Error('joinery needs --from <a Joinery checkout>')
+    const j = await import('./joinery.mjs')
+    const from = resolve(flags.from)
+    const css = j.joineryParts(join(from, 'packages/ember/dist'), `ember-joinery ${j.headOf(from)}`.trim())
+    writeFileSync(join(HERE, 'joinery-parts.css'), css)
+    console.log(`${tilde(join(HERE, 'joinery-parts.css'))}: ${(css.length / 1e3).toFixed(0)} kB`)
+  } else if (action === 'publish-record' && args[0] === WORKBENCH && args[1] === 'bundle') {
+    const b = await import('./bundle.mjs')
+    console.log(b.recordBundle({ url: flags.url, slug: flags.slug, dir: flags.out ? resolve(flags.out) : b.BUNDLE_DIR }))
   } else if (action === 'publish-record') {
     console.log(publishRecord({ ...opts, project: args[0], key: args[1], url: flags.url }))
   } else if (action === 'model') {
@@ -820,11 +870,10 @@ async function main(argv) {
   }
 }
 
+// No top-level await: bundle.mjs imports this module, and a module that waits on its own import never ends.
 if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
-  try {
-    await main(process.argv.slice(2))
-  } catch (e) {
+  main(process.argv.slice(2)).catch((e) => {
     console.error(`\x1b[1;31m✗ ${e.message}\x1b[0m`)
     process.exit(1)
-  }
+  })
 }

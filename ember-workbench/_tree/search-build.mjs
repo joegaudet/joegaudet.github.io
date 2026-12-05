@@ -178,9 +178,10 @@ export function pageSections(doc) {
 
 /**
  * The data of search/index.json. `pages` is [{ project, kind, title, status, href, sections }], and
- * `projects` is [{ slug, name, href }]. A text that is in BOILERPLATE sections or more is not in it.
+ * `projects` is [{ slug, name, href }]. With `part` (the bundle viewer), each href is a route such as
+ * #skillsaw-prd-x, and the href of a section is the route, `part` and the id: #skillsaw-prd-x--FR-4. A text that is in BOILERPLATE sections or more is not in it.
  */
-export function searchIndex({ projects, kinds, pages }) {
+export function searchIndex({ projects, kinds, pages, part = '' }) {
   const seen = new Map()
   for (const p of pages) for (const s of p.sections) seen.set(s.text, (seen.get(s.text) ?? 0) + 1)
   const slugs = projects.map((p) => p.slug)
@@ -192,7 +193,8 @@ export function searchIndex({ projects, kinds, pages }) {
     for (const s of page.sections) if (seen.get(s.text) < BOILERPLATE) chunks.push({ d, h: s.heading, a: s.anchor, x: s.text })
   }
   const id = sha256(JSON.stringify(chunks.map((c) => [docs[c.d].t, c.h, c.x]))).slice(0, 16)
-  return { v: 1, id, model: { name: MODEL.name, sha256: MODEL.sha256 }, projects, kinds, docs, chunks }
+  // `part`: the hrefs are routes of the bundle viewer (#<page>), and a section is #<page><part><id>.
+  return { v: 1, id, model: { name: MODEL.name, sha256: MODEL.sha256 }, ...(part ? { part } : {}), projects, kinds, docs, chunks }
 }
 
 /** The text that gives the vector of a section: the title of the page, the heading and the text. */

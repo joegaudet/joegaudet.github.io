@@ -58,6 +58,13 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 | `search-build.mjs` | Reads the sections of each page, and writes the search files and the model file. |
 | `palette.js`, `palette.css` | The search palette of the page. |
 | `../knowledge-base/search/` | The search files of the public page: `index.json`, `vectors.bin` and `model.bin`. Git tracks them. |
+| `bundle.mjs` | The bundle: all the pages of all the tools as one claude.ai artifact, which installs as a desktop app (see *The app*). |
+| `app.js`, `app.css` | The app layer of the bundle: Comment, Open in app, Open in Claude Code and App settings. |
+| `parts.js` | The page side of the comments: each page of the bundle loads it. |
+| `joinery.mjs`, `joinery-parts.css` | The Joinery parts of the app (button, dropdown menu, dialog, badge, kbd, separator), from the compiled CSS of `@ember-joinery/ember`. |
+| `bundle-record.json` | The claude.ai link of the bundle and the hash of each published file. Git tracks it. |
+| `out/bundle/` | The bundle that `bundle` writes. |
+| `../../.claude/skills/kb-comments/SKILL.md` | The Claude Code skill that works the comments of the app. |
 | `convert-md.mjs` | Changes the Markdown plans and ADRs of a repo into skillsaw PRD and ADR pages (see *Convert Markdown docs*). |
 | `convert/<repo>.json` | The conversion plan of each repo: the files, the pagesUrl, the livery, the groups and the `up` link. |
 
@@ -94,6 +101,10 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
 | `publish-record <project> <key> --url URL` | Records a claude.ai link: for a page of a project, with `skillsaw tree publish-record` in its checkout; for the Workbench page, with `workbench tree`. Then it builds. |
+| `bundle [--json] [--vectors]` | Writes `out/bundle/`: the app (see *The app*). `--json` gives each file with `changed`, and the files to remove, for `publish_files`. `--vectors` adds the 9 MB of the vector search. |
+| `publish-record workbench bundle --url URL --slug UUID` | Records the artifact of the bundle and the hash of each file, in `bundle-record.json`. |
+| `where <anchor>` | Prints the repo, the file and the part of a comment anchor as JSON. |
+| `joinery --from DIR` | Writes `joinery-parts.css` from a Joinery checkout (run `node build-css.mjs` in its `packages/ember` first). |
 | `model [--from DIR]` | Writes `../knowledge-base/search/model.bin`, the int8 table of the search model. It gets the model from Hugging Face, or from `model.safetensors` and `tokenizer.json` (or `vocab.txt`) in `DIR`. Do this only to change the model: git tracks the file. |
 
 `--projects FILE` and `--out FILE` change the project list and the page.
@@ -165,6 +176,37 @@ new index with old vectors.
 
 A page with no search files (`out/index.html` on claude.ai, or a page that opens from the disk) has
 a palette for the titles of the pages only.
+
+## The app
+
+`bundle` writes all the pages of all the tools into one folder, for one claude.ai artifact
+(docs/prd/2026-12-05-kb-desktop-comments). It is the viewer of skillsaw with the Workbench page
+as the overview, the search palette and an app layer. The top bar of the app has four controls,
+made of Joinery parts:
+
+- **Comment.** Comment mode: a click (or Tab, then Enter) on a part of a page opens the composer
+  of Claude at that part. Each part also has a Comment button beside its `#`. The anchor of a
+  thread is `<project>/<kind>/<page>#<part>`, and the overview is `workbench/tree#<pane>`.
+- **Open in app.** Install the desktop app, or open it (in the Claude desktop app). Open the page
+  on claude.ai, or copy its app link: the claude.ai link with the route of the page.
+- **Open in Claude Code.** A session that works the comments of the page, with this repo and the
+  repo of the page: `/kb-comments <artifact> <anchor>`. The web link opens Claude Code on the web;
+  the menu also copies the `claude-cli://` link, the `claude://` link and the command.
+- **App settings.** Who is signed in through Claude, the ⌥⇧K shortcut and the menu bar item
+  (each asks only after a click), and the state of the comments.
+
+In the window of the desktop app, the app also sets its icon, its Go and Page menus, the ⌥⇧K
+shortcut (the search, from any app) and a menu bar item (search, What's new, the 5 newest pages).
+Each capability can be absent: in a plain browser the app is the viewer with the two link menus.
+The app keeps no name, no id and no token.
+
+To publish, use the kb-comments skill (*The first publish*, then step 7): it sends only the
+files that changed, to the same artifact, so the comments stay. The capabilities of the artifact:
+`{"desktop": {}, "comments": {"customAnchors": true}, "user": {"scopes": ["profile"]}, "downloads": {}}`.
+
+Tests: `bundle.test.mjs` (the helpers, the record, NFR-1 on the built bundle) and
+`app.e2e.test.mjs` (the app in Playwright with a stub of `window.claude`). Run `bundle` first;
+with no bundle, those tests are skipped.
 
 ## Where is a document?
 

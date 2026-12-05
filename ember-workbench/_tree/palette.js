@@ -186,9 +186,11 @@
   function commands() {
     const out = []
     const index = engine ? engine.index : { projects: [] }
-    out.push({ group: 'Go to', label: 'All tools', sub: 'The first pane', href: '#tools', icon: '⌂' })
-    for (const p of index.projects) if (p.href && document.getElementById(p.href.slice(1))) out.push({ group: 'Go to', label: p.name, sub: 'Tool', href: p.href, logo: p.slug })
-    if (document.getElementById('whats-new')) out.push({ group: 'Go to', label: "What's new", sub: 'The changes of the last 30 days', href: '#whats-new', icon: '✦' })
+    // In the bundle viewer (conf.viewer), the routes are pages of the viewer, not panes of this page.
+    const viewer = Boolean(conf && conf.viewer)
+    out.push({ group: 'Go to', label: viewer ? 'Overview' : 'All tools', sub: viewer ? 'All the tools' : 'The first pane', href: viewer ? '#' : '#tools', icon: '⌂' })
+    for (const p of index.projects) if (p.href && (viewer || document.getElementById(p.href.slice(1)))) out.push({ group: 'Go to', label: p.name, sub: viewer ? 'Knowledge base' : 'Tool', href: p.href, logo: p.slug })
+    if (viewer || document.getElementById('whats-new')) out.push({ group: 'Go to', label: "What's new", sub: 'The changes of the last 30 days', href: '#whats-new', icon: '✦' })
     const theme = themeButton()
     if (theme) {
       const dark = /Light/.test(theme.textContent || '')
