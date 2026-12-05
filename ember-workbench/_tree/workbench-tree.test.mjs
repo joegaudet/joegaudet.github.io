@@ -45,6 +45,16 @@ test('withFamily gives the name and docs link of family.json, in its order; othe
   ])
 })
 
+test('projects.txt has Kiln: a knowledge base with no entry in family.json, after the tools', () => {
+  const here = dirname(new URL(import.meta.url).pathname)
+  const family = JSON.parse(readFileSync(join(here, '../footer/family.json'), 'utf8'))
+  const projects = withFamily(parseProjects(readFileSync(join(here, 'projects.txt'), 'utf8'), '/h'), family)
+  const kiln = projects.find((p) => p.slug === 'kiln')
+  assert.deepEqual([kiln?.repo, kiln?.name, kiln?.url], ['joegaudet/kiln', 'Kiln', ''])
+  assert.equal(family.tools.some((t) => t.slug === 'kiln'), false)
+  assert.ok(projects.indexOf(kiln) >= family.tools.length)
+})
+
 test('parseShow reads the groups and the levels of `skillsaw tree show`', () => {
   const text = [
     'Billing export',

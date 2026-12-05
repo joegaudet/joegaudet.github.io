@@ -1,6 +1,6 @@
 ---
 name: workbench-tree
-description: "Build one Skillsaw knowledge base for the whole Ember Workbench: Ember Workbench at the top, each project (Joinery, Formwright, Lattice, Switchyard, Real Enums, Millwork, Marquetry, Meridian, Harnessed, Jig, Benchdog, Skillsaw) under it, and under each project its skillsaw tree of one-pagers, PRDs, ADRs, design reviews, walkthroughs, quality reports and triage runs. Use when the user asks for the Workbench knowledge base, the tree or a map of the docs of all the projects or tools, to run the skillsaw tree for all projects, or where a PRD, ADR or other skillsaw page of a Workbench tool is."
+description: "Build one Skillsaw knowledge base for the whole Ember Workbench: Ember Workbench at the top, each project (Joinery, Formwright, Lattice, Switchyard, Real Enums, Millwork, Marquetry, Meridian, Harnessed, Jig, Benchdog, Skillsaw, and the app Kiln) under it, and under each project its skillsaw tree of one-pagers, PRDs, ADRs, design reviews, walkthroughs, quality reports and triage runs. Use when the user asks for the Workbench knowledge base, the tree or a map of the docs of all the projects or tools, to run the skillsaw tree for all projects, or where a PRD, ADR or other skillsaw page of a Workbench tool is."
 ---
 
 # The Workbench tree
