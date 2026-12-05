@@ -50,7 +50,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/skillsaw`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted (it was gone already)
 - [x] no changeset: no release is needed
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/skillsaw/pull/29
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2–3. Trust and release
 
@@ -84,7 +85,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/real-enums`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] no changeset: no release is needed
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/real-enums/pull/35
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2–3. Trust and release
 
@@ -118,7 +120,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/switchyard`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] no changeset: no release is needed
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/switchyard/pull/43
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2–3. Trust and release
 
@@ -152,7 +155,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-joinery`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] no changeset: no release is needed
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/ember-joinery/pull/39
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2–3. Trust and release
 
@@ -186,7 +190,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/benchdog`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] no changeset: no release is needed
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/benchdog/pull/100
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2–3. Trust and release
 
@@ -235,7 +240,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/meridian`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/meridian/pull/11
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -284,7 +290,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/millwork`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/millwork/pull/14
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -332,7 +339,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-formwright`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/ember-formwright/pull/65
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -380,7 +388,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/jig`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/jig/pull/18
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -428,7 +437,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-marquetry`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/ember-marquetry/pull/11
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -477,7 +487,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-lattice`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/ember-lattice/pull/15
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -538,7 +549,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/harnessed`
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
 - [x] `bootstrap-publish.yml` deleted
 - [x] changeset: patch for every public package (`.changeset/publish-through-oidc.md`)
-- [ ] open the PR and merge it
+- [x] PR: https://github.com/joegaudet/harnessed/pull/140
+- [ ] merge the PR (after joegaudet.github.io#40)
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
 
@@ -580,14 +592,15 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
   new name, and step 5 deletes the secret.
 - Text that is not correct now. The lattice `README.md` says "Nothing is on npm yet". The marquetry guide page
   `installation.md` says "Marquetry is not on npm yet".
-- These plan pages still tell of `bootstrap-publish.yml`: switchyard, joinery (two pages), formwright, marquetry and
-  harnessed (three pages). They are records of the past, so the adoption did not change them.
+- The plans of switchyard, joinery, formwright and marquetry record the change of their release decision (a
+  2026-12-05 row in each changelog). Other mentions of `bootstrap-publish.yml` tell of releases that shipped: the
+  joinery copy-CLI plan and three harnessed plans. They stay as records.
 - dovetail: all 23 packages are on npm at 1.0.0. They came through staged publishing: each has a
-  `0.0.0-stage` placeholder. None came through OIDC. dovetail does not have the kit. Its
-  `release.yml` uses OIDC only, so its next tag release fails until trust is set. Its
-  `bootstrap-publish.yml` reads `NPM_TOKEN` from the `npm-bootstrap` environment, and
-  `token.mjs` writes the token there too. The dovetail rules mark its workflows and scripts as
-  shared files, so the kit goes in only with your agreement.
+  `0.0.0-stage` placeholder. None came through OIDC. The adoption of the kit is a commit on the branch
+  `claude/friendly-euler-roe6xb` of dovetail, with ADR 0026. It is not pushed: the dovetail rules say "Do not
+  push". With the kit, `release.yml` also publishes the gems `dovetail` and `dovetail-rails`, so add their
+  RubyGems.org pending publishers before the next tag. `token.mjs` writes `NPM_TOKEN` to the repo and to
+  the `npm-bootstrap` environment.
 - Open questions of the plan: a `release` environment for the npm job; a patch release now, or at the next release
   of each repo (to wait, delete `.changeset/publish-through-oidc.md` before the merge); the secrets that still
   exist (`audit.mjs --github --secrets` lists them).
