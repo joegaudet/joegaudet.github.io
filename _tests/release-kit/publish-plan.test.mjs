@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { decide, preflight, publishAll, publishOrder, succeeded } from '../../ember-workbench/release-kit/publish-plan.mjs'
+import { decide, preflight, publishAll, publishOrder, stageRequired, succeeded } from '../../ember-workbench/release-kit/publish-plan.mjs'
 
 const pkg = (name, version, deps = {}, extra = {}) => ({
   dir: name.split('/').pop(),
@@ -227,5 +227,18 @@ describe('succeeded', () => {
     assert.equal(succeeded({ ...empty, failed: ['a@1.0.0'] }), false)
     assert.equal(succeeded({ ...empty, skipped: ['a@1.0.0'] }), false)
     assert.equal(succeeded(empty), true)
+  })
+})
+
+describe('stageRequired', () => {
+  it('finds the error that npm gives a stage-only token or a stage-only trust setting', () => {
+    assert.equal(stageRequired('npm error code E_STAGE_REQUIRED\nnpm error Run npm stage publish'), true)
+    assert.equal(stageRequired('npm ERR! code E_STAGE_REQUIRED'), true)
+  })
+
+  it('does not stage after any other failure', () => {
+    assert.equal(stageRequired('npm error code E403\nnpm error 403 Forbidden'), false)
+    assert.equal(stageRequired('npm error code ENEEDAUTH'), false)
+    assert.equal(stageRequired(''), false)
   })
 })

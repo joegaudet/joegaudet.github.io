@@ -79,11 +79,17 @@ The footer of the Workbench page is written by `node ember-workbench/footer/foot
 (settings: `workbench-footer.json`).
 
 Each tool repo publishes through the release kit in `ember-workbench/release-kit/`: one
-`release.yml`, OIDC trusted publishing only, and no registry token in GitHub. See its README.
-The audit of all the tools:
+`release.yml`, with OIDC trusted publishing first. See its README. The audit of all the tools:
 
 ```bash
 node ember-workbench/release-kit/audit.mjs --family ember-workbench/footer/family.json --local ~/dev
+```
+
+Until trust is set on each package, one npm token can publish for every repo. Make it in your own
+terminal. The token goes to the `NPM_TOKEN` secret of each repo and to a file on your laptop:
+
+```bash
+node ember-workbench/release-kit/token.mjs --yes
 ```
 
 The tool list for the checks is in `_tests/tools.mjs`. When a tool on the bench ships, change

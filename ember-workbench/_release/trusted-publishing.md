@@ -10,6 +10,24 @@ Step 1 (the PR) is done on the branch `claude/friendly-euler-roe6xb` of each rep
 your npm login and 2FA, or the registry and GitHub settings. `npm trust` needs npm 11.15.0 or later (the plan said
 11.10; the npm 11 docs say 11.15.0).
 
+## The token bridge (optional)
+
+One npm token can publish for every repo until trust is set. Make it in your own terminal, from
+the root of joegaudet.github.io:
+
+```bash
+node ember-workbench/release-kit/token.mjs          # dry run: the repos and their NPM_TOKEN secrets
+node ember-workbench/release-kit/token.mjs --yes    # npm asks for your password and 2FA
+```
+
+The token goes to the `NPM_TOKEN` secret of the 12 tools and dovetail, and to
+`~/.config/ember-workbench/npmrc`. It does not show on the screen. In a release, npm tries
+OIDC first and uses the token only for a package with no trust setting. So with the token, a
+release works before step 2. A trust setting still needs a publish within 2 days, so set trust
+just before a release. The token is not done: steps 2 to 5 stay the aim, and step 5 ends with
+`token.mjs --remove --yes`. npm stops direct publishing with a 2FA-bypass token in January
+2027. After that, use `--stage-only` or trust.
+
 Audit of the whole Workbench, from this repo:
 
 ```bash
@@ -49,7 +67,7 @@ gh api -X DELETE repos/joegaudet/skillsaw/environments/npm-bootstrap  # if the l
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 1 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## real-enums (wave 1)
@@ -83,7 +101,7 @@ gh api -X DELETE repos/joegaudet/real-enums/environments/npm-bootstrap  # if the
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 7 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## switchyard (wave 1)
@@ -117,7 +135,7 @@ gh api -X DELETE repos/joegaudet/switchyard/environments/npm-bootstrap  # if the
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 11 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## ember-joinery (wave 1)
@@ -151,7 +169,7 @@ gh api -X DELETE repos/joegaudet/ember-joinery/environments/npm-bootstrap  # if 
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 13 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## benchdog (wave 1, then 4)
@@ -200,7 +218,7 @@ gh api -X DELETE repos/joegaudet/benchdog/environments/npm-bootstrap  # if the l
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 18 packages
 - [ ] PyPI / RubyGems: revoke the API tokens with a scope for benchdog, benchdog-django, benchdog-rails, benchdog-flipper
-- [ ] repo and environments: no `NPM_TOKEN`, `PYPI_TOKEN`, `RUBYGEMS_API_KEY` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN`, `PYPI_TOKEN`, `RUBYGEMS_API_KEY` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## meridian (wave 2)
@@ -220,6 +238,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/meridian`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/meridian && git switch main && git pull
@@ -247,7 +267,7 @@ gh api -X DELETE repos/joegaudet/meridian/environments/npm-bootstrap  # if the l
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 16 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## millwork (wave 2)
@@ -267,6 +287,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/millwork`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/millwork && git switch main && git pull
@@ -293,7 +315,7 @@ gh api -X DELETE repos/joegaudet/millwork/environments/npm-bootstrap  # if the l
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 18 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## ember-formwright (wave 2)
@@ -313,6 +335,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-formwright`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/ember-formwright-skills && git switch main && git pull
@@ -339,7 +363,7 @@ gh api -X DELETE repos/joegaudet/ember-formwright/environments/npm-bootstrap  # 
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 12 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## jig (wave 3)
@@ -359,6 +383,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/jig`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/jig && git switch main && git pull
@@ -385,7 +411,7 @@ gh api -X DELETE repos/joegaudet/jig/environments/npm-bootstrap  # if the list s
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 12 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## ember-marquetry (wave 3)
@@ -405,6 +431,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-marquetry`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/ember-marquetry && git switch main && git pull
@@ -432,7 +460,7 @@ gh api -X DELETE repos/joegaudet/ember-marquetry/environments/npm-bootstrap  # i
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 16 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## ember-lattice (wave 3, then 4)
@@ -452,6 +480,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/ember-lattice`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/ember-lattice && git switch main && git pull
@@ -491,7 +521,7 @@ gh api -X DELETE repos/joegaudet/ember-lattice/environments/npm-bootstrap  # if 
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 24 packages
 - [ ] PyPI / RubyGems: revoke the API tokens with a scope for lattice-grid
-- [ ] repo and environments: no `NPM_TOKEN`, `PYPI_TOKEN`, `RUBYGEMS_API_KEY` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN`, `PYPI_TOKEN`, `RUBYGEMS_API_KEY` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## harnessed (wave 3)
@@ -511,6 +541,8 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/harnessed`
 - [ ] open the PR and merge it
 
 ### 2. Set trust (laptop, npm >= 11.15.0, 2FA)
+
+Do this at most 2 days before step 3. A new trust setting expires after 2 days if no publish uses it.
 
 ```bash
 cd ~/dev/harnessed && git switch main && git pull
@@ -537,7 +569,7 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 ```
 
 - [ ] npm: "Require 2FA and disallow tokens" on all 24 packages
-- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment
+- [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
 ## Follow-ups that the adoption found
@@ -550,6 +582,12 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
   `installation.md` says "Marquetry is not on npm yet".
 - These plan pages still tell of `bootstrap-publish.yml`: switchyard, joinery (two pages), formwright, marquetry and
   harnessed (three pages). They are records of the past, so the adoption did not change them.
+- dovetail: all 23 packages are on npm at 1.0.0. They came through staged publishing: each has a
+  `0.0.0-stage` placeholder. None came through OIDC. dovetail does not have the kit. Its
+  `release.yml` uses OIDC only, so its next tag release fails until trust is set. Its
+  `bootstrap-publish.yml` reads `NPM_TOKEN` from the `npm-bootstrap` environment, and
+  `token.mjs` writes the token there too. The dovetail rules mark its workflows and scripts as
+  shared files, so the kit goes in only with your agreement.
 - Open questions of the plan: a `release` environment for the npm job; a patch release now, or at the next release
   of each repo (to wait, delete `.changeset/publish-through-oidc.md` before the merge); the secrets that still
   exist (`audit.mjs --github --secrets` lists them).

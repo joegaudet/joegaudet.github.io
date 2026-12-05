@@ -296,9 +296,9 @@ describe('audit.mjs', () => {
       secrets: { secrets: ['RELEASE_APP_PRIVATE_KEY', 'NPM_TOKEN'], environments: [{ name: 'npm-bootstrap', secrets: ['NPM_TOKEN'] }] },
     })
     assert.deepEqual(problems, [
-      'the repo secret NPM_TOKEN can publish with a token: delete it',
+      'the repo secret NPM_TOKEN can publish with a token: delete it (token.mjs --remove)',
       'the environment npm-bootstrap is there: delete it',
-      'the secret NPM_TOKEN of the environment npm-bootstrap can publish with a token: delete it',
+      'the secret NPM_TOKEN of the environment npm-bootstrap can publish with a token: delete it (token.mjs --remove)',
     ])
   })
 

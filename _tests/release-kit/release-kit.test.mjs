@@ -95,7 +95,19 @@ describe('render', () => {
       assert.match(job(text, name), /^ {4}environment: release$/m, name)
       assert.doesNotMatch(job(text, name), /contents:/, `${name} cannot read the repo`)
     }
-    assert.doesNotMatch(uncommented(text), /NPM_TOKEN|NODE_AUTH_TOKEN|PYPI_TOKEN|RUBYGEMS_API_KEY|password:/)
+    assert.doesNotMatch(uncommented(text), /PYPI_TOKEN|RUBYGEMS_API_KEY|password:/)
+  })
+
+  it('gives NPM_TOKEN only to the publish step of the npm job, as a fallback behind OIDC', () => {
+    const text = render(TEMPLATE, full)
+    const code = uncommented(text)
+    assert.equal(code.match(/NPM_TOKEN/g).length, 1, 'one use of the secret')
+    assert.equal(code.match(/NODE_AUTH_TOKEN/g).length, 1, 'one use of the variable')
+    for (const name of jobs(text).filter(name => name !== 'npm')) assert.doesNotMatch(uncommented(job(text, name)), /NPM_TOKEN|NODE_AUTH_TOKEN/, name)
+    const step = /- name: Publish each version that npm does not have\n((?: {8}.*\n)+)/.exec(job(text, 'npm'))?.[1]
+    assert.ok(step, 'the publish step')
+    assert.match(step, /^ {8}env:\n {10}NODE_AUTH_TOKEN: \$\{\{ secrets\.NPM_TOKEN \}\}\n/m)
+    assert.match(step, /run: node scripts\/release-kit\/publish\.mjs/)
   })
 
   it('publishes only from a v* tag on main, after the tag check', () => {
