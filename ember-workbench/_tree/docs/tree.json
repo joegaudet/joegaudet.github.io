@@ -21,12 +21,16 @@
     "one-pager/2026-12-05-kb-electron-app": {
       "group": "kb-electron",
       "order": 1
+    },
+    "walkthrough/2026-12-05-kb-electron-app-comments": {
+      "group": "kb-electron",
+      "order": 2
     }
   },
   "published": {
     "tree": {
       "url": "https://claude.ai/artifact/RXnUv91WgJqutuKzK13NhK",
-      "hash": "71169fa8f3d2947c47bd6d6dd7e8c08dd9d7cc32049e36a46c9ca2391691e426",
+      "hash": "82049dfeb95d3e699ba0df4ecad3ccdd70e1ff1b6b07c2d87a8128c70399faad",
       "pages": {
         "adr/0001-kb-app-is-an-installed-artifact": "781cdf120cc97673601780fcdb257c7fce452aa05a314f70767eba05ac5ef524",
         "adr/0002-comments-anchor-to-parts-by-name": "453fd5aeafdb0aba7a0e638cad6ec4e24f9e527b3b4dd1b43052c091238e23aa",
@@ -41,7 +45,9 @@
         "prd/2026-12-05-kb-desktop-comments": "0193b5f0ee1328ff51b2842549830ac2e0fe6d5e91022df5334d91dbbd85409c",
         "prd/2026-12-05-kb-electron-app": "9130dad511f0e62a7be9731d73357ed1d6aaf7a9dfc51bbe41b2142a2f48a829",
         "prd/index": "d5f3d129effb53d6b8fdc92d1252bccae5e9032c3e1745cdb7bfcb945f0fda99",
-        "tree": "dfd48d12b85cf1a153b69c32efb2ae36063b12c58c405c3f93b9625dadf7154c"
+        "tree": "10363f7b0cb2269c479c50ebc01f1c88b8ea76881acf5fa7e3526b010e0f61af",
+        "walkthrough/2026-12-05-kb-electron-app-comments": "02f81f1fc123d197709e89e37611ec8f16e2d754a09a74cba1e97d8307fd086b",
+        "walkthrough/index": "82df6503c006170c6ef552163272a99543913f50e1c7dcff412deb107ba78f89"
       },
       "assets": [
         "077982ba9d15.js",
@@ -55,7 +61,9 @@
         "2b7f5973927f.js",
         "30d6d64e029c.js",
         "581ed7d74bd9-mermaid.min.js",
+        "5a5e8ce6f309.css",
         "6fb2b9e72d2d.css",
+        "94f7f0567300.js",
         "a23734841963.css",
         "b157a33b2146.css",
         "bc979852e5af.js",
@@ -63,7 +71,7 @@
         "cd10ad4c74f6.css",
         "cf0857cb4a15.css"
       ],
-      "root": "797f71444395298417cdc498b34593350b3e490f0a810e6ebeb03aa36a124e37",
+      "root": "b1e238a78e9f7192b947e42d58fc7200ff7efd569fb2cd5a3c3983b0202a558e",
       "cli": "0.5.0",
       "mode": "files"
     }

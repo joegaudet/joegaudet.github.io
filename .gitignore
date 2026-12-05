@@ -5,3 +5,4 @@ repos
 
 .skillsaw/publish/
 ember-workbench/_tree/docs/*/_assets/
+ember-workbench/_tree/docs/**/index.inline.html

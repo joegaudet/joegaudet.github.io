@@ -12,5 +12,20 @@
     "walkthrough": "ember-workbench/_tree/docs/walkthroughs",
     "quality": "ember-workbench/_tree/docs/quality",
     "design-review": "ember-workbench/_tree/docs/design-reviews"
+  },
+  "walkthrough": {
+    "start": [
+      "python3",
+      "-m",
+      "http.server",
+      "4327",
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      "ember-workbench/_tree/docs"
+    ],
+    "signIn": "none",
+    "baseUrl": "http://127.0.0.1:4327",
+    "seed": "None. The mock-ups of the one-pager have their data in the page."
   }
 }
