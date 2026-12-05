@@ -1,0 +1,16 @@
+{
+  "livery": {
+    "name": "Ember Workbench",
+    "logo": "ember-workbench/images/logo.svg",
+    "accent": "#c2410c",
+    "accentDark": "#fb923c"
+  },
+  "docs": {
+    "adr": "ember-workbench/_tree/docs/adr",
+    "prd": "ember-workbench/_tree/docs/prd",
+    "one-pager": "ember-workbench/_tree/docs/one-pagers",
+    "walkthrough": "ember-workbench/_tree/docs/walkthroughs",
+    "quality": "ember-workbench/_tree/docs/quality",
+    "design-review": "ember-workbench/_tree/docs/design-reviews"
+  }
+}

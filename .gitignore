@@ -3,3 +3,5 @@ repos
 *.iml
 .idea
 
+.skillsaw/publish/
+ember-workbench/_tree/docs/*/_assets/
