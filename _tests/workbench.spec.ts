@@ -32,7 +32,7 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('thirteen tools');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('fourteen tools');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 

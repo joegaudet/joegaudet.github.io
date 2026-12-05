@@ -17,6 +17,8 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/ember-lattice/', github: 'https://github.com/joegaudet/ember-lattice', npm: 'https://www.npmjs.com/package/@ember-lattice/ember' } },
   { id: 'meridian', name: 'Meridian', group: 'maps', status: 'shipped',
     links: { docs: 'https://joegaudet.com/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
+  { id: 'scribe', name: 'Scribe', group: 'search', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/scribe/', guide: 'https://joegaudet.com/scribe/guide/', github: 'https://github.com/joegaudet/scribe', npm: 'https://www.npmjs.com/package/@scribe-ts/ember' } },
   { id: 'switchyard', name: 'Switchyard', group: 'state', status: 'shipped',
     links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
   { id: 'benchdog', name: 'Benchdog', group: 'release', status: 'shipped', anywhere: true,
