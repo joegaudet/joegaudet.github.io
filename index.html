@@ -175,12 +175,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                     <h3><img src="ember-workbench/images/logos/ember-lattice.svg" alt="" width="28" height="28"/><a href="/ember-lattice/">Lattice</a></h3>
                     <p>One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember. The
                         headless engine is a port of TanStack. A server protocol comes with Node, Rails and Python
-                        servers. Sheets run on IronCalc, with live collaboration. Lattice is a preview release.</p>
-                    <pre><code><span class="k">const</span> table = constructTable({ features, data: orders, columns })
-
-&lt;<span class="k">template</span>&gt;
-  &lt;<span class="k">LatticeGrid</span> @table={{table}} @label=<span class="k">"Orders"</span> /&gt;
-&lt;/<span class="k">template</span>&gt;</code></pre>
+                        servers. Sheets run on IronCalc, with live collaboration. Declare the columns in the template.
+                        Lattice is a preview release.</p>
+                    <pre><code>&lt;<span class="k">LatticeGrid</span> @data={{orders}} @label=<span class="k">"Orders"</span> <span class="k">as</span> |g|&gt;
+  &lt;<span class="k">g.Column</span> @id=<span class="k">"customer"</span> @label=<span class="k">"Customer"</span> /&gt;
+  &lt;<span class="k">g.Column</span> @id=<span class="k">"total"</span> @label=<span class="k">"Total"</span>&gt;
+    &lt;:cell <span class="k">as</span> |c|&gt;{{money c.value}}&lt;/:cell&gt;
+  &lt;/<span class="k">g.Column</span>&gt;
+&lt;/<span class="k">LatticeGrid</span>&gt;</code></pre>
                     <ul class="links">
                         <li><a href="/ember-lattice/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/ember-lattice">GitHub</a></li>
