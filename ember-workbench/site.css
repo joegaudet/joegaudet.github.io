@@ -25,6 +25,7 @@
   --benchdog: #15803d;
   --skillsaw: #475569;
   --dovetail: #0e7490;
+  --veneer: #854d0e;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -56,6 +57,7 @@
     --benchdog: #4ade80;
     --skillsaw: #94a3b8;
     --dovetail: #22d3ee;
+    --veneer: #fde047;
     color-scheme: dark;
   }
 }
@@ -82,6 +84,7 @@
   --benchdog: #4ade80;
   --skillsaw: #94a3b8;
   --dovetail: #22d3ee;
+  --veneer: #fde047;
   color-scheme: dark;
 }
 
@@ -373,7 +376,7 @@ pre {
 /* The rack: the logos hung on the wall over the bench. */
 .rack {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -411,13 +414,7 @@ pre {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* Fourteen logos and the mark make full rows: five rows of three on a phone, three rows of five from 576px. */
-@media (min-width: 576px) {
-  .rack {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
+/* Fifteen logos and the mark make full rows: four rows of four at each width. */
 /* The mark takes the last cell, after the logos. */
 .rack .bench-mark {
   justify-content: center;

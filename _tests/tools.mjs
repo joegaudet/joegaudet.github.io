@@ -31,4 +31,5 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/skillsaw/', guide: 'https://joegaudet.com/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
   { id: 'dovetail', name: 'Dovetail', group: 'sync', status: 'shipped',
     links: { docs: 'https://joegaudet.com/dovetail/', guide: 'https://joegaudet.com/dovetail/guide/', stories: 'https://joegaudet.com/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
+  { id: 'veneer', name: 'Veneer', group: 'framework', status: 'bench', links: {} },
 ];

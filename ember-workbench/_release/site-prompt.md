@@ -18,6 +18,8 @@ For each tool:
      repo https://github.com/joegaudet/skillsaw
    - Foreman: `@foreman-ts/core`, docs at https://joegaudet.com/foreman/,
      repo https://github.com/joegaudet/foreman
+   - Veneer: `@veneer-ts/ssr`, docs at https://joegaudet.com/veneer/,
+     repo https://github.com/joegaudet/veneer
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

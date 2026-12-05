@@ -19,6 +19,7 @@ render switchyard-card.html tools/switchyard.png
 render real-enums-card.html tools/real-enums.png
 render harnessed-card.html tools/harnessed.png
 render dovetail-card.html tools/dovetail.png
+render veneer-card.html tools/veneer.png
 for png in tools/*.png; do
   cwebp -quiet -q 82 -resize 800 0 "$png" -o "../images/tools/$(basename "${png%.png}").webp"
 done

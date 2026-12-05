@@ -584,6 +584,46 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 - [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
+## veneer (new tool, on the bench)
+
+Registries: npm (later: RubyGems for `veneer-rails`, PyPI for `veneer-django`)  
+npm scope: `@veneer-ts/*`. Public packages: 2 (`@veneer-ts/ssr`, `@veneer-ts/test-support`).  
+Audit before: 0 of 2 on npm. The names are not claimed yet.  
+Branch: `main` on `joegaudet/veneer`. The kit came with the first commit.
+
+### 1. Adopt the kit
+
+- [x] `node <workbench release-kit>/release-kit.mjs --from <workbench release-kit>`
+- [x] `release-kit.json` filled in; `.prettierignore` and the lint ignores list `scripts/release-kit/`
+- [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
+- [ ] create `joegaudet/veneer` on GitHub and push `main`
+
+### 2. Claim the names and set trust (laptop, npm >= 11.15.0, 2FA)
+
+npm cannot set trust before a package exists. Do this before the first version PR merges.
+
+```bash
+cd ~/dev/veneer && git switch main && git pull
+node scripts/release-kit/claim.mjs @veneer-ts/ssr                  # dry run
+node scripts/release-kit/claim.mjs @veneer-ts/ssr --yes
+node scripts/release-kit/claim.mjs @veneer-ts/test-support --yes
+```
+
+- [ ] 2 packages: `@veneer-ts/ssr`, `@veneer-ts/test-support`
+- [ ] `npm trust list <pkg>` shows `joegaudet/veneer` · `release.yml` for each
+
+### 3. Release through OIDC
+
+- [ ] add a changeset; merge the version PR; push the tag of its version
+- [ ] `node scripts/release-kit/audit.mjs --check`: 2 of 2 latest via OIDC
+
+### 5. Lock down
+
+`claim.mjs` sets "Require 2FA and disallow tokens" on each name that it claims.
+
+- [ ] repo: no `NPM_TOKEN` secret (`gh secret list --repo joegaudet/veneer`)
+- [ ] `node scripts/release-kit/audit.mjs --check` passes
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes

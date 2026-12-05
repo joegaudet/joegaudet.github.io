@@ -5,6 +5,7 @@ import { writeFileSync } from 'node:fs';
 
 const AMBER = ['#fde68a', '#f59e0b'];
 const ROSE = ['#fecdd3', '#fb7185'];
+const WALNUT = ['#9a4a12', '#4a1d06'];
 
 // The depth of an icon, in tile units, and the number of copies that draw it.
 const DEPTH = [3, 3.5];
@@ -352,6 +353,23 @@ const gems = {
       <path d="M12 36.8H27.14L22.14 22.8H41.86L36.86 36.8H52V47a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="${k}"/>`,
     ],
     marks: ink('M16 17h12M32 17h16M15.5 27h4.5M45 27h4M15.5 31.5h6M43.5 31.5h5M28.5 26.5v20M35.5 26.5v20M18 40.5v7M46 40.5v7') + shine('M25 24.2h14'),
+  },
+  veneer: {
+    title: 'Veneer',
+    // gold: no other gem uses yellow. The sheet is walnut, as amber does not stand out on gold.
+    light: ['#eab308', '#854d0e', '#422006'],
+    dark: ['#facc15', '#a16207', '#4a2508'],
+    tint: '#fef9c3',
+    accent: WALNUT,
+    // a thick block of stock, and a thin veneer sheet laid on its top; the free end of the sheet
+    // lifts, so the sheet reads as a layer of its own
+    layers: [
+      (m) => `
+      <rect x="11" y="31" width="42" height="19" rx="3.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M13.5 26.5H38Q47 26.5 50.5 17.5" fill="none" stroke="${k}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>`,
+    ],
+    marks: ink('M15.5 36h15M34 36h14.5M15.5 40.5h8M27 40.5h21.5M15.5 45h19M38 45h10.5') + shine('M15.5 25.2h20'),
   },
 };
 
