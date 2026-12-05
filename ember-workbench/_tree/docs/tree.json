@@ -74,6 +74,10 @@
       "root": "b1e238a78e9f7192b947e42d58fc7200ff7efd569fb2cd5a3c3983b0202a558e",
       "cli": "0.5.0",
       "mode": "files"
+    },
+    "walkthrough/2026-12-05-kb-electron-app-comments": {
+      "url": "https://claude.ai/artifact/VjAfWUMCfmkWtqhq8uQ7n7",
+      "hash": "2642048f14045f4bc687c3a0362d26fbbc97a44d51fb7086b189f0df3091fc6e"
     }
   },
   "up": {
