@@ -17,7 +17,7 @@
 //   --stage-only        a token that can only stage (`npm stage publish`); you approve each release
 //                       on npmjs.com. The default token publishes directly, with 2FA bypass.
 //   --expires DAYS      the life of the token (default 30)
-//   --repo OWNER/NAME   one more repo (repeat it); dovetail is in the list already
+//   --repo OWNER/NAME   one more repo (repeat it); foreman is in the list already
 //   --only OWNER/NAME   only this repo (repeat it)
 //   --no-local          do not write the token file on this computer
 //   --local-file PATH   the token file (default ~/.config/ember-workbench/npmrc)
@@ -41,7 +41,7 @@ import { NPM } from './registry.mjs'
 
 export const SECRET = 'NPM_TOKEN'
 // Repos that publish to npm, and are not in family.json yet.
-export const EXTRA_REPOS = ['joegaudet/dovetail']
+export const EXTRA_REPOS = ['joegaudet/foreman']
 
 const configDir = () => join(process.env.XDG_CONFIG_HOME || join(homedir(), '.config'), 'ember-workbench')
 export const defaultLocalFile = () => join(configDir(), 'npmrc')

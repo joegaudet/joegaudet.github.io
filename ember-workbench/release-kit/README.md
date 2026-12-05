@@ -108,7 +108,7 @@ publish job does not run.
 ## Release with no laptop
 
 Each repo needs the release App: the variable `RELEASE_APP_CLIENT_ID` and the secret
-`RELEASE_APP_PRIVATE_KEY`. `~/dev/setup-remote-shipping.sh` makes the App and sets both in each
+`RELEASE_APP_PRIVATE_KEY`. `node release-app.mjs` makes the App and sets both in each
 repo. Then a release needs only GitHub:
 
 1. Merge the "chore: version packages" PR. The `version` job opens it after each push to `main`.
@@ -178,7 +178,7 @@ environment.
 `token.mjs` makes one npm token and saves it in two places:
 
 - the `NPM_TOKEN` secret of each Workbench repo: each tool in `../footer/family.json`, and
-  dovetail;
+  foreman (it is not in the family yet);
 - a token file on your laptop: `~/.config/ember-workbench/npmrc`, mode 600.
 
 Run it in your own terminal, from the root of joegaudet.github.io. It needs `gh` with access to

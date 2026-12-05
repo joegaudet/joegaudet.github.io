@@ -25,9 +25,9 @@ const TOKEN_MJS = fileURLToPath(new URL('../../ember-workbench/release-kit/token
 const family = { tools: [{ slug: 'jig' }, { slug: 'benchdog' }] }
 
 describe('targetRepos', () => {
-  it('takes each tool of family.json, then dovetail', () => {
-    assert.deepEqual(EXTRA_REPOS, ['joegaudet/dovetail'])
-    assert.deepEqual(targetRepos({ family }), ['joegaudet/jig', 'joegaudet/benchdog', 'joegaudet/dovetail'])
+  it('takes each tool of family.json, then foreman', () => {
+    assert.deepEqual(EXTRA_REPOS, ['joegaudet/foreman'])
+    assert.deepEqual(targetRepos({ family }), ['joegaudet/jig', 'joegaudet/benchdog', 'joegaudet/foreman'])
   })
 
   it('adds --repo, keeps each repo one time, and keeps only --only', () => {
