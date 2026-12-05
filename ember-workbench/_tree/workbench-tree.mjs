@@ -7,8 +7,9 @@
 //                                     the tools, then one for each root page, with a row for each kind
 //   workbench-tree build --public     write the public Workbench page of the site
 //                                     (../knowledge-base/index.html, https://ember-workbench.dev/knowledge-base/).
-//                                     Each page link must be a URL: a claude.ai link or a URL under
-//                                     tracker.pagesUrl. A project that cannot be read stops the build
+//                                     Each page link must be a URL: a URL under tracker.pagesUrl, else a
+//                                     claude.ai link. A reader of the site cannot open a claude.ai link
+//                                     of the owner. A project that cannot be read stops the build
 //   workbench-tree show [--links]     print the same tree. --links adds the link or the path of each page
 //   workbench-tree check [--strict]   run `skillsaw tree check` in each project
 //   workbench-tree stale              build, then print what to publish as <project>  <key>  <path>: for
@@ -403,6 +404,12 @@ const pageHref = (p, n, from) =>
 const kbHref = (p, from) =>
   p.kb ? hrefFor({ url: p.published[TREE_KEY]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: p.kb, from }) : ''
 
+/**
+ * A project as the public page shows it: a project with a public site links only to the site. A
+ * reader of the site cannot open the claude.ai links of the owner.
+ */
+const publicView = (p) => (HTTP.test(p.pagesUrl) ? { ...p, published: {} } : p)
+
 /** " Replaced by <link>." for a page that another page replaced, else ''. */
 function replacedBy(p, n, from) {
   const href = n.replacedBy
@@ -600,6 +607,7 @@ function fill(text, projects) {
 
 /** The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs. */
 export function render(projects, from, family = readJson(FAMILY, {}), pub = false) {
+  if (pub) projects = projects.map(publicView)
   const all = projects.flatMap((p) => walk(p.groups).map((n) => ({ p, n })))
   const feed = whatsNew(all.flatMap(({ p, n }) => n.changes.map((c) => ({ ...c, p, n }))))
   const full = projects.filter((p) => walk(p.groups).length)
@@ -658,8 +666,9 @@ export function build({ projects: list = DEFAULTS.projects, out, public: pub = f
   out = resolve(out ?? (pub ? PUBLIC.out : DEFAULTS.out))
   if (existsSync(out) && !readFileSync(out, 'utf8').includes(MARK))
     throw new Error(`${out} is not a Workbench page of workbench-tree: give a different --out`)
-  const projects = loadProjects(list).map(readProject)
+  let projects = loadProjects(list).map(readProject)
   if (pub) {
+    projects = projects.map(publicView)
     const problems = projects.filter((p) => p.problem).map((p) => `${p.name}: ${p.problem}`)
     if (problems.length) throw new Error(`not read: ${problems.join('; ')}`)
     const missing = projects.flatMap((p) => [

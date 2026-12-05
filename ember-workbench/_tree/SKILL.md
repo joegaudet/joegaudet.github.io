@@ -86,7 +86,7 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 | Command | What it does |
 |---------|--------------|
 | `build` | Writes `out/index.html` and prints the count of pages in each project. It writes nothing into a project. |
-| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. It stops when a project cannot be read, or when a page has no `http` URL (a claude.ai link or `tracker.pagesUrl`), so the page has no local path. |
+| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. Each link of a project with `tracker.pagesUrl` goes to its site. A reader of the site cannot open a claude.ai link of the owner. A project with no `pagesUrl` uses its claude.ai links. The build stops when a project cannot be read, or when a page has no `http` URL, so the page has no local path. |
 | `show [--links]` | Prints the tree. `--links` adds the claude.ai link, the `pagesUrl` link or the path of each page. |
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each thing to publish. For each project: the pages with their own link that changed, then the bundle (`<project>  tree  <checkout>/.skillsaw/publish/tree`), which has each other page. Last: `workbench  tree` (the Workbench page). |

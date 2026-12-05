@@ -360,6 +360,27 @@ test('build --public needs a URL for each page, and writes no local path', () =>
   assert.ok(hrefs.includes('https://example.com/millwork/docs/prd/2026-11-20-codegen/index.html'))
   assert.ok(hrefs.includes('https://example.com/harnessed/docs/index.html'))
 
+  // a project with a public site and claude.ai links: the public page links to the site. A reader
+  // of the site cannot open a claude.ai link of the owner
+  const treeFile = join(fx.harnessed, 'docs/tree.json')
+  const tree = JSON.parse(readFileSync(treeFile, 'utf8'))
+  tree.published = {
+    ...tree.published,
+    tree: { url: 'https://claude.ai/artifact/kb-h', hash: 'h', pages: { 'prd/2026-11-05-export': 'h' } },
+    'adr/0001-csv': { url: 'https://claude.ai/artifact/adr-1', hash: 'h' },
+  }
+  writeFileSync(treeFile, JSON.stringify(tree))
+  build(opts)
+  const site = readFileSync(out, 'utf8')
+  assert.doesNotMatch(site, /https:\/\/claude\.ai/)
+  const siteHrefs = parse(site).findAll('a').map((a) => a.attrs.href)
+  assert.ok(siteHrefs.includes('https://example.com/harnessed/docs/adr/0001-csv/index.html'))
+  assert.ok(siteHrefs.includes('https://example.com/harnessed/docs/index.html'))
+  // the page of the team keeps the claude.ai links
+  build({ projects: fx.projects, out: fx.out })
+  assert.match(readFileSync(fx.out, 'utf8'), /href="https:\/\/claude\.ai\/artifact\/adr-1"/)
+  build(opts)
+
   // the Share button and the Markdown view of skillsaw. The page has only its public link: a
   // claude.ai link in the page would change the page that a publish sent
   assert.deepEqual(shareOf(doc), {
