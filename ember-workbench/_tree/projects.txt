@@ -16,3 +16,5 @@ joegaudet/harnessed:~/dev/harnessed
 joegaudet/jig:~/dev/jig
 joegaudet/benchdog:~/dev/benchdog
 joegaudet/skillsaw:~/dev/skillsaw
+joegaudet/dovetail:~/dev/dovetail
+joegaudet/scribe:~/dev/scribe
