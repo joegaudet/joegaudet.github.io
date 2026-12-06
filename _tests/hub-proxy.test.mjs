@@ -1,0 +1,37 @@
+// Tests of the ember-workbench.dev proxy middleware: node --test hub-proxy.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { rewriteLinks, upstreamFor } from '../ember-workbench/middleware.js';
+
+test('a tool path goes to the Pages site of its repo', () => {
+  assert.equal(upstreamFor('/benchdog'), 'https://joegaudet.com/benchdog');
+  assert.equal(upstreamFor('/benchdog/'), 'https://joegaudet.com/benchdog/');
+  assert.equal(upstreamFor('/benchdog/guide/a/b.md'), 'https://joegaudet.com/benchdog/guide/a/b.md');
+});
+
+test('a hub path and a look-alike path are not proxied', () => {
+  assert.equal(upstreamFor('/'), null);
+  assert.equal(upstreamFor('/knowledge-base/'), null);
+  assert.equal(upstreamFor('/benchdogs/'), null);
+  assert.equal(upstreamFor('/change-set/'), null);
+});
+
+test('links to a tool on joegaudet.com go to ember-workbench.dev', () => {
+  const html = '<a href="https://joegaudet.com/switchyard/">S</a><a href="https://joegaudet.com/ember-joinery/guide/">J</a>';
+  assert.equal(rewriteLinks(html),
+    '<a href="https://ember-workbench.dev/switchyard/">S</a><a href="https://ember-workbench.dev/ember-joinery/guide/">J</a>');
+});
+
+test('the old hub copy goes to the hub, with its images', () => {
+  assert.equal(rewriteLinks('src="https://joegaudet.com/ember-workbench/images/logos/jig.svg"'),
+    'src="https://ember-workbench.dev/images/logos/jig.svg"');
+});
+
+test('the personal site, change-set and Veneer keep joegaudet.com', () => {
+  const html = 'https://joegaudet.com/ https://joegaudet.com/change-set/ https://joegaudet.com/veneer/demos/';
+  assert.equal(rewriteLinks(html), html);
+});
+
+test('a Pages redirect to joegaudet.com stays on ember-workbench.dev', () => {
+  assert.equal(rewriteLinks('https://joegaudet.com/benchdog/guide/'), 'https://ember-workbench.dev/benchdog/guide/');
+});

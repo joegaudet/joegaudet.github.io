@@ -244,7 +244,7 @@ test.describe('Ember Workbench knowledge base', () => {
     const pages = page.locator('.kb-pane .kb-row[data-kind] li > a, nav.toc .sk-doc > a');
     expect(await pages.count()).toBeGreaterThan(0);
     for (const href of await pages.evaluateAll((els) => els.map((el) => el.getAttribute('href')!)))
-      expect(href).toMatch(/^https:\/\/(joegaudet\.com\/[\w-]+\/|claude\.ai\/)/);
+      expect(href).toMatch(/^https:\/\/((joegaudet\.com|ember-workbench\.dev)\/[\w-]+\/|claude\.ai\/)/);
   });
 
   test('shows one pane at a time, and the side column opens the pane of a project', async ({ page }) => {
@@ -299,7 +299,7 @@ test.describe('Ember Workbench knowledge base', () => {
       await expect(page.locator('.wbp-status')).toHaveText(/^\d+ pages? · /);
       await expect(options(page).first().locator('mark').first()).toBeVisible();
       for (const href of await options(page).evaluateAll((els) => els.map((el) => el.getAttribute('href'))))
-        expect(href).toMatch(/^https:\/\/joegaudet\.com\/[\w-]+\/.+/);
+        expect(href).toMatch(/^https:\/\/(joegaudet\.com|ember-workbench\.dev)\/[\w-]+\/.+/);
       await expect(options(page).first()).toHaveAttribute('aria-selected', 'true');
       await page.keyboard.press('ArrowDown');
       await expect(options(page).nth(1)).toHaveAttribute('aria-selected', 'true');
@@ -395,11 +395,14 @@ test.describe('homepage and sitemap', () => {
   });
 
   test('the sitemap lists the docs of each shipped tool', async ({ request }) => {
-    const text = await (await request.get('/sitemap.xml')).text();
-    // A sitemap lists only its own host; the tools on ember-workbench.dev left this one.
-    const here = tools.filter((t) => t.status === 'shipped' && t.links.docs!.startsWith('https://joegaudet.com/'));
-    expect(here.length).toBeGreaterThan(0);
-    for (const tool of here) expect(text).toContain(`<loc>${tool.links.docs}</loc>`);
+    // A sitemap lists only its own host. The tools moved to ember-workbench.dev, so its sitemap
+    // lists them, and the joegaudet.com sitemap does not.
+    const hub = await (await request.get(`${PAGE}sitemap.xml`)).text();
+    const home = await (await request.get('/sitemap.xml')).text();
+    for (const tool of tools.filter((t) => t.status === 'shipped')) {
+      expect(hub).toContain(`<loc>${tool.links.docs}</loc>`);
+      expect(home).not.toContain(`<loc>${tool.links.docs}</loc>`);
+    }
   });
 
   test('the homepage has a project card for each shipped tool', async ({ page }) => {

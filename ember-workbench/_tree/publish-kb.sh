@@ -147,6 +147,7 @@ fi
 
 say "build   $page"
 node "$here/workbench-tree.mjs" build --public --projects "$tmp/projects.txt"
+node "$here/kb-links.mjs"
 
 # ---- 4. publish ----
 
