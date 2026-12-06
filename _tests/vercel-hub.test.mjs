@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { SITES, vercelConfig } from '../ember-workbench/_src/sites.mjs';
+import { site } from '../ember-workbench/workbench-sites.js';
 
 const hub = fileURLToPath(new URL('../ember-workbench/', import.meta.url));
 
@@ -12,7 +13,7 @@ test('vercel.json is the output of sites.mjs (run node ember-workbench/_src/site
   assert.deepEqual(onDisk, vercelConfig());
 });
 
-const rebuilt = [{ repo: 'ember-joinery', slug: 'joinery' }, { repo: 'msgid', slug: 'msgid' }, { repo: 'harnessed', slug: 'harnessed' }];
+const rebuilt = [site({ repo: 'ember-joinery', short: 'joinery', stage: 'short' }), site({ repo: 'msgid' }), site({ repo: 'harnessed' })];
 
 test('each slug gets a slash redirect and a rewrite to joegaudet.com/<repo>/', () => {
   const { redirects, rewrites } = vercelConfig(rebuilt);
@@ -24,9 +25,22 @@ test('each slug gets a slash redirect and a rewrite to joegaudet.com/<repo>/', (
     { source: '/msgid/:path(.*)', destination: 'https://joegaudet.com/msgid/:path' });
 });
 
-test('a repo that is not rebuilt keeps its repo name as the slug', () => {
-  const joinery = SITES.find((s) => s.repo === 'ember-joinery');
-  assert.equal(joinery.slug, joinery.rebuilt ? 'joinery' : 'ember-joinery');
+test('the stages of a short slug: long, then both paths, then short with a 301', () => {
+  const long = site({ repo: 'ember-joinery', short: 'joinery', stage: 'long' });
+  const both = site({ repo: 'ember-joinery', short: 'joinery', stage: 'both' });
+  const short = site({ repo: 'ember-joinery', short: 'joinery', stage: 'short' });
+  assert.deepEqual([long.slug, long.paths], ['ember-joinery', ['ember-joinery']]);
+  // In "both", the links keep the long slug, and the hub serves the two paths, with no 301.
+  assert.deepEqual([both.slug, both.paths], ['ember-joinery', ['ember-joinery', 'joinery']]);
+  assert.deepEqual([short.slug, short.paths], ['joinery', ['joinery']]);
+  const config = vercelConfig([both]);
+  assert.ok(config.rewrites.some((r) => r.source === '/joinery/:path(.*)' && r.destination === 'https://joegaudet.com/ember-joinery/:path'));
+  assert.ok(config.rewrites.some((r) => r.source === '/ember-joinery/:path(.*)'));
+  assert.equal(config.redirects.some((r) => r.source.startsWith('/ember-joinery/')), false);
+});
+
+test('every site has a known stage', () => {
+  for (const s of SITES) if (s.short) assert.ok(['long', 'both', 'short'].includes(s.stage), s.repo);
 });
 
 test('a short slug gets a 301 from the long repo name', () => {

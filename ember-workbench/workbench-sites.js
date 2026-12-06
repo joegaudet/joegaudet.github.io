@@ -2,13 +2,22 @@
 // Each tool repo deploys its site to GitHub Pages at joegaudet.com/<repo>/.
 // After a change, run `node ember-workbench/_src/sites.mjs` to write vercel.json.
 
-// `short` is the new slug of a repo with the ember- prefix. It goes live only when `rebuilt` is
-// true: the guide of the repo must first build with rootURL /<short>/, or its router fails.
+// `short` is the new slug of a repo with the ember- prefix. `stage` moves it in three steps, so no
+// guide breaks (the guide builds with one rootURL):
+//   long   the hub serves /<repo>/ only, and the links use it.
+//   both   the hub also serves /<short>/. Merge the rebuild PR of the repo (rootURL /<short>/) now.
+//   short  the links use /<short>/, and /<repo>/ gets a 301 to it.
+export function site(s) {
+  const slug = s.stage === 'short' ? s.short : s.repo;
+  const paths = s.stage === 'both' ? [s.repo, s.short] : [slug];
+  return { ...s, slug, paths };
+}
+
 export const SITES = [
-  { repo: 'ember-joinery', short: 'joinery', rebuilt: false },
-  { repo: 'ember-formwright', short: 'formwright', rebuilt: false },
-  { repo: 'ember-lattice', short: 'lattice', rebuilt: false },
-  { repo: 'ember-marquetry', short: 'marquetry', rebuilt: false },
+  { repo: 'ember-joinery', short: 'joinery', stage: 'both' },
+  { repo: 'ember-formwright', short: 'formwright', stage: 'both' },
+  { repo: 'ember-lattice', short: 'lattice', stage: 'both' },
+  { repo: 'ember-marquetry', short: 'marquetry', stage: 'both' },
   { repo: 'harnessed' },
   { repo: 'real-enums' },
   { repo: 'millwork' },
@@ -25,4 +34,4 @@ export const SITES = [
   { repo: 'foreman' },
   { repo: 'veneer' },
   { repo: 'msgid' },
-].map((s) => ({ ...s, slug: s.short && s.rebuilt ? s.short : s.repo }));
+].map(site);

@@ -12,14 +12,16 @@ export { SITES };
 export function vercelConfig(sites = SITES) {
   const redirects = [];
   const rewrites = [];
-  for (const { repo, slug } of sites) {
-    redirects.push({ source: `/${slug}`, destination: `/${slug}/`, permanent: true });
-    if (slug !== repo) {
+  for (const { repo, slug, paths } of sites) {
+    for (const path of paths) {
+      redirects.push({ source: `/${path}`, destination: `/${path}/`, permanent: true });
+      // :path* does not match a path that ends in "/" on Vercel; :path(.*) does.
+      rewrites.push({ source: `/${path}/:path(.*)`, destination: `https://joegaudet.com/${repo}/:path` });
+    }
+    if (!paths.includes(repo)) {
       redirects.push({ source: `/${repo}`, destination: `/${slug}/`, permanent: true });
       redirects.push({ source: `/${repo}/:path(.*)`, destination: `/${slug}/:path`, permanent: true });
     }
-    // :path* does not match a path that ends in "/" on Vercel; :path(.*) does.
-    rewrites.push({ source: `/${slug}/:path(.*)`, destination: `https://joegaudet.com/${repo}/:path` });
   }
   // No trailingSlash option: with false, Vercel strips the slash and loops with the redirects.
   return { redirects, rewrites };
