@@ -16,6 +16,7 @@ import {
   write,
 } from '../ember-workbench/footer/footer.mjs'
 import { tools } from './tools.mjs'
+import { SITES } from '../ember-workbench/workbench-sites.js'
 
 const kit = new URL('../ember-workbench/footer/', import.meta.url).pathname
 const family = JSON.parse(readFileSync(join(kit, 'family.json'), 'utf8'))
@@ -40,7 +41,8 @@ describe('family.json', () => {
     for (const t of family.tools) {
       const tool = tools.find(x => x.id === t.slug)
       assert.equal(t.name, tool.name, t.slug)
-      assert.equal(t.url, `https://joegaudet.com/${t.slug}/`)
+      // The URL of each tool comes from the table of the hub proxy.
+      assert.equal(t.url, `https://ember-workbench.dev/${SITES.find((s) => s.repo === t.slug).slug}/`, t.slug)
       if (tool.site) assert.equal(t.url, tool.site, t.slug)
     }
   })
@@ -69,7 +71,7 @@ describe('renderFooter', () => {
   it('gives the licence, the holder and the photo of the holder', () => {
     assert.match(
       html,
-      /MIT © <a class="wb-holder" href="https:\/\/joegaudet\.com\/"><img src="https:\/\/joegaudet\.com\/ember-workbench\/images\/joe\.webp" alt="" width="22" height="22">Joe Gaudet<\/a>/,
+      /MIT © <a class="wb-holder" href="https:\/\/joegaudet\.com\/"><img src="https:\/\/ember-workbench\.dev\/images\/joe\.webp" alt="" width="22" height="22">Joe Gaudet<\/a>/,
     )
   })
 
@@ -86,8 +88,8 @@ describe('renderFooter', () => {
   })
 
   it('keeps the badge markup that the badge tests of the repos look for', () => {
-    assert.match(html, /<a href="https:\/\/joegaudet\.com\/ember-workbench\/"[\s\S]*?Part of Ember Workbench<\/a/)
-    assert.match(html, /<img\s+src="https:\/\/joegaudet\.com\/ember-workbench\/images\/logo\.svg"\s+alt=""/)
+    assert.match(html, /<a href="https:\/\/ember-workbench\.dev\/"[\s\S]*?Part of Ember Workbench<\/a/)
+    assert.match(html, /<img\s+src="https:\/\/ember-workbench\.dev\/images\/logo\.svg"\s+alt=""/)
   })
 
   it('lists each tool once, and marks only the current tool', () => {
@@ -97,7 +99,7 @@ describe('renderFooter', () => {
       family.tools.map(t => t.name),
     )
     assert.equal(html.match(/aria-current/g).length, 1)
-    assert.match(html, /href="https:\/\/joegaudet\.com\/switchyard\/" aria-current="page"/)
+    assert.match(html, /href="https:\/\/ember-workbench\.dev\/switchyard\/" aria-current="page"/)
   })
 
   it('adds a co-holder after the holder', () => {

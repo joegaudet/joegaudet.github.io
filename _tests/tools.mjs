@@ -41,7 +41,7 @@ export const tools = [
     links: { github: 'https://github.com/joegaudet/foreman' } },
   // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA. Its site
   // has the guide and a live demo before the first release.
-  { id: 'kiln', name: 'Kiln', group: 'review', status: 'bench', anywhere: true, site: 'https://joegaudet.com/kiln/',
+  { id: 'kiln', name: 'Kiln', group: 'review', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
     links: { guide: 'https://ember-workbench.dev/kiln/guide/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
   { id: 'spline', name: 'Spline', group: 'diagrams', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/spline/', guide: 'https://ember-workbench.dev/spline/guide/', github: 'https://github.com/joegaudet/spline', npm: 'https://www.npmjs.com/package/@spline-ts/ember' } },
