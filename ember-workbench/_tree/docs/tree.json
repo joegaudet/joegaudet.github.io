@@ -11,6 +11,11 @@
       "id": "kb-app",
       "title": "The knowledge base app",
       "summary": "The knowledge base as one claude.ai artifact, installed as a desktop app, with comments that Claude Code answers."
+    },
+    {
+      "id": "sites",
+      "title": "The Workbench sites",
+      "summary": "Where the Workbench page and the tool sites live, and their domains."
     }
   ],
   "place": {
@@ -25,27 +30,32 @@
     "walkthrough/2026-12-05-kb-electron-app-comments": {
       "group": "kb-electron",
       "order": 2
+    },
+    "prd/2026-12-06-workbench-domain": {
+      "group": "sites",
+      "order": 1
     }
   },
   "published": {
     "tree": {
       "url": "https://claude.ai/artifact/RXnUv91WgJqutuKzK13NhK",
-      "hash": "82049dfeb95d3e699ba0df4ecad3ccdd70e1ff1b6b07c2d87a8128c70399faad",
+      "hash": "77107f3fce771b5f94eae500b80cc13873df539217734b6dcc3d75f7495de03b",
       "pages": {
-        "adr/0001-kb-app-is-an-installed-artifact": "781cdf120cc97673601780fcdb257c7fce452aa05a314f70767eba05ac5ef524",
-        "adr/0002-comments-anchor-to-parts-by-name": "453fd5aeafdb0aba7a0e638cad6ec4e24f9e527b3b4dd1b43052c091238e23aa",
-        "adr/0003-kb-app-is-electron-with-mcp": "ea3d4729103ef2e3536c52d700dbe3c699a40321f50eeafc64e13ed08c63e229",
-        "adr/0004-agents-read-markdown-parts": "7dd34ca7011da062f3de752316a1890fa5a1f701aa8aeb56455ad24f052e26d4",
-        "adr/0005-comments-in-a-git-repo": "1148c301782a871f0566abe7e9a81c0bbb0558b843976a6a1c45bccdd68c8dcd",
-        "adr/0006-code-loads-at-the-page-commit": "a7a5c688780f003daa022387487bd0f0b5fa3d6fa4bb584170afbcdd0c518863",
+        "adr/0001-kb-app-is-an-installed-artifact": "862fb1ee96df97020dd357a1743215bc8403f4d0fd3a4f6254b778d000dcd1e3",
+        "adr/0002-comments-anchor-to-parts-by-name": "04895e267d1403f0f8c0d686caf283d1dd7e17aaa2eaba4a74e4b1098368e3ca",
+        "adr/0003-kb-app-is-electron-with-mcp": "9bf6558cb5091737ddf4196a3d0b4c825bd7f937298cdb9ef7cf07445921796f",
+        "adr/0004-agents-read-markdown-parts": "27a12670ebf61bbaa9e2180e0779288e9f7290e27176f4dbeb06fc59ed2bd60b",
+        "adr/0005-comments-in-a-git-repo": "76492e527c1703bc821ab483d054375858d88de79e2547c1ac9ed68c57807133",
+        "adr/0006-code-loads-at-the-page-commit": "f550c64a53e813472d8d24c6fc2e9e4d4c8fa843972b4c28e117e169a66c1fd3",
         "adr/index": "84b7ad2d053cbf74dd921ce9de6fef350d64499185d776fea0fd8a33b48cd14d",
         "one-pager/2026-12-05-kb-desktop-comments": "2cefaa3106395e48ce872629bd4c84f6f797ee100718e0d5b02f601921393923",
         "one-pager/2026-12-05-kb-electron-app": "fb1c4679c7f795719003d89afc123bea8120da24c17a1b7888807dbffe200c93",
         "one-pager/index": "bdaa069aa7774e90c030002eb70bf9fd7a0e875b383d5e407c906a10d5f88ee4",
         "prd/2026-12-05-kb-desktop-comments": "0193b5f0ee1328ff51b2842549830ac2e0fe6d5e91022df5334d91dbbd85409c",
         "prd/2026-12-05-kb-electron-app": "9130dad511f0e62a7be9731d73357ed1d6aaf7a9dfc51bbe41b2142a2f48a829",
-        "prd/index": "d5f3d129effb53d6b8fdc92d1252bccae5e9032c3e1745cdb7bfcb945f0fda99",
-        "tree": "10363f7b0cb2269c479c50ebc01f1c88b8ea76881acf5fa7e3526b010e0f61af",
+        "prd/2026-12-06-workbench-domain": "5cee77db815d62eee61199bd75b93921db422204a70500b60de3a539d02fbf29",
+        "prd/index": "d9d9f12695564729c6973cc47f2b9ae0c125995364825b3551c0a2a7886b77cc",
+        "tree": "31d0b584ac97e0a05eb0486676c1ee423bf65c0a025ef8120da0834d3ecf0707",
         "walkthrough/2026-12-05-kb-electron-app-comments": "02f81f1fc123d197709e89e37611ec8f16e2d754a09a74cba1e97d8307fd086b",
         "walkthrough/index": "82df6503c006170c6ef552163272a99543913f50e1c7dcff412deb107ba78f89"
       },
@@ -71,13 +81,13 @@
         "cd10ad4c74f6.css",
         "cf0857cb4a15.css"
       ],
-      "root": "b1e238a78e9f7192b947e42d58fc7200ff7efd569fb2cd5a3c3983b0202a558e",
+      "root": "6b69b19792494868bde1d1751e5c9ab088dd0e1daae900bc235c90c80c1d8568",
       "cli": "0.5.0",
       "mode": "files"
     },
     "walkthrough/2026-12-05-kb-electron-app-comments": {
       "url": "https://claude.ai/artifact/VjAfWUMCfmkWtqhq8uQ7n7",
-      "hash": "2642048f14045f4bc687c3a0362d26fbbc97a44d51fb7086b189f0df3091fc6e"
+      "hash": "c9cfacae57cbd04a02deec904709a84f85d49a861a836c29de8f676c31a43de3"
     }
   },
   "up": {
