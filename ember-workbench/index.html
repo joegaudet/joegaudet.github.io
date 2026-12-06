@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ember Workbench: the fifteen tools in my Ember tool set</title>
+    <title>Ember Workbench: the sixteen tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of fifteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog feature flags, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, Dovetail live and offline sync and Till typed config."
+      content="Ember Workbench is a set of sixteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog feature flags, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync and Till typed config."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ember Workbench" />
-    <meta property="og:title" content="Ember Workbench: the fifteen tools in my Ember tool set" />
+    <meta property="og:title" content="Ember Workbench: the sixteen tools in my Ember tool set" />
     <meta
       property="og:description"
-      content="Fifteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, generative UI, a component workshop, skills for AI coding agents, live sync and typed config."
+      content="Sixteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync and typed config."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ember Workbench: the fifteen tools in my Ember tool set." />
+    <meta property="og:image:alt" content="Ember Workbench: the sixteen tools in my Ember tool set." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0b14" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -72,7 +72,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Fifteen open-source tools for Ember apps.",
+        "description": "Sixteen open-source tools for Ember apps.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -208,6 +208,14 @@
             "codeRepository": "https://github.com/joegaudet/till",
             "programmingLanguage": ["TypeScript", "Ruby", "Python"],
             "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Foreman",
+            "description": "An agent harness for Ember: it connects model providers, open-weight models, agent SDKs and CLI agents to your app, with a chat, voice, a skill store and a registry.",
+            "codeRepository": "https://github.com/joegaudet/foreman",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -261,11 +269,11 @@
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Open source for Ember</p>
-          <h1>The fifteen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
+          <h1>The sixteen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, search, a command palette, enums, value objects,
             statecharts, live and offline sync, test harnesses, a component workshop, feature flags,
-            typed config and AI agent skills. I made each one for client work. Each tool works alone, and the tools share
+            typed config, AI agent skills and an agent harness. I made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
           <div class="hero-actions">
@@ -288,9 +296,10 @@
           <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
           <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
           <li><a href="#skillsaw"><img src="images/logos/skillsaw.svg" alt="" width="72" height="72" />Skillsaw</a></li>
+          <li><a href="#foreman"><img src="images/logos/foreman.svg" alt="" width="72" height="72" />Foreman</a></li>
           <li><a href="#dovetail"><img src="images/logos/dovetail.svg" alt="" width="72" height="72" />Dovetail</a></li>
           <li><a href="#till"><img src="images/logos/till.svg" alt="" width="72" height="72" />Till</a></li>
-          <li class="bench-mark" aria-hidden="true">15 tools<br />MIT licence</li>
+          <li class="bench-mark" aria-hidden="true">16 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -353,7 +362,9 @@
             <p>
               Skillsaw is not a library in the app. It is a set of skills. An AI agent uses them for
               plans, decisions, reviews and walkthroughs on each tool. Skillsaw ships the Switchyard
-              skills, and its state machine and enum rules name Switchyard and Real Enums.
+              skills, and its state machine and enum rules name Switchyard and Real Enums. Foreman
+              puts AI agents in the app: a chat on Joinery that shows Marquetry generative UI, with
+              voice, skills and tools, and Switchyard holds its state.
             </p>
             <p>
               One contract connects the tools. Millwork codegen reads your OpenAPI, JSON:API or
@@ -362,13 +373,13 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1008" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1084" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
-                tool. It is not a layer of the app. Under it are five stacked layers on top of your Ember app. From the top: generative UI is Marquetry,
+                tool. It is not a layer of the app. Under it are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, forms are Formwright, behaviour is Switchyard, and domain values
-                are Real Enums and Millwork. Two tall columns cross all five layers: Harnessed for tests and Jig for
+                are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for feature flags,
                 crosses both the app and the backend. Dovetail, for live and offline sync, also crosses
                 both. Between the app and the backend is your contract:
@@ -383,183 +394,194 @@
                 <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
               </g>
               <g transform="translate(0 84)">
-              <g class="layer" style="--tint: var(--ember-marquetry)">
+              <g class="layer planned" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="38">Generative UI</text>
-                <text class="name" x="230" y="40">Marquetry</text>
-                <text class="note" x="364" y="39">a model lays out the parts</text>
+                <text class="job" x="24" y="38">Agent harness</text>
+                <text class="name" x="230" y="40">Foreman</text>
+                <text class="note" x="364" y="39">chat, voice and tools</text>
+              </g>
+              <g class="layer" style="--tint: var(--ember-marquetry)">
+                <rect x="0" y="76" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="114">Generative UI</text>
+                <text class="name" x="230" y="116">Marquetry</text>
+                <text class="note" x="364" y="115">a model lays out the parts</text>
               </g>
               <g class="layer" style="--tint: var(--ember-joinery)">
-                <rect x="0" y="76" width="540" height="232" rx="12" />
-                <text class="job" x="24" y="197">Components</text>
-                <text class="name" x="230" y="114">Joinery</text>
-                <text class="note" x="364" y="113">shadcn/ui, accessible</text>
+                <rect x="0" y="152" width="540" height="232" rx="12" />
+                <text class="job" x="24" y="273">Components</text>
+                <text class="name" x="230" y="190">Joinery</text>
+                <text class="note" x="364" y="189">shadcn/ui, accessible</text>
               </g>
               <g class="layer" style="--tint: var(--ember-lattice)">
-                <rect x="212" y="132" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="165">Lattice</text>
-                <text class="note" x="364" y="164">lists, tables, boards</text>
+                <rect x="212" y="208" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="241">Lattice</text>
+                <text class="note" x="364" y="240">lists, tables, boards</text>
               </g>
               <g class="layer" style="--tint: var(--meridian)">
-                <rect x="212" y="190" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="223">Meridian</text>
-                <text class="note" x="364" y="222">maps, places, routes</text>
+                <rect x="212" y="266" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="299">Meridian</text>
+                <text class="note" x="364" y="298">maps, places, routes</text>
               </g>
               <g class="layer" style="--tint: var(--scribe)">
-                <rect x="212" y="248" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="281">Scribe</text>
-                <text class="note" x="364" y="280">search, commands</text>
+                <rect x="212" y="324" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="357">Scribe</text>
+                <text class="note" x="364" y="356">search, commands</text>
               </g>
               <g class="layer" style="--tint: var(--ember-formwright)">
-                <rect x="0" y="320" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="358">Forms</text>
-                <text class="name" x="230" y="360">Formwright</text>
-                <text class="note" x="364" y="359">fields, errors, saves</text>
+                <rect x="0" y="396" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="434">Forms</text>
+                <text class="name" x="230" y="436">Formwright</text>
+                <text class="note" x="364" y="435">fields, errors, saves</text>
               </g>
               <g class="layer" style="--tint: var(--switchyard)">
-                <rect x="0" y="396" width="540" height="64" rx="12" />
-                <text class="job" x="24" y="434">Behaviour</text>
-                <text class="name" x="230" y="436">Switchyard</text>
-                <text class="note" x="364" y="435">statecharts as classes</text>
+                <rect x="0" y="472" width="540" height="64" rx="12" />
+                <text class="job" x="24" y="510">Behaviour</text>
+                <text class="name" x="230" y="512">Switchyard</text>
+                <text class="note" x="364" y="511">statecharts as classes</text>
               </g>
               <g class="layer" style="--tint: var(--real-enums)">
-                <rect x="0" y="472" width="540" height="116" rx="12" />
-                <text class="job" x="24" y="535">Domain values</text>
-                <text class="name" x="230" y="510">Real Enums</text>
-                <text class="note" x="364" y="509">enums as classes</text>
+                <rect x="0" y="548" width="540" height="116" rx="12" />
+                <text class="job" x="24" y="611">Domain values</text>
+                <text class="name" x="230" y="586">Real Enums</text>
+                <text class="note" x="364" y="585">enums as classes</text>
               </g>
               <g class="layer" style="--tint: var(--millwork)">
-                <rect x="212" y="528" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="561">Millwork</text>
-                <text class="note" x="364" y="560">money, dates, shapes</text>
+                <rect x="212" y="604" width="320" height="50" rx="9" />
+                <text class="name" x="230" y="637">Millwork</text>
+                <text class="note" x="364" y="636">money, dates, shapes</text>
               </g>
               <g class="layer" style="--tint: var(--harnessed)">
-                <rect x="560" y="0" width="90" height="588" rx="12" />
-                <text class="name" transform="translate(612 294) rotate(-90)" text-anchor="middle">Harnessed</text>
-                <text class="job" transform="translate(636 294) rotate(-90)" text-anchor="middle">tests</text>
+                <rect x="560" y="0" width="90" height="664" rx="12" />
+                <text class="name" transform="translate(612 332) rotate(-90)" text-anchor="middle">Harnessed</text>
+                <text class="job" transform="translate(636 332) rotate(-90)" text-anchor="middle">tests</text>
               </g>
               <g class="layer" style="--tint: var(--jig)">
-                <rect x="670" y="0" width="90" height="588" rx="12" />
-                <text class="name" transform="translate(722 294) rotate(-90)" text-anchor="middle">Jig</text>
-                <text class="job" transform="translate(746 294) rotate(-90)" text-anchor="middle">workshop</text>
+                <rect x="670" y="0" width="90" height="664" rx="12" />
+                <text class="name" transform="translate(722 332) rotate(-90)" text-anchor="middle">Jig</text>
+                <text class="job" transform="translate(746 332) rotate(-90)" text-anchor="middle">workshop</text>
               </g>
               <g class="base">
-                <rect x="0" y="608" width="540" height="64" rx="12" />
-                <text x="270" y="646" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
+                <rect x="0" y="684" width="540" height="64" rx="12" />
+                <text x="270" y="722" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
               </g>
               <g class="base contract">
-                <rect x="0" y="692" width="540" height="64" rx="12" />
-                <text x="270" y="718" text-anchor="middle">Your contract · OpenAPI, JSON:API or GraphQL</text>
-                <text class="note" x="270" y="742" text-anchor="middle">codegen feeds WarpDrive, Millwork, Real Enums, Formwright and Harnessed</text>
+                <rect x="0" y="768" width="540" height="64" rx="12" />
+                <text x="270" y="794" text-anchor="middle">Your contract · OpenAPI, JSON:API or GraphQL</text>
+                <text class="note" x="270" y="818" text-anchor="middle">codegen feeds WarpDrive, Millwork, Real Enums, Formwright and Harnessed</text>
               </g>
               <g class="base">
-                <rect x="0" y="776" width="540" height="64" rx="12" />
-                <text x="270" y="814" text-anchor="middle">Your backend · Rails, Django or Node</text>
+                <rect x="0" y="852" width="540" height="64" rx="12" />
+                <text x="270" y="890" text-anchor="middle">Your backend · Rails, Django or Node</text>
               </g>
               <g class="layer" style="--tint: var(--dovetail)">
-                <rect x="560" y="608" width="90" height="232" rx="12" />
-                <text class="name" transform="translate(612 724) rotate(-90)" text-anchor="middle">Dovetail</text>
-                <text class="job" transform="translate(636 724) rotate(-90)" text-anchor="middle">sync</text>
+                <rect x="560" y="684" width="90" height="232" rx="12" />
+                <text class="name" transform="translate(612 800) rotate(-90)" text-anchor="middle">Dovetail</text>
+                <text class="job" transform="translate(636 800) rotate(-90)" text-anchor="middle">sync</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="670" y="608" width="90" height="232" rx="12" />
-                <text class="name" transform="translate(722 724) rotate(-90)" text-anchor="middle">Benchdog</text>
-                <text class="job" transform="translate(746 724) rotate(-90)" text-anchor="middle">flags</text>
+                <rect x="670" y="684" width="90" height="232" rx="12" />
+                <text class="name" transform="translate(722 800) rotate(-90)" text-anchor="middle">Benchdog</text>
+                <text class="job" transform="translate(746 800) rotate(-90)" text-anchor="middle">flags</text>
               </g>
               <g class="layer planned" style="--tint: var(--till)">
-                <rect x="0" y="860" width="760" height="64" rx="12" />
-                <text class="job" x="24" y="898">Config</text>
-                <text class="name" x="230" y="900">Till</text>
-                <text class="note" x="364" y="899">typed config for the app and the backend</text>
+                <rect x="0" y="936" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="974">Config</text>
+                <text class="name" x="230" y="976">Till</text>
+                <text class="note" x="364" y="975">typed config for the app and the backend</text>
               </g>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1162" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice, Meridian and Scribe, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1230" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian and Scribe, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
                 <text class="name" x="18" y="47">Skillsaw</text>
               </g>
               <g transform="translate(0 76)">
-              <g class="layer" style="--tint: var(--ember-marquetry)">
+              <g class="layer planned" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="22">Generative UI</text>
-                <text class="name" x="18" y="47">Marquetry</text>
+                <text class="job" x="18" y="22">Agent harness · in the app</text>
+                <text class="name" x="18" y="47">Foreman</text>
+              </g>
+              <g class="layer" style="--tint: var(--ember-marquetry)">
+                <rect x="0" y="68" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="90">Generative UI</text>
+                <text class="name" x="18" y="115">Marquetry</text>
               </g>
               <g class="layer" style="--tint: var(--ember-joinery)">
-                <rect x="0" y="68" width="360" height="204" rx="12" />
-                <text class="job" x="18" y="90">Components</text>
-                <text class="name" x="18" y="115">Joinery</text>
+                <rect x="0" y="136" width="360" height="204" rx="12" />
+                <text class="job" x="18" y="158">Components</text>
+                <text class="name" x="18" y="183">Joinery</text>
               </g>
               <g class="layer" style="--tint: var(--ember-lattice)">
-                <rect x="8" y="128" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="156">Lattice</text>
+                <rect x="8" y="196" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="224">Lattice</text>
               </g>
               <g class="layer" style="--tint: var(--meridian)">
-                <rect x="8" y="176" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="204">Meridian</text>
+                <rect x="8" y="244" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="272">Meridian</text>
               </g>
               <g class="layer" style="--tint: var(--scribe)">
-                <rect x="8" y="224" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="252">Scribe</text>
+                <rect x="8" y="292" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="320">Scribe</text>
               </g>
               <g class="layer" style="--tint: var(--ember-formwright)">
-                <rect x="0" y="282" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="304">Forms</text>
-                <text class="name" x="18" y="329">Formwright</text>
+                <rect x="0" y="350" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="372">Forms</text>
+                <text class="name" x="18" y="397">Formwright</text>
               </g>
               <g class="layer" style="--tint: var(--switchyard)">
-                <rect x="0" y="350" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="372">Behaviour</text>
-                <text class="name" x="18" y="397">Switchyard</text>
+                <rect x="0" y="418" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="440">Behaviour</text>
+                <text class="name" x="18" y="465">Switchyard</text>
               </g>
               <g class="layer" style="--tint: var(--real-enums)">
-                <rect x="0" y="418" width="360" height="108" rx="12" />
-                <text class="job" x="18" y="440">Domain values</text>
-                <text class="name" x="18" y="465">Real Enums</text>
+                <rect x="0" y="486" width="360" height="108" rx="12" />
+                <text class="job" x="18" y="508">Domain values</text>
+                <text class="name" x="18" y="533">Real Enums</text>
               </g>
               <g class="layer" style="--tint: var(--millwork)">
-                <rect x="8" y="478" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="506">Millwork</text>
+                <rect x="8" y="546" width="344" height="40" rx="9" />
+                <text class="name" x="18" y="574">Millwork</text>
               </g>
               <g class="layer" style="--tint: var(--harnessed)">
-                <rect x="0" y="544" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="566">Tests · every layer</text>
-                <text class="name" x="18" y="591">Harnessed</text>
+                <rect x="0" y="612" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="634">Tests · every layer</text>
+                <text class="name" x="18" y="659">Harnessed</text>
               </g>
               <g class="layer" style="--tint: var(--jig)">
-                <rect x="0" y="612" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="634">Workshop · every layer</text>
-                <text class="name" x="18" y="659">Jig</text>
+                <rect x="0" y="680" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="702">Workshop · every layer</text>
+                <text class="name" x="18" y="727">Jig</text>
               </g>
               <g class="base">
-                <rect x="0" y="688" width="360" height="58" rx="12" />
-                <text x="180" y="722" text-anchor="middle">Your Ember app</text>
+                <rect x="0" y="756" width="360" height="58" rx="12" />
+                <text x="180" y="790" text-anchor="middle">Your Ember app</text>
               </g>
               <g class="base contract">
-                <rect x="0" y="756" width="360" height="58" rx="12" />
-                <text x="180" y="780" text-anchor="middle">Your contract</text>
-                <text class="note" x="180" y="801" text-anchor="middle">codegen feeds every layer</text>
+                <rect x="0" y="824" width="360" height="58" rx="12" />
+                <text x="180" y="848" text-anchor="middle">Your contract</text>
+                <text class="note" x="180" y="869" text-anchor="middle">codegen feeds every layer</text>
               </g>
               <g class="base">
-                <rect x="0" y="824" width="360" height="58" rx="12" />
-                <text x="180" y="858" text-anchor="middle">Your backend</text>
+                <rect x="0" y="892" width="360" height="58" rx="12" />
+                <text x="180" y="926" text-anchor="middle">Your backend</text>
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
-                <rect x="0" y="892" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="914">Flags · app and backend</text>
-                <text class="name" x="18" y="939">Benchdog</text>
+                <rect x="0" y="960" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="982">Flags · app and backend</text>
+                <text class="name" x="18" y="1007">Benchdog</text>
               </g>
               <g class="layer" style="--tint: var(--dovetail)">
-                <rect x="0" y="960" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="982">Sync · app and backend</text>
-                <text class="name" x="18" y="1007">Dovetail</text>
+                <rect x="0" y="1028" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1050">Sync · app and backend</text>
+                <text class="name" x="18" y="1075">Dovetail</text>
               </g>
               <g class="layer planned" style="--tint: var(--till)">
-                <rect x="0" y="1028" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="1050">Config · app and backend</text>
-                <text class="name" x="18" y="1075">Till</text>
+                <rect x="0" y="1096" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1118">Config · app and backend</text>
+                <text class="name" x="18" y="1143">Till</text>
               </g>
               </g>
             </svg>
@@ -963,7 +985,7 @@
           <div class="group" data-group="agents">
             <div class="group-head">
               <h3>AI agents</h3>
-              <p>The same good habits for each agent that writes your code.</p>
+              <p>Good habits for the agents that write your code, and a harness for the agents in your app.</p>
             </div>
             <div class="cards">
               <article class="card" id="skillsaw" data-tool="skillsaw" style="--tint: var(--skillsaw)">
@@ -989,6 +1011,28 @@
                     <li><a href="https://joegaudet.com/skillsaw/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/skillsaw">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@skillsaw/cli">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" id="foreman" data-tool="foreman" style="--tint: var(--foreman)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/foreman.webp" alt="Foreman: an agent harness for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/foreman.svg" alt="" width="28" height="28" />
+                    <h4>Foreman</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    An agent harness for Ember. It connects model providers, open-weight models, agent SDKs
+                    and CLI agents to your app. It has a turn-based chat on Joinery that shows Marquetry
+                    generative UI, voice in and out, a skill store, and a registry for tools, rules, skills,
+                    agents and MCP servers. Switchyard machines hold all the state.
+                  </p>
+                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                  <ul class="card-links">
+                    <li><a href="https://github.com/joegaudet/foreman">GitHub</a></li>
                   </ul>
                 </div>
               </article>

@@ -3,6 +3,9 @@
 // its code, when the repo is public.
 // Each `name` is the display name: it starts with an uppercase letter. Package names stay as they are.
 // A "preview" tool is shipped but new, so its API can change; it shows a "Preview" badge.
+// A bench tool with a `site` has a public site before its first release. The footer family
+// (ember-workbench/footer/family.json) lists it, so that site can show the Workbench footer.
+// Its card on the Workbench page still shows no links.
 export const tools = [
   { id: 'harnessed', name: 'Harnessed', group: 'testing', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/harnessed/', github: 'https://github.com/joegaudet/harnessed', npm: 'https://www.npmjs.com/package/@harnessed-ts/core' } },
@@ -34,4 +37,6 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/dovetail/', guide: 'https://joegaudet.com/dovetail/guide/', stories: 'https://joegaudet.com/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
   { id: 'till', name: 'Till', group: 'config', status: 'bench', anywhere: true,
     links: { github: 'https://github.com/joegaudet/till' } },
+  { id: 'foreman', name: 'Foreman', group: 'agents', status: 'bench',
+    links: { github: 'https://github.com/joegaudet/foreman' } },
 ];

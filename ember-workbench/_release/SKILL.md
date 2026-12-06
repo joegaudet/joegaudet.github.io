@@ -46,6 +46,9 @@ checks the draft, and Claude fixes each problem. It is the skillsaw of the check
 - `workbench release --all`: the notes for each changed tool, then the release of all of them,
   then the bench notes. The bench notes go to a GitHub release on joegaudet.github.io
   (`bench-<date>`) and to the Workbench Releases page (`releases-prompt.md`).
+- `workbench foreman <args>`: the `foreman` CLI, as a plugin. The plugin is
+  `@foreman-ts/cli/workbench`, contract version 1. Install `@foreman-ts/cli` in the repo where
+  you use it.
 
 Give the user the command for their own terminal tab, the same as for the script.
 

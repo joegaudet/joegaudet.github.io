@@ -1,7 +1,22 @@
 // Tests for the pure helpers of the workbench CLI. Run: node --test ember-workbench/_release/
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { benchNotes, changeset, findTool, fixPrompt, parseDraft, parseRepos, proseProblems, steComments } from './workbench.mjs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import {
+  PLUGINS,
+  benchNotes,
+  changeset,
+  checkPlugin,
+  findTool,
+  fixPrompt,
+  loadPlugin,
+  parseDraft,
+  parseRepos,
+  proseProblems,
+  steComments,
+} from './workbench.mjs'
 
 const REPOS = `# a comment
 joegaudet/jig:~/dev/jig
@@ -49,6 +64,47 @@ test('benchNotes makes one section per released tool, with its version', () => {
   assert.match(md, /^Ember Workbench release of 2026-12-03\. 2 tools changed\./)
   assert.match(md, /## Jig 0\.3\.0\n\nAdd the `Story` export\./)
   assert.match(md, /## Joinery 1\.1\.1\n\nFix the focus ring\./)
+})
+
+const plugin = (over = {}) => ({
+  apiVersion: 1,
+  name: 'foreman',
+  version: '1.0.0',
+  summary: 'Foreman: the agent registry and chat.',
+  commands: () => [{ name: 'apply', summary: 'Apply a file.' }],
+  run: async (argv) => (argv[0] === 'fail' ? 3 : 0),
+  ...over,
+})
+
+test('PLUGINS names the module of each plugin command', () => {
+  assert.equal(PLUGINS.foreman, '@foreman-ts/cli/workbench')
+})
+
+test('checkPlugin takes the default export of contract version 1, and refuses other shapes', () => {
+  const p = plugin()
+  assert.equal(checkPlugin({ default: p }, 'foreman'), p)
+  assert.throws(() => checkPlugin({ default: plugin({ apiVersion: 2 }) }, 'foreman'), /apiVersion 2.*needs 1/)
+  assert.throws(() => checkPlugin({ default: plugin({ name: 'other' }) }, 'foreman'), /name "other".*"foreman"/)
+  assert.throws(() => checkPlugin({ default: plugin({ run: undefined }) }, 'foreman'), /no run\(\)/)
+  assert.throws(() => checkPlugin({}, 'foreman'), /no default export/)
+})
+
+test('loadPlugin finds the module from the current folder up, and runs it', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'workbench-plugin-'))
+  const pkg = join(root, 'node_modules/@foreman-ts/cli')
+  mkdirSync(join(pkg, 'dist'), { recursive: true })
+  writeFileSync(join(pkg, 'package.json'), JSON.stringify({
+    name: '@foreman-ts/cli', type: 'module', exports: { './workbench': { default: './dist/workbench.js' } },
+  }))
+  writeFileSync(join(pkg, 'dist/workbench.js'), `export default {
+    apiVersion: 1, name: 'foreman', version: '1.0.0', summary: 's',
+    commands: () => [], run: async (argv) => argv.length,
+  }`)
+  const sub = join(root, 'app')
+  mkdirSync(sub)
+  const loaded = await loadPlugin('foreman', sub)
+  assert.equal(await loaded.run(['chat', '--agent', 'a']), 3)
+  await assert.rejects(loadPlugin('foreman', tmpdir()), /no @foreman-ts\/cli\/workbench.*npm i -D @foreman-ts\/cli/s)
 })
 
 test('proseProblems reads each problem line of prose check', () => {
