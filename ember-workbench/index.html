@@ -229,9 +229,10 @@
             "@type": "SoftwareSourceCode",
             "name": "Spline",
             "description": "Flowcharts, node editors, diagrams and relational charts for Ember, on the Glimmer renderer: a port of @xyflow/system, a WebGL layer for large graphs, auto layout, and importers for Mermaid, DOT, JSON Canvas and ELK JSON.",
+            "url": "https://joegaudet.com/spline/",
             "codeRepository": "https://github.com/joegaudet/spline",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
@@ -368,8 +369,7 @@
             <p>
               Each tool owns one job in one layer of an Ember app. The components layer holds five
               tools: Joinery gives the parts, Lattice shows every collection, Meridian draws the map,
-              Scribe finds things and runs commands, and Spline draws flowcharts and diagrams. Spline
-              is on the bench. The domain values layer holds two: Real Enums names the words, and Millwork shapes the values. Two tools work across all the layers:
+              Scribe finds things and runs commands, and Spline draws flowcharts and diagrams. The domain values layer holds two: Real Enums names the words, and Millwork shapes the values. Two tools work across all the layers:
               Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
               the app and your backend: a flag and an access decision give the same answer on both sides,
               and one trace follows a request from the browser to the server. Dovetail
@@ -400,7 +400,7 @@
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
                 tool. Under it is a second band, Kiln: the review app for stacks of pull requests, which
                 is on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
-                components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, diagrams are Spline, which is on the bench, forms are Formwright, behaviour is Switchyard, and domain values
+                components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, diagrams are Spline, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for flags, experiments, APM and access control,
                 crosses both the app and the backend. Dovetail, for live and offline sync, also crosses
@@ -455,7 +455,7 @@
                 <text class="name" x="230" y="357">Scribe</text>
                 <text class="note" x="364" y="356">search, commands</text>
               </g>
-              <g class="layer planned" style="--tint: var(--spline)">
+              <g class="layer" style="--tint: var(--spline)">
                 <rect x="212" y="382" width="320" height="50" rx="9" />
                 <text class="name" x="230" y="415">Spline</text>
                 <text class="note" x="364" y="414">flowcharts, diagrams</text>
@@ -525,7 +525,7 @@
               </g>
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 1346" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, and Kiln, the review app for stacks of pull requests on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, which is on the bench, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, and Kiln, the review app for stacks of pull requests on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -564,7 +564,7 @@
                 <rect x="8" y="292" width="344" height="40" rx="9" />
                 <text class="name" x="18" y="320">Scribe</text>
               </g>
-              <g class="layer planned" style="--tint: var(--spline)">
+              <g class="layer" style="--tint: var(--spline)">
                 <rect x="8" y="340" width="344" height="40" rx="9" />
                 <text class="name" x="18" y="368">Spline</text>
               </g>
@@ -910,14 +910,13 @@
             </div>
             <div class="cards">
               <article class="card" id="spline" data-tool="spline" style="--tint: var(--spline)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://joegaudet.com/spline/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/spline.webp" alt="Spline: flowcharts and node editors for Ember" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/spline.svg" alt="" width="28" height="28" />
-                    <h4>Spline</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://joegaudet.com/spline/">Spline</a></h4>
                   </div>
                   <p>
                     Flowcharts, node editors, diagrams and relational charts for Ember, on the Glimmer
@@ -926,9 +925,11 @@
                     graphs and large-data charts. Spline has a full editor, auto layout with ELK, d3-dag,
                     tree and force, and importers for Mermaid, DOT, JSON Canvas and ELK JSON.
                   </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
                   <ul class="card-links">
+                    <li><a href="https://joegaudet.com/spline/">Docs</a></li>
+                    <li><a href="https://joegaudet.com/spline/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/spline">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@spline-ts/ember">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -1205,6 +1206,8 @@ npm i @ember-marquetry/ember @ember-marquetry/joinery
 npm i @meridian-ts/ember @meridian-ts/core maplibre-gl
 <span class="c"># search and a command palette</span>
 npm i @scribe-ts/core @scribe-ts/ember @scribe-ts/palette
+<span class="c"># flowcharts, diagrams and charts</span>
+npm i @spline-ts/core @spline-ts/ember
 <span class="c"># grids, lists, boards and sheets (preview)</span>
 npm i @ember-lattice/core @ember-lattice/ember
 <span class="c"># feature flags</span>
