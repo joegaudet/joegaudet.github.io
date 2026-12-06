@@ -31,8 +31,8 @@ const config = {
 }
 
 describe('family.json', () => {
-  it('lists each shipped tool of tools.mjs, with the same name and URL', () => {
-    const shipped = tools.filter(t => t.status === 'shipped')
+  it('lists each shipped tool of tools.mjs, and each bench tool with a site, with the same name and URL', () => {
+    const shipped = tools.filter(t => t.status === 'shipped' || t.site)
     assert.deepEqual(
       family.tools.map(t => t.slug).sort(),
       shipped.map(t => t.id).sort(),
@@ -46,7 +46,8 @@ describe('family.json', () => {
 
   it('lists the tools in the order of the catalog on the Workbench page', () => {
     const catalog = page.slice(page.indexOf('id="tools-title"'))
-    const order = [...catalog.matchAll(/href="https:\/\/joegaudet\.com\/([a-z-]+)\/"/g)]
+    // Each card has a data-tool. A card on the bench has no docs link, so the hrefs do not show its place.
+    const order = [...catalog.matchAll(/data-tool="([a-z-]+)"/g)]
       .map(m => m[1])
       .filter((slug, i, all) => all.indexOf(slug) === i && family.tools.some(t => t.slug === slug))
     assert.deepEqual(
