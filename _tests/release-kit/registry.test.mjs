@@ -264,6 +264,20 @@ describe('audit.mjs', () => {
     }
   })
 
+  it('audits an app repo with no npm package', async () => {
+    const root = fixture({
+      'release-kit.json': JSON.stringify({ repo: 'joegaudet/kiln', app: { version: 'app/package.json', build: 'pnpm make', artifacts: 'out/*' } }),
+      'app/package.json': JSON.stringify({ name: 'kiln', version: '1.0.0', private: true }),
+      '.github/workflows/release.yml': 'name: release\n',
+    })
+    try {
+      const result = await auditRepo('joegaudet/kiln', { source: localSource(root), fetch: fakeFetch({}) })
+      assert.deepEqual(result.npm, [])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   it('reads a repo on GitHub with one tree call', async () => {
     const calls = []
     const files = {
