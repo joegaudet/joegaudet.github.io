@@ -27,9 +27,10 @@ import { findTool, parseRepos } from './workbench.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const WORKFLOW = 'release.yml'
-// The jobs of release.yml that publish to PyPI and RubyGems.org run in these environments.
-const PYPI_ENV = 'pypi'
-const GEM_ENV = 'rubygems'
+// The jobs of release.yml that publish to PyPI and RubyGems.org run in the environment `release`
+// (ENVIRONMENT in release-kit/registry.mjs). The trusted publisher must name the same environment.
+export const PYPI_ENV = 'release'
+export const GEM_ENV = 'release'
 // `npm trust` needs npm 11.15.0 or later.
 const NPM_MIN = [11, 15, 0]
 
