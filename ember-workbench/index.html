@@ -6,7 +6,7 @@
     <title>Ember Workbench: the sixteen tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of sixteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog feature flags, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync and Till typed config."
+      content="Ember Workbench is a set of sixteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync and Till typed config."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: the sixteen tools in my Ember tool set" />
     <meta
       property="og:description"
-      content="Sixteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync and typed config."
+      content="Sixteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync and typed config."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
@@ -159,7 +159,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Benchdog",
-            "description": "Feature flags for Ember, Rails, Django and Node: Flipper-style gates, rollouts, variants, an audit log and a control dashboard.",
+            "description": "Feature flags, experiments, APM and access control for Ember, Rails, Django and Node: Flipper-style rollouts, always-valid experiments, traces, errors and session replay on OpenTelemetry, RBAC, ABAC and user management, and one dashboard with a hash-chained audit log.",
             "url": "https://joegaudet.com/benchdog/",
             "codeRepository": "https://github.com/joegaudet/benchdog",
             "programmingLanguage": "TypeScript",
@@ -272,7 +272,7 @@
           <h1>The sixteen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, search, a command palette, enums, value objects,
-            statecharts, live and offline sync, test harnesses, a component workshop, feature flags,
+            statecharts, live and offline sync, test harnesses, a component workshop, feature flags, experiments, APM, access control,
             typed config, AI agent skills and an agent harness. I made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
@@ -353,7 +353,8 @@
               and Scribe finds things and runs commands. The domain values layer holds two: Real Enums
               names the words, and Millwork shapes the values. Two tools work across all the layers:
               Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
-              the app and your backend, so a flag gives the same answer on both sides. Dovetail
+              the app and your backend: a flag and an access decision give the same answer on both sides,
+              and one trace follows a request from the browser to the server. Dovetail
               crosses them too. It pushes server changes into the WarpDrive store, and it keeps
               writes in a queue while the app is offline. Till is under all of them: one manifest
               gives typed config from your secret stores to the app and to each server, and keeps the
@@ -380,7 +381,7 @@
                 tool. It is not a layer of the app. Under it are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
-                the component workshop. Under the app is your backend, and Benchdog, for feature flags,
+                the component workshop. Under the app is your backend, and Benchdog, for flags, experiments, APM and access control,
                 crosses both the app and the backend. Dovetail, for live and offline sync, also crosses
                 both. Between the app and the backend is your contract:
                 OpenAPI, JSON:API or GraphQL. Millwork codegen reads it and feeds the WarpDrive, Millwork,
@@ -481,7 +482,7 @@
               <g class="layer" style="--tint: var(--benchdog)">
                 <rect x="670" y="684" width="90" height="232" rx="12" />
                 <text class="name" transform="translate(722 800) rotate(-90)" text-anchor="middle">Benchdog</text>
-                <text class="job" transform="translate(746 800) rotate(-90)" text-anchor="middle">flags</text>
+                <text class="job" transform="translate(746 800) rotate(-90)" text-anchor="middle">flags · APM · access</text>
               </g>
               <g class="layer planned" style="--tint: var(--till)">
                 <rect x="0" y="936" width="760" height="64" rx="12" />
@@ -570,7 +571,7 @@
               </g>
               <g class="layer" style="--tint: var(--benchdog)">
                 <rect x="0" y="960" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="982">Flags · app and backend</text>
+                <text class="job" x="18" y="982">Flags · APM · access · app and backend</text>
                 <text class="name" x="18" y="1007">Benchdog</text>
               </g>
               <g class="layer" style="--tint: var(--dovetail)">
@@ -953,12 +954,12 @@
           <div class="group" data-group="release">
             <div class="group-head">
               <h3>Release</h3>
-              <p>Ship a change to some users first. Turn it off in one click.</p>
+              <p>Ship a change to some users first, and measure it. Watch it in production. Control who can use it.</p>
             </div>
             <div class="cards">
               <article class="card" id="benchdog" data-tool="benchdog" style="--tint: var(--benchdog)">
                 <a class="hero-link" href="https://joegaudet.com/benchdog/" tabindex="-1" aria-hidden="true"
-                  ><img class="hero-img" src="images/tools/benchdog.webp" alt="Benchdog: feature flags for Ember, Rails, Django and Node" width="800" height="420" loading="lazy" decoding="async"
+                  ><img class="hero-img" src="images/tools/benchdog.webp" alt="Benchdog: feature flags, experiments, APM and access control for Ember, Rails, Django and Node" width="800" height="420" loading="lazy" decoding="async"
                 /></a>
                 <div class="card-body">
                   <div class="card-title">
@@ -967,9 +968,11 @@
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Feature flags for Ember, Rails, Django and Node. Benchdog has Flipper-style gates and
-                    rollouts, variants, a hash-chained audit log and a control dashboard. A flag gives the
-                    same answer in every language.
+                    Feature flags, experiments, APM and access control for Ember, Rails, Django and Node.
+                    Roll out a feature with Flipper-style gates, and measure it with always-valid
+                    experiments. Follow each request in traces, errors and session replay on
+                    OpenTelemetry. Control who can do what with RBAC, ABAC and user management. One
+                    dashboard runs all four, on your own servers.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/benchdog/guide/">Docs</a></li>
