@@ -572,9 +572,10 @@ main > section + section {
 }
 
 /* Tool cards, grouped by job */
-/* Groups sit in one grid; the two-tool group is two columns wide, and the three-tool group is a full row.
+/* Groups sit in one grid; each two-tool group is two columns wide, and the three-tool group is a full row.
    Each group takes two rows of that grid (its head, then its cards) through subgrid, so the heads
-   of one row share a height, and the cards of one row start on one line with one height. */
+   of one row share a height, and the cards of one row start on one line with one height.
+   The rows stay `auto`: a `1fr` row here takes the height of the tallest card row on the page. */
 .groups {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
@@ -588,20 +589,13 @@ main > section + section {
   row-gap: 0;
 }
 
-/* With three groups in a row, each row of cards has the height of the tallest one. Narrower, a
-   group can stack its cards, so each row keeps its own height there. */
-@media (min-width: 1120px) {
-  .groups {
-    grid-auto-rows: auto 1fr;
-  }
-}
-
 @media (min-width: 760px) {
   .group[data-group='forms'] {
     grid-column: 1 / -1;
   }
 
-  .group[data-group='data'] {
+  .group[data-group='data'],
+  .group[data-group='agents'] {
     grid-column: span 2;
   }
 }
