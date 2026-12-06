@@ -1,5 +1,6 @@
 // The tools on the Ember Workbench page. Tests and the link checker read this list.
-// "shipped" tools have live docs; "bench" tools are not public yet and show no links.
+// "shipped" tools have live docs; "bench" tools are not released yet. A bench tool links only to
+// its code, when the repo is public.
 // Each `name` is the display name: it starts with an uppercase letter. Package names stay as they are.
 // A "preview" tool is shipped but new, so its API can change; it shows a "Preview" badge.
 export const tools = [
@@ -31,4 +32,6 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/skillsaw/', guide: 'https://joegaudet.com/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
   { id: 'dovetail', name: 'Dovetail', group: 'sync', status: 'shipped',
     links: { docs: 'https://joegaudet.com/dovetail/', guide: 'https://joegaudet.com/dovetail/guide/', stories: 'https://joegaudet.com/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
+  { id: 'till', name: 'Till', group: 'config', status: 'bench', anywhere: true,
+    links: { github: 'https://github.com/joegaudet/till' } },
 ];

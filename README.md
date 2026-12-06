@@ -55,7 +55,12 @@ npm install
 npm test                                   # unit tests, and a test with real skillsaw projects
 node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
 node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
+./publish-kb.sh                            # fetches main of each project, builds --public, commits and pushes
 ```
+
+`publish-kb.sh` clones each repo of `projects.txt` that has no checkout. It reads each project from
+a temporary worktree of its default branch, so your checkouts stay as they are. Add `--no-push` to
+commit only, or `--ref <repo>=<branch>` to build one project from a branch that is not merged.
 
 ## Checks
 
@@ -95,5 +100,5 @@ node ember-workbench/release-kit/token.mjs --yes
 The tool list for the checks is in `_tests/tools.mjs`. When a tool on the bench ships, change
 its card in `ember-workbench/index.html` and its entry in `tools.mjs`.
 
-The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Scribe, Skillsaw, Switchyard, Real Enums, Harnessed and Dovetail cards come from `ember-workbench/_src/`. Run
+The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Scribe, Skillsaw, Switchyard, Real Enums, Harnessed, Dovetail and Till cards come from `ember-workbench/_src/`. Run
 `ember-workbench/_src/render-cards.sh` after you change them.

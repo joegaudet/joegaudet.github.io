@@ -15,6 +15,7 @@ render lattice-card.html tools/ember-lattice.png
 render meridian-card.html tools/meridian.png
 render scribe-card.html tools/scribe.png
 render skillsaw-card.html tools/skillsaw.png
+render till-card.html tools/till.png
 render switchyard-card.html tools/switchyard.png
 render real-enums-card.html tools/real-enums.png
 render harnessed-card.html tools/harnessed.png

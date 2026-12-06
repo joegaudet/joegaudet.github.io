@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ember Workbench: the fourteen tools in my Ember tool set</title>
+    <title>Ember Workbench: the fifteen tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of fourteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog feature flags, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents and Dovetail live and offline sync."
+      content="Ember Workbench is a set of fifteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog feature flags, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, Dovetail live and offline sync and Till typed config."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ember Workbench" />
-    <meta property="og:title" content="Ember Workbench: the fourteen tools in my Ember tool set" />
+    <meta property="og:title" content="Ember Workbench: the fifteen tools in my Ember tool set" />
     <meta
       property="og:description"
-      content="Fourteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, generative UI, a component workshop, skills for AI coding agents and live sync."
+      content="Fifteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, generative UI, a component workshop, skills for AI coding agents, live sync and typed config."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ember Workbench: the fourteen tools in my Ember tool set." />
+    <meta property="og:image:alt" content="Ember Workbench: the fifteen tools in my Ember tool set." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0b14" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -72,7 +72,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Fourteen open-source tools for Ember apps.",
+        "description": "Fifteen open-source tools for Ember apps.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -200,6 +200,14 @@
             "codeRepository": "https://github.com/joegaudet/dovetail",
             "programmingLanguage": "TypeScript",
             "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Till",
+            "description": "Typed config and secrets for Ember, Rails, Django and Node, from one manifest that names each env var, its type and the secret store that holds its value.",
+            "codeRepository": "https://github.com/joegaudet/till",
+            "programmingLanguage": ["TypeScript", "Ruby", "Python"],
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -253,11 +261,11 @@
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Open source for Ember</p>
-          <h1>The fourteen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
+          <h1>The fifteen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, search, a command palette, enums, value objects,
-            statecharts, live and offline sync, test harnesses, a component workshop, feature flags
-            and AI agent skills. I made each one for client work. Each tool works alone, and the tools share
+            statecharts, live and offline sync, test harnesses, a component workshop, feature flags,
+            typed config and AI agent skills. I made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
           <div class="hero-actions">
@@ -281,7 +289,8 @@
           <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
           <li><a href="#skillsaw"><img src="images/logos/skillsaw.svg" alt="" width="72" height="72" />Skillsaw</a></li>
           <li><a href="#dovetail"><img src="images/logos/dovetail.svg" alt="" width="72" height="72" />Dovetail</a></li>
-          <li class="bench-mark" aria-hidden="true">14 tools<br />MIT licence</li>
+          <li><a href="#till"><img src="images/logos/till.svg" alt="" width="72" height="72" />Till</a></li>
+          <li class="bench-mark" aria-hidden="true">15 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -336,7 +345,9 @@
               Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
               the app and your backend, so a flag gives the same answer on both sides. Dovetail
               crosses them too. It pushes server changes into the WarpDrive store, and it keeps
-              writes in a queue while the app is offline.
+              writes in a queue while the app is offline. Till is under all of them: one manifest
+              gives typed config from your secret stores to the app and to each server, and keeps the
+              secret values on the servers.
             </p>
             <p>
               Skillsaw is not a library in the app. It is a set of skills. An AI agent uses them for
@@ -350,7 +361,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 924" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1008" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -361,7 +372,8 @@
                 crosses both the app and the backend. Dovetail, for live and offline sync, also crosses
                 both. Between the app and the backend is your contract:
                 OpenAPI, JSON:API or GraphQL. Millwork codegen reads it and feeds the WarpDrive, Millwork,
-                Real Enums, Formwright and Harnessed layers from that one source.
+                Real Enums, Formwright and Harnessed layers from that one source. A band across the
+                bottom is Till: typed config for the app and the backend. Till is on the bench.
               </desc>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -453,10 +465,16 @@
                 <text class="name" transform="translate(722 724) rotate(-90)" text-anchor="middle">Benchdog</text>
                 <text class="job" transform="translate(746 724) rotate(-90)" text-anchor="middle">flags</text>
               </g>
+              <g class="layer planned" style="--tint: var(--till)">
+                <rect x="0" y="860" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="898">Config</text>
+                <text class="name" x="230" y="900">Till</text>
+                <text class="note" x="364" y="899">typed config for the app and the backend</text>
+              </g>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1094" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice, Meridian and Scribe, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, and Dovetail for live and offline sync across the app and the backend</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1162" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then five layers from Marquetry and Joinery with Lattice, Meridian and Scribe, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -536,6 +554,11 @@
                 <rect x="0" y="960" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="982">Sync · app and backend</text>
                 <text class="name" x="18" y="1007">Dovetail</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--till)">
+                <rect x="0" y="1028" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1050">Config · app and backend</text>
+                <text class="name" x="18" y="1075">Till</text>
               </g>
               </g>
             </svg>
@@ -965,6 +988,39 @@
                     <li><a href="https://joegaudet.com/skillsaw/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/skillsaw">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@skillsaw/cli">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="config">
+            <div class="group-head">
+              <h3>Config and secrets</h3>
+              <p>One typed list of the values that your app and your servers read.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="till" data-tool="till" style="--tint: var(--till)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/till.webp" alt="Till: typed config and secrets for each environment" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/till.svg" alt="" width="28" height="28" />
+                    <h4>Till</h4>
+                    <span class="status">On the bench</span>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Typed config and secrets for Ember, Rails, Django and Node. One manifest,
+                    <code>till.yml</code>, names each env var, its type and the store that holds its
+                    value: 1Password, AWS, Vault, Google Cloud or Azure. Till checks each environment,
+                    writes typed code for TypeScript, Ruby and Python, and stops a secret value before
+                    it gets into browser code.
+                  </p>
+                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                  <ul class="card-links">
+                    <li><a href="https://github.com/joegaudet/till">GitHub</a></li>
                   </ul>
                 </div>
               </article>
