@@ -1,0 +1,87 @@
+{
+  "title": "Workbench knowledge base tool",
+  "owner": "Joe Gaudet",
+  "groups": [
+    {
+      "id": "kb-electron",
+      "title": "Workbench Desktop",
+      "summary": "Our own Electron app for the knowledge base: Markdown parts for agents through MCP, comments in a git repo, planning grids, and the cited code from GitHub."
+    },
+    {
+      "id": "kb-app",
+      "title": "The knowledge base app",
+      "summary": "The knowledge base as one claude.ai artifact, installed as a desktop app, with comments that Claude Code answers."
+    }
+  ],
+  "place": {
+    "one-pager/2026-12-05-kb-desktop-comments": {
+      "group": "kb-app",
+      "order": 1
+    },
+    "one-pager/2026-12-05-kb-electron-app": {
+      "group": "kb-electron",
+      "order": 1
+    },
+    "walkthrough/2026-12-05-kb-electron-app-comments": {
+      "group": "kb-electron",
+      "order": 2
+    }
+  },
+  "published": {
+    "tree": {
+      "url": "https://claude.ai/artifact/RXnUv91WgJqutuKzK13NhK",
+      "hash": "82049dfeb95d3e699ba0df4ecad3ccdd70e1ff1b6b07c2d87a8128c70399faad",
+      "pages": {
+        "adr/0001-kb-app-is-an-installed-artifact": "781cdf120cc97673601780fcdb257c7fce452aa05a314f70767eba05ac5ef524",
+        "adr/0002-comments-anchor-to-parts-by-name": "453fd5aeafdb0aba7a0e638cad6ec4e24f9e527b3b4dd1b43052c091238e23aa",
+        "adr/0003-kb-app-is-electron-with-mcp": "ea3d4729103ef2e3536c52d700dbe3c699a40321f50eeafc64e13ed08c63e229",
+        "adr/0004-agents-read-markdown-parts": "7dd34ca7011da062f3de752316a1890fa5a1f701aa8aeb56455ad24f052e26d4",
+        "adr/0005-comments-in-a-git-repo": "1148c301782a871f0566abe7e9a81c0bbb0558b843976a6a1c45bccdd68c8dcd",
+        "adr/0006-code-loads-at-the-page-commit": "a7a5c688780f003daa022387487bd0f0b5fa3d6fa4bb584170afbcdd0c518863",
+        "adr/index": "84b7ad2d053cbf74dd921ce9de6fef350d64499185d776fea0fd8a33b48cd14d",
+        "one-pager/2026-12-05-kb-desktop-comments": "2cefaa3106395e48ce872629bd4c84f6f797ee100718e0d5b02f601921393923",
+        "one-pager/2026-12-05-kb-electron-app": "fb1c4679c7f795719003d89afc123bea8120da24c17a1b7888807dbffe200c93",
+        "one-pager/index": "bdaa069aa7774e90c030002eb70bf9fd7a0e875b383d5e407c906a10d5f88ee4",
+        "prd/2026-12-05-kb-desktop-comments": "0193b5f0ee1328ff51b2842549830ac2e0fe6d5e91022df5334d91dbbd85409c",
+        "prd/2026-12-05-kb-electron-app": "9130dad511f0e62a7be9731d73357ed1d6aaf7a9dfc51bbe41b2142a2f48a829",
+        "prd/index": "d5f3d129effb53d6b8fdc92d1252bccae5e9032c3e1745cdb7bfcb945f0fda99",
+        "tree": "10363f7b0cb2269c479c50ebc01f1c88b8ea76881acf5fa7e3526b010e0f61af",
+        "walkthrough/2026-12-05-kb-electron-app-comments": "02f81f1fc123d197709e89e37611ec8f16e2d754a09a74cba1e97d8307fd086b",
+        "walkthrough/index": "82df6503c006170c6ef552163272a99543913f50e1c7dcff412deb107ba78f89"
+      },
+      "assets": [
+        "077982ba9d15.js",
+        "095d88ab397c.css",
+        "0f002bcede7a.js",
+        "16c7c97a0a04.css",
+        "1b9d5723857f.js",
+        "1f2e6d320a5f.js",
+        "21cac5e5c670.js",
+        "275337674677.js",
+        "2b7f5973927f.js",
+        "30d6d64e029c.js",
+        "581ed7d74bd9-mermaid.min.js",
+        "5a5e8ce6f309.css",
+        "6fb2b9e72d2d.css",
+        "94f7f0567300.js",
+        "a23734841963.css",
+        "b157a33b2146.css",
+        "bc979852e5af.js",
+        "c283cf60b06a-mermaid.LICENSE.txt",
+        "cd10ad4c74f6.css",
+        "cf0857cb4a15.css"
+      ],
+      "root": "b1e238a78e9f7192b947e42d58fc7200ff7efd569fb2cd5a3c3983b0202a558e",
+      "cli": "0.5.0",
+      "mode": "files"
+    },
+    "walkthrough/2026-12-05-kb-electron-app-comments": {
+      "url": "https://claude.ai/artifact/VjAfWUMCfmkWtqhq8uQ7n7",
+      "hash": "2642048f14045f4bc687c3a0362d26fbbc97a44d51fb7086b189f0df3091fc6e"
+    }
+  },
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  }
+}

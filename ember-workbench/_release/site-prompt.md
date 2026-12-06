@@ -49,7 +49,8 @@ docs URL does not answer, leave that tool as it is and say so.
 ## Rules
 
 - Write in ASD-STE100 Simplified Technical English, as the other text on the site does.
-- Run `npx --yes @skillsaw/cli prose check <page>` on each page that you change. Fix each problem
+- Run `node "$SKILLSAW_CLI" prose check <page>` on each page that you change. `$SKILLSAW_CLI` is
+  the CLI of the skillsaw checkout, not of npm. Fix each problem
   in the text that you wrote. Leave the problems of text that you did not change.
 - Keep every local link and asset inside its own folder (a test checks this).
 - Run the gates: `cd _tests && npx playwright test && node check-links.mjs`. They must pass.

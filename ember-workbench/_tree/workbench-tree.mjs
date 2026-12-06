@@ -7,46 +7,79 @@
 //                                     the tools, then one for each root page, with a row for each kind
 //   workbench-tree build --public     write the public Workbench page of the site
 //                                     (../knowledge-base/index.html, https://ember-workbench.dev/knowledge-base/).
-//                                     Each page link must be a URL: a claude.ai link or a URL under
-//                                     tracker.pagesUrl. A project that cannot be read stops the build
+//                                     Each page link must be a URL: a URL under tracker.pagesUrl, else a
+//                                     claude.ai link. A reader of the site cannot open a claude.ai link
+//                                     of the owner. A project that cannot be read stops the build
 //   workbench-tree show [--links]     print the same tree. --links adds the link or the path of each page
 //   workbench-tree check [--strict]   run `skillsaw tree check` in each project
-//   workbench-tree stale              build, then print the pages to publish as <project>  <key>  <path>:
-//                                     the `tree stale` of each project, then the Workbench page
+//   workbench-tree stale              build, then print what to publish as <project>  <key>  <path>: for
+//                                     each project, the pages with their own link that changed, then
+//                                     its bundle (<project>  tree  <checkout>/.skillsaw/publish/tree),
+//                                     which has each other page. Last, the Workbench page
 //                                     (workbench  tree). Publish in this order
 //   workbench-tree publish-record <project> <key> --url URL
-//                                     run `skillsaw tree publish-record` in the project, then build. For
-//                                     the Workbench page, <project> is workbench and <key> is tree
+//                                     run `skillsaw tree publish-record` in the project, then build. The
+//                                     key of the bundle of a project is tree. For the Workbench page,
+//                                     <project> is workbench and <key> is tree
+//   workbench-tree bundle [--out DIR] [--json] [--vectors]
+//                                     write the knowledge base as one claude.ai artifact (bundle.mjs): the
+//                                     viewer of skillsaw with the app layer (the desktop app, the comments,
+//                                     Open in app and Open in Claude Code), the Workbench page as the
+//                                     overview, and the pages of each project. --json prints each file with
+//                                     its path and `changed`, and the files to remove, for the publish tool.
+//                                     --vectors adds the model and the vectors of the vector search (9 MB)
+//   workbench-tree publish-record workbench bundle --url URL [--slug UUID]
+//                                     record the link of the published bundle and the hash of each file
+//                                     (bundle-record.json), so the next publish goes to the same artifact
+//   workbench-tree where <anchor>     print the repo, the file and the part of a comment anchor, such as
+//                                     skillsaw/prd/2026-12-04-kb-bundle#FR-4, as JSON (the kb-comments skill)
+//   workbench-tree joinery --from DIR write joinery-parts.css, the Joinery parts of the app, from a Joinery
+//                                     checkout (run `node build-css.mjs` in its packages/ember first)
+//   workbench-tree model [--from DIR] write the int8 table of the search model (../knowledge-base/search/
+//                                     model.bin) from minishlab/potion-base-8M on Hugging Face, or from
+//                                     model.safetensors and tokenizer.json (or vocab.txt) in DIR
 //
 //   --projects FILE   the project list (default: projects.txt next to this file)
 //   --out FILE        the Workbench page (default: out/index.html next to this file)
 //
 // The subtree of each project comes from `skillsaw tree show` in its checkout, so it is the same
 // tree as the knowledge base of the project. Only publish-record writes into a project.
+//
+// `build` also writes search/ next to the page: the text of each section of each page (index.json) and
+// a vector for each section (vectors.bin), for the search palette of the page (⌘K). See search-build.mjs.
+// Skillsaw itself comes from its checkout, not from npm: see skillsaw.mjs.
 import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { importSkillsaw, skillsawCli } from './skillsaw.mjs'
 
-const HERE = dirname(fileURLToPath(import.meta.url))
-const SITE = resolve(HERE, '../..')
-const FAMILY = join(SITE, 'ember-workbench/footer/family.json')
+export const HERE = dirname(fileURLToPath(import.meta.url))
+export const SITE = resolve(HERE, '../..')
+export const FAMILY = join(SITE, 'ember-workbench/footer/family.json')
 const LOGOS = join(SITE, 'ember-workbench/images/logos')
-const DEFAULTS = { projects: join(HERE, 'projects.txt'), out: join(HERE, 'out/index.html') }
+export const DEFAULTS = { projects: join(HERE, 'projects.txt'), out: join(HERE, 'out/index.html') }
 /** The public Workbench page: on the site, with the URL that the `up` link of each project names. */
 export const PUBLIC = {
   out: join(SITE, 'ember-workbench/knowledge-base/index.html'),
   url: 'https://ember-workbench.dev/knowledge-base/',
+  /** The site: a reader under it sees the public link first in the Share panel. */
+  base: 'https://ember-workbench.dev',
   home: '../',
 }
+/** The int8 table of the search model. Git tracks it, and the public page loads it. */
+export const MODEL_FILE = join(SITE, 'ember-workbench/knowledge-base/search/model.bin')
+/** The search files, in the folder `search/` next to the page. */
+const SEARCH_DIR = 'search'
 
 /** The project name of the Workbench page in `stale` and `publish-record`, and its key. */
 export const WORKBENCH = 'workbench'
 export const TREE_KEY = 'tree'
 const NOT_PLACED = 'Not placed'
+/** The folder of the bundle of a project: `skillsaw publish tree` writes it. */
+const BUNDLE_DIR = '.skillsaw/publish/tree'
 /** The mark of a Workbench page. The build never writes over a file with no mark. */
 const MARK = '<meta name="workbench-tree" content="1">'
 const SKILLSAW_KB = '<meta name="skillsaw:tree" content="1">'
@@ -56,13 +89,17 @@ const SCHEME = /^[a-z][a-z0-9+.-]*:/i
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const DAY = 86_400_000
 
+// Skillsaw comes from its checkout, not from npm (skillsaw.mjs).
 let sk
+let CLI
 try {
-  sk = await import('@skillsaw/cli')
-} catch {
-  console.error(`✗ @skillsaw/cli is not installed: run \`npm install\` in ${HERE}`)
+  CLI = skillsawCli()
+  sk = await importSkillsaw()
+} catch (e) {
+  console.error(`✗ ${e.message}`)
   process.exit(1)
 }
+const search = await import('./search-build.mjs')
 
 // The parent of a page has a lower rank than the page (src/tree/core.ts of skillsaw).
 const RANK = { 'one-pager': 0, prd: 1, 'design-review': 2, adr: 2, walkthrough: 3, quality: 3, triage: 3 }
@@ -83,7 +120,7 @@ const CORE_KINDS = ['one-pager', 'prd', 'adr', 'walkthrough']
 // ---- pure helpers (tested in workbench-tree.test.mjs) ----
 
 const flat = (text) => String(text ?? '').split(/\s+/).filter(Boolean).join(' ')
-const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
+export const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 const posixPath = (path) => path.split(sep).join('/')
 
 /** The projects of a project list: one `<owner/repo>:<checkout>` on each line, `#` for a comment. */
@@ -163,6 +200,37 @@ export function hrefFor({ url, pagesUrl, root, file, from }) {
   if (url && HTTP.test(url)) return url
   if (pagesUrl && HTTP.test(pagesUrl)) return `${pagesUrl.replace(/\/$/, '')}/${posixPath(relative(root, file))}`
   return posixPath(relative(dirname(from), file))
+}
+
+/** The page link of a key in the viewer of a bundle (`pageLink` of src/share/links.ts of skillsaw). */
+const pageLinkOf = (key) => (key === TREE_KEY ? '' : key.replace(/\/index$/, '').replace('/', '-'))
+
+/**
+ * The claude.ai link of a page in the bundle of its project: the link of the bundle with the page
+ * link in its hash. Only a record of a bundle has `pages`. A record of skillsaw 0.4 is the
+ * knowledge base page alone, with no other page in it.
+ */
+export function bundleHref(published, key) {
+  const tree = published?.[TREE_KEY]
+  if (!tree?.pages || !CLAUDE_URL.test(tree.url ?? '')) return undefined
+  const link = pageLinkOf(key)
+  return link ? `${tree.url}#${link}` : tree.url
+}
+
+/**
+ * The rows of `stale` for one project, from the text of its `skillsaw tree stale`: the pages with
+ * their own link, then the bundle. A listed page with no own link is in the bundle: with no record
+ * of a bundle, `tree stale` lists each page.
+ */
+export function projectRows(slug, checkout, out, published) {
+  const rows = []
+  let bundle = false
+  for (const line of out.split('\n').filter((l) => l.trim() && l.trim() !== 'none')) {
+    const [key, path] = line.split(/ {2,}/)
+    if (key !== TREE_KEY && published?.[key]?.url) rows.push([slug, key, join(checkout, path)])
+    else bundle = true
+  }
+  return bundle ? [...rows, [slug, TREE_KEY, join(checkout, BUNDLE_DIR)]] : rows
 }
 
 /**
@@ -248,21 +316,15 @@ export function findProject(projects, name) {
 
 // ---- read the projects ----
 
-const require = createRequire(import.meta.url)
-const CLI = (() => {
-  const pkg = require.resolve('@skillsaw/cli/package.json')
-  return join(dirname(pkg), JSON.parse(readFileSync(pkg, 'utf8')).bin.skillsaw)
-})()
-
-/** Runs the skillsaw CLI of this folder in `cwd`. */
-function skillsaw(cwd, args) {
+/** Runs the skillsaw CLI of the checkout in `cwd`. */
+export function skillsaw(cwd, args) {
   const r = spawnSync(process.execPath, [CLI, ...args], { cwd, encoding: 'utf8' })
   return { status: r.status ?? 1, out: (r.stdout ?? '').trimEnd(), err: (r.stderr ?? '').trim() || r.error?.message || '' }
 }
 
-const tilde = (path) => (path.startsWith(homedir() + sep) ? `~${path.slice(homedir().length)}` : path)
+export const tilde = (path) => (path.startsWith(homedir() + sep) ? `~${path.slice(homedir().length)}` : path)
 
-function readJson(file, fallback) {
+export function readJson(file, fallback) {
   if (!existsSync(file)) return fallback
   try {
     return JSON.parse(readFileSync(file, 'utf8'))
@@ -274,7 +336,7 @@ function readJson(file, fallback) {
 /** What the tree needs from one page: the parts that `skillsaw tree` reads too. */
 function readPage(file, node) {
   const kind = node.key.split('/')[0]
-  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '' }
+  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '', sections: [] }
   if (!existsSync(file)) return page
   const doc = sk.parse(readFileSync(file, 'utf8'))
   const cells = doc.findAll('dd').filter((dd) => dd.attrs['data-meta'])
@@ -296,11 +358,12 @@ function readPage(file, node) {
       .map(([date, author, change]) => ({ date, author, change })),
     replacedBy: status?.findAll('a')[0]?.attrs.href,
     facts: factsOf(kind, doc),
+    sections: search.pageSections(doc),
   }
 }
 
 /** One project: its groups, with the pages as nodes, and the files and links of its knowledge base. */
-function readProject(p) {
+export function readProject(p) {
   const project = { ...p, groups: [], problem: '', published: {}, pagesUrl: '', kb: '' }
   if (!existsSync(p.checkout)) return { ...project, problem: `no checkout at ${tilde(p.checkout)}` }
   try {
@@ -334,7 +397,7 @@ function readProject(p) {
   }
 }
 
-function loadProjects(file) {
+export function loadProjects(file) {
   if (!existsSync(file)) throw new Error(`no project list at ${file}`)
   return withFamily(parseProjects(readFileSync(file, 'utf8')), readJson(FAMILY, { tools: [] }))
 }
@@ -345,9 +408,9 @@ const esc = (v) => sk.escapeHtml(String(v ?? ''))
 /** An id of the page: each run of other characters than letters, digits and `-` gives one `-`. */
 const anchor = (...parts) => parts.join('-').replace(/[^A-Za-z0-9-]+/g, '-')
 /** The pane of a root page. */
-const paneId = (p, n) => anchor('p', p.slug, n.key)
+export const paneId = (p, n) => anchor('p', p.slug, n.key)
 /** The row of a project in the tools pane. */
-const toolId = (p) => anchor('t', p.slug)
+export const toolId = (p) => anchor('t', p.slug)
 /** The pane of a root page in the knowledge base of its project (`paneId` of src/tree/tree.ts of skillsaw). */
 const skillsawPane = (key) => anchor('p', key)
 
@@ -358,10 +421,20 @@ function link(href, label) {
   return href ? `${esc(label)} <code>${esc(href)}</code>` : esc(label)
 }
 
+/** The own claude.ai link of a page, else its link in the bundle of its project. */
+const teamUrl = (p, key) => p.published[key]?.url ?? bundleHref(p.published, key)
+// In the bundle (bundle.mjs), each project carries `bundle`: the path of each page in the bundle,
+// relative to the overview at its root. Then each link to a page opens it in the viewer.
 const pageHref = (p, n, from) =>
-  hrefFor({ url: p.published[n.key]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: n.file, from })
+  p.bundle?.pages[n.key] ?? hrefFor({ url: teamUrl(p, n.key), pagesUrl: p.pagesUrl, root: p.checkout, file: n.file, from })
 const kbHref = (p, from) =>
-  p.kb ? hrefFor({ url: p.published[TREE_KEY]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: p.kb, from }) : ''
+  p.bundle ? p.bundle.kb : p.kb ? hrefFor({ url: p.published[TREE_KEY]?.url, pagesUrl: p.pagesUrl, root: p.checkout, file: p.kb, from }) : ''
+
+/**
+ * A project as the public page shows it: a project with a public site links only to the site. A
+ * reader of the site cannot open the claude.ai links of the owner.
+ */
+const publicView = (p) => (HTTP.test(p.pagesUrl) ? { ...p, published: {} } : p)
 
 /** " Replaced by <link>." for a page that another page replaced, else ''. */
 function replacedBy(p, n, from) {
@@ -475,7 +548,7 @@ function navData(projects, from) {
   }
 }
 
-const CSS = `.wb-logo{display:inline-block;flex:0 0 auto;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-5px;background:center/contain no-repeat}
+export const CSS = `.wb-logo{display:inline-block;flex:0 0 auto;width:20px;height:20px;margin-right:var(--space-2);vertical-align:-5px;background:center/contain no-repeat}
 .kb-path a{color:var(--muted);text-decoration:none}.kb-path a:hover{color:var(--accent-strong);text-decoration:underline}
 .kb-path .wb-logo{width:14px;height:14px;margin-right:4px;vertical-align:-2px}
 .kb-pane,.wb-tool{scroll-margin-top:96px}
@@ -532,7 +605,7 @@ const SCRIPT = /<!-- skillsaw:script -->[\s\S]*?<!-- \/skillsaw:script -->/
 const asset = (...parts) => readFileSync(sk.assetDir(...parts), 'utf8')
 
 /** The livery of the Workbench: the name, the logo and the accent of ember-workbench/site.css. */
-const LIVERY = {
+export const LIVERY = {
   ...sk.DEFAULT_LIVERY,
   name: 'Ember Workbench',
   logo: 'ember-workbench/images/logo.svg',
@@ -541,24 +614,50 @@ const LIVERY = {
   fontSans: 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
 }
 
+/** The search palette: its CSS, and its scripts (the engine, then the palette). */
+const local = (name) => readFileSync(join(HERE, name), 'utf8')
+
 /** Fills the two runtime blocks as `buildText` of skillsaw does, with the livery of the Workbench. */
-function fill(text, projects) {
-  const logos = projects
+/** The logo of each project, for `.wb-logo[data-project]` in the side column and the palette. */
+export function logoCss(projects) {
+  return projects
     .filter((p) => existsSync(join(LOGOS, `${p.slug}.svg`)))
     .map((p) => {
       const svg = Buffer.from(sk.safeSvg(readFileSync(join(LOGOS, `${p.slug}.svg`), 'utf8'))).toString('base64')
       return `.wb-logo[data-project="${p.slug}"]{background-image:url("data:image/svg+xml;base64,${svg}")}`
     })
-  const css = [sk.liveryCss(LIVERY), asset('runtime', 'base.css'), asset('tree', 'tree.css'), CSS, ...logos]
-  const style = `<!-- skillsaw:style --><link rel="icon" href="${sk.faviconUri(LIVERY, SITE)}"><style>\n${css.join('\n')}</style><!-- /skillsaw:style -->`
+}
+
+function fill(text, projects, searchConf, embed = false) {
+  const logos = logoCss(projects)
+  // In the bundle the overview is a page of the viewer, which has the search palette: the page has
+  // none, and it marks embed mode in its head, as each skillsaw page of the bundle does.
+  const css = [sk.liveryCss(LIVERY), asset('runtime', 'base.css'), asset('tree', 'tree.css'), CSS, ...(embed ? [] : [local('palette.css')]), ...logos]
+  const head = embed ? `<script>\n${sk.inlineJs(asset('runtime', 'embed-head.js'))}</script>` : ''
+  const style = `<!-- skillsaw:style --><link rel="icon" href="${sk.faviconUri(LIVERY, SITE)}">${head}<style>\n${css.join('\n')}</style><!-- /skillsaw:style -->`
   const data = `window.SKILLSAW=${sk.inlineJson({ brand: sk.logoMarkup(LIVERY, SITE), name: LIVERY.name })}`
-  const scripts = [data, asset('runtime', 'base.js'), asset('tree', 'tree.js'), JS]
+  // With no search files (WB_SEARCH), the palette searches the titles of the pages in the side column.
+  const conf = searchConf ? [`window.WB_SEARCH=${sk.inlineJson(searchConf)}`] : []
+  // As in a skillsaw page: the Markdown view after base.js, and the share control last.
+  const scripts = [
+    data,
+    asset('runtime', 'base.js'),
+    asset('runtime', 'markdown.js'),
+    asset('tree', 'tree.js'),
+    JS,
+    ...(embed ? [] : [...conf, local('search-core.js'), local('palette.js')]),
+    asset('runtime', 'share.js'),
+  ]
   const script = `<!-- skillsaw:script -->${scripts.map((s) => `<script>\n${sk.inlineJs(s)}</script>`).join('\n')}<!-- /skillsaw:script -->`
   return text.replace(STYLE, () => style).replace(SCRIPT, () => script)
 }
 
-/** The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs. */
-export function render(projects, from, family = readJson(FAMILY, {}), pub = false) {
+/**
+ * The text of the Workbench page. It writes nothing. `pub` adds the canonical link and the crumbs.
+ * `searchConf` gives the URLs of the search files (see `searchFiles`).
+ */
+export function render(projects, from, family = readJson(FAMILY, {}), pub = false, searchConf = null, { embed = false } = {}) {
+  if (pub) projects = projects.map(publicView)
   const all = projects.flatMap((p) => walk(p.groups).map((n) => ({ p, n })))
   const feed = whatsNew(all.flatMap(({ p, n }) => n.changes.map((c) => ({ ...c, p, n }))))
   const full = projects.filter((p) => walk(p.groups).length)
@@ -577,6 +676,9 @@ export function render(projects, from, family = readJson(FAMILY, {}), pub = fals
 ${projects.map((p) => toolRow(p, from)).join('\n')}
 </section>`
   const panes = projects.flatMap((p) => p.groups.flatMap((g) => g.nodes.map((n) => paneHtml(p, g, n, from))))
+  // The Share button has only the public link, as a skillsaw page: a claude.ai link in the page
+  // would change the page that a publish sent.
+  const share = { key: TREE_KEY, title: `${name} knowledge base`, publicBase: PUBLIC.base, links: [{ kind: 'public', url: PUBLIC.url }] }
   const crumbs = pub
     ? `<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="${esc(PUBLIC.home)}">${esc(name)}</a></li><li><span aria-current="page">Knowledge base</span></li></ol></nav>`
     : ''
@@ -594,11 +696,52 @@ ${projects.map((p) => toolRow(p, from)).join('\n')}
     HEAD: pub
       ? `<link rel="canonical" href="${esc(PUBLIC.url)}">\n<meta name="description" content="${esc(`The plans, the PRDs and the architecture decisions of each ${name} tool, in one tree.`)}">`
       : '',
-    CRUMBS: `<!-- skillsaw:crumbs -->${crumbs}<script type="application/json" class="sk-nav">${sk.inlineJson(navData(projects, from))}</script><!-- /skillsaw:crumbs -->`,
+    CRUMBS: `<!-- skillsaw:crumbs -->${crumbs}<script type="application/json" class="sk-nav">${sk.inlineJson(navData(projects, from))}</script><script type="application/json" class="sk-share">${sk.inlineJson(share)}</script><!-- /skillsaw:crumbs -->`,
   }
   // One pass with a callback: a value that has `__X__` in it is not filled again.
   const text = readFileSync(join(HERE, 'template.html'), 'utf8').replace(/__([A-Z]+)__/g, (all, k) => values[k] ?? all)
-  return fill(text, projects)
+  return fill(text, projects, searchConf, embed)
+}
+
+const hash12 = (data) => createHash('sha256').update(data).digest('hex').slice(0, 12)
+
+/**
+ * The search files of the page, in search/ next to it: index.json, vectors.bin and (for a page that is
+ * not in the folder of the model) a copy of model.bin. Each URL has the hash of the file, so a browser
+ * never mixes a new index with old vectors. With no model, the page has full text search only.
+ */
+export function searchFiles(projects, out, pub = false) {
+  const dir = join(dirname(out), SEARCH_DIR)
+  const pages = projects.flatMap((p) =>
+    walk(p.groups).map((n) => ({ project: p.slug, kind: n.kind, title: n.title, status: n.status, href: pageHref(p, n, out), sections: n.sections ?? [] })),
+  )
+  const kinds = Object.fromEntries(Object.entries(sk.KINDS).map(([k, v]) => [k, v.label ?? k]))
+  const index = search.searchIndex({ projects: projects.map((p) => ({ slug: p.slug, name: p.name, href: `#${toolId(p)}` })), kinds, pages })
+  const files = [['index.json', Buffer.from(JSON.stringify(index))]]
+  const conf = { index: `${SEARCH_DIR}/index.json?v=${hash12(files[0][1])}`, pages: pages.length, sections: index.chunks.length }
+  if (!existsSync(MODEL_FILE)) {
+    if (pub) throw new Error(`no search model at ${MODEL_FILE}: run \`node workbench-tree.mjs model\``)
+    console.error(`warning: no search model at ${tilde(MODEL_FILE)}, so the page has full text search only: run \`node workbench-tree.mjs model\``)
+    return { dir, files, conf, index }
+  }
+  const modelBytes = readFileSync(MODEL_FILE)
+  const vectors = Buffer.from(search.searchVectors(search.loadModel(MODEL_FILE), index))
+  files.push(['vectors.bin', vectors])
+  if (resolve(dir, 'model.bin') !== MODEL_FILE) files.push(['model.bin', modelBytes])
+  Object.assign(conf, {
+    vectors: `${SEARCH_DIR}/vectors.bin?v=${hash12(vectors)}`,
+    model: `${SEARCH_DIR}/model.bin?v=${hash12(modelBytes)}`,
+    modelBytes: modelBytes.length,
+  })
+  return { dir, files, conf, index }
+}
+
+/** Writes a file only when its content changes, so a build with no change changes no file. */
+function writeIfChanged(file, data) {
+  if (existsSync(file) && Buffer.compare(readFileSync(file), Buffer.from(data)) === 0) return false
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, data)
+  return true
 }
 
 // ---- the actions ----
@@ -614,8 +757,9 @@ export function build({ projects: list = DEFAULTS.projects, out, public: pub = f
   out = resolve(out ?? (pub ? PUBLIC.out : DEFAULTS.out))
   if (existsSync(out) && !readFileSync(out, 'utf8').includes(MARK))
     throw new Error(`${out} is not a Workbench page of workbench-tree: give a different --out`)
-  const projects = loadProjects(list).map(readProject)
+  let projects = loadProjects(list).map(readProject)
   if (pub) {
+    projects = projects.map(publicView)
     const problems = projects.filter((p) => p.problem).map((p) => `${p.name}: ${p.problem}`)
     if (problems.length) throw new Error(`not read: ${problems.join('; ')}`)
     const missing = projects.flatMap((p) => [
@@ -625,11 +769,19 @@ export function build({ projects: list = DEFAULTS.projects, out, public: pub = f
     if (missing.length)
       throw new Error(`no URL for: ${missing.join(', ')}. Set tracker.pagesUrl in .skillsaw/config.json of the project, or publish the page`)
   } else for (const p of projects) if (p.problem) console.error(`warning: ${p.name}: ${p.problem}`)
-  const text = render(projects, out, undefined, pub)
-  mkdirSync(dirname(out), { recursive: true })
-  if (!existsSync(out) || readFileSync(out, 'utf8') !== text) writeFileSync(out, text)
+  const found = searchFiles(projects, out, pub)
+  const text = render(projects, out, undefined, pub, found.conf)
+  writeIfChanged(out, text)
+  for (const [name, data] of found.files) writeIfChanged(join(found.dir, name), data)
   const pages = projects.reduce((sum, p) => sum + walk(p.groups).length, 0)
-  return { out, projects, pages }
+  return { out, projects, pages, sections: found.index.chunks.length, vectors: Boolean(found.conf.vectors) }
+}
+
+/** Writes model.bin from the files of the model: from Hugging Face, or from the folder `from`. */
+export async function writeModel({ from } = {}) {
+  const bin = search.packModel(await search.fetchModel(from))
+  writeIfChanged(MODEL_FILE, bin)
+  return `${tilde(MODEL_FILE)}: ${search.MODEL.name}, ${(bin.length / 1e6).toFixed(1)} MB`
 }
 
 /** The tree as text: the Workbench, then each project, its groups and `<key>  <state>  <title>`. */
@@ -640,7 +792,7 @@ export function show({ projects: list = DEFAULTS.projects, links = false } = {})
     lines.push(`  ${p.name}  ${p.problem || (pages ? tilde(p.checkout) : 'no pages')}`)
     const visit = (nodes, depth) => {
       for (const n of nodes) {
-        const where = links ? `  ${p.published[n.key]?.url ?? (p.pagesUrl ? hrefFor({ pagesUrl: p.pagesUrl, root: p.checkout, file: n.file }) : n.file)}` : ''
+        const where = links ? `  ${teamUrl(p, n.key) ?? (p.pagesUrl ? hrefFor({ pagesUrl: p.pagesUrl, root: p.checkout, file: n.file }) : n.file)}` : ''
         lines.push(`${'  '.repeat(depth)}${n.key}  ${n.state}  ${n.title}${where}`)
         visit(n.children, depth + 1)
       }
@@ -678,11 +830,7 @@ export function stale(opts = {}) {
     if (p.problem || !walk(p.groups).length) continue
     const r = skillsaw(p.checkout, ['tree', 'stale'])
     if (r.status !== 0) throw new Error(`${p.name}: skillsaw tree stale: ${r.err}`)
-    if (r.out === 'none') continue
-    for (const line of r.out.split('\n')) {
-      const [key, path] = line.split(/ {2,}/)
-      rows.push([p.slug, key, join(p.checkout, path)])
-    }
+    rows.push(...projectRows(p.slug, p.checkout, r.out, p.published))
   }
   const state = readJson(statePath(out), {})
   if (state.published?.hash !== sha256(out)) rows.push([WORKBENCH, TREE_KEY, out])
@@ -713,8 +861,8 @@ function parseArgv(argv) {
   const rest = []
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
-    if (['--strict', '--links', '--public', '--help', '-h'].includes(a)) flags[a.replace(/^-+/, '')] = true
-    else if (['--projects', '--out', '--url'].includes(a)) {
+    if (['--strict', '--links', '--public', '--json', '--vectors', '--help', '-h'].includes(a)) flags[a.replace(/^-+/, '')] = true
+    else if (['--projects', '--out', '--url', '--from', '--slug'].includes(a)) {
       if (argv[i + 1] === undefined) throw new Error(`${a} needs a value`)
       flags[a.slice(2)] = argv[++i]
     } else if (a.startsWith('--')) throw new Error(`unknown option ${a}`)
@@ -723,14 +871,15 @@ function parseArgv(argv) {
   return { flags, rest }
 }
 
-function main(argv) {
+async function main(argv) {
   const { flags, rest } = parseArgv(argv)
   const [action, ...args] = rest
   const opts = { projects: flags.projects ? resolve(flags.projects) : DEFAULTS.projects, out: flags.out ? resolve(flags.out) : DEFAULTS.out }
   if (action === 'build') {
-    const { out, projects, pages } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
+    const { out, projects, pages, sections, vectors } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
     const full = projects.filter((p) => walk(p.groups).length)
     console.log(`${tilde(out)}: ${plural(pages, 'page')} in ${plural(full.length, 'project')}`)
+    console.log(`  search: ${plural(sections, 'section')}, ${vectors ? 'full text and vectors' : 'full text only'}`)
     for (const p of full) console.log(`  ${p.name}: ${walk(p.groups).length}`)
   } else if (action === 'show') console.log(show({ ...opts, links: flags.links }).join('\n'))
   else if (action === 'check') {
@@ -740,19 +889,46 @@ function main(argv) {
   } else if (action === 'stale') {
     const rows = stale(opts)
     console.log(rows.length ? rows.map((r) => r.join('  ')).join('\n') : 'none')
+  } else if (action === 'bundle') {
+    const b = await import('./bundle.mjs')
+    const dir = flags.out ? resolve(flags.out) : b.BUNDLE_DIR
+    const plan = b.planBundle({ projects: opts.projects, vectors: !!flags.vectors })
+    b.writeBundle(dir, plan)
+    const list = b.listing(dir, plan)
+    if (flags.json) console.log(JSON.stringify(list, null, 2))
+    else {
+      const changed = list.files.filter((f) => f.changed).length
+      console.log(`${tilde(dir)}: ${plural(plan.pages, 'page')}, ${plural(list.files.length, 'file')}, ${(list.bytes / 1e6).toFixed(1)} MB`)
+      console.log(list.url ? `  ${changed} changed since the publish at ${list.url}, ${list.remove.length} to remove` : '  not published yet: publish all files as a new artifact')
+    }
+    for (const w of plan.warnings) console.error(`warning: ${w}`)
+  } else if (action === 'where') {
+    const b = await import('./bundle.mjs')
+    console.log(JSON.stringify(b.whereIs(args[0], { projects: opts.projects }), null, 2))
+  } else if (action === 'joinery') {
+    if (!flags.from) throw new Error('joinery needs --from <a Joinery checkout>')
+    const j = await import('./joinery.mjs')
+    const from = resolve(flags.from)
+    const css = j.joineryParts(join(from, 'packages/ember/dist'), `ember-joinery ${j.headOf(from)}`.trim())
+    writeFileSync(join(HERE, 'joinery-parts.css'), css)
+    console.log(`${tilde(join(HERE, 'joinery-parts.css'))}: ${(css.length / 1e3).toFixed(0)} kB`)
+  } else if (action === 'publish-record' && args[0] === WORKBENCH && args[1] === 'bundle') {
+    const b = await import('./bundle.mjs')
+    console.log(b.recordBundle({ url: flags.url, slug: flags.slug, dir: flags.out ? resolve(flags.out) : b.BUNDLE_DIR }))
   } else if (action === 'publish-record') {
     console.log(publishRecord({ ...opts, project: args[0], key: args[1], url: flags.url }))
+  } else if (action === 'model') {
+    console.log(await writeModel({ from: flags.from ? resolve(flags.from) : undefined }))
   } else {
     console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\nimport ')[0].replace(/^#!.*\n/, '').replace(/^\/\/ ?/gm, ''))
     if (action && !flags.help) process.exitCode = 2
   }
 }
 
+// No top-level await: bundle.mjs imports this module, and a module that waits on its own import never ends.
 if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
-  try {
-    main(process.argv.slice(2))
-  } catch (e) {
+  main(process.argv.slice(2)).catch((e) => {
     console.error(`\x1b[1;31m✗ ${e.message}\x1b[0m`)
     process.exit(1)
-  }
+  })
 }

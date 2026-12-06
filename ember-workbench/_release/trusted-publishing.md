@@ -586,41 +586,95 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 
 ## till (on the bench)
 
-Registries: npm (the gems and the Python packages come in a later release)  
-npm scope: `@till-ts/*`. Public packages: 13.  
-Audit before: 0 of 13 on npm. Till is not released.  
-Branch: `claude/friendly-euler-roe6xb` on `joegaudet/till`
+Registries: npm now. The gems (`till`, `till-rails`) and the Python packages (`till-core`,
+`till-django`) come later: they carry the `till` binary, and the binary is not in them yet.  
+npm scope: `@till-ts/*`. Public packages: 13. None is on npm, and no name is taken on npm, PyPI or
+RubyGems.org (2026-12-06).  
+Merged: https://github.com/joegaudet/till/pull/3 (606e740 on `main`)
 
 ### 1. Adopt the kit (PR)
 
-- [x] `node scripts/release-kit/release-kit.mjs --from <workbench release-kit>`
-- [x] `release-kit.json` filled in; `.prettierignore` and the lint ignores list `scripts/release-kit/`
+- [x] `release-kit.json`: npm and `pages`. No `pypi` or `rubygems` yet.
 - [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
-- [x] the binaries job moved to `binaries.yml`, which runs after a successful release
-- [x] PR: https://github.com/joegaudet/till/pull/3
-- [ ] merge the PR
+- [x] `binaries.yml` attaches the binaries to the GitHub release after `release.yml`. It publishes to
+  no registry, so `--check` passes.
+- [x] PR: https://github.com/joegaudet/till/pull/3 (CI passes)
+- [x] merge the PR, and close https://github.com/joegaudet/till/pull/4 (the same change, made a
+  second time)
+- [x] then add `joegaudet/till` to `repos.txt`, so that `release-workbench.sh` releases it
 
-### 2. The first release
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
 
-None of the names is on npm. Do one of these before the first tag:
+npm cannot set trust on a name that does not exist. Claim each name, or give the repo the token:
 
 ```bash
-cd ~/dev/till && node scripts/release-kit/claim.mjs <name> --yes   # each of the 13 names: stub, trust, lockdown
+cd ~/dev/till && git switch main && git pull
+node scripts/release-kit/claim.mjs @till-ts/core          # dry run; add --yes for each of the 13 names
+node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes   # or: the token (run in joegaudet.github.io)
 ```
 
-```bash
-cd ~/dev/joegaudet.github.io && node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes
-```
+- [ ] 13 packages: `@till-ts/1password`, `@till-ts/aws`, `@till-ts/azure`, `@till-ts/cli`, `@till-ts/core`, `@till-ts/dovetail`, `@till-ts/edge`, `@till-ts/ember`, `@till-ts/gcp`, `@till-ts/next`, `@till-ts/node`, `@till-ts/vault`, `@till-ts/vite`
 
-Till is not in `family.json` until it ships, so `token.mjs` needs `--repo`. After a release with
-the token, set trust: `node scripts/release-kit/trust.mjs --yes`, at most 2 days before the
-next tag.
+### 3. Release through OIDC
 
-### 3. Later
+- [ ] turn on GitHub Pages with the source "GitHub Actions":
+  https://github.com/joegaudet/till/settings/pages. The `pages` run of 2026-12-06 failed with
+  "Get Pages site failed ... Not Found", because Pages is off.
+- [ ] merge the version PR; push the tag of its version
+- [ ] `binaries.yml` attached `till-*` and `SHA256SUMS` to the release
+- [ ] `node scripts/release-kit/audit.mjs --check`: 13 of 13 latest via OIDC
 
-- [ ] the gems `till`, `till-rails` and the PyPI packages `till-core`, `till-django`: add them to
-  `release-kit.json` with `rubygemsOwner`, and add the pending publishers
-- [ ] when Till ships: add it to `family.json`, then lock down as in step 5 of the other repos
+### 4. PyPI and RubyGems (when the gem and the wheel carry the binary)
+
+- [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] set `"rubygemsOwner": "257293"` in `release-kit.json`: the gems are new, and RubyGems.org
+  creates a new gem only for the owner that the workflow names
+- [ ] a pending trusted publisher for each name: `joegaudet/till`, `release.yml`, environment `release`
+
+## foreman (on the bench)
+
+Registries: npm, RubyGems.org (`foreman-harness`, `foreman-rails`) and PyPI (`foreman-fastapi`).  
+npm scope: `@foreman-ts/*`. Public packages: 29. None is on npm, RubyGems.org or PyPI (2026-12-06).  
+The code is in https://github.com/joegaudet/foreman/pull/1 (`feat/joe/foreman-v1`). `main` has only
+the plans. Foreman releases after Dovetail, because its gems need the Dovetail gems (ADR 0190 of
+Foreman).
+
+### 1. Adopt the kit (PR)
+
+- [x] the kit is in `feat/joe/foreman-v1` (ADR 0197 of Foreman)
+- [ ] merge https://github.com/joegaudet/foreman/pull/2 into `feat/joe/foreman-v1`. It sets
+  `rubygemsOwner`, and `ship-foreman.sh` skips the site PR that merged (#31).
+
+### 2. Release the Dovetail gems
+
+- [ ] merge this repo's PR for `rubygemsOwner`, then https://github.com/joegaudet/dovetail/pull/8
+- [ ] a pending trusted publisher on RubyGems.org for `dovetail` and for `dovetail-rails`:
+  `joegaudet/dovetail`, `release.yml`, environment `release`
+- [ ] release Dovetail again. The tag must match a new npm version, so add a patch changeset,
+  merge the version PR, and push its tag. The gem job then makes both gems.
+
+### 3. Delete the vendor link (ADR 0190 of Foreman, step 2)
+
+- [ ] https://github.com/joegaudet/foreman/pull/3 (draft) takes Dovetail from npm and
+  RubyGems.org. Its CI fails until step 2 is done. Then run `bundle lock` in
+  `ruby/foreman-harness` and `ruby/foreman-rails`, commit the two lock files, and merge it into
+  `feat/joe/foreman-v1`.
+
+### 4. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+- [ ] set the versions of the gems and of `foreman-fastapi`. They are 0.0.0 (ADR 0190 of Foreman).
+- [ ] `scripts/setup-foreman.sh`: the npm org `foreman-ts`, `trust.mjs`, and `claim.mjs` for each
+  of the 29 names
+- [ ] a pending trusted publisher for `foreman-harness` and `foreman-rails` (RubyGems.org) and for
+  `foreman-fastapi` (PyPI): `joegaudet/foreman`, `release.yml`, environment `release`
+- [ ] turn on GitHub Pages with the source "GitHub Actions":
+  https://github.com/joegaudet/foreman/settings/pages
+
+### 5. Ship
+
+- [ ] `~/dev/ship-foreman.sh` (a copy of `scripts/ship-foreman.sh`): the release check, the
+  release of `feat/joe/foreman-v1`, the Jig PR (joegaudet/jig#13), and the site
+- [ ] then add `joegaudet/foreman` to `repos.txt`, and Foreman and Till to `family.json`
 
 ## Follow-ups that the adoption found
 
