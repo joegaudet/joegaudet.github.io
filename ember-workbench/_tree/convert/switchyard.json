@@ -1,0 +1,34 @@
+{
+  "repo": "joegaudet/switchyard",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/switchyard",
+  "livery": {
+    "name": "Switchyard",
+    "logo": "docs/site/logo.svg",
+    "accent": "#4f46e5",
+    "accentDark": "#818cf8"
+  },
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  },
+  "tree": {
+    "title": "Switchyard knowledge base",
+    "groups": [
+      {
+        "id": "plan",
+        "title": "Plan",
+        "summary": "The plan of Switchyard and each design decision."
+      }
+    ]
+  },
+  "prd": [
+    {
+      "from": "SWITCHYARD_PLAN.md",
+      "slug": "switchyard-plan",
+      "status": "building",
+      "statusWhy": "Status Building: @switchyard-ts/core 0.6.0 is on npm, and 1.0 is not released. Phase 11 says that 1.0 ships when the conformance suite and the xstate feature matrix are fully green."
+    }
+  ]
+}

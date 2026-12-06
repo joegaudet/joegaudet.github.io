@@ -32,7 +32,7 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('twelve tools');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('fifteen tools');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
@@ -214,6 +214,55 @@ test.describe('Ember Workbench page', () => {
   });
 });
 
+test.describe('Ember Workbench knowledge base', () => {
+  // ember-workbench/_tree/workbench-tree.mjs writes this page with `build --public`.
+  const KB = `${PAGE}knowledge-base/`;
+
+  test('the Workbench page links to the knowledge base from the tools section and the nav', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#tools a[href="knowledge-base/"]')).toHaveText('knowledge base');
+    await expect(page.locator('nav a[href="knowledge-base/"]')).toHaveText('Knowledge base');
+  });
+
+  test('has a row for each tool, and crumbs back to the Workbench', async ({ page }) => {
+    await page.goto(KB);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}knowledge-base/`);
+    const crumbs = page.locator('nav.sk-crumbs');
+    await expect(crumbs.locator('a')).toHaveAttribute('href', '../');
+    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Knowledge base');
+    for (const tool of tools) await expect(page.locator(`#tools #t-${tool.id} > h3`), tool.id).toHaveText(tool.name);
+  });
+
+  test('links each page with an absolute URL, so the page works on its own domain', async ({ page }) => {
+    await page.goto(KB);
+    const hrefs = await page.locator('a[href]').evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
+    expect(hrefs.length).toBeGreaterThan(tools.length);
+    const bad = hrefs.filter((href) => !/^(https:\/\/|#|\.\.\/$)/.test(href));
+    expect(bad).toEqual([]);
+    // the documents of each project pane, and of the tree in the side column (base.js of skillsaw draws it)
+    const pages = page.locator('.kb-pane .kb-row[data-kind] li > a, nav.toc .sk-doc > a');
+    expect(await pages.count()).toBeGreaterThan(0);
+    for (const href of await pages.evaluateAll((els) => els.map((el) => el.getAttribute('href')!)))
+      expect(href).toMatch(/^https:\/\/(joegaudet\.com\/[\w-]+\/|claude\.ai\/)/);
+  });
+
+  test('shows one pane at a time, and the side column opens the pane of a project', async ({ page }) => {
+    await page.goto(KB);
+    await expect(page.locator('.kb-pane:visible')).toHaveCount(1);
+    await expect(page.locator('#tools')).toBeVisible();
+    const project = page.locator('nav.toc a.sk-project-link[href^="#p-"]').first();
+    const href = (await project.getAttribute('href'))!;
+    await project.click();
+    await expect(page.locator(href)).toBeVisible();
+    await expect(page.locator('#tools')).toBeHidden();
+  });
+
+  test('is in the sitemap of the Workbench domain', async ({ request }) => {
+    const sitemap = await (await request.get(`${PAGE}sitemap.xml`)).text();
+    expect(sitemap).toContain(`<loc>${SITE}knowledge-base/</loc>`);
+  });
+});
+
 test.describe('homepage and sitemap', () => {
   test('the homepage banner does not load files from the workbench folder', async ({ page }) => {
     await page.goto('/');
@@ -253,6 +302,16 @@ test.describe('homepage and sitemap', () => {
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
   });
+  test('the homepage and the Workbench show Lattice in the template form', async ({ page }) => {
+    await page.goto('/');
+    const code = page.locator('.projects .project.lattice pre code');
+    await expect(code).toContainText('<LatticeGrid @data={{orders}}');
+    await expect(code).toContainText('<g.Column');
+    await expect(code).not.toContainText('constructTable');
+    await page.goto(PAGE);
+    await expect(page.locator('[data-tool="ember-lattice"]')).toContainText('Declare the columns in the template');
+  });
+
   for (const path of ['/', '/cv.html', '/readme.html']) {
     test(`${path} writes each tool name with an uppercase first letter`, async ({ page }) => {
       await page.goto(path);

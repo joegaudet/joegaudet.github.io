@@ -8,7 +8,8 @@
     "links": "node check-links.mjs",
     "lighthouse": "node lighthouse.mjs",
     "screenshots": "node screenshots.mjs",
-    "test:footer": "node --test footer.test.mjs"
+    "test:footer": "node --test footer.test.mjs",
+    "test:release-kit": "node --test release-kit/*.test.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.56.1",
