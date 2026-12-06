@@ -141,7 +141,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Scribe",
-            "description": "Search and a command palette for Ember: one Search component with eight providers that you can change, and command servers for Rails, Django, FastAPI, Next.js, Node and Laravel.",
+            "description": "Search and a command palette for Ember: one Search component with eight providers that you can change, commands as classes in a registry, and command servers for Rails, Django, FastAPI, Next.js, Node and Laravel.",
             "url": "https://joegaudet.com/scribe/",
             "codeRepository": "https://github.com/joegaudet/scribe",
             "programmingLanguage": "TypeScript",
@@ -311,7 +311,8 @@
               <h3>Typed classes</h3>
               <p>
                 A state is a Real Enums value, an event is a decorated method, a field knows its own
-                label. The type checker sees all of it, from the model to the template.
+                label, and a command is a Scribe class in a registry. The type checker sees all of it,
+                from the model to the template.
               </p>
             </li>
             <li>
@@ -853,7 +854,7 @@
                     <h4><a href="https://joegaudet.com/scribe/">Scribe</a></h4>
                   </div>
                   <p>
-                    Search and a command palette for Ember. One Search component works with eight providers, from Typesense and Algolia to Postgres and an in-browser index. The palette has steps, a preview pane, key bindings, undo and history. Command servers for Rails, Django, FastAPI, Next.js, Node and Laravel use one JSON:API protocol.
+                    Search and a command palette for Ember. One Search component works with eight providers, from Typesense and Algolia to Postgres and an in-browser index. The palette has steps, a preview pane, key bindings, undo and history. A command is a class in a registry, so it can use Ember services. Command servers for Rails, Django, FastAPI, Next.js, Node and Laravel use one JSON:API protocol.
                   </p>
                   <ul class="card-links">
                     <li><a href="https://joegaudet.com/scribe/">Docs</a></li>
