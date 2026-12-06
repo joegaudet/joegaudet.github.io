@@ -22,6 +22,7 @@
     { "slug": "scribe", "name": "Scribe", "url": "https://joegaudet.com/scribe/" },
     { "slug": "harnessed", "name": "Harnessed", "url": "https://joegaudet.com/harnessed/" },
     { "slug": "jig", "name": "Jig", "url": "https://joegaudet.com/jig/" },
+    { "slug": "kiln", "name": "Kiln", "url": "https://joegaudet.com/kiln/" },
     { "slug": "benchdog", "name": "Benchdog", "url": "https://joegaudet.com/benchdog/" },
     { "slug": "skillsaw", "name": "Skillsaw", "url": "https://joegaudet.com/skillsaw/" }
   ]

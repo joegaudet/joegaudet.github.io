@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ember Workbench: the sixteen tools in my Ember tool set</title>
+    <title>Ember Workbench: the seventeen tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of sixteen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync and Till typed config."
+      content="Ember Workbench is a set of seventeen open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync, Till typed config and the Kiln review app for pull request stacks."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ember Workbench" />
-    <meta property="og:title" content="Ember Workbench: the sixteen tools in my Ember tool set" />
+    <meta property="og:title" content="Ember Workbench: the seventeen tools in my Ember tool set" />
     <meta
       property="og:description"
-      content="Sixteen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync and typed config."
+      content="Seventeen open source tools that fit together: components, grids, maps, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync, typed config and a review app for pull request stacks."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ember Workbench: the sixteen tools in my Ember tool set." />
+    <meta property="og:image:alt" content="Ember Workbench: the seventeen tools in my Ember tool set." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0b14" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -72,7 +72,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Sixteen open-source tools for Ember apps.",
+        "description": "Seventeen open-source tools for Ember apps.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -216,6 +216,14 @@
             "codeRepository": "https://github.com/joegaudet/foreman",
             "programmingLanguage": "TypeScript",
             "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Kiln",
+            "description": "A review app for stacks of GitHub pull requests: the review state, the checks and the merge line of each pull request, the full GitHub review, and the Skillsaw pages of each change in place. A desktop app and a PWA.",
+            "codeRepository": "https://github.com/joegaudet/kiln",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -269,11 +277,11 @@
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Open source for Ember</p>
-          <h1>The sixteen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
+          <h1>The seventeen tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, search, a command palette, enums, value objects,
             statecharts, live and offline sync, test harnesses, a component workshop, feature flags, experiments, APM, access control,
-            typed config, AI agent skills and an agent harness. I made each one for client work. Each tool works alone, and the tools share
+            typed config, AI agent skills, an agent harness and a review app for pull request stacks. I made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
           <div class="hero-actions">
@@ -299,7 +307,8 @@
           <li><a href="#foreman"><img src="images/logos/foreman.svg" alt="" width="72" height="72" />Foreman</a></li>
           <li><a href="#dovetail"><img src="images/logos/dovetail.svg" alt="" width="72" height="72" />Dovetail</a></li>
           <li><a href="#till"><img src="images/logos/till.svg" alt="" width="72" height="72" />Till</a></li>
-          <li class="bench-mark" aria-hidden="true">16 tools<br />MIT licence</li>
+          <li><a href="#kiln"><img src="images/logos/kiln.svg" alt="" width="72" height="72" />Kiln</a></li>
+          <li class="bench-mark" aria-hidden="true">17 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -365,7 +374,9 @@
               plans, decisions, reviews and walkthroughs on each tool. Skillsaw ships the Switchyard
               skills, and its state machine and enum rules name Switchyard and Real Enums. Foreman
               puts AI agents in the app: a chat on Joinery that shows Marquetry generative UI, with
-              voice, skills and tools, and Switchyard holds its state.
+              voice, skills and tools, and Switchyard holds its state. Kiln is not in the app either.
+              It is a review app for stacks of GitHub pull requests, and it opens the Skillsaw pages
+              of each change in place.
             </p>
             <p>
               One contract connects the tools. Millwork codegen reads your OpenAPI, JSON:API or
@@ -374,11 +385,12 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1084" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1168" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
-                tool. It is not a layer of the app. Under it are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
+                tool. Under it is a second band, Kiln: the review app for stacks of pull requests, which
+                is on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for flags, experiments, APM and access control,
@@ -394,7 +406,13 @@
                 <text class="name" x="230" y="40">Skillsaw</text>
                 <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
               </g>
-              <g transform="translate(0 84)">
+              <g class="layer planned" style="--tint: var(--kiln)">
+                <rect x="0" y="84" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="122">Review</text>
+                <text class="name" x="230" y="124">Kiln</text>
+                <text class="note" x="364" y="123">stacks of pull requests, from review to merge</text>
+              </g>
+              <g transform="translate(0 168)">
               <g class="layer planned" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent harness</text>
@@ -492,14 +510,19 @@
               </g>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1230" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian and Scribe, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1298" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, and Kiln, the review app for stacks of pull requests on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian and Scribe, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
                 <text class="name" x="18" y="47">Skillsaw</text>
               </g>
-              <g transform="translate(0 76)">
+              <g class="layer planned" style="--tint: var(--kiln)">
+                <rect x="0" y="68" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="90">Review · pull request stacks</text>
+                <text class="name" x="18" y="115">Kiln</text>
+              </g>
+              <g transform="translate(0 144)">
               <g class="layer planned" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent harness · in the app</text>
@@ -587,8 +610,9 @@
               </g>
             </svg>
             <figcaption>
-              A dashed border marks a tool that is still on the bench and not released yet. Skillsaw is
-              not a part of the app. An AI agent uses it for work on the layers below.
+              A dashed border marks a tool that is still on the bench and not released yet. Skillsaw and
+              Kiln are not parts of the app. An AI agent uses Skillsaw for work on the layers below,
+              and you review the pull requests of that work in Kiln.
             </figcaption>
           </figure>
         </div>
@@ -945,6 +969,42 @@
                     <li><a href="https://joegaudet.com/jig/">Docs</a></li>
                     <li><a href="https://github.com/joegaudet/jig">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@jig-ts/ember">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="review">
+            <div class="group-head">
+              <h3>Review</h3>
+              <p>Review a stack of pull requests, then land the full stack.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="kiln" data-tool="kiln" style="--tint: var(--kiln)">
+                <a class="hero-link" href="https://joegaudet.com/kiln/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/kiln.webp" alt="Kiln: a review app for stacks of GitHub pull requests" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/kiln.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://joegaudet.com/kiln/">Kiln</a></h4>
+                    <span class="status">On the bench</span>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    A review app for stacks of GitHub pull requests. Kiln shows your open pull requests
+                    as stacks, with the review, the checks, the restack need and the state of each one.
+                    Each pull request links to its issue, its work item and its ADRs, from the Skillsaw
+                    knowledge base of the repo. Next is a tracker for that plan, with three estimates for
+                    each item and forecasts in weeks. Kiln is one Ember app, with a desktop app on
+                    Electron and a PWA for the web and the phone.
+                  </p>
+                  <p class="card-note">Not released yet. The guide and the live demo are online. The desktop app comes with the first release.</p>
+                  <ul class="card-links">
+                    <li><a href="https://joegaudet.com/kiln/guide/">Guide</a></li>
+                    <li><a href="https://joegaudet.com/kiln/demo/">Demo</a></li>
+                    <li><a href="https://github.com/joegaudet/kiln">GitHub</a></li>
                   </ul>
                 </div>
               </article>
