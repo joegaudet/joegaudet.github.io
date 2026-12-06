@@ -78,6 +78,34 @@ work with `npm trust`, so the user must log in with `npm login`. A new npm packa
 once through `bootstrap-publish.yml` of its repo before it can have a trusted publisher. Run the
 script again after each new package.
 
+## Ship Foreman and Till (one time)
+
+`ship-bench.mjs` (next to this file) ships the two new tools of the bench. It also releases the
+Dovetail gems first, because the Foreman gems need them. It does the steps of "foreman (on the
+bench)" and "till (on the bench)" in `trusted-publishing.md`, in order: it merges the PRs, adds
+the pending trusted publishers on RubyGems.org and PyPI, claims the npm names, turns on GitHub
+Pages, releases Dovetail, Foreman and Till, and updates the site.
+
+- Each step looks at GitHub and the registries first, and skips the work that is done. After a
+  failure, run the script again: it continues where it stopped.
+- A browser window opens for RubyGems.org, PyPI and npm (Playwright, with its own profile). The
+  user logs in and does 2FA in that window. The script does not read or store a password.
+- The pending publisher of a gem expires after 12 hours. So the script adds it right before the
+  release that needs it.
+
+Give the user this command, for their own terminal tab (npm asks for 2FA):
+
+```
+node ~/.claude/skills/release-workbench/ship-bench.mjs
+```
+
+- Add `--check` to see the state of each step, with no changes.
+- Add `--only <step>` to do one step. `--help` lists the steps.
+- `--native-version <version>` sets the version of the Foreman gems and of `foreman-fastapi`
+  (default 0.1.0, the version of the first npm release).
+
+The script needs Playwright: run `npm ci` in `_tests/` of the site one time.
+
 ## Add a tool
 
 Add `<owner/repo>:<local checkout>` to `repos.txt`. For a tool that is not released yet, also

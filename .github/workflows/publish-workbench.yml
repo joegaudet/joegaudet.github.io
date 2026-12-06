@@ -41,12 +41,18 @@ jobs:
       - name: Copy the folder, without the "_" folders
         run: |
           rsync -a --delete --exclude='/.git/' --exclude='_*' --exclude='.*' site/ember-workbench/ out/
+          # Vercel serves ember-workbench.dev now. This copy stays at joegaudet.com/ember-workbench/
+          # because the tool sites load the footer images from it. Each page sends the reader on.
+          find out -name '*.html' -exec cp site/ember-workbench/_src/old-hub-redirect.html {} \;
+          cp site/ember-workbench/_src/old-hub-redirect.html out/404.html
           # The files are ready to serve, so GitHub Pages does not need to run Jekyll.
           touch out/.nojekyll
           cat > out/README.md <<'README'
           # ember-workbench
 
-          The Ember Workbench page, at https://ember-workbench.dev/.
+          The old copy of the Ember Workbench files, at https://joegaudet.com/ember-workbench/.
+          Each page sends the reader to https://ember-workbench.dev/. The tool sites load the
+          footer images from here.
 
           Do not change the files here. The source is `ember-workbench/` in
           [joegaudet.github.io](https://github.com/joegaudet/joegaudet.github.io), and its
