@@ -14,12 +14,23 @@ For each tool:
    use this list:
    - Lattice: `ember-lattice`, docs at https://joegaudet.com/ember-lattice/,
      repo https://github.com/joegaudet/ember-lattice
+   - Kiln: no npm package. Kiln ships as a desktop app on GitHub Releases and as a PWA.
+     Docs at https://joegaudet.com/kiln/guide/, repo https://github.com/joegaudet/kiln. Kiln is
+     released when `gh release view --repo joegaudet/kiln` finds a release AND its docs URL
+     answers 200. Do not use the npm rule for Kiln. When it ships, give it no `npm` link and
+     no line in the install section, because it has no package.
+     Kiln is in `ember-workbench/footer/family.json` already, because its page at
+     https://joegaudet.com/kiln/ is live. The PWA is at https://joegaudet.com/kiln/app/ and the
+     demo at https://joegaudet.com/kiln/demo/.
    - Skillsaw: `@skillsaw/cli`, docs at https://joegaudet.com/skillsaw/,
      repo https://github.com/joegaudet/skillsaw
    - Foreman: `@foreman-ts/core`, docs at https://joegaudet.com/foreman/,
      repo https://github.com/joegaudet/foreman
    - Till: `@till-ts/core`, docs at https://joegaudet.com/till/,
      repo https://github.com/joegaudet/till
+   - Spline: `@spline-ts/ember`, docs at https://joegaudet.com/spline/,
+     repo https://github.com/joegaudet/spline. It is in `ember-workbench/footer/family.json`
+     already, because its site is public before its first release (`site` in `tools.mjs`).
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only
@@ -28,7 +39,8 @@ then, change it to shipped everywhere, the same way as the other shipped tools:
 - `_tests/tools.mjs`: `status: 'shipped'` and its `links` (docs, guide if there is one, GitHub,
   npm). Run the tests and make sure that they fail.
 - `ember-workbench/footer/family.json`: the tool, in the order of the catalog on the Workbench
-  page. `footer.test.mjs` checks that this list has each shipped tool of `_tests/tools.mjs`.
+  page, if it is not there yet. `footer.test.mjs` checks that this list has each shipped tool of
+  `_tests/tools.mjs`, and each tool on the bench with a `site`.
 - `ember-workbench/index.html`: the card gets its links and loses the "On the bench" status and
   the "Not released yet" note; both diagrams (`.fit-wide` and `.fit-narrow`) lose the `planned`
   class and the "dashed border" note, if no tool on the bench is left; the JSON-LD entry gets

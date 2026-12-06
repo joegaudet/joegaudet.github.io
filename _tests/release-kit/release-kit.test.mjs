@@ -23,7 +23,7 @@ const KIT_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../ember-workb
 const TEMPLATE = readFileSync(join(KIT_DIR, 'templates/release.yml'), 'utf8')
 
 const small = normalize({ repo: 'joegaudet/real-enums', npm: { packages: 'packages/*' } })
-const full = normalize({
+const FULL = {
   repo: 'joegaudet/ember-lattice',
   node: '24.11.1',
   npm: { packages: 'packages/*', tag: 'fixed', build: 'pnpm clean && pnpm build', legalFiles: ['LICENSE.md', 'NOTICE'] },
@@ -37,7 +37,8 @@ const full = normalize({
     { dir: 'ruby/lattice-grid', name: 'lattice-grid' },
     { dir: 'ruby/benchdog-rails', name: 'benchdog-rails' },
   ],
-})
+}
+const full = normalize(FULL)
 
 /** The lines of one job: from `  name:` to the next job. */
 function job(text, name) {
@@ -134,6 +135,17 @@ describe('render', () => {
     for (const use of uses) assert.match(use, /^[\w-]+\/[\w-]+@[0-9a-f]{40} # v\d/, use)
   })
 
+  it('names the RubyGems.org owner of a new gem only when release-kit.json gives one', () => {
+    // RubyGems.org creates a gem through a pending trusted publisher only when the workflow
+    // names the account that owns it. A key with an owner still pushes gems that exist.
+    const step = text =>
+      /- name: Get a short-lived RubyGems\.org key through OIDC\n((?: {8}.*\n|#.*\n)+)/.exec(job(text, 'rubygems'))?.[1]
+    const withOwner = render(TEMPLATE, normalize({ ...FULL, rubygemsOwner: '257293' }))
+    assert.match(step(withOwner), /^ {8}with:\n(?: {10}#.*\n)* {10}owner: '257293'$/m)
+    assert.doesNotMatch(withOwner, /@@|kit:/)
+    assert.doesNotMatch(step(render(TEMPLATE, full)), /owner|with:/)
+  })
+
   it('refuses a template with an unknown value or flag, or a block with no end', () => {
     assert.throws(() => render('a: @@nope@@', small), /unknown value "@@nope@@"/)
     assert.throws(() => render('# kit:if nope\n# kit:end', small), /unknown flag "nope"/)
@@ -217,6 +229,7 @@ describe('release-kit.json', () => {
       prebuild: 'a\nb',
       pypi: [{ dir: '../x' }],
       rubygems: {},
+      rubygemsOwner: 'josephgaudet',
       other: true,
     })
     for (const text of [
@@ -230,8 +243,19 @@ describe('release-kit.json', () => {
       /pypi\[0\] needs a "dir"/,
       /pypi\[0\] needs a "name"/,
       /"rubygems" must be a list/,
+      /"rubygemsOwner" must be the ID of a RubyGems\.org account/,
     ])
       assert.ok(problems.some(p => text.test(p)), `${text} in ${problems.join('; ')}`)
+  })
+
+  it('takes a RubyGems.org owner only with a gem to publish', () => {
+    const gems = { repo: 'a/b', npm: { packages: 'packages/*' }, rubygems: [{ dir: 'ruby/x', name: 'x' }] }
+    assert.deepEqual(validate({ ...gems, rubygemsOwner: '257293' }), [])
+    assert.deepEqual(normalize({ ...gems, rubygemsOwner: 257293 }).rubygemsOwner, '257293')
+    assert.match(
+      validate({ repo: 'a/b', npm: { packages: 'packages/*' }, rubygemsOwner: '257293' }).join('\n'),
+      /"rubygemsOwner" needs a gem in "rubygems"/,
+    )
   })
 
   it('fills in the defaults', () => {
@@ -244,6 +268,7 @@ describe('release-kit.json', () => {
       prebuild: null,
       pypi: [],
       rubygems: [{ dir: 'ruby/x', name: 'x', gemspec: 'x.gemspec' }],
+      rubygemsOwner: null,
     })
   })
 })

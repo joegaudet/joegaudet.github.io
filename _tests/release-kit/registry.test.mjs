@@ -173,6 +173,13 @@ describe('trust.mjs and claim.mjs', () => {
     assert.match(text, /Owner: joegaudet {3}Repository name: benchdog {3}Workflow name: release\.yml {3}Environment name: release/)
     assert.match(text, /RubyGems benchdog-rails: not on RubyGems\.org\. Add a pending trusted publisher/)
     assert.match(text, /Gem name: benchdog-rails/)
+    // The release also needs the ID of the account, or RubyGems.org refuses to create the gem.
+    assert.match(text, /release-kit\.json needs "rubygemsOwner": the ID of your account/)
+    const owned = registryForms(
+      { ...config, rubygemsOwner: '257293' },
+      { rubygems: new Map([['benchdog-rails', { exists: false }]]) },
+    ).join('\n')
+    assert.doesNotMatch(owned, /needs "rubygemsOwner"/)
   })
 
   it('claims a name with a deprecated 0.0.0 stub, trust and the lockdown, in that order', () => {
@@ -252,13 +259,31 @@ describe('audit.mjs', () => {
       assert.deepEqual(result.problems, [
         'PyPI benchdog: latest 0.1.0 has no attestation (not OIDC)',
         'RubyGems benchdog: latest 0.1.0 has no attestation (not OIDC)',
-        'RubyGems benchdog-rails: not published',
+        'RubyGems benchdog-rails: not published. A new gem needs "rubygemsOwner" in release-kit.json',
         '.github/workflows/bootstrap-publish.yml is there: delete it',
       ])
       assert.ok(result.warnings.includes('PyPI benchdog: 0.1.1 in the repo is newer than 0.1.0 on the registry'))
       const text = report([result])
       assert.match(text, /^benchdog +1 +1 +0 +0 +benchdog 0\.1\.0, manual +benchdog 0\.1\.0, manual; benchdog-rails: not published +present +no$/m)
       assert.match(text, /0 of 1 repos done\. 1 of 1 npm packages/)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
+  it('does not ask for rubygemsOwner when release-kit.json has it', async () => {
+    const root = fixture({
+      ...benchdog,
+      'release-kit.json': JSON.stringify({
+        repo: 'joegaudet/benchdog',
+        npm: { packages: 'packages/*' },
+        rubygems: [{ dir: 'ruby/benchdog-rails', name: 'benchdog-rails' }],
+        rubygemsOwner: '257293',
+      }),
+    })
+    try {
+      const result = await auditRepo('joegaudet/benchdog', { source: localSource(root), fetch: registries })
+      assert.ok(result.problems.includes('RubyGems benchdog-rails: not published'), result.problems.join('; '))
     } finally {
       rmSync(root, { recursive: true, force: true })
     }

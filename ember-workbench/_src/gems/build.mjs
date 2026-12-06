@@ -392,6 +392,43 @@ const gems = {
     ],
     marks: ink('M28 15.5h8') + shine('M32.4 36.7l4.2-4.4'),
   },
+  kiln: {
+    title: 'Kiln',
+    // fired clay, in the amber of the Kiln livery: darker than Joinery and Till, so the three differ
+    light: ['#d97706', '#78350f', '#451a03'],
+    dark: ['#f59e0b', '#92400e', '#4a1d06'],
+    tint: '#fef3c7',
+    // fire: yellow to red, so the flame reads on the amber tile
+    accent: ['#fef08a', '#dc2626'],
+    // a kiln: the brick arch on its floor, and the flame inside that fires the work
+    layers: [
+      (m, k, side) => `
+      <path d="M17.5 48.5V31a14.5 14.5 0 0 1 29 0V48.5" fill="${side ? 'none' : '#fff'}" fill-opacity="0.16" stroke="${m}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M12.5 50.5H51.5" fill="none" stroke="${m}" stroke-width="4" stroke-linecap="round"/>`,
+      (m, k) => `
+      <path d="M32 46.5c-4.6 0-7.6-3.1-7.6-7.3 0-3.6 2.2-5.8 3.5-8.6.5 2 1.5 3.2 2.7 3.8-.3-4.2 1.6-7.6 4.3-10 -.4 3.7 1.3 6.1 2.9 8.3 1.4 2 2.3 3.8 2.3 6.5 0 4.2-3.1 7.3-8.1 7.3Z" fill="${k}"/>`,
+    ],
+    marks: ink('M20.5 22.5l3 2.4M32 16.5v3.8M43.5 22.5l-3 2.4') + shine('M35.3 27.5c-.2 1.8.4 3.2 1.3 4.4'),
+  },
+  spline: {
+    title: 'Spline',
+    // magenta, as a pen plotter draws: fuchsia is Lattice's color and rose is Meridian's
+    light: ['#db2777', '#831843', '#500724'],
+    dark: ['#f472b6', '#be185d', '#5c0a33'],
+    tint: '#fce7f3',
+    // two nodes of a flowchart and the curved edge between them: the edge is what Spline draws,
+    // so it and its two handles are in the accent
+    layers: [
+      (m) => `
+      <rect x="10.5" y="13" width="19" height="14" rx="3.5" fill="${m}"/>
+      <rect x="34.5" y="37" width="19" height="14" rx="3.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M29.5 20C42 20 22 44 34.5 44" fill="none" stroke="${k}" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="29.5" cy="20" r="2.8" fill="${k}"/>
+      <circle cx="34.5" cy="44" r="2.8" fill="${k}"/>`,
+    ],
+    marks: ink('M14.5 20h8') + ink('M38.5 44h8') + shine('M31.2 18.6c2.6 0.2 4.2 1 5.2 2.4'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

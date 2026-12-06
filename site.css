@@ -21,6 +21,7 @@
     --skillsaw: #475569;
     --lattice: #a21caf;
     --dovetail: #0e7490;
+    --spline: #be185d;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -49,6 +50,7 @@
         --skillsaw: #94a3b8;
         --lattice: #e879f9;
         --dovetail: #22d3ee;
+        --spline: #f472b6;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -77,6 +79,7 @@
     --skillsaw: #94a3b8;
     --lattice: #e879f9;
     --dovetail: #22d3ee;
+    --spline: #f472b6;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -388,6 +391,10 @@ code, pre {
 
 .project.scribe {
     --tint: var(--scribe);
+}
+
+.project.spline {
+    --tint: var(--spline);
 }
 
 .project.lattice {
