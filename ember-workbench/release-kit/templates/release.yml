@@ -106,7 +106,8 @@ jobs:
           set -euo pipefail
           git merge-base --is-ancestor "$GITHUB_SHA" origin/main ||
             { echo "::error::$GITHUB_REF_NAME is not on main"; exit 1; }
-          version=$(node -p "JSON.parse(require('node:fs').readFileSync('@@appVersion@@', 'utf8')).version")
+          version=$(node -p "JSON.parse(require('node:fs').readFileSync('@@appVersion@@', 'utf8')).version ?? ''")
+          [[ -n "$version" ]] || { echo "::error::@@appVersion@@ has no version"; exit 1; }
           [[ "$GITHUB_REF_NAME" == "v$version" ]] ||
             { echo "::error::@@appVersion@@ is $version, tag is $GITHUB_REF_NAME"; exit 1; }
 # kit:end

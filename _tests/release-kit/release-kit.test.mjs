@@ -143,7 +143,8 @@ describe('render', () => {
   })
 
   it('gives the same release.yml as before to a repo with npm and no app', () => {
-    // The fixtures are the output of the template before the app target. Do not write them again.
+    // The fixtures are the output of the template before the app target. Write them again only in
+    // a commit that must change the npm output, and review the diff of the fixtures.
     assert.equal(render(TEMPLATE, small), readFileSync(join(HERE, 'fixtures/small.release.yml'), 'utf8'))
     assert.equal(render(TEMPLATE, full), readFileSync(join(HERE, 'fixtures/full.release.yml'), 'utf8'))
   })
@@ -252,7 +253,7 @@ describe('the tag check', () => {
 })
 
 // The app part of release.yml's tag check, run with bash. A stub `git` says the tag is on main.
-function checkAppTag(tag, version) {
+function checkAppTag(tag, version, extra = {}) {
   const text = job(render(TEMPLATE, app), 'tag')
   const step = /- name: Check the tag is on main and matches the app\n {8}run: \|\n((?: {10}.*\n?)+)/.exec(text)?.[1]
   assert.ok(step, 'the app tag step')
@@ -261,7 +262,7 @@ function checkAppTag(tag, version) {
     mkdirSync(join(root, 'bin'))
     writeFileSync(join(root, 'bin/git'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
     mkdirSync(join(root, 'app'))
-    writeFileSync(join(root, 'app/package.json'), JSON.stringify({ name: 'kiln', version, private: true }))
+    writeFileSync(join(root, 'app/package.json'), JSON.stringify({ name: 'kiln', version, private: true, ...extra }))
     writeFileSync(join(root, 'check.sh'), step.replace(/^ {10}/gm, ''))
     const run = spawnSync('bash', ['check.sh'], {
       cwd: root,
@@ -286,6 +287,10 @@ describe('the app tag check', () => {
     assert.match(output, /::error::app\/package\.json is 1\.2\.0, tag is v1\.3\.0/)
     assert.equal(checkAppTag('vnext', '1.2.0').status, 1)
     assert.equal(checkAppTag('v1.2.0x', '1.2.0').status, 1)
+  })
+
+  it('fails when the package.json has no version', () => {
+    assert.equal(checkAppTag('vundefined', undefined).status, 1)
   })
 })
 
