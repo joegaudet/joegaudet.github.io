@@ -707,6 +707,35 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/spline --yes   # or:
 - [ ] push the tag of the 0.1.0 version: `git tag -a v0.1.0 -m v0.1.0 && git push origin v0.1.0`
 - [ ] `node scripts/release-kit/audit.mjs --check`: 7 of 7 latest via OIDC
 
+## veneer (bench, not released yet)
+
+Registries: npm now. The Ruby gems (`veneer-core`, `veneer-rails`), the Python packages
+(`veneer-core`, `veneer-django`, `veneer-fastapi`) and the Laravel package are in the repo, and
+`release-kit.json` does not release them yet.  
+npm scope: `@veneer-ts/*`. Public packages: 13. None is on npm (2026-12-06). Each package is at
+0.0.0, and the first version is not decided yet (0.1.0 is proposed).
+
+### 1. Adopt the kit
+
+- [x] `release-kit.json`: npm, with `LICENSE` in each package. `pages` is true.
+- [x] `release.yml` written from the template, on `main`
+- [x] `joegaudet/veneer` is in `repos.txt`, so that `release-workbench.sh` releases it
+
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+```bash
+cd ~/dev/veneer && git switch main && git pull
+node scripts/release-kit/claim.mjs @veneer-ts/ssr           # dry run; add --yes for each of the 13 names
+node ember-workbench/release-kit/token.mjs --repo joegaudet/veneer --yes   # or: the token (run in joegaudet.github.io)
+```
+
+- [ ] 13 packages: `@veneer-ts/codemod`, `@veneer-ts/compiler`, `@veneer-ts/ember`, `@veneer-ts/express`, `@veneer-ts/fastify`, `@veneer-ts/hono`, `@veneer-ts/nestjs`, `@veneer-ts/next`, `@veneer-ts/query-params`, `@veneer-ts/router`, `@veneer-ts/shims`, `@veneer-ts/ssr`, `@veneer-ts/test-support`
+
+### 3. Release through OIDC
+
+- [ ] a version PR with the first version, then push its tag
+- [ ] `node scripts/release-kit/audit.mjs --check`: 13 of 13 latest via OIDC
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes

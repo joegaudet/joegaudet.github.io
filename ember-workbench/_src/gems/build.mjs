@@ -448,6 +448,22 @@ const gems = {
     ],
     marks: ink('M15 30.8h13M21 40.3h15M15 49.8h11') + shine('M32.5 12.6c3.4-.3 7.2-.3 10.6 0'),
   },
+  veneer: {
+    title: 'Veneer',
+    // red, the one hue that no other tool has
+    light: ['#dc2626', '#7f1d1d', '#450a0a'],
+    dark: ['#f87171', '#b91c1c', '#4c0d0d'],
+    tint: '#fee2e2',
+    // a solid block with a thin sheet on it that lifts at one edge: the block is the Ember app,
+    // the sheet is the HTML that Veneer renders on the server, so the sheet is in the accent
+    layers: [
+      (m) => `
+      <rect x="11" y="27" width="42" height="23" rx="3.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M13 21.5H41c4.5 0 8-2.2 10-6.5" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round"/>`,
+    ],
+    marks: ink('M16.5 34h15M22.5 39.5h18M16.5 45h11') + shine('M18 20.2h12'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.
