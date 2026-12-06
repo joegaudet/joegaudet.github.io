@@ -41,8 +41,9 @@ test('a complete repo and site pass every local check', () => {
     '_tests/tools.mjs': "{ id: 'kiln', name: 'Kiln' }",
     'ember-workbench/images/logos/kiln.svg': '<svg/>',
     'ember-workbench/index.html': 'data-tool="kiln"',
-    'index.html': '<a href="/kiln/">Docs</a>',
-    'sitemap.xml': 'https://joegaudet.com/kiln/',
+    'index.html': '<a href="https://ember-workbench.dev/kiln/">Docs</a>',
+    'ember-workbench/sitemap.xml': 'https://ember-workbench.dev/kiln/',
+    'ember-workbench/workbench-sites.js': "{ repo: 'kiln' },",
   });
   const results = localChecks({ slug: 'kiln', checkout, site });
   assert.deepEqual(results.filter((r) => !r.ok).map((r) => r.id), []);
@@ -72,4 +73,10 @@ test('LICENSE.md counts as the licence', () => {
   const checkout = tree({ 'LICENSE.md': '', 'README.md': '' });
   const results = localChecks({ slug: 'kiln', checkout, site: tree({ 'x': '' }) });
   assert.equal(status(results)['repo.legal'], true);
+});
+
+test('the tool must be in the table of the hub proxy, with its whole name', () => {
+  const site = tree({ 'ember-workbench/workbench-sites.js': "{ repo: 'kiln-extra' }," });
+  const results = localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site });
+  assert.equal(status(results)['site.proxy'], false);
 });
