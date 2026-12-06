@@ -31,26 +31,24 @@ const config = {
 }
 
 describe('family.json', () => {
-  it('lists each shipped tool of tools.mjs and each bench tool with a site, with the same name and URL', () => {
-    const listed = tools.filter(t => t.status === 'shipped' || t.site)
+  it('lists each shipped tool of tools.mjs, with the same name and URL', () => {
+    const shipped = tools.filter(t => t.status === 'shipped')
     assert.deepEqual(
       family.tools.map(t => t.slug).sort(),
-      listed.map(t => t.id).sort(),
+      shipped.map(t => t.id).sort(),
     )
     for (const t of family.tools) {
       const tool = tools.find(x => x.id === t.slug)
       assert.equal(t.name, tool.name, t.slug)
       assert.equal(t.url, `https://joegaudet.com/${t.slug}/`)
-      if (tool.site) assert.equal(t.url, tool.site, t.slug)
     }
   })
 
   it('lists the tools in the order of the catalog on the Workbench page', () => {
-    // A card on the bench has no links, so the order comes from the cards, not from the links.
     const catalog = page.slice(page.indexOf('id="tools-title"'))
-    const order = [...catalog.matchAll(/data-tool="([a-z-]+)"/g)]
+    const order = [...catalog.matchAll(/href="https:\/\/joegaudet\.com\/([a-z-]+)\/"/g)]
       .map(m => m[1])
-      .filter(slug => family.tools.some(t => t.slug === slug))
+      .filter((slug, i, all) => all.indexOf(slug) === i && family.tools.some(t => t.slug === slug))
     assert.deepEqual(
       family.tools.map(t => t.slug),
       order,

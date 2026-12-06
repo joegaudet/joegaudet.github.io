@@ -85,6 +85,8 @@ const gem = ({ title, light, dark, tint, accent = AMBER, defs = '', flat = '', l
 const JOINT =
   'M33 12h15a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H33v-6.5L19 49V35l14 3.5v-13L19 29V15l14 3.5Z';
 const STAR = ' transform="translate(2.56 2.56) scale(0.92)"';
+// The Scribe knife leans 40 degrees to the right. Its blade point is at (0, 0).
+const KNIFE = ' transform="translate(26 46.5) rotate(40)"';
 // A saw blade: `teeth` hooked teeth around (32, 32), with an arbor hole of radius `hole`.
 // Each tooth has a steep front from the tip (radius `tip`) to the gullet (radius `root`).
 // Its back is a curve to the next tip, so the blade stays a disc at 16 px and is not a star.
@@ -242,6 +244,24 @@ const gems = {
       ink('M16.6 29h13M15.5 35h31M16.6 41h29.8M31.5 19a9 17 0 0 0 0 32', ' clip-path="url(#c)"') +
       shine('M36.6 15.2a5 5 0 0 1 5-2.4'),
   },
+  scribe: {
+    title: 'Scribe',
+    // blue: no other gem uses it
+    light: ['#3b82f6', '#1e40af', '#172554'],
+    dark: ['#60a5fa', '#2563eb', '#1e3a8a'],
+    tint: '#dbeafe',
+    // a marking knife (a scribe): its bevelled blade point touches the dashed line that it scribes
+    layers: [
+      (m, k) => `
+      <path d="M12.5 47.5H51.5" fill="none" stroke="${k}" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="4.4 4.2"/>`,
+      (m) => `
+      <g${KNIFE}>
+        <path d="M0 0V-21H-7V-5.25Z" fill="${m}" stroke="${m}" stroke-width="0.8" stroke-linejoin="round"/>
+        <rect x="-9" y="-38" width="11" height="19" rx="3" fill="${m}"/>
+      </g>`,
+    ],
+    marks: ink('M-7-10.5 0-5.25M-6.5-35v13M-3.5-36v15M-0.5-34.5v12', KNIFE),
+  },
   switchyard: {
     title: 'Switchyard',
     light: ['#4f46e5', '#312e81', '#17153f'],
@@ -304,6 +324,27 @@ const gems = {
     ],
     marks: ink('M25.5 36h13M27 39h10M25 42h14M25.5 27.8h13') + shine('M17.4 24.2h2.7M43.9 24.2h2.7'),
   },
+  till: {
+    title: 'Till',
+    // brass, as on an old shop till: amber is Joinery's color
+    light: ['#ca8a04', '#713f12', '#422006'],
+    dark: ['#facc15', '#a16207', '#4a2507'],
+    tint: '#fef3c7',
+    // the front of a till drawer with its keyhole: the drawer keeps the values safe. The keyhole
+    // is a hole, so it has no side, and it is in the dark color, so it reads at 16 px.
+    layers: [
+      (m) => `
+      <rect x="11.5" y="19" width="41" height="28" rx="4" fill="${m}"/>`,
+      (m, k, side) =>
+        side
+          ? ''
+          : `
+      <g class="d" fill="currentColor"><circle cx="32" cy="30.6" r="3.4"/><path d="M30.3 32.4h3.4l1 6.6h-5.4Z"/></g>`,
+    ],
+    marks:
+      ink('M17.7 23h28.6a2.2 2.2 0 0 1 2.2 2.2v15.6a2.2 2.2 0 0 1-2.2 2.2H17.7a2.2 2.2 0 0 1-2.2-2.2V25.2a2.2 2.2 0 0 1 2.2-2.2Z') +
+      shine('M14.2 21.2h35.6'),
+  },
   skillsaw: {
     title: 'Skillsaw',
     // steel, as a saw blade is: rose is Meridian's color
@@ -316,6 +357,22 @@ const gems = {
       <path d="${blade(8, 21.5, 15, 6)}" fill="${m}" fill-rule="evenodd" stroke="${m}" stroke-width="1" stroke-linejoin="round"/>`,
     ],
     marks: ink('M41.5 32a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0Z'),
+  },
+  dovetail: {
+    title: 'Dovetail',
+    // cyan, as a live wire is: sky is Jig's color and teal is Real Enums' color
+    light: ['#06b6d4', '#155e75', '#083344'],
+    dark: ['#22d3ee', '#0e7490', '#0b3b4a'],
+    tint: '#cffafe',
+    // a dovetail joint seen from the end: the top board, and the bottom board's one tail locked
+    // into it. A small gap shows that each board keeps its own shape.
+    layers: [
+      (m) => `
+      <path d="M16 13H48a4 4 0 0 1 4 4V35.2H39.14L44.14 21.2H19.86L24.86 35.2H12V17a4 4 0 0 1 4-4Z" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M12 36.8H27.14L22.14 22.8H41.86L36.86 36.8H52V47a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="${k}"/>`,
+    ],
+    marks: ink('M16 17h12M32 17h16M15.5 27h4.5M45 27h4M15.5 31.5h6M43.5 31.5h5M28.5 26.5v20M35.5 26.5v20M18 40.5v7M46 40.5v7') + shine('M25 24.2h14'),
   },
   foreman: {
     title: 'Foreman',

@@ -1,0 +1,21 @@
+# The Ember Workbench projects in the knowledge base of workbench-tree.mjs, one per line:
+#   <owner/repo>:<local checkout of it>
+# The same form as ../_release/repos.txt, but with all the tools. The name, the order and the docs
+# link of each project come from ../footer/family.json.
+# The script reads each checkout as it is now, branch and all: the pages of a local skillsaw
+# install are only in the checkout, not on GitHub.
+joegaudet/ember-joinery:~/code/ember-joinery
+joegaudet/ember-formwright:~/dev/ember-formwright-skills
+joegaudet/ember-lattice:~/dev/ember-lattice
+joegaudet/switchyard:~/dev/switchyard
+joegaudet/real-enums:~/dev/real-enums
+joegaudet/millwork:~/dev/millwork
+joegaudet/ember-marquetry:~/dev/ember-marquetry
+joegaudet/meridian:~/dev/meridian
+joegaudet/harnessed:~/dev/harnessed
+joegaudet/jig:~/dev/jig
+joegaudet/benchdog:~/dev/benchdog
+joegaudet/skillsaw:~/dev/skillsaw
+joegaudet/dovetail:~/dev/dovetail
+joegaudet/scribe:~/dev/scribe
+joegaudet/till:~/dev/till

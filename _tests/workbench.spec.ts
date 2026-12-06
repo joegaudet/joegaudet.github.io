@@ -32,7 +32,7 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('thirteen tools');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('sixteen tools');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
@@ -214,6 +214,155 @@ test.describe('Ember Workbench page', () => {
   });
 });
 
+test.describe('Ember Workbench knowledge base', () => {
+  // ember-workbench/_tree/workbench-tree.mjs writes this page with `build --public`.
+  const KB = `${PAGE}knowledge-base/`;
+
+  test('the Workbench page links to the knowledge base from the tools section and the nav', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#tools a[href="knowledge-base/"]')).toHaveText('knowledge base');
+    await expect(page.locator('nav a[href="knowledge-base/"]')).toHaveText('Knowledge base');
+  });
+
+  test('has a row for each tool, and crumbs back to the Workbench', async ({ page }) => {
+    await page.goto(KB);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}knowledge-base/`);
+    const crumbs = page.locator('nav.sk-crumbs');
+    await expect(crumbs.locator('a')).toHaveAttribute('href', '../');
+    await expect(crumbs.locator('[aria-current="page"]')).toHaveText('Knowledge base');
+    for (const tool of tools) await expect(page.locator(`#tools #t-${tool.id} > h3`), tool.id).toHaveText(tool.name);
+  });
+
+  test('links each page with an absolute URL, so the page works on its own domain', async ({ page }) => {
+    await page.goto(KB);
+    const hrefs = await page.locator('a[href]').evaluateAll((els) => els.map((el) => el.getAttribute('href')!));
+    expect(hrefs.length).toBeGreaterThan(tools.length);
+    const bad = hrefs.filter((href) => !/^(https:\/\/|#|\.\.\/$)/.test(href));
+    expect(bad).toEqual([]);
+    // the documents of each project pane, and of the tree in the side column (base.js of skillsaw draws it)
+    const pages = page.locator('.kb-pane .kb-row[data-kind] li > a, nav.toc .sk-doc > a');
+    expect(await pages.count()).toBeGreaterThan(0);
+    for (const href of await pages.evaluateAll((els) => els.map((el) => el.getAttribute('href')!)))
+      expect(href).toMatch(/^https:\/\/(joegaudet\.com\/[\w-]+\/|claude\.ai\/)/);
+  });
+
+  test('shows one pane at a time, and the side column opens the pane of a project', async ({ page }) => {
+    await page.goto(KB);
+    await expect(page.locator('.kb-pane:visible')).toHaveCount(1);
+    await expect(page.locator('#tools')).toBeVisible();
+    const project = page.locator('nav.toc a.sk-project-link[href^="#p-"]').first();
+    const href = (await project.getAttribute('href'))!;
+    await project.click();
+    await expect(page.locator(href)).toBeVisible();
+    await expect(page.locator('#tools')).toBeHidden();
+  });
+
+  test('is in the sitemap of the Workbench domain', async ({ request }) => {
+    const sitemap = await (await request.get(`${PAGE}sitemap.xml`)).text();
+    expect(sitemap).toContain(`<loc>${SITE}knowledge-base/</loc>`);
+  });
+
+  // The search palette (ember-workbench/_tree/palette.js) and its files in knowledge-base/search/.
+  test.describe('search palette', () => {
+    const palette = (page) => page.locator('dialog.wbp');
+    const options = (page) => page.locator('dialog.wbp [role="option"]');
+
+    test('the search button and Ctrl+K open it; Esc clears the query, then closes it', async ({ page }) => {
+      await page.goto(KB);
+      const trigger = page.locator('.sk-top .wbp-trigger');
+      await expect(trigger).toHaveAccessibleName('Search the knowledge base');
+      await trigger.click();
+      await expect(palette(page)).toBeVisible();
+      await expect(page.getByRole('combobox', { name: 'Search the knowledge base' })).toBeFocused();
+      await page.keyboard.press('Escape');
+      await expect(palette(page)).toBeHidden();
+      await expect(trigger).toBeFocused();
+      await page.keyboard.press('Control+k');
+      await expect(palette(page)).toBeVisible();
+      await page.keyboard.type('codec');
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.wbp-input')).toHaveValue('');
+      await expect(palette(page)).toBeVisible();
+      await page.keyboard.press('Escape');
+      await expect(palette(page)).toBeHidden();
+      await page.keyboard.press('/');
+      await expect(palette(page)).toBeVisible();
+    });
+
+    test('full text search finds the sections of the pages, with links to their anchors', async ({ page }) => {
+      await page.goto(KB);
+      await page.keyboard.press('Control+k');
+      await page.locator('.wbp-mode[data-mode="text"]').click();
+      await page.locator('.wbp-input').fill('codec');
+      await expect(options(page).first()).toBeVisible();
+      await expect(page.locator('.wbp-status')).toHaveText(/^\d+ pages? · /);
+      await expect(options(page).first().locator('mark').first()).toBeVisible();
+      for (const href of await options(page).evaluateAll((els) => els.map((el) => el.getAttribute('href'))))
+        expect(href).toMatch(/^https:\/\/joegaudet\.com\/[\w-]+\/.+/);
+      await expect(options(page).first()).toHaveAttribute('aria-selected', 'true');
+      await page.keyboard.press('ArrowDown');
+      await expect(options(page).nth(1)).toHaveAttribute('aria-selected', 'true');
+      const active = await page.locator('.wbp-input').getAttribute('aria-activedescendant');
+      expect(active).toBe(await options(page).nth(1).getAttribute('id'));
+    });
+
+    test('hybrid search loads the vector model and marks the hits that are near in meaning', async ({ page }) => {
+      await page.goto(KB);
+      await page.keyboard.press('Control+k');
+      await page.locator('.wbp-mode[data-mode="hybrid"]').click();
+      await page.locator('.wbp-input').fill('what happens when the server goes down');
+      await page.waitForFunction(() => (window as any).WorkbenchPalette.model.state === 'ready');
+      await expect(page.locator('.wbp-tag.is-vector').first()).toBeVisible();
+      await page.locator('.wbp-mode[data-mode="vector"]').click();
+      await expect(options(page).first().locator('.wbp-tag.is-vector')).toHaveText(/^≈ 0\.\d\d$/);
+    });
+
+    test('@ suggests the tools, and a filter keeps the pages of one tool', async ({ page }) => {
+      await page.goto(KB);
+      await page.keyboard.press('Control+k');
+      await page.keyboard.type('@mill');
+      await expect(options(page).first()).toContainText('@millwork');
+      await page.keyboard.press('Enter');
+      await expect(page.locator('.wbp-input')).toHaveValue('@millwork ');
+      await page.keyboard.type('codec');
+      await expect(page.locator('.wbp-page').first()).toBeVisible();
+      for (const name of await page.locator('.wbp-page .wbp-project').allTextContents()) expect(name).toBe('Millwork');
+    });
+
+    test('a command opens a pane of the page', async ({ page }) => {
+      await page.goto(KB);
+      await page.keyboard.press('Control+k');
+      await page.keyboard.type("what's new");
+      await expect(options(page).first()).toContainText("What's new");
+      await page.keyboard.press('Enter');
+      await expect(palette(page)).toBeHidden();
+      await expect(page.locator('#whats-new')).toBeVisible();
+    });
+
+    test('with no search files, it searches the titles of the pages in the side column', async ({ page }) => {
+      await page.route('**/knowledge-base/search/**', (route) => route.abort());
+      await page.goto(KB);
+      await page.keyboard.press('Control+k');
+      await page.keyboard.type('plan');
+      await expect(page.locator('.wbp-status')).toContainText('Titles only');
+      await expect(options(page).first()).toBeVisible();
+      await expect(page.locator('.wbp-mode[data-mode="vector"]')).toBeDisabled();
+    });
+
+    test('the search files are on the site, and the page names each one with its hash', async ({ page, request }) => {
+      await page.goto(KB);
+      const conf = await page.evaluate(() => (window as any).WB_SEARCH);
+      for (const key of ['index', 'vectors', 'model']) {
+        expect(conf[key]).toMatch(/^search\/[\w.]+\?v=[0-9a-f]{12}$/);
+        expect((await request.get(`${KB}${conf[key]}`)).ok(), key).toBe(true);
+      }
+      const index = await (await request.get(`${KB}${conf.index}`)).json();
+      expect(index.chunks.length).toBe(conf.sections);
+      for (const doc of index.docs) expect(doc.u).toMatch(/^https:\/\//);
+    });
+  });
+});
+
 test.describe('homepage and sitemap', () => {
   test('the homepage banner does not load files from the workbench folder', async ({ page }) => {
     await page.goto('/');
@@ -253,6 +402,16 @@ test.describe('homepage and sitemap', () => {
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
   });
+  test('the homepage and the Workbench show Lattice in the template form', async ({ page }) => {
+    await page.goto('/');
+    const code = page.locator('.projects .project.lattice pre code');
+    await expect(code).toContainText('<LatticeGrid @data={{orders}}');
+    await expect(code).toContainText('<g.Column');
+    await expect(code).not.toContainText('constructTable');
+    await page.goto(PAGE);
+    await expect(page.locator('[data-tool="ember-lattice"]')).toContainText('Declare the columns in the template');
+  });
+
   for (const path of ['/', '/cv.html', '/readme.html']) {
     test(`${path} writes each tool name with an uppercase first letter`, async ({ page }) => {
       await page.goto(path);

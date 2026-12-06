@@ -1,0 +1,255 @@
+{
+  "audience": "users",
+  "phone": false,
+  "allowOrigins": [],
+  "steps": [
+    {
+      "id": "find-fr-4",
+      "title": "Find the requirement",
+      "actions": [
+        {
+          "goto": "/one-pagers/2026-12-05-kb-electron-app/ui/reader.html"
+        },
+        {
+          "click": {
+            "css": ".title button.find"
+          }
+        }
+      ],
+      "highlight": {
+        "css": ".pal .pal-row",
+        "nth": 0
+      },
+      "after": [
+        {
+          "click": {
+            "css": ".pal-foot button[data-set=\"palette:closed\"]"
+          }
+        }
+      ],
+      "help": "Press Command-K and type the words that you look for, for example \"share button\". The search finds the sections of all the pages of the knowledge base.\n\nSelect the result FR-4 to open the page at that requirement.",
+      "tip": "Each result shows if it matched on the words, on the meaning, or on the two."
+    },
+    {
+      "id": "read-fr-4",
+      "title": "Read the requirement",
+      "actions": [
+        {
+          "waitFor": {
+            "css": "#FR-4"
+          }
+        }
+      ],
+      "highlight": {
+        "css": "#FR-4"
+      },
+      "help": "The page shows each requirement as a part with its id. FR-4 says what the Share button of a page does.\n\nA file name with a dotted line, such as base.js, is a link to the code."
+    },
+    {
+      "id": "see-what-claude-reads",
+      "title": "See what Claude reads",
+      "actions": [],
+      "highlight": {
+        "role": "button",
+        "name": "Markdown"
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Markdown"
+          }
+        }
+      ],
+      "help": "Select Markdown at the top of the window to see the same part as Claude reads it."
+    },
+    {
+      "id": "markdown-of-fr-4",
+      "title": "Compare the sizes",
+      "actions": [
+        {
+          "waitFor": {
+            "css": "pre.term"
+          }
+        }
+      ],
+      "highlight": {
+        "css": ".meters"
+      },
+      "help": "Claude reads the Markdown of one part through the MCP server of the app. For FR-4 that is about 270 tokens. The full HTML page is about 61,600 tokens.\n\nSelect Page to go back to the page."
+    },
+    {
+      "id": "turn-on-comment-mode",
+      "title": "Turn on comment mode",
+      "actions": [
+        {
+          "goto": "/one-pagers/2026-12-05-kb-electron-app/ui/comments.html"
+        }
+      ],
+      "highlight": {
+        "css": ".title button[data-set=\"mode:on\"]"
+      },
+      "after": [
+        {
+          "click": {
+            "css": ".title button[data-set=\"mode:on\"]"
+          }
+        }
+      ],
+      "help": "Select Comment at the top of the window.",
+      "tip": "Press Esc to turn off comment mode."
+    },
+    {
+      "id": "pick-the-part",
+      "title": "Pick the part",
+      "actions": [
+        {
+          "waitFor": {
+            "role": "button",
+            "name": "Comment on FR-4"
+          }
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "Comment on FR-4"
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Comment on FR-4"
+          }
+        }
+      ],
+      "help": "Each part of the page has an outline. Click the part that your comment is about. Then select Comment on FR-4.",
+      "tip": "Tab moves to the next part, and Enter picks it."
+    },
+    {
+      "id": "write-and-send",
+      "title": "Write the comment and send it to Claude",
+      "actions": [
+        {
+          "waitFor": {
+            "label": "Comment",
+            "exact": true
+          }
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "Post and send to Claude"
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Post and send to Claude"
+          }
+        }
+      ],
+      "help": "Write your comment in the panel at the right. Keep \"Claude may change the page for this thread\" on if Claude can make the change.\n\nSelect Post and send to Claude. Select Post to keep the comment for people only.",
+      "tip": "The thread goes to the comment repo on GitHub with the next sync. With no network, the app keeps it until the network is back."
+    },
+    {
+      "id": "thread-waits-for-claude",
+      "title": "Open the thread in Claude Code",
+      "actions": [
+        {
+          "waitFor": {
+            "text": "Waiting for a session."
+          }
+        }
+      ],
+      "highlight": {
+        "role": "button",
+        "name": "Open in Claude Code"
+      },
+      "help": "The thread is in the tab Sent to Claude. A Claude Code session with the Workbench MCP server finds it.\n\nTo start a session now, select Open in Claude Code. Claude Code opens with the comment and the repo of the page.",
+      "warning": "The app does not sign in to Claude. Claude Code uses your own Claude account."
+    },
+    {
+      "id": "read-the-answer",
+      "title": "Read the answer of Claude",
+      "actions": [
+        {
+          "waitFor": {
+            "css": ".ui-toast"
+          },
+          "state": "hidden"
+        },
+        {
+          "click": {
+            "role": "button",
+            "name": "Claude answered"
+          }
+        },
+        {
+          "waitFor": {
+            "text": "Done. FR-4 now puts Copy as Markdown link first"
+          }
+        }
+      ],
+      "highlight": {
+        "css": ".rail .card2[data-when=\"thread:answered\"]"
+      },
+      "help": "When Claude answers, the answer shows under your comment. It names the commit and the checks that passed. The part on the page shows the change."
+    },
+    {
+      "id": "resolve-the-thread",
+      "title": "Resolve the thread",
+      "actions": [],
+      "highlight": {
+        "role": "button",
+        "name": "Resolve",
+        "exact": true
+      },
+      "after": [
+        {
+          "click": {
+            "role": "button",
+            "name": "Resolve",
+            "exact": true
+          }
+        }
+      ],
+      "help": "If the change is correct, select Resolve. The thread moves to the tab Resolved. If it is not correct, write a reply."
+    },
+    {
+      "id": "open-the-cited-code",
+      "title": "Open the cited code",
+      "actions": [
+        {
+          "goto": "/one-pagers/2026-12-05-kb-electron-app/ui/code.html"
+        }
+      ],
+      "highlight": {
+        "css": "code.cite.on"
+      },
+      "after": [
+        {
+          "click": {
+            "css": "code.cite.on"
+          }
+        }
+      ],
+      "help": "A page names the code that it is about as a file and a line. Click the file name."
+    },
+    {
+      "id": "read-the-code",
+      "title": "Read the code at the commit of the page",
+      "actions": [
+        {
+          "waitFor": {
+            "css": ".rail .codev"
+          }
+        }
+      ],
+      "highlight": {
+        "css": ".rail .codev"
+      },
+      "help": "The code panel shows the file at the commit of the page, with the line marked. The app reads it from your checkout.\n\nWith no checkout, select Connect GitHub. The app then reads the file from GitHub.",
+      "tip": "If the file changed after the page, the panel tells you, and Show at main shows the new code."
+    }
+  ]
+}

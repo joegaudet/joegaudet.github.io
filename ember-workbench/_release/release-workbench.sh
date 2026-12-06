@@ -67,6 +67,10 @@ git -C "$SITE" fetch -q origin master
 git -C "$SITE" worktree add -q -b "$BRANCH" "$WT" origin/master
 (cd "$WT/_tests" && npm ci --silent)
 
+# The prose check of site-prompt.md uses skillsaw from its checkout, not from npm.
+SKILLSAW_CLI=$(node --input-type=module -e "const { skillsawCli } = await import('$HERE/../_tree/skillsaw.mjs'); console.log(skillsawCli())") \
+  || die "no skillsaw build: see ember-workbench/_tree/skillsaw.mjs"
+export SKILLSAW_CLI
 PROMPT=$(cat "$HERE/site-prompt.md")
 if [ -n "$BENCH_NOTES" ]; then
   [ -f "$BENCH_NOTES" ] || die "no bench notes at $BENCH_NOTES"

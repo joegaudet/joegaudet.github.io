@@ -7,7 +7,7 @@ on the Releases page of the Workbench: `ember-workbench/releases/index.html`.
   fonts and `ember-workbench/site.css` as `ember-workbench/index.html`, and keep every link and
   asset inside `ember-workbench/` (a test checks this for the Workbench page). Give it a title,
   a canonical URL (https://ember-workbench.dev/releases/), a meta description, an
-  entry in `ember-workbench/sitemap.xml` (the Workbench sitemap, not the one at the root), and a "Releases" link in the header nav and the footer of the
+  entry in `ember-workbench/sitemap.xml` (leave the root `sitemap.xml` as it is), and a "Releases" link in the header nav and the footer of the
   Workbench page. Add a test to `_tests/workbench.spec.ts` that the page loads, links back to
   the Workbench, and shows the newest release first. Write the test first and see it fail.
 - Add the release at the top of the list, as one `<article>` with an `id` from the date

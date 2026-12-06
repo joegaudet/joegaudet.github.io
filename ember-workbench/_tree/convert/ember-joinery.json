@@ -1,0 +1,44 @@
+{
+  "repo": "joegaudet/ember-joinery",
+  "branch": "main",
+  "owner": "Joe Gaudet",
+  "pagesUrl": "https://joegaudet.com/ember-joinery",
+  "livery": {
+    "name": "Joinery",
+    "logo": "docs/site/logo.svg",
+    "accent": "#b45309",
+    "accentDark": "#f5b04c"
+  },
+  "up": {
+    "title": "Ember Workbench",
+    "url": "https://ember-workbench.dev/knowledge-base/"
+  },
+  "tree": {
+    "title": "Joinery knowledge base",
+    "groups": [
+      {
+        "id": "plan",
+        "title": "Plans",
+        "summary": "The plan of Joinery, and the plan of the copy CLI (npx ember-joinery add)."
+      }
+    ]
+  },
+  "prd": [
+    {
+      "from": "JOINERY_PLAN.md",
+      "slug": "joinery-plan",
+      "status": "shipped",
+      "order": 1,
+      "statusWhy": "Status Shipped: @ember-joinery/ember 1.1.0 is on npm. The Markdown file says \"Status: built (2026-11-11)\".",
+      "lead": "Joinery follows the Formwright methodology: v2 addons in a pnpm monorepo, strict TypeScript and Glint, `.gts` everywhere, a harness class for every component, a Kolay guide whose examples are all tested, a hand-written marketing site with a live demo, Changesets, and tag-triggered OIDC releases."
+    },
+    {
+      "from": "COPY_PLAN.md",
+      "slug": "copy-components-cli",
+      "status": "shipped",
+      "order": 2,
+      "statusWhy": "Status Shipped: the CLI package ember-joinery 1.1.0 is on npm. The Markdown file says \"Status: built (2026-11-19)\".",
+      "lead": "Joinery ships only as npm add-ons today. This plan adds the same copy path with Joinery's own CLI, and npm stays the default."
+    }
+  ]
+}

@@ -25,6 +25,7 @@ import { createRequire } from 'node:module'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { skillsawCli } from '../_tree/skillsaw.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OSS = join(homedir(), '.claude/skills/oss-release')
@@ -72,6 +73,26 @@ export function parseDraft(text) {
 
 export function changeset(packages, bump, notes) {
   return `---\n${packages.map((p) => `'${p}': ${bump}`).join('\n')}\n---\n\n${notes}\n`
+}
+
+// The problems that `prose check -` of @skillsaw/cli prints, one line each.
+export function proseProblems(stdout) {
+  return stdout.split('\n').filter((line) => line.startsWith('  - ')).map((line) => line.slice(4))
+}
+
+// The prompt that makes Claude write a draft again, with the same facts, with no STE problem.
+export function fixPrompt(text, problems) {
+  return [
+    'These release notes are not ASD-STE100. Write them again with the same facts and the same bump line,',
+    'and fix each problem below. Reply with only the bump line and the notes.',
+    `\nThe problems:\n${problems.map((p) => `- ${p}`).join('\n')}`,
+    `\nThe notes:\n\n${text.trim()}`,
+  ].join('\n')
+}
+
+// The problems that are left, as help lines at the top of the editor file. parseDraft drops them.
+export function steComments(problems) {
+  return problems.map((p) => `# STE: ${p}\n`).join('')
 }
 
 export function benchNotes(date, entries) {
@@ -179,7 +200,8 @@ function draft(t, w) {
   const prompt = [
     `Write the release notes for the next release of ${nameOf(t)} (${t.repo}).`,
     'Write in ASD-STE100 Simplified Technical English, as ~/.claude/rules/simplified-technical-english.md says,',
-    "and follow the repo's own STE rule if it has one. Write for the users of the packages, not for its developers.",
+    "and follow the repo's own STE rule if it has one. Write for the users of the packages.",
+    'Say what each change does. Do not compare it with what it is not, and do not use dashes to join clauses.',
     'The first line is "bump: patch", "bump: minor" or "bump: major", from semver: major for a change that breaks',
     'users, minor for a new feature, patch for fixes and docs. Then a blank line, then the notes in Markdown:',
     'one list item for each change that users can see, most important first, with code names in backticks.',
@@ -188,16 +210,35 @@ function draft(t, w) {
     `\nThe changes since ${w.tag || 'the start'}:\n\n${w.commits.join('\n\n')}`,
     `\nThe files that changed:\n${git(t, 'diff', '--stat=120', w.range, '--', '.', ':!pnpm-lock.yaml').slice(-4000)}`,
   ].join('\n')
-  return run('claude', ['-p', prompt, '--output-format', 'text'], { cwd: t.checkout, maxBuffer: 1 << 24 })
+  const ask = (p) => run('claude', ['-p', p, '--output-format', 'text'], { cwd: t.checkout, maxBuffer: 1 << 24 })
+  const text = ask(prompt)
+  const problems = steProblems(text)
+  if (!problems.length) return { text, problems }
+  const fixed = ask(fixPrompt(text, problems))
+  return { text: fixed, problems: steProblems(fixed) }
 }
 
-function edit(t, w, text) {
+// The STE problems of a text, from `prose check` of the skillsaw checkout (../_tree/skillsaw.mjs),
+// not from npm. With no checkout or no build, it says so and gives no problems.
+function steProblems(text) {
+  let cli
+  try {
+    cli = skillsawCli()
+  } catch (e) {
+    console.error(`warning: the notes are not checked for STE: ${e.message}`)
+    return []
+  }
+  const r = spawnSync(process.execPath, [cli, 'prose', 'check', '-'], { input: text, encoding: 'utf8' })
+  return r.status === 1 ? proseProblems(r.stdout ?? '') : []
+}
+
+function edit(t, w, { text, problems }) {
   const dir = mkdtempSync(join(tmpdir(), 'workbench-notes-'))
   const file = join(dir, `${t.tool}-release-notes.md`)
   const waiting = w.changesets.length ? `# Changesets that already wait on main: ${w.changesets.join(', ')}\n` : ''
   writeFileSync(file, `# Release notes for ${nameOf(t)}. Lines that start with "#" are not kept.\n` +
     '# The first line sets the version bump: patch, minor or major.\n' +
-    `# Delete all the notes to release ${nameOf(t)} with no new notes.\n${waiting}\n${text.trim()}\n`)
+    `# Delete all the notes to release ${nameOf(t)} with no new notes.\n${waiting}${steComments(problems)}\n${text.trim()}\n`)
   const editor = process.env.VISUAL || process.env.EDITOR || 'vi'
   live('sh', ['-c', `${editor} "$1"`, 'sh', file])
   const out = readFileSync(file, 'utf8')

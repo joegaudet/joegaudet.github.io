@@ -4,7 +4,19 @@ import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { PLUGINS, benchNotes, changeset, checkPlugin, findTool, loadPlugin, parseDraft, parseRepos } from './workbench.mjs'
+import {
+  PLUGINS,
+  benchNotes,
+  changeset,
+  checkPlugin,
+  findTool,
+  fixPrompt,
+  loadPlugin,
+  parseDraft,
+  parseRepos,
+  proseProblems,
+  steComments,
+} from './workbench.mjs'
 
 const REPOS = `# a comment
 joegaudet/jig:~/dev/jig
@@ -93,4 +105,19 @@ test('loadPlugin finds the module from the current folder up, and runs it', asyn
   const loaded = await loadPlugin('foreman', sub)
   assert.equal(await loaded.run(['chat', '--agent', 'a']), 3)
   await assert.rejects(loadPlugin('foreman', tmpdir()), /no @foreman-ts\/cli\/workbench.*npm i -D @foreman-ts\/cli/s)
+})
+
+test('proseProblems reads each problem line of prose check', () => {
+  const out = 'stdin: 2 problems\n  - line 1: STE-CONTRAST "A, not B.": say what it is\n  - line 3: STE-DASH "a — b": write two sentences\n'
+  assert.deepEqual(proseProblems(out), ['line 1: STE-CONTRAST "A, not B.": say what it is', 'line 3: STE-DASH "a — b": write two sentences'])
+  assert.deepEqual(proseProblems('stdin: ok\n'), [])
+})
+
+test('fixPrompt gives the problems and the draft, and steComments makes help lines that parseDraft drops', () => {
+  const prompt = fixPrompt('bump: minor\n\n- Add `Story`, not `Tale`.\n', ['line 3: STE-CONTRAST'])
+  assert.match(prompt, /- line 3: STE-CONTRAST/)
+  assert.match(prompt, /bump: minor\n\n- Add `Story`, not `Tale`\.$/)
+  const file = `${steComments(['line 3: STE-CONTRAST'])}bump: minor\n\n- Add \`Story\`.`
+  assert.equal(file.split('\n')[0], '# STE: line 3: STE-CONTRAST')
+  assert.deepEqual(parseDraft(file), { bump: 'minor', notes: '- Add `Story`.' })
 })

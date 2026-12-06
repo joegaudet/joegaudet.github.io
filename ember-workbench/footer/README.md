@@ -1,6 +1,7 @@
 # The Ember Workbench footer
 
-Each Workbench site has the same footer. The footer has these parts:
+Each Workbench site has the same footer. The other parts of the family look (the bar, the hero,
+the copy) are in https://ember-workbench.dev/BRAND.md. The footer has these parts:
 
 - the gem and the name of the site, the licence, and the photo of the holder;
 - the links of the site, in one fixed order (`ORDER` in `footer.mjs`);
@@ -43,6 +44,3 @@ ignores the layout whitespace.
 
 Add the tool to `family.json` in the order of the catalog on the Workbench page, and add its gem
 to `ember-workbench/images/logos/<slug>.svg`. Then update each repo.
-
-A tool on the bench goes in `family.json` only when it has a public site, so that the site can
-show this footer. Give it a `site` in `_tests/tools.mjs`.
