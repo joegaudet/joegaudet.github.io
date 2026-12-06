@@ -3,6 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
@@ -301,4 +302,100 @@ test('build --public needs a URL for each page, and writes no local path', () =>
   // a build that is not public has no canonical link and no crumbs
   build({ projects: fx.projects, out: fx.out })
   assert.doesNotMatch(readFileSync(fx.out, 'utf8'), /rel="canonical"|<nav class="sk-crumbs"/)
+})
+
+test('build writes index.json next to the page: the projects, the pages, their parents, sections and hashes', () => {
+  const fx = fixture()
+  const built = build({ projects: fx.projects, out: fx.out })
+  const file = join(dirname(fx.out), 'index.json')
+  const index = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(built.index, file)
+  assert.equal(index.version, 1)
+  assert.equal(index.generator, 'workbench-tree')
+  assert.equal(index.name, 'Ember Workbench')
+  assert.equal(index.url, null)
+  assert.match(index.changed, /^\d{4}-\d{2}-\d{2}$/)
+
+  // the projects, in the order of family.json, also a project with no pages or no checkout
+  assert.deepEqual(index.projects.map((p) => [p.slug, p.repo, p.name]), [
+    ['millwork', 'joegaudet/millwork', 'Millwork'],
+    ['meridian', 'joegaudet/meridian', 'Meridian'],
+    ['harnessed', 'joegaudet/harnessed', 'Harnessed'],
+    ['jig', 'joegaudet/jig', 'Jig'],
+  ])
+  assert.match(index.projects[1].problem, /^no checkout at /)
+  const harnessed = index.projects[2]
+  assert.equal(harnessed.problem, '')
+  assert.deepEqual(harnessed.groups.map((g) => [g.id, g.title, g.pages]), [
+    ['export', 'Billing export', ['harnessed/one-pager/2026-11-02-export', 'harnessed/prd/2026-11-05-export', 'harnessed/adr/0001-csv']],
+    ['', 'Not placed', ['harnessed/adr/0002-node']],
+  ])
+
+  // the pages: ids, kinds, parents and groups
+  const byId = Object.fromEntries(index.pages.map((p) => [p.id, p]))
+  assert.deepEqual(Object.keys(byId), [
+    'millwork/prd/2026-11-20-codegen',
+    'harnessed/one-pager/2026-11-02-export',
+    'harnessed/prd/2026-11-05-export',
+    'harnessed/adr/0001-csv',
+    'harnessed/adr/0002-node',
+  ])
+  const prd = byId['harnessed/prd/2026-11-05-export']
+  assert.equal(prd.project, 'harnessed')
+  assert.equal(prd.key, 'prd/2026-11-05-export')
+  assert.equal(prd.kind, 'prd')
+  assert.equal(prd.title, 'Billing export')
+  assert.equal(prd.state, 'draft')
+  assert.equal(prd.status, 'Draft')
+  assert.equal(prd.owner, 'Ana')
+  assert.equal(prd.date, '2026-11-05')
+  assert.equal(prd.group, 'Billing export')
+  assert.equal(prd.parent, 'harnessed/one-pager/2026-11-02-export')
+  assert.equal(byId['harnessed/adr/0001-csv'].parent, 'harnessed/prd/2026-11-05-export')
+  assert.equal(byId['harnessed/one-pager/2026-11-02-export'].parent, null)
+  assert.equal(byId['harnessed/adr/0002-node'].group, 'Not placed')
+  assert.ok(Array.isArray(prd.changes) && prd.changes.length >= 1)
+
+  // the sections: each main section[id] with its h2, in page order
+  assert.deepEqual(prd.sections.slice(0, 2), [
+    { id: 'summary', title: 'Summary' },
+    { id: 'glossary', title: 'Glossary' },
+  ])
+  const adrSections = byId['harnessed/adr/0001-csv'].sections.map((s) => s.id)
+  for (const id of ['context', 'decision', 'changelog']) assert.ok(adrSections.includes(id), `no section ${id}`)
+
+  // the hash and the link of each page: a local build links the file, relative to index.json
+  const prdFile = join(fx.harnessed, 'docs/prd/2026-11-05-export/index.html')
+  assert.equal(prd.sha256, createHash('sha256').update(readFileSync(prdFile)).digest('hex'))
+  for (const p of index.pages) assert.ok(existsSync(join(dirname(file), p.url)), `no file for ${p.url}`)
+
+  // the same projects give the same file, and the build never writes over another index.json
+  const text = readFileSync(file, 'utf8')
+  build({ projects: fx.projects, out: fx.out })
+  assert.equal(readFileSync(file, 'utf8'), text)
+  writeFileSync(file, '{"mine":true}')
+  assert.throws(() => build({ projects: fx.projects, out: fx.out }), /index\.json is not an index of workbench-tree/)
+})
+
+test('build --public writes index.json with the public URL and a URL for each page', () => {
+  const fx = fixture()
+  writeFileSync(fx.projects, readFileSync(fx.projects, 'utf8').replace(/^joegaudet\/meridian:.*$/m, ''))
+  for (const [dir, url] of [[fx.harnessed, 'https://example.com/harnessed'], [join(fx.tmp, 'millwork'), 'https://example.com/millwork/']]) {
+    const config = join(dir, '.skillsaw/config.json')
+    mkdirSync(dirname(config), { recursive: true })
+    writeFileSync(config, JSON.stringify({ ...(existsSync(config) ? JSON.parse(readFileSync(config, 'utf8')) : {}), tracker: { pagesUrl: url } }))
+  }
+  skillsaw(fx.harnessed, 'tree', 'build')
+  skillsaw(join(fx.tmp, 'millwork'), 'tree', 'build')
+  const out = join(fx.tmp, 'site/knowledge-base/index.html')
+  build({ projects: fx.projects, out, public: true })
+  const text = readFileSync(join(dirname(out), 'index.json'), 'utf8')
+  const index = JSON.parse(text)
+  assert.equal(index.url, 'https://ember-workbench.dev/knowledge-base/')
+  assert.ok(!text.includes(fx.tmp), 'index.json names a local path')
+  for (const p of index.pages) assert.match(p.url, /^https:\/\//)
+  const harnessed = index.projects.find((p) => p.slug === 'harnessed')
+  assert.equal(harnessed.pagesUrl, 'https://example.com/harnessed')
+  assert.equal(harnessed.kb, 'https://example.com/harnessed/docs/index.html')
+  assert.equal(index.pages.find((p) => p.id === 'millwork/prd/2026-11-20-codegen').url, 'https://example.com/millwork/docs/prd/2026-11-20-codegen/index.html')
 })

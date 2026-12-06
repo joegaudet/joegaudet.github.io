@@ -50,8 +50,10 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 | `projects.txt` | The projects: `<owner/repo>:<local checkout>`. The names and the order come from `../footer/family.json`. |
 | `template.html` | The Workbench page. It uses the CSS and the scripts of the skillsaw knowledge base. |
 | `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
+| `out/index.json` | The same tree as data, that `build` writes next to the page. `../_kb/CONTRACT.md` gives its format. |
 | `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
 | `../knowledge-base/index.html` | The public Workbench page that `build --public` writes. Git tracks it. |
+| `../knowledge-base/index.json` | The public tree as data, that `build --public` writes. Git tracks it. |
 | `convert-md.mjs` | Changes the Markdown plans and ADRs of a repo into skillsaw PRD and ADR pages (see *Convert Markdown docs*). |
 | `convert/<repo>.json` | The conversion plan of each repo: the files, the pagesUrl, the livery, the groups and the `up` link. |
 
@@ -67,8 +69,8 @@ ln -s "$PWD" ~/.claude/skills/workbench-tree
 release, run `npm install @skillsaw/cli@latest` here, so that this tree and the trees of the
 projects come from the same version.
 
-The page frame is in skillsaw 0.5.0. Until that release is on npm, build skillsaw from `main`
-and link it here. `npm install` puts the npm release back.
+To try a change of skillsaw before its release, build skillsaw from `main` and link it here.
+`npm install` puts the npm release back.
 
 ```sh
 cd ~/dev/skillsaw && git pull && pnpm install && pnpm --filter @skillsaw/cli build
@@ -82,8 +84,8 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 
 | Command | What it does |
 |---------|--------------|
-| `build` | Writes `out/index.html` and prints the count of pages in each project. It writes nothing into a project. |
-| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. It stops when a project cannot be read, or when a page has no `http` URL (a claude.ai link or `tracker.pagesUrl`), so the page has no local path. |
+| `build` | Writes `out/index.html` and `out/index.json`, and prints the count of pages in each project. It writes nothing into a project. It never writes over an `index.json` that it did not write. |
+| `build --public` | Writes `../knowledge-base/index.html` and `index.json`, with a canonical link and a crumb to the Workbench. It stops when a project cannot be read, or when a page has no `http` URL (a claude.ai link or `tracker.pagesUrl`), so the page has no local path. |
 | `show [--links]` | Prints the tree. `--links` adds the claude.ai link, the `pagesUrl` link or the path of each page. |
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
@@ -116,7 +118,8 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
    Without such a tool, or with no request to publish: the page stays at `out/index.html`.
    Its links are relative paths to the checkouts, so they open only on this computer.
 5. To change the public page: check out the merged `main` of each project, run
-   `build --public`, and commit `ember-workbench/knowledge-base/index.html` in the site repo.
+   `build --public`, and commit `ember-workbench/knowledge-base/index.html` and `index.json` in
+   the site repo.
    When it stops with `no URL for`, set `tracker.pagesUrl` in that project, and make its Pages
    workflow copy `docs/` to `<site>/docs/`.
 6. Tell the user the link or the path of the Workbench page, and the count of pages in each

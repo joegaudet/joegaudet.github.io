@@ -45,16 +45,19 @@ the local checkouts in `projects.txt`. Its `SKILL.md` tells how to set it up.
 The public copy is `ember-workbench/knowledge-base/index.html`
 (https://ember-workbench.dev/knowledge-base/). It uses the frame of the skillsaw knowledge base:
 the tree of pages at the side, and one pane at a time. Each link on it goes to a page on the docs
-site of a tool. Until skillsaw 0.5.0 is on npm, build it with skillsaw from `main`.
-`_tree/SKILL.md` tells how. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
+site of a tool. The knowledge base of each tool links back up to it. `convert-md.mjs` changed the
 Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the plan of each repo.
+
+Each build also writes `index.json` next to the page: the same tree as data, with the sections and
+the sha256 of each page. The public copy is at https://ember-workbench.dev/knowledge-base/index.json.
+Agents and the live knowledge base app (`ember-workbench/_kb/`) read it.
 
 ```bash
 cd ember-workbench/_tree
 npm install
 npm test                                   # unit tests, and a test with real skillsaw projects
-node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
-node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only
+node workbench-tree.mjs build              # writes out/index.html and out/index.json (git does not track out/)
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html and index.json: URLs only
 ```
 
 ## Checks
