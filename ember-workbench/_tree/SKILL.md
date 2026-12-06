@@ -23,7 +23,8 @@ The tree of each project comes from `skillsaw tree show` in its checkout. Thus i
 tree as the knowledge base of that project. The page uses the frame of the skillsaw knowledge
 base, with the livery of the Workbench:
 
-- The top bar has the logo, the crumbs, a search of the pages and the theme button.
+- The top bar has the logo, the crumbs, the Share button, a search of the pages, the Markdown
+  button and the theme button. The Share button copies the public link of the page.
 - The side column shows each project, its root pages and the documents under each root page.
 - The main column shows one pane at a time. The first pane shows each project, also a project
   with no pages. Each root page has a pane, with one row for each kind of document. The last
@@ -36,8 +37,10 @@ The tree has three layers, and each layer links to the next:
    the Workbench home page.
 2. **Each project.** The knowledge base of the repo (`docs/index.html`), on the docs site of the
    tool (`tracker.pagesUrl` of its `.skillsaw/config.json`, for example
-   https://joegaudet.com/millwork/docs/index.html). Its `tree.json` has an `up` link to layer 1,
-   so the first crumb of each of its pages is "Ember Workbench".
+   https://joegaudet.com/millwork/docs/index.html). The Pages workflow of the repo writes it as
+   one bundle (`skillsaw publish tree --assets files`): the viewer, each page at its old address
+   and the Markdown map. On claude.ai, the bundle of the project is one artifact. Its `tree.json`
+   has an `up` link to layer 1, so the first crumb of each of its pages is "Ember Workbench".
 3. **Each page.** The PRDs, ADRs and other skillsaw pages of the project. Their crumbs link to
    layer 2.
 
@@ -83,11 +86,11 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 | Command | What it does |
 |---------|--------------|
 | `build` | Writes `out/index.html` and prints the count of pages in each project. It writes nothing into a project. |
-| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. It stops when a project cannot be read, or when a page has no `http` URL (a claude.ai link or `tracker.pagesUrl`), so the page has no local path. |
+| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. Each link of a project with `tracker.pagesUrl` goes to its site. A reader of the site cannot open a claude.ai link of the owner. A project with no `pagesUrl` uses its claude.ai links. The build stops when a project cannot be read, or when a page has no `http` URL, so the page has no local path. |
 | `show [--links]` | Prints the tree. `--links` adds the claude.ai link, the `pagesUrl` link or the path of each page. |
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
-| `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
-| `publish-record <project> <key> --url URL` | Records a claude.ai link: for a page of a project, with `skillsaw tree publish-record` in its checkout; for the Workbench page, with `workbench tree`. Then it builds. |
+| `stale` | Builds, then prints `<project>  <key>  <path>` for each thing to publish. For each project: the pages with their own link that changed, then the bundle (`<project>  tree  <checkout>/.skillsaw/publish/tree`), which has each other page. Last: `workbench  tree` (the Workbench page). |
+| `publish-record <project> <key> --url URL` | Records a claude.ai link: for a bundle (key `tree`) or a page of a project, with `skillsaw tree publish-record` in its checkout; for the Workbench page, with `workbench tree`. Then it builds. |
 
 `publish-kb.sh` (next to this file) does step 5 of the procedure in one command. It is a shell
 script, not a command of `workbench-tree.mjs`:
@@ -123,20 +126,31 @@ ember-workbench/_tree/publish-kb.sh --ref till=my-branch   # build one project f
 4. If the user asks for a link, or to publish or share the tree, **and** the agent has a tool
    that publishes an HTML page to claude.ai (for example the `Artifact` tool of Claude Code):
    1. Run `stale`. When it prints `none`, stop.
-   2. Publish the file of each row, in the printed order. When the page has a link, publish to
-      that link, so that the link stays the same: the link of a project page is in
-      `published` of the `tree.json` of the project, and the link of the Workbench page is in
-      `out/workbench-tree.json`.
+   2. Publish each row, in the printed order. When a row has a link, publish to that link, so
+      that the link stays the same:
+      - **A bundle** (`<project>  tree`): in the checkout of the project, run
+        `npx @skillsaw/cli publish tree --json`. Add `--assets files` when the CLI is not a
+        release. Then publish the bundle as section 9 of `rules/skillsaw-interviews.md` of
+        skillsaw tells: one artifact with several files. Its link is `published.tree` of the
+        `tree.json` of the project.
+      - **A page with its own link**: publish its file to the link in `published` of the
+        `tree.json` of the project.
+      - **The Workbench page** (`workbench  tree`): publish the file. Its link is in
+        `out/workbench-tree.json`.
    3. After each publish, run `publish-record <project> <key> --url <link>` before the next
-      publish. Then go to step 1. The first publish takes two passes, as in skillsaw: the
-      breadcrumbs link to the knowledge base of the project, which gets its link last.
+      publish. Then go to step 1. The first publish of a bundle takes two passes, as in
+      skillsaw: the new link goes into the breadcrumbs of each page of the project.
+
+   On the Workbench page, each page links into the bundle of its project, with its page link in
+   the hash (for example `…#adr-0003-scaled-scroll`). A page with its own link keeps that link.
 
    Without such a tool, or with no request to publish: the page stays at `out/index.html`.
    Its links are relative paths to the checkouts, so they open only on this computer.
 5. To change the public page: run `publish-kb.sh`. It builds the page from the merged `main` of
    each project, then commits and pushes `ember-workbench/knowledge-base/index.html` in the site
    repo. When the build stops with `no URL for`, set `tracker.pagesUrl` in that project, and make
-   its Pages workflow copy `docs/` to `<site>/docs/`.
+   its Pages workflow write the bundle to `<site>/docs/` with
+   `npx -y @skillsaw/cli@0.5 publish tree --assets files --out <site>/docs`.
 6. Tell the user the link or the path of the Workbench page, and the count of pages in each
    project (`build` prints it).
 
@@ -173,8 +187,9 @@ node convert-md.mjs ~/dev/millwork convert/millwork.json --today 2026-12-04
   files of the repo into the Pages URL of the new page. It prints each bare file name that it
   did not change.
 
-After a conversion, add the copy of `docs/` to the Pages workflow of the repo, run the gates
-of the repo, and open a PR.
+After a conversion, add the bundle step to the Pages workflow of the repo
+(`npx -y @skillsaw/cli@0.5 publish tree --assets files --out <site>/docs`), run the gates of the
+repo, and open a PR.
 
 ## Add a project
 
