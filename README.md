@@ -15,25 +15,27 @@ joegaudet.com
 
 ## Ember Workbench domain
 
-GitHub Pages gives one custom domain to each repo, and this repo has joegaudet.com. So the
-`publish-workbench` workflow copies `ember-workbench/` to the root of
-[joegaudet/ember-workbench](https://github.com/joegaudet/ember-workbench), and GitHub Pages
-publishes that repo at ember-workbench.dev. The workflow runs on each push to `master` that
-changes `ember-workbench/`, and you can also run it by hand. It does not copy the `_` folders.
+Vercel serves ember-workbench.dev. The Vercel project `ember-workbench` is on the personal team
+(`vercel -Q ~/.vercel-personal`). It uses the Git integration with this repo, branch `master`,
+and its root directory is `ember-workbench/`.
 
-- Change the Workbench in this repo. The workflow replaces the files of joegaudet/ember-workbench.
-- The workflow pushes with a deploy key. The private key is the `WORKBENCH_DEPLOY_KEY` secret of
-  this repo. The public key is a deploy key, with write access, on joegaudet/ember-workbench.
-- Old links to joegaudet.com/ember-workbench/ continue to work. The canonical URL of the page
-  tells search engines to use ember-workbench.dev.
-- Vercel is the registrar and the DNS host for ember-workbench.dev. Its DNS has four `A` records
-  (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153), four `AAAA` records
-  (2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153), and
-  `www` as a `CNAME` to joegaudet.github.io. Vercel's default `ALIAS` and `HTTPS` records for the
-  root are removed, because they send browsers to Vercel. Keep the `CAA` record for
-  letsencrypt.org: GitHub Pages gets its certificate there.
+- The project serves the hub files with no build. `ember-workbench/.vercelignore` keeps the `_`
+  folders off the site.
+- Each tool site stays on GitHub Pages at joegaudet.com/<repo>/. The hub proxies
+  ember-workbench.dev/<slug>/ to it. The table of tool sites is
+  `ember-workbench/_src/sites.mjs`. After a change, run `node ember-workbench/_src/sites.mjs`.
+  It writes `ember-workbench/vercel.json`. `_tests/vercel-hub.test.mjs` checks the result.
+- The four repos with the `ember-` prefix get a short slug (for example `/joinery/`) when
+  `rebuilt` is true. Set it only after the guide of the repo builds with the new `rootURL`.
+- Vercel is the registrar and the DNS host. The root and `www` use the Vercel default records.
+  `www` sends readers to the root with a 308.
+- The `publish-workbench` workflow continues to copy `ember-workbench/` to
+  [joegaudet/ember-workbench](https://github.com/joegaudet/ember-workbench), at
+  joegaudet.com/ember-workbench/. The tool sites load the footer images from there. Each HTML
+  page there is `_src/old-hub-redirect.html`, which sends the reader to ember-workbench.dev.
 - ember-workbench.com is also on Vercel. A Vercel project, `ember-workbench-redirect`, sends it
   (and www) to ember-workbench.dev with a permanent redirect.
+- The plan for the move is `~/dev/workbench-domain-move-plan.md`.
 
 ## The Workbench tree
 
