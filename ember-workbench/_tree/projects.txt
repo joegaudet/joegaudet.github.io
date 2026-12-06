@@ -20,3 +20,5 @@ joegaudet/dovetail:~/dev/dovetail
 joegaudet/scribe:~/dev/scribe
 joegaudet/till:~/dev/till
 joegaudet/foreman:~/dev/foreman
+# Kiln is an app of the Workbench, not a tool: it has a knowledge base, and no entry in family.json.
+joegaudet/kiln:~/dev/kiln
