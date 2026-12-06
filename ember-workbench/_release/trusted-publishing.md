@@ -595,12 +595,12 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 - The plans of switchyard, joinery, formwright and marquetry record the change of their release decision (a
   2026-12-05 row in each changelog). Other mentions of `bootstrap-publish.yml` tell of releases that shipped: the
   joinery copy-CLI plan and three harnessed plans. They stay as records.
-- dovetail: all 23 packages are on npm at 1.0.0. They came through staged publishing: each has a
-  `0.0.0-stage` placeholder. None came through OIDC. The adoption of the kit is a commit on the branch
-  `claude/friendly-euler-roe6xb` of dovetail, with ADR 0026. It is not pushed: the dovetail rules say "Do not
-  push". With the kit, `release.yml` also publishes the gems `dovetail` and `dovetail-rails`, so add their
-  RubyGems.org pending publishers before the next tag. `token.mjs` writes `NPM_TOKEN` to the repo and to
-  the `npm-bootstrap` environment.
+- dovetail: the kit came in with joegaudet/dovetail#5. All 23 npm packages are at 1.0.1 through OIDC. The
+  RubyGems job of v1.0.1 failed: RubyGems.org creates a new gem through a pending trusted publisher only when
+  the workflow names the account that owns it. The kit now takes that ID as `rubygemsOwner` in
+  `release-kit.json`. Each repo with gems sets it (257293). Then add the pending publishers of `dovetail`
+  and `dovetail-rails`, and release a new gem version.
+- A new gem in any repo: set `rubygemsOwner`, or the release fails. `audit.mjs` and `trust.mjs` say so.
 - Open questions of the plan: a `release` environment for the npm job; a patch release now, or at the next release
   of each repo (to wait, delete `.changeset/publish-through-oidc.md` before the merge); the secrets that still
   exist (`audit.mjs --github --secrets` lists them).
