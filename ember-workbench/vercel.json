@@ -6,8 +6,18 @@
       "permanent": true
     },
     {
+      "source": "/joinery",
+      "destination": "/joinery/",
+      "permanent": true
+    },
+    {
       "source": "/ember-formwright",
       "destination": "/ember-formwright/",
+      "permanent": true
+    },
+    {
+      "source": "/formwright",
+      "destination": "/formwright/",
       "permanent": true
     },
     {
@@ -16,8 +26,18 @@
       "permanent": true
     },
     {
+      "source": "/lattice",
+      "destination": "/lattice/",
+      "permanent": true
+    },
+    {
       "source": "/ember-marquetry",
       "destination": "/ember-marquetry/",
+      "permanent": true
+    },
+    {
+      "source": "/marquetry",
+      "destination": "/marquetry/",
       "permanent": true
     },
     {
@@ -107,7 +127,15 @@
       "destination": "https://joegaudet.com/ember-joinery/:path"
     },
     {
+      "source": "/joinery/:path(.*)",
+      "destination": "https://joegaudet.com/ember-joinery/:path"
+    },
+    {
       "source": "/ember-formwright/:path(.*)",
+      "destination": "https://joegaudet.com/ember-formwright/:path"
+    },
+    {
+      "source": "/formwright/:path(.*)",
       "destination": "https://joegaudet.com/ember-formwright/:path"
     },
     {
@@ -115,7 +143,15 @@
       "destination": "https://joegaudet.com/ember-lattice/:path"
     },
     {
+      "source": "/lattice/:path(.*)",
+      "destination": "https://joegaudet.com/ember-lattice/:path"
+    },
+    {
       "source": "/ember-marquetry/:path(.*)",
+      "destination": "https://joegaudet.com/ember-marquetry/:path"
+    },
+    {
+      "source": "/marquetry/:path(.*)",
       "destination": "https://joegaudet.com/ember-marquetry/:path"
     },
     {

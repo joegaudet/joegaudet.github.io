@@ -11,9 +11,12 @@ const FORWARD = ['accept', 'range', 'if-none-match', 'if-modified-since'];
 // Veneer keeps joegaudet.com links: its demos accept steps only from that origin (plan step 5).
 const LINKED = SITES.filter((s) => s.repo !== 'veneer');
 
-export function upstreamFor(pathname) {
-  const site = SITES.find(({ slug }) => pathname === `/${slug}` || pathname.startsWith(`/${slug}/`));
-  return site ? `${UPSTREAM}/${site.repo}${pathname.slice(site.slug.length + 1)}` : null;
+export function upstreamFor(pathname, sites = SITES) {
+  for (const { repo, paths } of sites) {
+    const path = paths.find((p) => pathname === `/${p}` || pathname.startsWith(`/${p}/`));
+    if (path) return `${UPSTREAM}/${repo}${pathname.slice(path.length + 1)}`;
+  }
+  return null;
 }
 
 export function rewriteLinks(text) {

@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rewriteLinks, upstreamFor } from '../ember-workbench/middleware.js';
+import { site } from '../ember-workbench/workbench-sites.js';
 
 test('a tool path goes to the Pages site of its repo', () => {
   assert.equal(upstreamFor('/benchdog'), 'https://joegaudet.com/benchdog');
@@ -34,4 +35,11 @@ test('the personal site, change-set and Veneer keep joegaudet.com', () => {
 
 test('a Pages redirect to joegaudet.com stays on ember-workbench.dev', () => {
   assert.equal(rewriteLinks('https://joegaudet.com/benchdog/guide/'), 'https://ember-workbench.dev/benchdog/guide/');
+});
+
+test('in the "both" stage, the short and the long path go to the same Pages site', () => {
+  const sites = [site({ repo: 'ember-joinery', short: 'joinery', stage: 'both' })];
+  assert.equal(upstreamFor('/joinery/guide/', sites), 'https://joegaudet.com/ember-joinery/guide/');
+  assert.equal(upstreamFor('/ember-joinery/guide/', sites), 'https://joegaudet.com/ember-joinery/guide/');
+  assert.equal(upstreamFor('/joinery', sites), 'https://joegaudet.com/ember-joinery');
 });
