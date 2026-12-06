@@ -1,0 +1,186 @@
+{
+  "redirects": [
+    {
+      "source": "/ember-joinery",
+      "destination": "/ember-joinery/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-formwright",
+      "destination": "/ember-formwright/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-lattice",
+      "destination": "/ember-lattice/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-marquetry",
+      "destination": "/ember-marquetry/",
+      "permanent": true
+    },
+    {
+      "source": "/harnessed",
+      "destination": "/harnessed/",
+      "permanent": true
+    },
+    {
+      "source": "/real-enums",
+      "destination": "/real-enums/",
+      "permanent": true
+    },
+    {
+      "source": "/millwork",
+      "destination": "/millwork/",
+      "permanent": true
+    },
+    {
+      "source": "/meridian",
+      "destination": "/meridian/",
+      "permanent": true
+    },
+    {
+      "source": "/switchyard",
+      "destination": "/switchyard/",
+      "permanent": true
+    },
+    {
+      "source": "/benchdog",
+      "destination": "/benchdog/",
+      "permanent": true
+    },
+    {
+      "source": "/jig",
+      "destination": "/jig/",
+      "permanent": true
+    },
+    {
+      "source": "/skillsaw",
+      "destination": "/skillsaw/",
+      "permanent": true
+    },
+    {
+      "source": "/dovetail",
+      "destination": "/dovetail/",
+      "permanent": true
+    },
+    {
+      "source": "/scribe",
+      "destination": "/scribe/",
+      "permanent": true
+    },
+    {
+      "source": "/till",
+      "destination": "/till/",
+      "permanent": true
+    },
+    {
+      "source": "/kiln",
+      "destination": "/kiln/",
+      "permanent": true
+    },
+    {
+      "source": "/spline",
+      "destination": "/spline/",
+      "permanent": true
+    },
+    {
+      "source": "/foreman",
+      "destination": "/foreman/",
+      "permanent": true
+    },
+    {
+      "source": "/veneer",
+      "destination": "/veneer/",
+      "permanent": true
+    },
+    {
+      "source": "/msgid",
+      "destination": "/msgid/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/ember-joinery/:path(.*)",
+      "destination": "https://joegaudet.com/ember-joinery/:path"
+    },
+    {
+      "source": "/ember-formwright/:path(.*)",
+      "destination": "https://joegaudet.com/ember-formwright/:path"
+    },
+    {
+      "source": "/ember-lattice/:path(.*)",
+      "destination": "https://joegaudet.com/ember-lattice/:path"
+    },
+    {
+      "source": "/ember-marquetry/:path(.*)",
+      "destination": "https://joegaudet.com/ember-marquetry/:path"
+    },
+    {
+      "source": "/harnessed/:path(.*)",
+      "destination": "https://joegaudet.com/harnessed/:path"
+    },
+    {
+      "source": "/real-enums/:path(.*)",
+      "destination": "https://joegaudet.com/real-enums/:path"
+    },
+    {
+      "source": "/millwork/:path(.*)",
+      "destination": "https://joegaudet.com/millwork/:path"
+    },
+    {
+      "source": "/meridian/:path(.*)",
+      "destination": "https://joegaudet.com/meridian/:path"
+    },
+    {
+      "source": "/switchyard/:path(.*)",
+      "destination": "https://joegaudet.com/switchyard/:path"
+    },
+    {
+      "source": "/benchdog/:path(.*)",
+      "destination": "https://joegaudet.com/benchdog/:path"
+    },
+    {
+      "source": "/jig/:path(.*)",
+      "destination": "https://joegaudet.com/jig/:path"
+    },
+    {
+      "source": "/skillsaw/:path(.*)",
+      "destination": "https://joegaudet.com/skillsaw/:path"
+    },
+    {
+      "source": "/dovetail/:path(.*)",
+      "destination": "https://joegaudet.com/dovetail/:path"
+    },
+    {
+      "source": "/scribe/:path(.*)",
+      "destination": "https://joegaudet.com/scribe/:path"
+    },
+    {
+      "source": "/till/:path(.*)",
+      "destination": "https://joegaudet.com/till/:path"
+    },
+    {
+      "source": "/kiln/:path(.*)",
+      "destination": "https://joegaudet.com/kiln/:path"
+    },
+    {
+      "source": "/spline/:path(.*)",
+      "destination": "https://joegaudet.com/spline/:path"
+    },
+    {
+      "source": "/foreman/:path(.*)",
+      "destination": "https://joegaudet.com/foreman/:path"
+    },
+    {
+      "source": "/veneer/:path(.*)",
+      "destination": "https://joegaudet.com/veneer/:path"
+    },
+    {
+      "source": "/msgid/:path(.*)",
+      "destination": "https://joegaudet.com/msgid/:path"
+    }
+  ]
+}
