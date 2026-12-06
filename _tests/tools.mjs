@@ -39,4 +39,6 @@ export const tools = [
     links: { github: 'https://github.com/joegaudet/till' } },
   { id: 'foreman', name: 'Foreman', group: 'agents', status: 'bench',
     links: { github: 'https://github.com/joegaudet/foreman' } },
+  { id: 'spline', name: 'Spline', group: 'diagrams', status: 'bench', site: 'https://joegaudet.com/spline/',
+    links: { github: 'https://github.com/joegaudet/spline' } },
 ];

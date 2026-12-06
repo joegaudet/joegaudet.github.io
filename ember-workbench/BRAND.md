@@ -198,6 +198,7 @@ The colours of the tools now:
 | Harnessed  | `#a78bfa`                        |
 | Jig        | `#38bdf8`                        |
 | Till       | `#facc15`                        |
+| Spline     | `#f472b6`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 

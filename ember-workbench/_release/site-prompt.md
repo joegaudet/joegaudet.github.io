@@ -22,6 +22,9 @@ For each tool:
      repo https://github.com/joegaudet/till. When it ships, also add it to
      `ember-workbench/footer/family.json`, and set `"slug": "till"` (with no `"logo"`) in
      `workbench-footer.json` of the Till repo.
+   - Spline: `@spline-ts/ember`, docs at https://joegaudet.com/spline/,
+     repo https://github.com/joegaudet/spline. It is in `ember-workbench/footer/family.json`
+     already, because its site is public before its first release (`site` in `tools.mjs`).
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only
