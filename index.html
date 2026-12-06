@@ -213,9 +213,10 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
 
                 <article class="project benchdog">
                     <h3><img src="ember-workbench/images/logos/benchdog.svg" alt="" width="28" height="28"/><a href="/benchdog/guide/">Benchdog</a></h3>
-                    <p>Feature flags for Ember, Rails, Django and Node. Benchdog has Flipper-style gates and rollouts,
-                        variants, a hash-chained audit log and a control dashboard. A flag gives the same answer in every
-                        language.</p>
+                    <p>Feature flags, experiments, APM and access control for Ember, Rails, Django and Node. Roll out a
+                        feature with Flipper-style gates, and measure it with always-valid experiments. Follow each request
+                        in traces, errors and session replay on OpenTelemetry. Control who can do what with RBAC, ABAC and
+                        user management. One dashboard runs all four, on your own servers.</p>
                     <pre><code><span class="k">import</span> { Flag } <span class="k">from</span> <span class="k">'@benchdog-ts/ember'</span>
 
 &lt;<span class="k">Flag</span> @key=<span class="k">"new-checkout"</span>&gt;
