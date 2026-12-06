@@ -324,6 +324,27 @@ const gems = {
     ],
     marks: ink('M25.5 36h13M27 39h10M25 42h14M25.5 27.8h13') + shine('M17.4 24.2h2.7M43.9 24.2h2.7'),
   },
+  till: {
+    title: 'Till',
+    // brass, as on an old shop till: amber is Joinery's color
+    light: ['#ca8a04', '#713f12', '#422006'],
+    dark: ['#facc15', '#a16207', '#4a2507'],
+    tint: '#fef3c7',
+    // the front of a till drawer with its keyhole: the drawer keeps the values safe. The keyhole
+    // is a hole, so it has no side, and it is in the dark color, so it reads at 16 px.
+    layers: [
+      (m) => `
+      <rect x="11.5" y="19" width="41" height="28" rx="4" fill="${m}"/>`,
+      (m, k, side) =>
+        side
+          ? ''
+          : `
+      <g class="d" fill="currentColor"><circle cx="32" cy="30.6" r="3.4"/><path d="M30.3 32.4h3.4l1 6.6h-5.4Z"/></g>`,
+    ],
+    marks:
+      ink('M17.7 23h28.6a2.2 2.2 0 0 1 2.2 2.2v15.6a2.2 2.2 0 0 1-2.2 2.2H17.7a2.2 2.2 0 0 1-2.2-2.2V25.2a2.2 2.2 0 0 1 2.2-2.2Z') +
+      shine('M14.2 21.2h35.6'),
+  },
   skillsaw: {
     title: 'Skillsaw',
     // steel, as a saw blade is: rose is Meridian's color
@@ -352,6 +373,24 @@ const gems = {
       <path d="M12 36.8H27.14L22.14 22.8H41.86L36.86 36.8H52V47a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4Z" fill="${k}"/>`,
     ],
     marks: ink('M16 17h12M32 17h16M15.5 27h4.5M45 27h4M15.5 31.5h6M43.5 31.5h5M28.5 26.5v20M35.5 26.5v20M18 40.5v7M46 40.5v7') + shine('M25 24.2h14'),
+  },
+  foreman: {
+    title: 'Foreman',
+    // blue, as a blueprint is: sky is Jig's color and indigo is Switchyard's
+    light: ['#3b82f6', '#1e3a8a', '#172554'],
+    dark: ['#60a5fa', '#1e40af', '#1c2d6b'],
+    tint: '#dbeafe',
+    // a foreman's clipboard: the board, its clip, two open tasks, and one task checked off
+    flat: `
+    <g opacity="0.5"><path d="M21.5 26h21M21.5 31.5h13" fill="none" stroke="url(#f)" stroke-width="3" stroke-linecap="round"/></g>`,
+    layers: [
+      (m, k, side) => `
+      <rect x="15" y="16.5" width="34" height="36" rx="5" fill="${side ? 'none' : '#fff'}" fill-opacity="0.16" stroke="${m}" stroke-width="3.5"/>
+      <rect x="24" y="11" width="16" height="9" rx="2.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M22 42 27 47l11-11.5" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+    ],
+    marks: ink('M28 15.5h8') + shine('M32.4 36.7l4.2-4.4'),
   },
 };
 
