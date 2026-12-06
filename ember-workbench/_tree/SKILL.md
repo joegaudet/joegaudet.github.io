@@ -101,8 +101,8 @@ ember-workbench/_tree/publish-kb.sh --ref till=my-branch   # build one project f
 1. It clones each repo of `projects.txt` that has no checkout, then fetches the default branch of
    each repo (or the `--ref`). It reads each project from a temporary worktree of that commit, so
    it does not change the branch or the files of your checkout.
-2. When `node_modules` has a `@skillsaw/cli` older than 0.5.0, it builds the CLI from the worktree
-   of `joegaudet/skillsaw` with pnpm and uses that build for this run only.
+2. It builds skillsaw in the worktree of `joegaudet/skillsaw` with pnpm, and sets `SKILLSAW_REPO`
+   to that worktree for the build. Thus it does not use or change the build of your checkout.
 3. It runs `build --public`, then commits `ember-workbench/knowledge-base/index.html` on the
    current branch of the site, and pushes the branch. The commit message names the commit of each
    project. A push to `master` publishes the page.
