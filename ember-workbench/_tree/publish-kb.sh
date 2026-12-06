@@ -16,9 +16,10 @@
 #    when that path is missing. Then it fetches the default branch of the repo (or the --ref). It
 #    does not change the branch or the files of your checkout: it adds a temporary worktree of the
 #    fetched commit, and removes the worktree at the end.
-# 2. Skillsaw. It runs `npm install` in this folder when node_modules has no @skillsaw/cli. The page
-#    frame is in @skillsaw/cli 0.5.0. When node_modules has an older version, the script builds the
-#    CLI from the worktree of joegaudet/skillsaw (pnpm), and uses that build for this run only.
+# 2. Skillsaw. The tree tools use skillsaw from its checkout, not from npm (skillsaw.mjs). The
+#    script builds the CLI in the worktree of joegaudet/skillsaw (pnpm), and sets SKILLSAW_REPO to
+#    it for the build. Thus the page and the knowledge base of skillsaw come from the same commit.
+#    It runs `npm install` in this folder when node_modules has no `marked`.
 # 3. Build. It runs `workbench-tree.mjs build --public` on the worktrees. The build writes
 #    ember-workbench/knowledge-base/index.html. It stops when a project has a page with no URL.
 # 4. Publish. When the page changed, the script commits only that file on the current branch, and
@@ -52,7 +53,7 @@ while [ $# -gt 0 ]; do
     --projects) [ $# -ge 2 ] || die "--projects needs a file"; projects="$(cd "$(dirname "$2")" && pwd)/$(basename "$2")"; shift 2 ;;
     --no-push) push=0; shift ;;
     --no-commit) commit=0; push=0; shift ;;
-    -h | --help) sed -n '2,27p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h | --help) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "${BASH_SOURCE[0]}"; exit 0 ;;
     *) die "unknown option $1 (see --help)" ;;
   esac
 done
@@ -70,22 +71,8 @@ default_branch() {
   git -C "$1" ls-remote --symref origin HEAD | awk '/^ref:/ { sub("refs/heads/", "", $2); print $2; exit }'
 }
 
-# 0 (true) when version $1 is older than version $2.
-older() {
-  node -e 'const v = (s) => s.split("-")[0].split(".").map(Number)
-const [a, b] = [v(process.argv[1]), v(process.argv[2])]
-for (let i = 0; i < 3; i++) if (a[i] !== b[i]) process.exit(a[i] < b[i] ? 0 : 1)
-process.exit(1)' "$1" "$2"
-}
-
 tmp="$(mktemp -d "${TMPDIR:-/tmp}/workbench-kb.XXXXXX")"
-cli="$here/node_modules/@skillsaw/cli"
 cleanup() {
-  # Put back the @skillsaw/cli of npm, when this run used a build from main.
-  if [ -e "$tmp/cli-npm" ] || [ -L "$tmp/cli-npm" ]; then
-    rm -f "$cli"
-    mv "$tmp/cli-npm" "$cli"
-  fi
   if [ -f "$tmp/worktrees" ]; then
     while IFS=$'\t' read -r checkout worktree; do
       git -C "$checkout" worktree remove --force "$worktree" 2>/dev/null || true
@@ -138,19 +125,19 @@ done
 
 # ---- 2. skillsaw ----
 
-if [ ! -f "$cli/package.json" ]; then
+if [ ! -d "$here/node_modules/marked" ]; then
   say "npm install in $here"
   (cd "$here" && npm install --no-audit --no-fund --silent)
 fi
-version="$(node -p "require('$cli/package.json').version")"
-if older "$version" 0.5.0; then
-  [ -d "$tmp/skillsaw" ] ||
-    die "@skillsaw/cli $version has no page frame, and $projects has no joegaudet/skillsaw to build 0.5.0 from"
-  command -v pnpm >/dev/null || die "pnpm is not installed: it builds skillsaw from main"
-  say "build   @skillsaw/cli from joegaudet/skillsaw ($version in node_modules is older than 0.5.0)"
-  (cd "$tmp/skillsaw" && pnpm install --frozen-lockfile --silent && pnpm --filter @skillsaw/cli build >/dev/null)
-  mv "$cli" "$tmp/cli-npm"
-  ln -s "$tmp/skillsaw/packages/cli" "$cli"
+if [ -d "$tmp/skillsaw" ]; then
+  command -v pnpm >/dev/null || die "pnpm is not installed: it builds skillsaw from its checkout"
+  say "build   skillsaw $(git -C "$tmp/skillsaw" rev-parse --short HEAD)"
+  (cd "$tmp/skillsaw" && pnpm install --frozen-lockfile --silent && pnpm --filter @skillsaw/cli build >/dev/null) ||
+    die "cannot build skillsaw in $tmp/skillsaw"
+  export SKILLSAW_REPO="$tmp/skillsaw"
+else
+  # No joegaudet/skillsaw in the list: skillsaw.mjs uses SKILLSAW_REPO, else projects.txt.
+  say "skillsaw: not in $projects, so the build uses ${SKILLSAW_REPO:-the checkout in $here/projects.txt}"
 fi
 
 # ---- 3. build ----

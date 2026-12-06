@@ -64,18 +64,17 @@ npm install
 ln -s "$PWD" ~/.claude/skills/workbench-tree
 ```
 
-`npm install` gets `@skillsaw/cli`. The script uses its library and its CLI. After a skillsaw
-release, run `npm install @skillsaw/cli@latest` here, so that this tree and the trees of the
-projects come from the same version.
-
-The page frame is in skillsaw 0.5.0. Until that release is on npm, build skillsaw from `main`
-and link it here. `npm install` puts the npm release back.
+`npm install` gets `marked` for the converter. Skillsaw does not come from npm: the scripts
+use the CLI and the library of the skillsaw checkout, so they get each change of skillsaw when
+it is on `main`, before a release. The checkout is the `joegaudet/skillsaw` line of
+`projects.txt` (or `SKILLSAW_REPO`). Build it once, and again after each pull:
 
 ```sh
 cd ~/dev/skillsaw && git pull && pnpm install && pnpm --filter @skillsaw/cli build
-cd ~/dev/joegaudet.github.io/ember-workbench/_tree
-rm -rf node_modules/@skillsaw/cli && ln -s ~/dev/skillsaw/packages/cli node_modules/@skillsaw/cli
 ```
+
+The scripts stop when the checkout or its build is missing, and warn when the build is older
+than the source. `skillsaw.mjs` finds the checkout; `../_release/` uses it too.
 
 ## Commands
 
@@ -102,8 +101,8 @@ ember-workbench/_tree/publish-kb.sh --ref till=my-branch   # build one project f
 1. It clones each repo of `projects.txt` that has no checkout, then fetches the default branch of
    each repo (or the `--ref`). It reads each project from a temporary worktree of that commit, so
    it does not change the branch or the files of your checkout.
-2. When `node_modules` has a `@skillsaw/cli` older than 0.5.0, it builds the CLI from the worktree
-   of `joegaudet/skillsaw` with pnpm and uses that build for this run only.
+2. It builds skillsaw in the worktree of `joegaudet/skillsaw` with pnpm, and sets `SKILLSAW_REPO`
+   to that worktree for the build. Thus it does not use or change the build of your checkout.
 3. It runs `build --public`, then commits `ember-workbench/knowledge-base/index.html` on the
    current branch of the site, and pushes the branch. The commit message names the commit of each
    project. A push to `master` publishes the page.
