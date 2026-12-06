@@ -20,7 +20,7 @@ GH_TOKEN=$(gh auth token --user joegaudet) node ~/.claude/skills/add-to-workbenc
   <slug> --checkout <local checkout> --remote --npm <main package>
 ```
 
-`<slug>` is the repo name under `joegaudet/`, and the docs folder on joegaudet.com.
+`<slug>` is the repo name under `joegaudet/`. Its Pages site is at `joegaudet.com/<slug>/`, and readers see it at `ember-workbench.dev/<slug>/` through the hub proxy.
 Use the output as the plan. Write the plan as a list of the failed items, in step order.
 Do not do a step that the checker shows as done.
 
@@ -45,16 +45,22 @@ Do the steps in this order. A later step uses the result of an earlier step.
      package from the laptop, then trusts it. Do not publish or trust it yourself.
 4. **Docs site, footer and tests.**
    - A marketing site and a guide in `docs-app/`, like the other tools, and `pages.yml` that
-     deploys it to `https://joegaudet.com/<slug>/`.
+     deploys it to GitHub Pages (`joegaudet.com/<slug>/`). Readers see it at
+     `https://ember-workbench.dev/<slug>/`, so the links, the canonical tag and the `homepage` use
+     that URL.
    - The footer kit: `node scripts/workbench-footer/footer.mjs --from <site>/ember-workbench/footer`
      and `workbench-footer.json`. See `ember-workbench/footer/README.md`.
    - Every component has a Harnessed harness in `packages/test-support`. Every test sample in
      the guide uses the harnesses and `@harnessed-ts/should`.
    - Demos and stories use Joinery components and styles. A project with components has Jig
-     stories at `joegaudet.com/<slug>/stories/`, and the Jig homepage links to them.
+     stories at `ember-workbench.dev/<slug>/stories/`, and the Jig homepage links to them.
 5. **Workbench page** (in a new worktree of `joegaudet.github.io`, on a new branch):
    - `ember-workbench/_release/repos.txt`: `joegaudet/<slug>:<local checkout>`.
-   - `ember-workbench/footer/family.json`: the tool, in the order of the catalog.
+   - `ember-workbench/workbench-sites.js`: the repo, then run `node ember-workbench/_src/sites.mjs`
+     to write `vercel.json`. The hub proxy serves the site at `ember-workbench.dev/<slug>/`.
+   - `ember-workbench/sitemap.xml`: `https://ember-workbench.dev/<slug>/`.
+   - `ember-workbench/footer/family.json`: the tool, in the order of the catalog, with the URL
+     `https://ember-workbench.dev/<slug>/`.
    - The gem: add it to `ember-workbench/_src/gems/build.mjs` and run `node build.mjs`. Follow
      the motif rules in its `README.md`. Do not edit an SVG by hand.
    - `_tests/tools.mjs`: the tool with `status: 'bench'` until it is on npm and its docs answer
