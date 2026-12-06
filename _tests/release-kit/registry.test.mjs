@@ -271,6 +271,20 @@ describe('audit.mjs', () => {
     }
   })
 
+  it('audits an app repo with no npm package', async () => {
+    const root = fixture({
+      'release-kit.json': JSON.stringify({ repo: 'joegaudet/kiln', app: { version: 'app/package.json', build: 'pnpm make', artifacts: 'out/*' } }),
+      'app/package.json': JSON.stringify({ name: 'kiln', version: '1.0.0', private: true }),
+      '.github/workflows/release.yml': 'name: release\n',
+    })
+    try {
+      const result = await auditRepo('joegaudet/kiln', { source: localSource(root), fetch: fakeFetch({}) })
+      assert.deepEqual(result.npm, [])
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
+
   it('does not ask for rubygemsOwner when release-kit.json has it', async () => {
     const root = fixture({
       ...benchdog,
