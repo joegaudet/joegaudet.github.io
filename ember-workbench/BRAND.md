@@ -197,6 +197,7 @@ The colours of the tools now:
 | Meridian   | `#fb7185`                        |
 | Harnessed  | `#a78bfa`                        |
 | Jig        | `#38bdf8`                        |
+| Till       | `#facc15`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 
@@ -268,7 +269,7 @@ and no two-part saying.
 | ------------------------------------------- | ------------------------------------------- |
 | Hold one part still.                        | A component workshop inside your Ember app. |
 | Your API sends strings. Your UI gets enums. | Turn API strings into enums with behaviour. |
-| The tools on my bench for ambitious apps.   | The twelve tools in my Ember tool set.      |
+| The tools on my bench for ambitious apps.   | The thirteen tools in my Ember tool set.    |
 
 **Make only true claims.** Do not say "every", "any" or "all" when it is not true. Count, or name
 the things.

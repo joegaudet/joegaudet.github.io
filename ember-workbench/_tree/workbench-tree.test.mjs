@@ -1,13 +1,12 @@
 // Tests for workbench-tree.mjs. Run: npm test (in ember-workbench/_tree/, after npm install).
-// The last test makes real projects with the skillsaw CLI of this folder.
+// The last test makes real projects with the skillsaw CLI of the skillsaw checkout (skillsaw.mjs).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { parse } from '@skillsaw/cli'
+import { importSkillsaw, skillsawCli } from './skillsaw.mjs'
 import {
   build,
   bundleHref,
@@ -25,6 +24,8 @@ import {
   whatsNew,
   withFamily,
 } from './workbench-tree.mjs'
+
+const { parse } = await importSkillsaw()
 
 test('parseProjects reads each repo and its checkout, and skips comments', () => {
   const text = '# the tools\njoegaudet/jig:~/dev/jig\n\njoegaudet/ember-joinery:/src/joinery   # trailing\n# joegaudet/x:~/x\n'
@@ -145,9 +146,7 @@ test('findProject accepts the slug, the repo, the name or the short name', () =>
 
 // ---- with real projects ----
 
-const require = createRequire(import.meta.url)
-const pkg = require.resolve('@skillsaw/cli/package.json')
-const CLI = join(dirname(pkg), JSON.parse(readFileSync(pkg, 'utf8')).bin.skillsaw)
+const CLI = skillsawCli()
 function run(cwd, cmd, args) {
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8' })
   assert.equal(r.status, 0, `${cmd} ${args.join(' ')}: ${r.stderr}`)
