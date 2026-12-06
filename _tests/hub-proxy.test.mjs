@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { rewriteLinks, upstreamFor } from '../ember-workbench/middleware.js';
-import { site } from '../ember-workbench/workbench-sites.js';
+import { SITES, site } from '../ember-workbench/workbench-sites.js';
 
 test('a tool path goes to the Pages site of its repo', () => {
   assert.equal(upstreamFor('/benchdog'), 'https://joegaudet.com/benchdog');
@@ -19,8 +19,9 @@ test('a hub path and a look-alike path are not proxied', () => {
 
 test('links to a tool on joegaudet.com go to ember-workbench.dev', () => {
   const html = '<a href="https://joegaudet.com/switchyard/">S</a><a href="https://joegaudet.com/ember-joinery/guide/">J</a>';
+  const joinery = SITES.find((s) => s.repo === 'ember-joinery').slug;
   assert.equal(rewriteLinks(html),
-    '<a href="https://ember-workbench.dev/switchyard/">S</a><a href="https://ember-workbench.dev/ember-joinery/guide/">J</a>');
+    `<a href="https://ember-workbench.dev/switchyard/">S</a><a href="https://ember-workbench.dev/${joinery}/guide/">J</a>`);
 });
 
 test('the old hub copy goes to the hub, with its images', () => {

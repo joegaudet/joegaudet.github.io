@@ -76,7 +76,7 @@
             </a>
             <div class="projects">
                 <article class="project harnessed">
-                    <h3><img src="ember-workbench/images/logos/harnessed.svg" alt="" width="28" height="28"/><a href="/harnessed/">Harnessed</a></h3>
+                    <h3><img src="ember-workbench/images/logos/harnessed.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/harnessed/">Harnessed</a></h3>
                     <p>Test harnesses for components and pages. Write a harness once. It drives your component in jsdom,
                         Playwright, Cypress, Ember, WebdriverIO and other test tools.</p>
                     <pre><code><span class="k">class</span> LoginFormHarness <span class="k">extends</span> ComponentHarness {
@@ -88,14 +88,14 @@
 <span class="c">// the same class, in jsdom or a real browser</span>
 <span class="k">await new</span> LoginFormHarness(pw(page)).signInAs(…)</code></pre>
                     <ul class="links">
-                        <li><a href="/harnessed/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/harnessed/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/harnessed">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@harnessed-ts/core">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project enums">
-                    <h3><img src="ember-workbench/images/logos/real-enums.svg" alt="" width="28" height="28"/><a href="/real-enums/">Real Enums</a></h3>
+                    <h3><img src="ember-workbench/images/logos/real-enums.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/real-enums/">Real Enums</a></h3>
                     <p>Enums that are real classes. The label, the CSS class and the next state live on the value. They
                         are not in an if/else ladder in every template. Adapters for WarpDrive, TanStack Query, SWR, RTK
                         Query, Apollo and urql.</p>
@@ -107,14 +107,14 @@
   <span class="k">get</span> className() { <span class="k">return</span> `badge badge--${<span class="k">this</span>.value}` }
 }</code></pre>
                     <ul class="links">
-                        <li><a href="/real-enums/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/real-enums/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/real-enums">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/real-enums">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project millwork">
-                    <h3><img src="ember-workbench/images/logos/millwork.svg" alt="" width="28" height="28"/><a href="/millwork/">Millwork</a></h3>
+                    <h3><img src="ember-workbench/images/logos/millwork.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/millwork/">Millwork</a></h3>
                     <p>Shapes, values and wire codecs for WarpDrive and ember-data. Money, dates, decimals, phone
                         numbers, colors and nested shapes come from the wire as real objects. The objects compare by
                         value. Shapes track their own changes and roll back. Codegen writes models, enums, validators
@@ -130,15 +130,15 @@
 invoice.total.toDecimalString() <span class="c">// "19.99"</span>
 invoice.total === invoice.total  <span class="c">// true</span></code></pre>
                     <ul class="links">
-                        <li><a href="/millwork/">Docs</a></li>
-                        <li><a href="/millwork/codegen/">Codegen</a></li>
+                        <li><a href="https://ember-workbench.dev/millwork/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/millwork/codegen/">Codegen</a></li>
                         <li><a href="https://github.com/joegaudet/millwork">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@millwork-ts/core">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project formwright">
-                    <h3><img src="ember-workbench/images/logos/ember-formwright.svg" alt="" width="28" height="28"/><a href="/ember-formwright/">Formwright</a></h3>
+                    <h3><img src="ember-workbench/images/logos/ember-formwright.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/formwright/">Formwright</a></h3>
                     <p>Declarative, accessible forms for Ember. Formwright handles labels, ids, errors, aria-invalid,
                         dirty state and nested saves. You can use any Standard Schema validator and any data layer.</p>
                     <pre><code>&lt;<span class="k">Form</span> @model={{@user}} @validator={{userSchema}} @onSubmit={{@save}} <span class="k">as</span> |f|&gt;
@@ -146,14 +146,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   &lt;<span class="k">f.Field</span> @for=<span class="k">"plan"</span> @control=<span class="k">"select"</span> @options={{@plans}} /&gt;
 &lt;/<span class="k">Form</span>&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/ember-formwright/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/formwright/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/ember-formwright">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@ember-formwright/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project joinery">
-                    <h3><img src="ember-workbench/images/logos/ember-joinery.svg" alt="" width="28" height="28"/><a href="/ember-joinery/">Joinery</a></h3>
+                    <h3><img src="ember-workbench/images/logos/ember-joinery.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/joinery/">Joinery</a></h3>
                     <p>shadcn/ui for Ember: every component and example. Each one is accessible to WCAG 2.2 AA. Every
                         test runs an axe audit, and each component has a harness. Joinery uses shadcn's styles, and
                         Tailwind is optional. Joinery also has application shells for web, macOS, iPadOS and iOS
@@ -165,14 +165,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   &lt;/<span class="k">d.Content</span>&gt;
 &lt;/<span class="k">Dialog</span>&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/ember-joinery/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/joinery/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/ember-joinery">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@ember-joinery/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project lattice">
-                    <h3><img src="ember-workbench/images/logos/ember-lattice.svg" alt="" width="28" height="28"/><a href="/ember-lattice/">Lattice</a></h3>
+                    <h3><img src="ember-workbench/images/logos/ember-lattice.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/lattice/">Lattice</a></h3>
                     <p>One grid for every collection: lists, feeds, tables, boards and spreadsheets for Ember. The
                         headless engine is a port of TanStack. A server protocol comes with Node, Rails and Python
                         servers. Sheets run on IronCalc, with live collaboration. Declare the columns in the template.
@@ -184,14 +184,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   &lt;/<span class="k">g.Column</span>&gt;
 &lt;/<span class="k">LatticeGrid</span>&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/ember-lattice/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/lattice/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/ember-lattice">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@ember-lattice/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project switchyard">
-                    <h3><img src="ember-workbench/images/logos/switchyard.svg" alt="" width="28" height="28"/><a href="/switchyard/">Switchyard</a></h3>
+                    <h3><img src="ember-workbench/images/logos/switchyard.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/switchyard/">Switchyard</a></h3>
                     <p>Statecharts for Ember, written as classes. States are Real Enums values, events are decorated
                         methods, and context is tracked fields. Switchyard does everything that xstate does, with the
                         same semantics. It draws the diagram from the code.</p>
@@ -205,14 +205,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   <span class="k">async</span> load(signal: AbortSignal) { … }
 }</code></pre>
                     <ul class="links">
-                        <li><a href="/switchyard/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/switchyard/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/switchyard">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@switchyard-ts/core">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project benchdog">
-                    <h3><img src="ember-workbench/images/logos/benchdog.svg" alt="" width="28" height="28"/><a href="/benchdog/guide/">Benchdog</a></h3>
+                    <h3><img src="ember-workbench/images/logos/benchdog.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/benchdog/guide/">Benchdog</a></h3>
                     <p>Feature flags, experiments, APM and access control for Ember, Rails, Django and Node. Roll out a
                         feature with Flipper-style gates, and measure it with always-valid experiments. Follow each request
                         in traces, errors and session replay on OpenTelemetry. Control who can do what with RBAC, ABAC and
@@ -224,15 +224,15 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   &lt;<span class="k">:off</span>&gt;&lt;OldCheckout /&gt;&lt;/<span class="k">:off</span>&gt;
 &lt;/<span class="k">Flag</span>&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/benchdog/guide/">Docs</a></li>
-                        <li><a href="/benchdog/#demo-title">Demo</a></li>
+                        <li><a href="https://ember-workbench.dev/benchdog/guide/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/benchdog/#demo-title">Demo</a></li>
                         <li><a href="https://github.com/joegaudet/benchdog">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@benchdog-ts/core">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project marquetry">
-                    <h3><img src="ember-workbench/images/logos/ember-marquetry.svg" alt="" width="28" height="28"/><a href="/ember-marquetry/">Marquetry</a></h3>
+                    <h3><img src="ember-workbench/images/logos/ember-marquetry.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/marquetry/">Marquetry</a></h3>
                     <p>Generative UI for Ember. A model streams a JSON spec. A catalog limits what the model can use.
                         Joinery components render the spec while it streams: layouts, forms, charts, chat and MCP Apps.
                         Marquetry renders no HTML from the model.</p>
@@ -245,14 +245,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   @streaming={{this.generation.isStreaming}}
 /&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/ember-marquetry/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/marquetry/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/ember-marquetry">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@ember-marquetry/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project jig">
-                    <h3><img src="ember-workbench/images/logos/jig.svg" alt="" width="28" height="28"/><a href="/jig/">Jig</a></h3>
+                    <h3><img src="ember-workbench/images/logos/jig.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/jig/">Jig</a></h3>
                     <p>A component workshop for Ember: Storybook, for Ember only. Write a story as a .gts file. Jig
                         shows the component alone, in an isolated canvas, with typed controls, accessibility checks and
                         docs pages. The same stories run as QUnit tests and as screenshots.</p>
@@ -264,14 +264,14 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
 
 <span class="k">export const</span> template = &lt;template&gt;&lt;Counter /&gt;&lt;/template&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/jig/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/jig/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/jig">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@jig-ts/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project meridian">
-                    <h3><img src="ember-workbench/images/logos/meridian.svg" alt="" width="28" height="28"/><a href="/meridian/">Meridian</a></h3>
+                    <h3><img src="ember-workbench/images/logos/meridian.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/meridian/">Meridian</a></h3>
                     <p>Maps, places and routes for Ember. One declarative MapLibre map, any tile server, and any
                         provider for geocoding, places and routing. Meridian also has place autocomplete, directions,
                         draw tools, deck.gl layers and H3 hexagon clusters.</p>
@@ -284,41 +284,41 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
   &lt;<span class="k">map.NavigationControl</span> @position=<span class="k">"top-right"</span> /&gt;
 &lt;/<span class="k">MeridianMap</span>&gt;</code></pre>
                     <ul class="links">
-                        <li><a href="/meridian/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/meridian/">Docs</a></li>
                         <li><a href="https://github.com/joegaudet/meridian">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@meridian-ts/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project scribe">
-                    <h3><img src="ember-workbench/images/logos/scribe.svg" alt="" width="28" height="28"/><a href="/scribe/">Scribe</a></h3>
+                    <h3><img src="ember-workbench/images/logos/scribe.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/scribe/">Scribe</a></h3>
                     <p>Search and a command palette for Ember. One Search component works with eight providers, from Typesense and Algolia to Postgres and an in-browser index. The palette has steps, a preview pane, key bindings, undo and history. Command servers for Rails, Django, FastAPI, Next.js, Node and Laravel use one JSON:API protocol.</p>
                     <pre><code><span class="k">pnpm</span> add @scribe-ts/core @scribe-ts/ember @scribe-ts/palette</code></pre>
                     <ul class="links">
-                        <li><a href="/scribe/">Docs</a></li>
-                        <li><a href="/scribe/guide/">Guide</a></li>
+                        <li><a href="https://ember-workbench.dev/scribe/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/scribe/guide/">Guide</a></li>
                         <li><a href="https://github.com/joegaudet/scribe">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@scribe-ts/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project spline">
-                    <h3><img src="ember-workbench/images/logos/spline.svg" alt="" width="28" height="28"/><a href="/spline/">Spline</a></h3>
+                    <h3><img src="ember-workbench/images/logos/spline.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/spline/">Spline</a></h3>
                     <p>Flowcharts, node editors, diagrams and relational charts for Ember, on the Glimmer renderer.
                         Spline is a port of <code>@xyflow/system</code>, the engine of React Flow. A node gets no event
                         listener until a user works with it. A WebGL layer draws large graphs and large-data charts.
                         Spline has a full editor, auto layout, and importers for Mermaid, DOT, JSON Canvas and ELK JSON.</p>
                     <pre><code><span class="k">pnpm</span> add @spline-ts/core @spline-ts/ember</code></pre>
                     <ul class="links">
-                        <li><a href="/spline/">Docs</a></li>
-                        <li><a href="/spline/guide/">Guide</a></li>
+                        <li><a href="https://ember-workbench.dev/spline/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/spline/guide/">Guide</a></li>
                         <li><a href="https://github.com/joegaudet/spline">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@spline-ts/ember">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project skillsaw">
-                    <h3><img src="ember-workbench/images/logos/skillsaw.svg" alt="" width="28" height="28"/><a href="/skillsaw/">Skillsaw</a></h3>
+                    <h3><img src="ember-workbench/images/logos/skillsaw.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/skillsaw/">Skillsaw</a></h3>
                     <p>Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR and
                         polish. Other skills cover walkthroughs with a narrated video, and tickets and backlog triage
                         in Linear, Jira or GitHub Issues. A knowledge base shows all the pages, and each page links back
@@ -335,15 +335,15 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
 <span class="c"># only for you: no change for your team</span>
 <span class="k">npx</span> @skillsaw/cli install --local</code></pre>
                     <ul class="links">
-                        <li><a href="/skillsaw/">Docs</a></li>
-                        <li><a href="/skillsaw/guide/">Guide</a></li>
+                        <li><a href="https://ember-workbench.dev/skillsaw/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/skillsaw/guide/">Guide</a></li>
                         <li><a href="https://github.com/joegaudet/skillsaw">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@skillsaw/cli">npm</a></li>
                     </ul>
                 </article>
 
                 <article class="project dovetail">
-                    <h3><img src="ember-workbench/images/logos/dovetail.svg" alt="" width="28" height="28"/><a href="/dovetail/">Dovetail</a></h3>
+                    <h3><img src="ember-workbench/images/logos/dovetail.svg" alt="" width="28" height="28"/><a href="https://ember-workbench.dev/dovetail/">Dovetail</a></h3>
                     <p>Live and offline sync for Ember. Server changes go into the WarpDrive store, writes are
                         optimistic, and a queue keeps writes while the app is offline. Co-edit in Tiptap with Yjs,
                         Loro or Automerge, with presence, status components and notifications. A Node server and a
@@ -354,9 +354,9 @@ invoice.total === invoice.total  <span class="c">// true</span></code></pre>
 <span class="c"># a Rails backend</span>
 <span class="k">bundle</span> add dovetail-rails</code></pre>
                     <ul class="links">
-                        <li><a href="/dovetail/">Docs</a></li>
-                        <li><a href="/dovetail/guide/">Guide</a></li>
-                        <li><a href="/dovetail/stories/">Stories</a></li>
+                        <li><a href="https://ember-workbench.dev/dovetail/">Docs</a></li>
+                        <li><a href="https://ember-workbench.dev/dovetail/guide/">Guide</a></li>
+                        <li><a href="https://ember-workbench.dev/dovetail/stories/">Stories</a></li>
                         <li><a href="https://github.com/joegaudet/dovetail">GitHub</a></li>
                         <li><a href="https://www.npmjs.com/package/@dovetail-ts/core">npm</a></li>
                     </ul>
