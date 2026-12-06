@@ -39,6 +39,10 @@ export const tools = [
     links: { github: 'https://github.com/joegaudet/till' } },
   { id: 'foreman', name: 'Foreman', group: 'agents', status: 'bench',
     links: { github: 'https://github.com/joegaudet/foreman' } },
+  // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA. Its site
+  // has the guide and a live demo before the first release.
+  { id: 'kiln', name: 'Kiln', group: 'review', status: 'bench', anywhere: true, site: 'https://joegaudet.com/kiln/',
+    links: { guide: 'https://joegaudet.com/kiln/guide/', demo: 'https://joegaudet.com/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
   { id: 'spline', name: 'Spline', group: 'diagrams', status: 'bench', site: 'https://joegaudet.com/spline/',
     links: { github: 'https://github.com/joegaudet/spline' } },
 ];
