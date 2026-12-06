@@ -19,8 +19,9 @@ For each tool:
      released when `gh release view --repo joegaudet/kiln` finds a release AND its docs URL
      answers 200. Do not use the npm rule for Kiln. When it ships, give it no `npm` link and
      no line in the install section, because it has no package.
-     Kiln is in `ember-workbench/footer/family.json` already, because its PWA at
-     https://joegaudet.com/kiln/ is live.
+     Kiln is in `ember-workbench/footer/family.json` already, because its page at
+     https://joegaudet.com/kiln/ is live. The PWA is at https://joegaudet.com/kiln/app/ and the
+     demo at https://joegaudet.com/kiln/demo/.
    - Skillsaw: `@skillsaw/cli`, docs at https://joegaudet.com/skillsaw/,
      repo https://github.com/joegaudet/skillsaw
    - Foreman: `@foreman-ts/core`, docs at https://joegaudet.com/foreman/,
