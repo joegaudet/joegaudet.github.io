@@ -175,7 +175,7 @@ test.describe('Ember Workbench page', () => {
     await page.goto(PAGE);
     const card = page.locator('[data-tool="millwork"]');
     await expect(card).toContainText('from OpenAPI, JSON:API or GraphQL');
-    await expect(card.getByRole('link', { name: 'Codegen' })).toHaveAttribute('href', 'https://joegaudet.com/millwork/codegen/');
+    await expect(card.getByRole('link', { name: 'Codegen' })).toHaveAttribute('href', 'https://ember-workbench.dev/millwork/codegen/');
     for (const fit of ['.fit-wide', '.fit-narrow']) {
       await expect(page.locator(`${fit} .contract text`).first(), fit).toContainText('contract');
       await expect(page.locator(`${fit} title`), fit).toContainText('contract');
@@ -195,7 +195,8 @@ test.describe('Ember Workbench page', () => {
     tools.forEach((tool, i) => {
       const part = ld.hasPart[i];
       if (tool.status === 'shipped') {
-        expect(part.url, tool.id).toMatch(/^https:\/\/joegaudet\.com\//);
+        // The move to ember-workbench.dev goes one tool at a time (ember-workbench/_src/sites.mjs).
+        expect(part.url, tool.id).toMatch(/^https:\/\/(joegaudet\.com|ember-workbench\.dev)\//);
         expect(part.license, tool.id).toBe('https://opensource.org/licenses/MIT');
         expect(part.creativeWorkStatus, tool.id).toBeUndefined();
       } else {
@@ -383,8 +384,9 @@ test.describe('homepage and sitemap', () => {
     expect(await res.text()).not.toContain('ember-workbench');
   });
 
-  test('the workbench folder has the CNAME, robots.txt and sitemap for its own domain', async ({ request }) => {
-    expect((await (await request.get(`${PAGE}CNAME`)).text()).trim()).toBe(new URL(SITE).hostname);
+  test('the workbench folder has robots.txt and the sitemap for its own domain, and no CNAME', async ({ request }) => {
+    // Vercel serves ember-workbench.dev. A CNAME would let GitHub Pages ask for the domain again.
+    expect((await request.get(`${PAGE}CNAME`)).status()).toBe(404);
     expect(await (await request.get(`${PAGE}robots.txt`)).text()).toContain(`Sitemap: ${SITE}sitemap.xml`);
     const sitemap = await (await request.get(`${PAGE}sitemap.xml`)).text();
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
@@ -394,7 +396,10 @@ test.describe('homepage and sitemap', () => {
 
   test('the sitemap lists the docs of each shipped tool', async ({ request }) => {
     const text = await (await request.get('/sitemap.xml')).text();
-    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(text).toContain(`<loc>${tool.links.docs}</loc>`);
+    // A sitemap lists only its own host; the tools on ember-workbench.dev left this one.
+    const here = tools.filter((t) => t.status === 'shipped' && t.links.docs!.startsWith('https://joegaudet.com/'));
+    expect(here.length).toBeGreaterThan(0);
+    for (const tool of here) expect(text).toContain(`<loc>${tool.links.docs}</loc>`);
   });
 
   test('the homepage has a project card for each shipped tool', async ({ page }) => {
