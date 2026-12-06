@@ -19,3 +19,4 @@ joegaudet/skillsaw:~/dev/skillsaw
 joegaudet/dovetail:~/dev/dovetail
 joegaudet/scribe:~/dev/scribe
 joegaudet/till:~/dev/till
+joegaudet/foreman:~/dev/foreman
