@@ -32,7 +32,7 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('thirteen tools');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('fifteen tools');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
@@ -302,6 +302,16 @@ test.describe('homepage and sitemap', () => {
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
   });
+  test('the homepage and the Workbench show Lattice in the template form', async ({ page }) => {
+    await page.goto('/');
+    const code = page.locator('.projects .project.lattice pre code');
+    await expect(code).toContainText('<LatticeGrid @data={{orders}}');
+    await expect(code).toContainText('<g.Column');
+    await expect(code).not.toContainText('constructTable');
+    await page.goto(PAGE);
+    await expect(page.locator('[data-tool="ember-lattice"]')).toContainText('Declare the columns in the template');
+  });
+
   for (const path of ['/', '/cv.html', '/readme.html']) {
     test(`${path} writes each tool name with an uppercase first letter`, async ({ page }) => {
       await page.goto(path);

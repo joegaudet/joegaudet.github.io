@@ -73,6 +73,7 @@ npx playwright install chromium-headless-shell
 npm test              # Playwright spec for the Workbench page, the homepage link and the sitemap
 npm run links         # fails on a dead link in index.html or ember-workbench/index.html
 npm run test:footer   # the Workbench footer kit (ember-workbench/footer/)
+npm run test:release-kit  # the Workbench release kit (ember-workbench/release-kit/)
 node serve.mjs &      # a local server on port 4173, with gzip like GitHub Pages
 npm run lighthouse    # fails below 95 for performance or accessibility
 npm run screenshots   # desktop and phone, light and dark, into _tests/out/
@@ -82,8 +83,22 @@ The Workbench footer of each tool site comes from `ember-workbench/footer/`; see
 The footer of the Workbench page is written by `node ember-workbench/footer/footer.mjs`
 (settings: `workbench-footer.json`).
 
+Each tool repo publishes through the release kit in `ember-workbench/release-kit/`: one
+`release.yml`, with OIDC trusted publishing first. See its README. The audit of all the tools:
+
+```bash
+node ember-workbench/release-kit/audit.mjs --family ember-workbench/footer/family.json --local ~/dev
+```
+
+Until trust is set on each package, one npm token can publish for every repo. Make it in your own
+terminal. The token goes to the `NPM_TOKEN` secret of each repo and to a file on your laptop:
+
+```bash
+node ember-workbench/release-kit/token.mjs --yes
+```
+
 The tool list for the checks is in `_tests/tools.mjs`. When a tool on the bench ships, change
 its card in `ember-workbench/index.html` and its entry in `tools.mjs`.
 
-The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Skillsaw, Till, Switchyard, Real Enums and Harnessed cards come from `ember-workbench/_src/`. Run
+The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Scribe, Skillsaw, Switchyard, Real Enums, Harnessed, Dovetail and Till cards come from `ember-workbench/_src/`. Run
 `ember-workbench/_src/render-cards.sh` after you change them.

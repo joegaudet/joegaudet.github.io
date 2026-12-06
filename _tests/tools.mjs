@@ -18,6 +18,8 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/ember-lattice/', github: 'https://github.com/joegaudet/ember-lattice', npm: 'https://www.npmjs.com/package/@ember-lattice/ember' } },
   { id: 'meridian', name: 'Meridian', group: 'maps', status: 'shipped',
     links: { docs: 'https://joegaudet.com/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
+  { id: 'scribe', name: 'Scribe', group: 'search', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/scribe/', guide: 'https://joegaudet.com/scribe/guide/', github: 'https://github.com/joegaudet/scribe', npm: 'https://www.npmjs.com/package/@scribe-ts/ember' } },
   { id: 'switchyard', name: 'Switchyard', group: 'state', status: 'shipped',
     links: { docs: 'https://joegaudet.com/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
   { id: 'benchdog', name: 'Benchdog', group: 'release', status: 'shipped', anywhere: true,
@@ -28,6 +30,8 @@ export const tools = [
     links: { docs: 'https://joegaudet.com/jig/', github: 'https://github.com/joegaudet/jig', npm: 'https://www.npmjs.com/package/@jig-ts/ember' } },
   { id: 'skillsaw', name: 'Skillsaw', group: 'agents', status: 'shipped', anywhere: true,
     links: { docs: 'https://joegaudet.com/skillsaw/', guide: 'https://joegaudet.com/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
+  { id: 'dovetail', name: 'Dovetail', group: 'sync', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/dovetail/', guide: 'https://joegaudet.com/dovetail/guide/', stories: 'https://joegaudet.com/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
   { id: 'till', name: 'Till', group: 'config', status: 'bench', anywhere: true,
     links: { github: 'https://github.com/joegaudet/till' } },
 ];

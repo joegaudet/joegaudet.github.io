@@ -17,8 +17,10 @@
     --benchdog: #15803d;
     --jig: #0369a1;
     --meridian: #be123c;
+    --scribe: #1e40af;
     --skillsaw: #475569;
     --lattice: #a21caf;
+    --dovetail: #0e7490;
     --photo-filter: none;
     --hero-ink: #0f1720;
     color-scheme: light;
@@ -43,8 +45,10 @@
         --benchdog: #4ade80;
         --jig: #38bdf8;
         --meridian: #fb7185;
+        --scribe: #93c5fd;
         --skillsaw: #94a3b8;
         --lattice: #e879f9;
+        --dovetail: #22d3ee;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
         color-scheme: dark;
@@ -69,8 +73,10 @@
     --benchdog: #4ade80;
     --jig: #38bdf8;
     --meridian: #fb7185;
+    --scribe: #93c5fd;
     --skillsaw: #94a3b8;
     --lattice: #e879f9;
+    --dovetail: #22d3ee;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
     color-scheme: dark;
@@ -380,12 +386,20 @@ code, pre {
     --tint: var(--meridian);
 }
 
+.project.scribe {
+    --tint: var(--scribe);
+}
+
 .project.lattice {
     --tint: var(--lattice);
 }
 
 .project.skillsaw {
     --tint: var(--skillsaw);
+}
+
+.project.dovetail {
+    --tint: var(--dovetail);
 }
 
 .project h3 {

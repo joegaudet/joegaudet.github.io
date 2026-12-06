@@ -16,6 +16,12 @@ For each tool:
      repo https://github.com/joegaudet/ember-lattice
    - Skillsaw: `@skillsaw/cli`, docs at https://joegaudet.com/skillsaw/,
      repo https://github.com/joegaudet/skillsaw
+   - Foreman: `@foreman-ts/core`, docs at https://joegaudet.com/foreman/,
+     repo https://github.com/joegaudet/foreman
+   - Till: `@till-ts/core`, docs at https://joegaudet.com/till/,
+     repo https://github.com/joegaudet/till. When it ships, also add it to
+     `ember-workbench/footer/family.json`, and set `"slug": "till"` (with no `"logo"`) in
+     `workbench-footer.json` of the Till repo.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only
