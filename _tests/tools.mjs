@@ -43,6 +43,6 @@ export const tools = [
   // has the guide and a live demo before the first release.
   { id: 'kiln', name: 'Kiln', group: 'review', status: 'bench', anywhere: true, site: 'https://joegaudet.com/kiln/',
     links: { guide: 'https://joegaudet.com/kiln/guide/', demo: 'https://joegaudet.com/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
-  { id: 'spline', name: 'Spline', group: 'diagrams', status: 'bench', site: 'https://joegaudet.com/spline/',
-    links: { github: 'https://github.com/joegaudet/spline' } },
+  { id: 'spline', name: 'Spline', group: 'diagrams', status: 'shipped',
+    links: { docs: 'https://joegaudet.com/spline/', guide: 'https://joegaudet.com/spline/guide/', github: 'https://github.com/joegaudet/spline', npm: 'https://www.npmjs.com/package/@spline-ts/ember' } },
 ];
