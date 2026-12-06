@@ -61,7 +61,7 @@ registry must name `release.yml` of that repo as the trusted publisher of each p
 - npm: it adds `<owner/repo>` / `release.yml` to each package that has no trusted publisher. It
   uses `npm trust`, which needs npm 11.15 or later (the script uses `npx npm@11` if necessary).
 - PyPI and RubyGems.org: they have no API for this. The script prints the link to each form and
-  the values to type. The environment is `pypi` on PyPI and `rubygems` on RubyGems.org.
+  the values to type. The environment is `release` on both, as in the `release.yml` of the kit.
 
 Give the user this command, for their own terminal tab (npm asks for 2FA):
 

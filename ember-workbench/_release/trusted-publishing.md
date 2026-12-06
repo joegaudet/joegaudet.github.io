@@ -584,6 +584,48 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 - [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
+## till (bench, not released yet)
+
+Registries: npm now. The gems (`till`, `till-rails`) and the Python packages (`till-core`,
+`till-django`) come later: they carry the `till` binary, and the binary is not in them yet.  
+npm scope: `@till-ts/*`. Public packages: 13. None is on npm, and no name is taken on npm, PyPI or
+RubyGems.org (2026-12-06).  
+Merged: https://github.com/joegaudet/till/pull/3 (606e740 on `main`)
+
+### 1. Adopt the kit (PR)
+
+- [x] `release-kit.json`: npm and `pages`. No `pypi` or `rubygems` yet.
+- [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
+- [x] `binaries.yml` attaches the binaries to the GitHub release after `release.yml`. It publishes to
+  no registry, so `--check` passes.
+- [x] PR: https://github.com/joegaudet/till/pull/3 (CI passes)
+- [x] merge the PR, and close https://github.com/joegaudet/till/pull/4 (the same change, made a
+  second time)
+- [x] then add `joegaudet/till` to `repos.txt`, so that `release-workbench.sh` releases it
+
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+npm cannot set trust on a name that does not exist. Claim each name, or give the repo the token:
+
+```bash
+cd ~/dev/till && git switch main && git pull
+node scripts/release-kit/claim.mjs @till-ts/core          # dry run; add --yes for each of the 13 names
+node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes   # or: the token (run in joegaudet.github.io)
+```
+
+- [ ] 13 packages: `@till-ts/1password`, `@till-ts/aws`, `@till-ts/azure`, `@till-ts/cli`, `@till-ts/core`, `@till-ts/dovetail`, `@till-ts/edge`, `@till-ts/ember`, `@till-ts/gcp`, `@till-ts/next`, `@till-ts/node`, `@till-ts/vault`, `@till-ts/vite`
+
+### 3. Release through OIDC
+
+- [ ] merge the version PR; push the tag of its version
+- [ ] `binaries.yml` attached `till-*` and `SHA256SUMS` to the release
+- [ ] `node scripts/release-kit/audit.mjs --check`: 13 of 13 latest via OIDC
+
+### 4. PyPI and RubyGems (when the gem and the wheel carry the binary)
+
+- [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] a pending trusted publisher for each name: `joegaudet/till`, `release.yml`, environment `release`
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes

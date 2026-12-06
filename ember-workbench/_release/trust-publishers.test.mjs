@@ -1,7 +1,8 @@
 // Tests for the pure helpers of trust-publishers.mjs. Run: node --test ember-workbench/_release/*.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { atLeast, gemspecName, manifests, pyprojectName, trustState } from './trust-publishers.mjs'
+import { GEM_ENV, PYPI_ENV, atLeast, gemspecName, manifests, pyprojectName, trustState } from './trust-publishers.mjs'
+import { ENVIRONMENT } from '../release-kit/registry.mjs'
 
 test('manifests finds the npm, PyPI and gem manifests that release.yml publishes', () => {
   const paths = [
@@ -53,4 +54,11 @@ test('atLeast compares npm versions with 11.15.0', () => {
   assert.equal(atLeast('12.0.0'), true)
   assert.equal(atLeast('11.14.9'), false)
   assert.equal(atLeast('10.9.9'), false)
+})
+
+test('the PyPI and RubyGems.org environments are the environment of the release kit', () => {
+  // release.yml of the kit publishes in this environment. A trusted publisher that names another
+  // one refuses the publish.
+  assert.equal(PYPI_ENV, ENVIRONMENT)
+  assert.equal(GEM_ENV, ENVIRONMENT)
 })
