@@ -50,7 +50,7 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 | `projects.txt` | The projects: `<owner/repo>:<local checkout>`. The names and the order come from `../footer/family.json`. |
 | `template.html` | The Workbench page. It uses the CSS and the scripts of the skillsaw knowledge base. |
 | `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
-| `out/index.json` | The same tree as data, that `build` writes next to the page. `../_kb/CONTRACT.md` gives its format. |
+| `out/index.json` | The same tree as data, that `build` writes next to the page. `CONTRACT.md` of [joegaudet/lumberyard](https://github.com/joegaudet/lumberyard) gives its format. |
 | `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
 | `../knowledge-base/index.html` | The public Workbench page that `build --public` writes. Git tracks it. |
 | `../knowledge-base/index.json` | The public tree as data, that `build --public` writes. Git tracks it. |

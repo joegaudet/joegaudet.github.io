@@ -6,7 +6,7 @@
 //                                     pages and the documents under each; the main column has one pane for
 //                                     the tools, then one for each root page, with a row for each kind.
 //                                     It also writes index.json next to the page: the same tree as data,
-//                                     for the live knowledge base app (_kb/CONTRACT.md) and for agents
+//                                     for Lumberyard (CONTRACT.md of joegaudet/lumberyard) and for agents
 //   workbench-tree build --public     write the public Workbench page of the site
 //                                     (../knowledge-base/index.html, https://ember-workbench.dev/knowledge-base/).
 //                                     Each page link must be a URL: a claude.ai link or a URL under
@@ -623,7 +623,7 @@ ${projects.map((p) => toolRow(p, from)).join('\n')}
 }
 
 /**
- * The tree as data: the `index.json` of _kb/CONTRACT.md. The live knowledge base app and agents read
+ * The tree as data: the `index.json` of CONTRACT.md in joegaudet/lumberyard. Lumberyard and agents read
  * it. Like `render`, it writes nothing, and the same projects give the same data on each day.
  */
 export function indexOf(projects, from, family = readJson(FAMILY, {}), pub = false) {
