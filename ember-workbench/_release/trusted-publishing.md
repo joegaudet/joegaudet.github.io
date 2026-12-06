@@ -584,6 +584,28 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 - [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
+## spline (new, not on npm)
+
+Registries: npm  
+npm scope: `@spline-ts/*`. Public packages: 7.  
+Audit before: none of the packages is on npm.  
+Branch: `claude/spline-build` on `joegaudet/spline`
+
+### 1. Adopt the kit
+
+- [x] `node scripts/release-kit/release-kit.mjs --from <workbench release-kit>` (WI-1 of the Spline plan)
+- [x] `release-kit.json` filled in; `.prettierignore` and the lint ignores list `scripts/release-kit/`
+- [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
+
+### 2. First publish (laptop)
+
+Trusted publishing needs each package on npm first. The `oss-release` skill publishes the 0.x
+packages from the laptop, then trusts them. Do this when the plan reaches the first preview.
+
+- [ ] 7 packages on npm: `@spline-ts/core`, `ember`, `webgl`, `layout`, `io`, `charts`, `test-support`
+- [ ] `node scripts/release-kit/trust.mjs --yes`
+- [ ] `node scripts/release-kit/audit.mjs --check`
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes

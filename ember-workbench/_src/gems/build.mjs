@@ -353,6 +353,22 @@ const gems = {
     ],
     marks: ink('M16 17h12M32 17h16M15.5 27h4.5M45 27h4M15.5 31.5h6M43.5 31.5h5M28.5 26.5v20M35.5 26.5v20M18 40.5v7M46 40.5v7') + shine('M25 24.2h14'),
   },
+  spline: {
+    title: 'Spline',
+    // pink: rose is Meridian's color and fuchsia is near it
+    light: ['#ec4899', '#9d174d', '#500724'],
+    dark: ['#f472b6', '#be185d', '#5c0a32'],
+    tint: '#fce7f3',
+    // a flowchart: two nodes, and the curved edge (the spline) that joins them
+    layers: [
+      (m, k) => `
+      <path d="M21 27C21 40 26 45 33 45" fill="none" stroke="${k}" stroke-width="4.2" stroke-linecap="round"/>`,
+      (m) => `
+      <rect x="10" y="12" width="22" height="14" rx="4" fill="${m}"/>
+      <rect x="32" y="38" width="22" height="14" rx="4" fill="${m}"/>`,
+    ],
+    marks: ink('M15 19h12M37 45h12') + shine('M22.6 31.5c0.4 2.6 1.3 4.6 2.6 6'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

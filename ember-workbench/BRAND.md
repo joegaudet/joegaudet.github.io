@@ -195,6 +195,7 @@ The colours of the tools now:
 | Real Enums | `#2dd4bf`                        |
 | Millwork   | `#a3e635`                        |
 | Meridian   | `#fb7185`                        |
+| Spline     | `#f472b6`                        |
 | Harnessed  | `#a78bfa`                        |
 | Jig        | `#38bdf8`                        |
 
