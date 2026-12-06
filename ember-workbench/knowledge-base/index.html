@@ -275,6 +275,78 @@ img{max-width:100%;height:auto}
 .sk-crumbs a{color:var(--accent);text-decoration:none}.sk-crumbs a:hover{text-decoration:underline}
 .sk-crumbs [aria-current]{color:var(--muted)}
 .sk-top .sk-crumbs{max-width:none;margin:0;padding:0;min-width:0}
+/* The search palette of the Workbench knowledge base (palette.js). It uses the tokens of the
+   skillsaw runtime (base.css), so it has the livery and the light and dark themes of the page. */
+.wbp-icon{width:16px;height:16px;flex:0 0 auto;fill:currentColor}
+.wbp-trigger{display:inline-flex;align-items:center;gap:var(--space-2);width:min(240px,40vw);height:32px;padding:0 6px 0 var(--space-3);border:1px solid var(--line-strong);border-radius:var(--radius-sm);background:var(--paper,var(--surface));color:var(--muted);font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.wbp-trigger:hover{border-color:var(--accent-line);color:var(--text)}
+.wbp-trigger:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.wbp-trigger-label{flex:1 1 auto}
+.wbp-trigger-key,.wbp kbd{font:500 11px/1 var(--font-mono);color:var(--muted);background:var(--surface);border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:var(--radius-sm);padding:3px 5px}
+@media (max-width:640px){.wbp-trigger{width:auto;padding:0 var(--space-3)}.wbp-trigger-key{display:none}}
+html.wbp-lock{overflow:hidden}
+
+.wbp{width:min(760px,calc(100vw - 32px));max-width:none;max-height:none;margin:min(12vh,96px) auto 0;padding:0;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-pop),0 24px 64px rgba(0,0,0,.22);overflow:hidden}
+.wbp::backdrop{background:rgba(12,10,9,.5);backdrop-filter:blur(3px)}
+.wbp[open]{animation:wbp-in .14s ease-out}
+@keyframes wbp-in{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wbp[open]{animation:none}}
+.wbp-box{display:flex;flex-direction:column;max-height:min(680px,calc(100vh - min(12vh,96px) - 32px))}
+
+.wbp-bar{display:flex;align-items:center;gap:var(--space-3);padding:0 var(--space-3) 0 var(--space-4);border-bottom:1px solid var(--line)}
+.wbp-bar>.wbp-icon{width:20px;height:20px;color:var(--accent)}
+.wbp-input{flex:1 1 auto;min-width:0;height:56px;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:18px}
+.wbp-input::placeholder{color:var(--muted)}
+/* The bar of the palette shows the focus; the input in it has no ring of its own (base.css gives each input one). */
+.wbp .wbp-input:focus-visible{box-shadow:none;border-radius:0}
+.wbp-esc{font:500 11px/1 var(--font-mono);color:var(--muted);background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:5px 7px;cursor:pointer}
+.wbp-esc:hover{color:var(--ink)}
+
+.wbp-list{flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:var(--space-2) var(--space-2) var(--space-3);scroll-padding:40px 0 8px}
+.wbp-group+.wbp-group{margin-top:var(--space-2)}
+.wbp-group-head{position:sticky;top:-8px;z-index:1;padding:var(--space-2) var(--space-3) 6px;background:var(--surface);font:600 11px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wbp-page-head{position:sticky;top:-8px;z-index:1;display:flex;align-items:center;gap:var(--space-2);min-width:0;padding:var(--space-2) var(--space-3) 6px;background:var(--surface);font-size:13px;color:var(--muted)}
+.wbp-page-title{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--ink)}
+.wbp-project{display:inline-flex;align-items:center;flex:0 0 auto;white-space:nowrap}
+.wbp-project .wb-logo{width:14px;height:14px;margin-right:5px}
+.wbp-kind{flex:0 0 auto;font:600 10.5px/1 var(--font-mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;border-radius:var(--radius-sm);background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.wbp-kind[data-kind="adr"]{background:var(--info-bg);color:var(--info);border-color:transparent}
+.wbp-kind[data-kind="prd"]{background:var(--accent-soft);color:var(--accent-ink);border-color:transparent}
+.wbp-kind[data-kind="one-pager"]{background:var(--ok-bg);color:var(--ok);border-color:transparent}
+.wbp-kind[data-kind="walkthrough"],.wbp-kind[data-kind="design-review"]{background:var(--warn-bg);color:var(--warn);border-color:transparent}
+
+.wbp-item{display:flex;align-items:flex-start;gap:var(--space-3);padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);color:var(--text);text-decoration:none;cursor:pointer;scroll-margin:40px 0 8px}
+.wbp-item[aria-selected="true"]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.wbp-lead{flex:0 0 22px;height:22px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);font:600 12px/1 var(--font-mono);color:var(--muted)}
+.wbp-item[aria-selected="true"] .wbp-lead{border-color:var(--accent-line);color:var(--accent-strong)}
+.wbp-lead .wb-logo{width:14px;height:14px;margin:0}
+.wbp-main{display:flex;flex-direction:column;gap:2px;flex:1 1 auto;min-width:0}
+.wbp-title{font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wbp-text{font-size:13px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wbp mark{background:color-mix(in oklab,var(--accent) 24%,transparent);color:var(--ink);border-radius:2px;padding:0 1px}
+.wbp-why{display:flex;gap:4px;flex:0 0 auto;margin-top:2px}
+.wbp-tag{font:500 10.5px/1 var(--font-mono);padding:3px 5px;border-radius:var(--radius-pill);border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
+.wbp-tag.is-vector{border-color:var(--accent-line);color:var(--accent-ink)}
+.wbp-filter .wbp-title{font-family:var(--font-mono)}
+.wbp-empty{padding:var(--space-8) var(--space-4);text-align:center;color:var(--muted);font-size:14px}
+
+.wbp-foot{display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-2) var(--space-3);border-top:1px solid var(--line);background:var(--surface-2);font-size:12px;color:var(--muted)}
+.wbp-modes{display:inline-flex;padding:2px;border:1px solid var(--line-strong);border-radius:var(--radius-pill);background:var(--surface)}
+.wbp-mode{font:500 12px/1 var(--font-sans);padding:5px 10px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--muted);cursor:pointer}
+.wbp-mode:hover{color:var(--ink)}
+.wbp-mode[aria-checked="true"]{background:var(--accent);color:var(--surface)}
+.wbp-mode:disabled{opacity:.45;cursor:not-allowed}
+.wbp-mode:focus-visible,.wbp-esc:focus-visible{outline:0;box-shadow:var(--focus-ring)}
+.wbp-status{flex:1 1 auto;min-width:0;font-variant-numeric:tabular-nums}
+.wbp-keys{white-space:nowrap}
+.wbp-keys kbd{margin-left:6px}
+@media (max-width:640px){
+  .wbp{width:100vw;height:100dvh;margin:0;border:0;border-radius:0}
+  .wbp-box{max-height:100dvh;height:100%}
+  .wbp-keys{display:none}
+  .wbp-why{display:none}
+}
+
 .wb-logo[data-project="ember-joinery"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+Sm9pbmVyeTwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjZjU5ZTBiOyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICM3YzJkMTI7IH0KICAgIC5kIHsgY29sb3I6ICM0MzE0MDc7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjZmJiZjI0OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzlhMzQxMjsgfQogICAgICAuZCB7IGNvbG9yOiAjNGExNjA4OyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmVmM2M3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogICAgPG1hc2sgaWQ9ImsiIG1hc2tVbml0cz0idXNlclNwYWNlT25Vc2UiIHg9IjAiIHk9IjAiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCI+CiAgICAgIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgZmlsbD0iI2ZmZiIvPgogICAgICA8cGF0aCBkPSJNMzMgMTJoMTVhNCA0IDAgMCAxIDQgNHYzMmE0IDQgMCAwIDEtNCA0SDMzdi02LjVMMTkgNDlWMzVsMTQgMy41di0xM0wxOSAyOVYxNWwxNCAzLjVaIiBzdHJva2U9IiMwMDAiIHN0cm9rZS13aWR0aD0iMy40IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8L21hc2s+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2cpIi8+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjaCkiLz4KICA8cmVjdCB4PSIwLjc1IiB5PSIwLjc1IiB3aWR0aD0iNjIuNSIgaGVpZ2h0PSI2Mi41IiByeD0iMTMuMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtMS41IC0xLjc1KSI+CiAgICA8cGF0aCBkPSJNMTYgMTJoMTd2NDBIMTZhNCA0IDAgMCAxLTQtNFYxNmE0IDQgMCAwIDEgNC00WiIgZmlsbD0idXJsKCNmKSIgb3BhY2l0eT0iMC41NSIgbWFzaz0idXJsKCNrKSIvPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxwYXRoIGQ9Ik0zMyAxMmgxNWE0IDQgMCAwIDEgNCA0djMyYTQgNCAwIDAgMS00IDRIMzN2LTYuNUwxOSA0OVYzNWwxNCAzLjV2LTEzTDE5IDI5VjE1bDE0IDMuNVoiIGZpbGw9ImN1cnJlbnRDb2xvciIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjwvZz4KICAgICAgPHBhdGggZD0iTTMzIDEyaDE1YTQgNCAwIDAgMSA0IDR2MzJhNCA0IDAgMCAxLTQgNEgzM3YtNi41TDE5IDQ5VjM1bDE0IDMuNXYtMTNMMTkgMjlWMTVsMTQgMy41WiIgZmlsbD0idXJsKCNmKSIgc3Ryb2tlPSJ1cmwoI2YpIiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPC9nPgogICAgPHBhdGggY2xhc3M9ImQiIGQ9Ik0zNiAxN2gxMk0zNyAyMS41aDlNMzYgMjdoMTJNMzYgMzJoMTNNMzcgMzdoMTBNMzYgNDJoMTJNMzcgNDdoMTBNMjIgMjBoOU0yMiAyNC41aDhNMjIgNDBoOU0yMiA0NC41aDgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+")}
 .wb-logo[data-project="ember-formwright"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+Rm9ybXdyaWdodDwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjNjM2NmYxOyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICMzNzMwYTM7IH0KICAgIC5kIHsgY29sb3I6ICMxZTFiNGI7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjODE4Y2Y4OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzQzMzhjYTsgfQogICAgICAuZCB7IGNvbG9yOiAjMjUyMjZiOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTBlN2ZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZlY2RkMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmYjcxODUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2gpIi8+CiAgPHJlY3QgeD0iMC43NSIgeT0iMC43NSIgd2lkdGg9IjYyLjUiIGhlaWdodD0iNjIuNSIgcng9IjEzLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEuNSAtMS43NSkiPgogICAgPHJlY3QgeD0iMTMiIHk9IjEzLjUiIHdpZHRoPSIyMCIgaGVpZ2h0PSI2LjUiIHJ4PSIzLjI1IiBmaWxsPSJ1cmwoI2YpIiBvcGFjaXR5PSIwLjUiLz4KICAgIDxnIGZpbHRlcj0idXJsKCNzKSI+CiAgICAgIDxnIGNsYXNzPSJkIiBvcGFjaXR5PSIwLjg4Ij48ZyBpZD0iZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cmVjdCB4PSIxMyIgeT0iMjYiIHdpZHRoPSIzOCIgaGVpZ2h0PSIyMi41IiByeD0iNS41IiBmaWxsPSJub25lIiBmaWxsLW9wYWNpdHk9IjAuMTYiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjMuNSIvPjwvZz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC40MyAwLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNjQgMC43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC44NiAxKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjA3IDEuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMjkgMS41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjUgMS43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS43MSAyKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjkzIDIuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMTQgMi41KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjM2IDIuNzUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNTcgMykiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi43OSAzLjI1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzIDMuNSkiLz48ZyBpZD0iZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMjEgMC4yNSkiPgogICAgICA8cGF0aCBkPSJNMjEuNSAzNy41IDI3IDQzbDEwLjUtMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjwvZz4KICAgICAgPHJlY3QgeD0iMTMiIHk9IjI2IiB3aWR0aD0iMzgiIGhlaWdodD0iMjIuNSIgcng9IjUuNSIgZmlsbD0iI2ZmZiIgZmlsbC1vcGFjaXR5PSIwLjE2IiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgICAgIDxwYXRoIGQ9Ik0yMS41IDM3LjUgMjcgNDNsMTAuNS0xMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI28pIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgICA8L2c+CiAgICA8cGF0aCBjbGFzcz0iZCIgZD0iTTE3LjUgMjkuN2gyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1vcGFjaXR5PSIwLjI2IiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgo8L3N2Zz4=")}
 .wb-logo[data-project="ember-lattice"]{background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsbGVkYnk9InQiPgogIDx0aXRsZSBpZD0idCI+TGF0dGljZTwvdGl0bGU+CiAgPHN0eWxlPgogICAgLmEgeyBzdG9wLWNvbG9yOiAjZDk0NmVmOyB9CiAgICAuYiB7IHN0b3AtY29sb3I6ICM3MDFhNzU7IH0KICAgIC5kIHsgY29sb3I6ICM0YTA0NGU7IH0KICAgIEBtZWRpYSAocHJlZmVycy1jb2xvci1zY2hlbWU6IGRhcmspIHsKICAgICAgLmEgeyBzdG9wLWNvbG9yOiAjZTg3OWY5OyB9CiAgICAgIC5iIHsgc3RvcC1jb2xvcjogIzg2MTk4ZjsgfQogICAgICAuZCB7IGNvbG9yOiAjNTgwYTVlOyB9CiAgICB9CiAgPC9zdHlsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBjbGFzcz0iYSIgb2Zmc2V0PSIwIi8+CiAgICAgIDxzdG9wIGNsYXNzPSJiIiBvZmZzZXQ9IjEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImgiIGN4PSIxNiIgY3k9IjQiIHI9IjU0IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjI2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZmZiIgc3RvcC1vcGFjaXR5PSIwLjY1Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC40IiBzdG9wLWNvbG9yPSIjZmZmIiBzdG9wLW9wYWNpdHk9IjAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjYiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDAiIHN0b3Atb3BhY2l0eT0iMC4zNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZiIgeDE9IjAiIHkxPSIxMiIgeDI9IjAiIHkyPSI1MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmFlOGZmIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJvIiB4MT0iMCIgeTE9IjEyIiB4Mj0iMCIgeTI9IjUyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2ZkZTY4YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmNTllMGIiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8ZmlsdGVyIGlkPSJzIiB4PSItMjAlIiB5PSItMjAlIiB3aWR0aD0iMTQwJSIgaGVpZ2h0PSIxNTAlIj4KICAgICAgPGZlRHJvcFNoYWRvdyBkeD0iMCIgZHk9IjEuOCIgc3RkRGV2aWF0aW9uPSIxLjUiIGZsb29kLWNvbG9yPSIjMDAwIiBmbG9vZC1vcGFjaXR5PSIwLjMiLz4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSJ1cmwoI2gpIi8+CiAgPHJlY3QgeD0iMC43NSIgeT0iMC43NSIgd2lkdGg9IjYyLjUiIGhlaWdodD0iNjIuNSIgcng9IjEzLjI1IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTEuNSAtMS43NSkiPgogICAgPGcgb3BhY2l0eT0iMC40NSI+PHBhdGggZD0iTTE1IDE1IDQ5IDQ5TTM0IDE0IDUwIDMwTTE0IDM0IDMwIDUwIiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZikiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPgogICAgPGcgZmlsdGVyPSJ1cmwoI3MpIj4KICAgICAgPGcgY2xhc3M9ImQiIG9wYWNpdHk9IjAuODgiPjxnIGlkPSJlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxwYXRoIGQ9Ik00OSAxNSAxNSA0OU0zMCAxNCAxNCAzME01MCAzNCAzNCA1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9nPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjQzIDAuNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC42NCAwLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjg2IDEpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuMDcgMS4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4yOSAxLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSAxLjc1KSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjcxIDIpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuOTMgMi4yNSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4xNCAyLjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuMzYgMi43NSkiLz48dXNlIGhyZWY9IiNlMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi41NyAzKSIvPjx1c2UgaHJlZj0iI2UwIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjc5IDMuMjUpIi8+PHVzZSBocmVmPSIjZTAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDMgMy41KSIvPjxnIGlkPSJlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMC4yMSAwLjI1KSI+CiAgICAgIDxyZWN0IHg9IjI3IiB5PSIyNyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjEwIiByeD0iMiIgdHJhbnNmb3JtPSJyb3RhdGUoNDUgMzIgMzIpIiBmaWxsPSJjdXJyZW50Q29sb3IiLz48L2c+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuNDMgMC41KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjY0IDAuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuODYgMSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS4wNyAxLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxLjI5IDEuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS41IDEuNzUpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNzEgMikiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMS45MyAyLjI1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjE0IDIuNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMi4zNiAyLjc1KSIvPjx1c2UgaHJlZj0iI2UxIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyLjU3IDMpIi8+PHVzZSBocmVmPSIjZTEiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIuNzkgMy4yNSkiLz48dXNlIGhyZWY9IiNlMSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMyAzLjUpIi8+PC9nPgogICAgICA8cGF0aCBkPSJNNDkgMTUgMTUgNDlNMzAgMTQgMTQgMzBNNTAgMzQgMzQgNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNmKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgICAgPHJlY3QgeD0iMjciIHk9IjI3IiB3aWR0aD0iMTAiIGhlaWdodD0iMTAiIHJ4PSIyIiB0cmFuc2Zvcm09InJvdGF0ZSg0NSAzMiAzMikiIGZpbGw9InVybCgjbykiLz4KICAgIDwvZz4KICAgIDxwYXRoIGNsYXNzPSJkIiBkPSJNNDYuNSAxNy41IDM3IDI3TTI3IDM3IDE3LjUgNDYuNU0yOC41IDE1LjUgMTUuNSAyOC41TTQ4LjUgMzUuNSAzNS41IDQ4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utb3BhY2l0eT0iMC4yNiIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KPC9zdmc+")}
@@ -1722,6 +1794,1191 @@ return { textOf, escapeText, dedent, toMarkdown };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();</script>
+<script>
+window.WB_SEARCH={"index":"search/index.json?v=a72c5e3ed1b2","pages":92,"sections":1999,"vectors":"search/vectors.bin?v=19a84bb5b005","model":"search/model.bin?v=65d3ea5b872c","modelBytes":7956232}</script>
+<script>
+// The search engine of the Workbench knowledge base: full text search (BM25) and vector search
+// (Model2Vec static embeddings), and a hybrid of the two (reciprocal rank fusion).
+//
+// It is a classic script with no imports. The build (search-build.mjs) imports it in Node to make the
+// vectors of the pages, and workbench-tree.mjs puts it into the page for the palette (palette.js).
+// Thus a query and a page get their vectors from the same code and the same int8 table.
+// It sets globalThis.WorkbenchSearch.
+;(() => {
+  'use strict'
+
+  // ---- binary files ----
+  // "WBS1", the byte length of a JSON header (uint32 LE), the header, zero bytes up to a multiple of 4,
+  // one float32 scale for each row, then the int8 rows. A value is row[i] * scale.
+  const MAGIC = [0x57, 0x42, 0x53, 0x31]
+
+  /** The int8 rows and the float32 scales of float vectors of `dims` values each. */
+  function quantize(vectors, dims) {
+    const scales = new Float32Array(vectors.length)
+    const rows = new Int8Array(vectors.length * dims)
+    vectors.forEach((v, i) => {
+      let max = 0
+      for (let j = 0; j < dims; j++) max = Math.max(max, Math.abs(v[j]))
+      const scale = max / 127 || 1
+      scales[i] = scale
+      for (let j = 0; j < dims; j++) rows[i * dims + j] = Math.round(v[j] / scale)
+    })
+    return { scales, rows }
+  }
+
+  /** One binary file: the header, the scales and the rows. */
+  function pack(header, scales, rows) {
+    const json = new TextEncoder().encode(JSON.stringify(header))
+    const start = (8 + json.length + 3) & ~3
+    const out = new Uint8Array(start + scales.byteLength + rows.byteLength)
+    out.set(MAGIC, 0)
+    new DataView(out.buffer).setUint32(4, json.length, true)
+    out.set(json, 8)
+    out.set(new Uint8Array(scales.buffer, scales.byteOffset, scales.byteLength), start)
+    out.set(new Uint8Array(rows.buffer, rows.byteOffset, rows.byteLength), start + scales.byteLength)
+    return out
+  }
+
+  /** Reads a file of `pack`. It throws on a file of a different format. */
+  function unpack(buffer) {
+    const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer)
+    if (bytes.length < 8 || MAGIC.some((b, i) => bytes[i] !== b)) throw new Error('not a WBS1 file')
+    const length = new DataView(bytes.buffer, bytes.byteOffset).getUint32(4, true)
+    const header = JSON.parse(new TextDecoder().decode(bytes.subarray(8, 8 + length)))
+    const start = (8 + length + 3) & ~3
+    const count = header.count
+    const size = count * 4 + count * header.dims
+    if (bytes.length < start + size) throw new Error('the WBS1 file is too short')
+    // A copy, at offset 0 of its own buffer, so the float32 scales are aligned. (A Node Buffer's
+    // slice is a view into a shared pool, not a copy.)
+    const copy = new Uint8Array(size)
+    copy.set(bytes.subarray(start, start + size))
+    return { header, scales: new Float32Array(copy.buffer, 0, count), rows: new Int8Array(copy.buffer, count * 4) }
+  }
+
+  // ---- the Model2Vec tokenizer: BertNormalizer, BertPreTokenizer and WordPiece ----
+  // The same steps as the Hugging Face tokenizer of potion-base-8M (uncased BERT), and as the
+  // `encode` of model2vec: no [CLS] or [SEP], no [UNK], at most 512 tokens, the mean, then unit length.
+  const CJK = /[㐀-䶿一-鿿豈-﫿\u{20000}-\u{2A6DF}\u{2A700}-\u{2B73F}\u{2B740}-\u{2B81F}\u{2B820}-\u{2CEAF}\u{2F800}-\u{2FA1F}]/gu
+  const PUNCT = /([!-/:-@[-`{-~]|\p{P})/u
+
+  /** The BertNormalizer: clean the text, put spaces around CJK characters, remove accents, lowercase. */
+  function bertNormalize(text) {
+    return String(text)
+      .replace(/[\0�]/g, '')
+      .replace(/(?![\t\n\r])\p{C}/gu, '')
+      .replace(/\s/gu, ' ')
+      .replace(CJK, ' $& ')
+      .normalize('NFD')
+      .replace(/\p{Mn}/gu, '')
+      .toLowerCase()
+  }
+
+  /** The BertPreTokenizer: split at white space, and make each punctuation mark a word. */
+  function bertWords(normalized) {
+    const out = []
+    for (const piece of normalized.split(' ')) if (piece) for (const w of piece.split(PUNCT)) if (w) out.push(w)
+    return out
+  }
+
+  /** A Model2Vec model from the file of `packModel`: `encode(text)` gives a unit vector. */
+  function createModel({ header, scales, rows }) {
+    const { dims, vocab, unk, maxTokens = 512 } = header
+    const ids = new Map(vocab.map((t, i) => [t, i]))
+    const unkId = ids.get(unk)
+    const cache = new Map()
+    function wordpiece(word) {
+      const chars = [...word]
+      if (chars.length > 100) return [unkId]
+      const out = []
+      for (let start = 0; start < chars.length; ) {
+        let end = chars.length
+        let id
+        while (start < end) {
+          id = ids.get((start ? '##' : '') + chars.slice(start, end).join(''))
+          if (id !== undefined) break
+          end--
+        }
+        if (id === undefined) return [unkId]
+        out.push(id)
+        start = end
+      }
+      return out
+    }
+    function tokenize(text) {
+      const out = []
+      for (const word of bertWords(bertNormalize(text))) {
+        let pieces = cache.get(word)
+        if (!pieces) {
+          pieces = wordpiece(word)
+          if (cache.size < 50000) cache.set(word, pieces)
+        }
+        for (const id of pieces) if (id !== unkId) out.push(id)
+      }
+      return out.slice(0, maxTokens)
+    }
+    function encode(text) {
+      const v = new Float32Array(dims)
+      for (const id of tokenize(text)) {
+        const s = scales[id]
+        const o = id * dims
+        for (let j = 0; j < dims; j++) v[j] += rows[o + j] * s
+      }
+      return unit(v)
+    }
+    return { dims, header, tokenize, encode }
+  }
+
+  function unit(v) {
+    let n = 0
+    for (let j = 0; j < v.length; j++) n += v[j] * v[j]
+    n = Math.sqrt(n)
+    if (n > 0) for (let j = 0; j < v.length; j++) v[j] /= n
+    return v
+  }
+
+  // ---- words for full text search ----
+  const STOP = new Set(
+    'a about an and are as at be been but by can could did do does for from had has have how i if in into is it its me my no not of on or our should so than that the their them then there these they this to was we were what when where which who why will with would you your'.split(' '),
+  )
+  const WORD = /[\p{L}\p{N}]+/gu
+  const fold = (w) => w.normalize('NFD').replace(/\p{Mn}/gu, '').toLowerCase()
+
+  // The Porter stemmer (M. F. Porter, 1980), so "migrations", "migrate" and "migrating" are one term.
+  const STEP2 = { ational: 'ate', tional: 'tion', enci: 'ence', anci: 'ance', izer: 'ize', bli: 'ble', alli: 'al', entli: 'ent', eli: 'e', ousli: 'ous', ization: 'ize', ation: 'ate', ator: 'ate', alism: 'al', iveness: 'ive', fulness: 'ful', ousness: 'ous', aliti: 'al', iviti: 'ive', biliti: 'ble', logi: 'log' }
+  const STEP3 = { icate: 'ic', ative: '', alize: 'al', iciti: 'ic', ical: 'ic', ful: '', ness: '' }
+  const CONS = '[^aeiou]'
+  const VOW = '[aeiouy]'
+  const C = `${CONS}[^aeiouy]*`
+  const V = `${VOW}[aeiou]*`
+  const MGR0 = new RegExp(`^(${C})?${V}${C}`)
+  const MEQ1 = new RegExp(`^(${C})?${V}${C}(${V})?$`)
+  const MGR1 = new RegExp(`^(${C})?${V}${C}${V}${C}`)
+  const SV = new RegExp(`^(${C})?${VOW}`)
+  const CVC = new RegExp(`^${C}${VOW}[^aeiouwxy]$`)
+  const stems = new Map()
+
+  function porter(word) {
+    if (word.length < 3) return word
+    let w = word
+    const y = w[0] === 'y'
+    if (y) w = 'Y' + w.slice(1)
+    let m
+    if ((m = /^(.+?)(ss|i)es$/.exec(w))) w = m[1] + m[2]
+    else if ((m = /^(.+?)([^s])s$/.exec(w))) w = m[1] + m[2]
+    if ((m = /^(.+?)eed$/.exec(w))) {
+      if (MGR0.test(m[1])) w = w.slice(0, -1)
+    } else if ((m = /^(.+?)(ed|ing)$/.exec(w)) && SV.test(m[1])) {
+      w = m[1]
+      if (/(at|bl|iz)$/.test(w)) w += 'e'
+      else if (/([^aeiouylsz])\1$/.test(w)) w = w.slice(0, -1)
+      else if (CVC.test(w)) w += 'e'
+    }
+    if ((m = /^(.+?)y$/.exec(w)) && SV.test(m[1])) w = m[1] + 'i'
+    if ((m = /^(.+?)(ational|tional|enci|anci|izer|bli|alli|entli|eli|ousli|ization|ation|ator|alism|iveness|fulness|ousness|aliti|iviti|biliti|logi)$/.exec(w)) && MGR0.test(m[1]))
+      w = m[1] + STEP2[m[2]]
+    if ((m = /^(.+?)(icate|ative|alize|iciti|ical|ful|ness)$/.exec(w)) && MGR0.test(m[1])) w = m[1] + STEP3[m[2]]
+    if ((m = /^(.+?)(al|ance|ence|er|ic|able|ible|ant|ement|ment|ent|ou|ism|ate|iti|ous|ive|ize)$/.exec(w))) {
+      if (MGR1.test(m[1])) w = m[1]
+    } else if ((m = /^(.+?)(s|t)(ion)$/.exec(w)) && MGR1.test(m[1] + m[2])) w = m[1] + m[2]
+    if ((m = /^(.+?)e$/.exec(w)) && (MGR1.test(m[1]) || (MEQ1.test(m[1]) && !CVC.test(m[1])))) w = m[1]
+    if (/ll$/.test(w) && MGR1.test(w)) w = w.slice(0, -1)
+    return y ? 'y' + w.slice(1) : w
+  }
+
+  /** The search term of a folded word: its Porter stem. A word with a digit stays as it is. */
+  function stem(word) {
+    let s = stems.get(word)
+    if (s === undefined) {
+      s = /\d/.test(word) || !/^[a-z]+$/.test(word) ? word : porter(word)
+      if (stems.size < 100000) stems.set(word, s)
+    }
+    return s
+  }
+
+  /**
+   * The words of a text, with their place: { word (folded), term (stem), start, end }. A camelCase word
+   * also gives its parts (useForm: useform, use, form). Stop words have no term.
+   */
+  function words(text) {
+    const out = []
+    for (const m of String(text).matchAll(WORD)) {
+      const raw = m[0]
+      const at = { start: m.index, end: m.index + raw.length }
+      const add = (w) => {
+        const word = fold(w)
+        out.push({ word, term: STOP.has(word) ? '' : stem(word), ...at })
+      }
+      add(raw)
+      if (/\p{Ll}\p{Lu}/u.test(raw)) for (const part of raw.split(/(?<=\p{Ll})(?=\p{Lu})/u)) add(part)
+    }
+    return out
+  }
+
+  /** The edit distance of a and b, or max + 1 when it is more than max. */
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1
+    let prev = Array.from({ length: b.length + 1 }, (_, j) => j)
+    for (let i = 1; i <= a.length; i++) {
+      const cur = [i]
+      let low = i
+      for (let j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1))
+        low = Math.min(low, cur[j])
+      }
+      if (low > max) return max + 1
+      prev = cur
+    }
+    return prev[b.length]
+  }
+
+  // ---- the index ----
+  const K1 = 1.2
+  const B = 0.75
+  /** The weight of a term in each field of a section. */
+  const FIELD = { title: 3, heading: 2, meta: 1, text: 1 }
+
+  /**
+   * The index of search/index.json:
+   *   { projects: [{ slug, name, href }], kinds: { adr: 'ADR', … },
+   *     docs: [{ p: project, k: kind, t: title, s: status, u: href }],
+   *     chunks: [{ d: doc, h: heading, a: anchor, x: text }] }
+   */
+  function createIndex(data) {
+    const projects = data.projects ?? []
+    const kinds = data.kinds ?? {}
+    const docs = data.docs ?? []
+    const chunks = data.chunks ?? []
+    const n = chunks.length
+    const postings = new Map()
+    const surface = new Map()
+    const length = new Float64Array(n)
+    const tfOf = (text, weight, into, count) => {
+      for (const { word, term } of words(text)) {
+        if (!term) continue
+        into.set(term, (into.get(term) ?? 0) + weight)
+        if (!surface.has(word)) surface.set(word, term)
+        if (count) count.n++
+      }
+      return into
+    }
+    const docTf = docs.map((d) => {
+      const tf = tfOf(d.t, FIELD.title, new Map())
+      return tfOf(`${projects[d.p]?.name ?? ''} ${kinds[d.k] ?? d.k}`, FIELD.meta, tf)
+    })
+    chunks.forEach((ch, i) => {
+      const count = { n: 0 }
+      const tf = new Map(docTf[ch.d])
+      tfOf(ch.h, FIELD.heading, tf)
+      tfOf(ch.x, FIELD.text, tf, count)
+      length[i] = count.n
+      for (const [term, f] of tf) {
+        let list = postings.get(term)
+        if (!list) postings.set(term, (list = []))
+        list.push(i, f)
+      }
+    })
+    const avg = length.reduce((a, b) => a + b, 0) / (n || 1) || 1
+    const words_ = [...surface.keys()].sort()
+    const idf = (term) => {
+      const df = (postings.get(term)?.length ?? 0) / 2
+      return Math.log(1 + (n - df + 0.5) / (df + 0.5))
+    }
+    /** The surface words that start with `prefix`, from the sorted list. */
+    function withPrefix(prefix, max = 60) {
+      let lo = 0
+      let hi = words_.length
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1
+        if (words_[mid] < prefix) lo = mid + 1
+        else hi = mid
+      }
+      const out = []
+      for (let i = lo; i < words_.length && words_[i].startsWith(prefix) && out.length < max; i++) out.push(words_[i])
+      return out
+    }
+    /** The terms for one query word: the word, the words that start with it, or words near it. */
+    function expand(word, prefix) {
+      const term = stem(word)
+      const out = new Map()
+      if (postings.has(term)) out.set(term, 1)
+      if (prefix && word.length >= 2)
+        for (const w of withPrefix(word)) {
+          const t = surface.get(w)
+          if (!out.has(t)) out.set(t, w === word ? 1 : 0.8)
+        }
+      if (!out.size && word.length >= 4 && !/\d/.test(word)) {
+        const max = word.length >= 8 ? 2 : 1
+        for (const w of words_) {
+          if (Math.abs(w.length - word.length) > max) continue
+          const d = distance(word, w, max)
+          if (d <= max) {
+            const t = surface.get(w)
+            out.set(t, Math.max(out.get(t) ?? 0, d === 1 ? 0.6 : 0.4))
+          }
+        }
+      }
+      return out
+    }
+    /** The BM25 score of each section for the query words: a Map of section to score and matches. */
+    function score(queryWords, prefixLast, allow) {
+      const per = queryWords.map((w, i) => {
+        const terms = expand(w, prefixLast && i === queryWords.length - 1)
+        const best = new Map()
+        for (const [term, weight] of terms) {
+          const list = postings.get(term)
+          const w_ = weight * idf(term)
+          for (let k = 0; k < list.length; k += 2) {
+            const c = list[k]
+            if (allow && !allow(c)) continue
+            const f = list[k + 1]
+            const s = (w_ * f * (K1 + 1)) / (f + K1 * (1 - B + (B * length[c]) / avg))
+            if (s > (best.get(c) ?? 0)) best.set(c, s)
+          }
+        }
+        return { terms, best }
+      })
+      const out = new Map()
+      per.forEach(({ best }) => {
+        for (const [c, s] of best) {
+          const o = out.get(c) ?? { score: 0, matched: 0 }
+          o.score += s
+          o.matched++
+          out.set(c, o)
+        }
+      })
+      for (const o of out.values()) {
+        const share = o.matched / per.length
+        o.score *= share * share
+      }
+      return { scores: out, terms: new Set(per.flatMap(({ terms }) => [...terms.keys()])) }
+    }
+    return { projects, kinds, docs, chunks, size: n, score, postings, surface: words_ }
+  }
+
+  // ---- queries ----
+  const kindLabel = (index, k) => index.kinds[k] ?? k
+  const norm = (s) => fold(String(s)).replace(/[^\p{L}\p{N}]+/gu, '')
+
+  /**
+   * A query: the words, "quoted phrases", @project and #kind filters. `open` is the filter at the end
+   * of the query that the user still types (for its suggestions).
+   */
+  function parseQuery(index, query) {
+    const q = String(query)
+    const projects = []
+    const kinds = []
+    const phrases = []
+    let open = null
+    const filters = /(^|\s)([@#])([^\s@#"]*)/g
+    let rest = q.replace(/"([^"]+)"?/g, (_, p) => {
+      if (p.trim()) phrases.push(p.trim())
+      return ' '
+    })
+    rest = rest.replace(filters, (all, space, mark, name, at, text) => {
+      const key = norm(name)
+      const end = at + all.length === text.length
+      if (end) open = { mark, name }
+      if (mark === '@') {
+        const found = index.projects.map((p, i) => ({ p, i })).filter(({ p }) => key && (norm(p.slug).startsWith(key) || norm(p.name).startsWith(key) || norm(p.slug).replace(/^ember/, '').startsWith(key)))
+        projects.push({ name, ids: found.map((f) => f.i) })
+      } else {
+        const found = Object.keys(index.kinds).filter((k) => key && (norm(k).startsWith(key) || norm(index.kinds[k]).startsWith(key)))
+        kinds.push({ name, ids: found })
+      }
+      return space
+    })
+    const text = rest.replace(/\s+/g, ' ').trim()
+    const list = words(text)
+      .filter((w) => w.term)
+      .map((w) => w.word)
+    const unique = [...new Set(list)]
+    return { text, words: unique, phrases, projects, kinds, open, prefix: unique.length > 0 && !/\s$/.test(q) && /[\p{L}\p{N}]$/u.test(q) }
+  }
+
+  /** The suggestions for the filter that the user types: projects for @, kinds for #. */
+  function suggest(index, open) {
+    if (!open) return []
+    const key = norm(open.name)
+    if (open.mark === '@')
+      return index.projects
+        .filter((p) => !key || norm(p.slug).startsWith(key) || norm(p.name).startsWith(key) || norm(p.slug).replace(/^ember/, '').startsWith(key))
+        .map((p) => ({ mark: '@', value: norm(p.name), label: p.name }))
+    return Object.keys(index.kinds)
+      .filter((k) => !key || norm(k).startsWith(key) || norm(index.kinds[k]).startsWith(key))
+      .map((k) => ({ mark: '#', value: k, label: index.kinds[k] }))
+  }
+
+  /** The cosine of the query vector and each section vector (the rows are unit vectors). */
+  function cosines(vectors, q, allow) {
+    const { header, scales, rows } = vectors
+    const d = header.dims
+    const out = []
+    for (let i = 0; i < header.count; i++) {
+      if (allow && !allow(i)) continue
+      let s = 0
+      const o = i * d
+      for (let j = 0; j < d; j++) s += rows[o + j] * q[j]
+      out.push([i, s * scales[i]])
+    }
+    return out.sort((a, b) => b[1] - a[1])
+  }
+
+  const RRF = 60
+  /** The vector hits: the best 40, with a cosine of at least 0.3 and of at least 75% of the best. */
+  const VECTOR = { top: 40, min: 0.3, share: 0.75 }
+
+  /**
+   * Searches the index. `mode` is hybrid, text or vector. Vector search needs `model` and `vectors`.
+   * The result has the pages in order, and for each page its best sections (at most `sections`).
+   */
+  function search(engine, query, { mode = 'hybrid', limit = 12, sections = 3 } = {}) {
+    const { index, model, vectors } = engine
+    const t0 = typeof performance !== 'undefined' ? performance.now() : Date.now()
+    const q = parseQuery(index, query)
+    const projectSet = q.projects.length ? new Set(q.projects.flatMap((f) => f.ids)) : null
+    const kindSet = q.kinds.length ? new Set(q.kinds.flatMap((f) => f.ids)) : null
+    const phrases = q.phrases.map(fold)
+    const haystack = (c) => fold(`${index.docs[index.chunks[c].d].t} ${index.chunks[c].h} ${index.chunks[c].x}`)
+    const allow =
+      projectSet || kindSet || phrases.length
+        ? (c) => {
+            const d = index.docs[index.chunks[c].d]
+            if (projectSet && !projectSet.has(d.p)) return false
+            if (kindSet && !kindSet.has(d.k)) return false
+            if (phrases.length) {
+              const h = haystack(c)
+              if (!phrases.every((p) => h.includes(p))) return false
+            }
+            return true
+          }
+        : null
+    const words_ = q.words.length ? q.words : q.phrases.flatMap((p) => words(p).filter((w) => w.term).map((w) => w.word))
+    const useText = mode !== 'vector'
+    const useVector = mode !== 'text' && model && vectors && vectors.header.count === index.size && (q.text || q.phrases.length)
+    let text = { scores: new Map(), terms: new Set() }
+    if (useText && words_.length) text = index.score(words_, q.prefix, allow)
+    // A phrase of two or more words in the order of the query gives a bonus.
+    if (words_.length > 1 && q.text) {
+      const phrase = fold(q.text)
+      for (const [c, o] of text.scores) if (haystack(c).includes(phrase)) o.score *= 1.5
+    }
+    const textRank = [...text.scores].sort((a, b) => b[1].score - a[1].score).map(([c, o]) => [c, o.score])
+    let vectorRank = []
+    if (useVector) {
+      const all = cosines(vectors, model.encode([q.text, ...q.phrases].join(' ')), allow)
+      const best = all[0]?.[1] ?? 0
+      vectorRank = all.slice(0, VECTOR.top).filter(([, s]) => s >= VECTOR.min && s >= best * VECTOR.share)
+    }
+    // With no words (only filters), each section of the filtered pages is a hit, in page order.
+    const browse = !words_.length && !q.text && allow && (projectSet || kindSet)
+    let ranked
+    if (browse) {
+      const seen = new Set()
+      ranked = index.chunks
+        .map((ch, c) => [c, 1])
+        .filter(([c]) => allow(c) && !seen.has(index.chunks[c].d) && seen.add(index.chunks[c].d))
+    } else if (mode === 'text') ranked = textRank
+    else if (mode === 'vector') ranked = vectorRank
+    else {
+      const fused = new Map()
+      textRank.slice(0, 50).forEach(([c], r) => fused.set(c, (fused.get(c) ?? 0) + 1 / (RRF + r + 1)))
+      vectorRank.forEach(([c], r) => fused.set(c, (fused.get(c) ?? 0) + 1 / (RRF + r + 1)))
+      ranked = [...fused].sort((a, b) => b[1] - a[1])
+    }
+    const inText = new Set(textRank.map(([c]) => c))
+    const inVector = new Map(vectorRank)
+    const groups = new Map()
+    for (const [c, s] of ranked) {
+      const ch = index.chunks[c]
+      let g = groups.get(ch.d)
+      if (!g) {
+        if (groups.size >= limit) continue
+        const d = index.docs[ch.d]
+        const p = index.projects[d.p] ?? {}
+        groups.set(ch.d, (g = { doc: ch.d, title: d.t, kind: d.k, kindLabel: kindLabel(index, d.k), status: d.s, project: p.name, slug: p.slug, href: d.u, score: s, hits: [] }))
+      }
+      if (g.hits.length >= sections || g.hits.some((h) => h.anchor === ch.a && h.heading === ch.h)) continue
+      g.hits.push({ chunk: c, heading: ch.h, anchor: ch.a, href: ch.a ? (index.part ? `${g.href}${index.part}${ch.a}` : `${g.href.split('#')[0]}#${ch.a}`) : g.href, text: ch.x, score: s, match: { text: inText.has(c), vector: inVector.has(c) }, cosine: inVector.get(c) ?? null })
+    }
+    const t1 = typeof performance !== 'undefined' ? performance.now() : Date.now()
+    return {
+      query: q,
+      groups: [...groups.values()],
+      terms: text.terms,
+      counts: { text: textRank.length, vector: vectorRank.length },
+      vector: Boolean(useVector),
+      ms: t1 - t0,
+      suggestions: suggest(index, q.open),
+    }
+  }
+
+  // ---- snippets ----
+  /** The text as parts [{ t, mark }]: a part is marked when its term is in `terms`. */
+  function highlight(text, terms) {
+    const out = []
+    let at = 0
+    const s = String(text)
+    if (terms && terms.size)
+      for (const w of words(s)) {
+        if (!w.term || !terms.has(w.term) || w.start < at) continue
+        if (w.start > at) out.push({ t: s.slice(at, w.start) })
+        out.push({ t: s.slice(w.start, w.end), mark: true })
+        at = w.end
+      }
+    if (at < s.length) out.push({ t: s.slice(at) })
+    return out
+  }
+
+  /** A part of the text of about `size` characters, around the most marked words. */
+  function snippet(text, terms, size = 170) {
+    const s = String(text)
+    if (s.length <= size) return highlight(s, terms)
+    const hits = terms && terms.size ? words(s).filter((w) => w.term && terms.has(w.term)) : []
+    let from = 0
+    if (hits.length) {
+      let best = 0
+      let count = 0
+      for (let i = 0, j = 0; i < hits.length; i++) {
+        while (hits[i].end - hits[j].start > size * 0.8) j++
+        if (i - j + 1 > count) {
+          count = i - j + 1
+          best = j
+        }
+      }
+      from = Math.max(0, hits[best].start - Math.round(size * 0.2))
+    }
+    let to = Math.min(s.length, from + size)
+    from = Math.max(0, Math.min(from, to - size))
+    if (from > 0) from = s.indexOf(' ', from) + 1 || from
+    if (to < s.length) to = s.lastIndexOf(' ', to) > from ? s.lastIndexOf(' ', to) : to
+    const parts = highlight(s.slice(from, to), terms)
+    if (from > 0) parts.unshift({ t: '…' })
+    if (to < s.length) parts.push({ t: '…' })
+    return parts
+  }
+
+  globalThis.WorkbenchSearch = {
+    quantize,
+    pack,
+    unpack,
+    bertNormalize,
+    bertWords,
+    createModel,
+    words,
+    stem,
+    porter,
+    distance,
+    createIndex,
+    parseQuery,
+    suggest,
+    search,
+    highlight,
+    snippet,
+    VECTOR,
+  }
+})()
+</script>
+<script>
+// The search palette of the Workbench knowledge base. ⌘K (Ctrl+K) or / opens it.
+//
+// It searches the text of each section of each page (search/index.json) with full text search, and
+// with vector search when the model (search/model.bin) and the section vectors (search/vectors.bin)
+// are loaded. The hybrid mode joins the two lists. The engine is search-core.js; workbench-tree.mjs
+// puts both scripts into the page, after base.js of skillsaw, and window.WB_SEARCH gives the URLs.
+// With no search files (a page that is opened from the disk), it searches the titles of the pages.
+;(() => {
+  const S = window.WorkbenchSearch
+  const conf = window.WB_SEARCH || null
+  if (!S) return
+  const MODES = [
+    ['hybrid', 'Hybrid', 'Full text and vector search, joined'],
+    ['text', 'Full text', 'The words of the query, in the text of the pages'],
+    ['vector', 'Vector', 'The meaning of the query, in the vectors of the sections'],
+  ]
+  const RECENT = 'wb-search-recent'
+  const MODE = 'wb-search-mode'
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')
+  // With the data saver of the browser on, the vector model (8 MB) loads only when the user picks a mode.
+  const saveData = Boolean(navigator.connection && navigator.connection.saveData)
+  const store = {
+    get(key, fallback) {
+      try {
+        const v = localStorage.getItem(key)
+        return v === null ? fallback : JSON.parse(v)
+      } catch (e) {
+        return fallback
+      }
+    },
+    set(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value))
+      } catch (e) {}
+    },
+  }
+
+  let engine = null
+  let titlesOnly = false
+  let loading = null
+  let model = { state: 'idle', done: 0, total: 0 }
+  let mode = MODES.some((m) => m[0] === store.get(MODE)) ? store.get(MODE) : 'hybrid'
+  let items = []
+  let active = -1
+  let last = null
+  let dialog, input, list, status, trigger, modeButtons
+
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag)
+    if (cls) el.className = cls
+    if (text !== undefined && text !== null) el.textContent = text
+    return el
+  }
+  const svgIcon = (d) => {
+    const ns = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(ns, 'svg')
+    svg.setAttribute('viewBox', '0 0 24 24')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.setAttribute('class', 'wbp-icon')
+    const path = document.createElementNS(ns, 'path')
+    path.setAttribute('d', d)
+    svg.append(path)
+    return svg
+  }
+  const SEARCH_ICON = 'M10.5 4a6.5 6.5 0 1 0 4.03 11.6l4.43 4.43 1.06-1.06-4.43-4.43A6.5 6.5 0 0 0 10.5 4Zm0 1.5a5 5 0 1 1 0 10 5 5 0 0 1 0-10Z'
+  const number = (n) => n.toLocaleString('en-US')
+  const mb = (n) => `${(n / 1e6).toFixed(1)} MB`
+
+  // ---- the data ----
+
+  /** The index of the titles in the side column, for a page with no search files. */
+  function titleIndex() {
+    let nav = { groups: [] }
+    try {
+      nav = JSON.parse(document.querySelector('script.sk-nav').textContent)
+    } catch (e) {}
+    const projects = []
+    const docs = []
+    const chunks = []
+    const kinds = {}
+    const seen = new Set()
+    for (const g of nav.groups || []) {
+      const p = projects.length
+      projects.push({ slug: g.slug || '', name: g.title, href: g.tool ? '#' + g.tool : '' })
+      for (const root of g.projects || [])
+        for (const d of root.docs || []) {
+          if (seen.has(d.key)) continue
+          seen.add(d.key)
+          const kind = String(d.key).split('/')[1] || ''
+          kinds[kind] = d.label
+          chunks.push({ d: docs.length, h: '', a: '', x: d.title })
+          docs.push({ p, k: kind, t: d.title, s: '', u: d.href })
+        }
+    }
+    return { projects, kinds, docs, chunks }
+  }
+
+  /** Loads the index once: search/index.json, else the titles of the side column. */
+  function loadIndex() {
+    if (loading) return loading
+    loading = (async () => {
+      if (conf && conf.index) {
+        try {
+          const r = await fetch(conf.index)
+          if (!r.ok) throw new Error(`HTTP ${r.status}`)
+          engine = { index: S.createIndex(await r.json()) }
+          return
+        } catch (e) {}
+      }
+      titlesOnly = true
+      engine = { index: S.createIndex(titleIndex()) }
+    })().then(() => {
+      if (dialog && dialog.open) render()
+      if (mode !== 'text' && !saveData) loadModel()
+    })
+    return loading
+  }
+
+  /** The bytes of a file, with the progress in model.done (for the status line). */
+  async function bytes(url, count) {
+    const r = await fetch(url)
+    if (!r.ok) throw new Error(`HTTP ${r.status}`)
+    if (!r.body || !r.body.getReader) {
+      const b = new Uint8Array(await r.arrayBuffer())
+      if (count) model.done += b.length
+      return b
+    }
+    const reader = r.body.getReader()
+    const parts = []
+    let size = 0
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      parts.push(value)
+      size += value.length
+      if (count) {
+        model.done += value.length
+        progress()
+      }
+    }
+    const out = new Uint8Array(size)
+    let at = 0
+    for (const p of parts) {
+      out.set(p, at)
+      at += p.length
+    }
+    return out
+  }
+
+  let progressFrame = 0
+  function progress() {
+    if (progressFrame) return
+    progressFrame = requestAnimationFrame(() => {
+      progressFrame = 0
+      showStatus()
+    })
+  }
+
+  /** Loads the model and the vectors once, for the hybrid and the vector modes. */
+  async function loadModel() {
+    if (!engine || titlesOnly || !conf || !conf.model || !conf.vectors || model.state !== 'idle') return
+    model = { state: 'loading', done: 0, total: conf.modelBytes || 0 }
+    showStatus()
+    try {
+      const [m, v] = await Promise.all([bytes(conf.model, true), bytes(conf.vectors, false)])
+      const vectors = S.unpack(v)
+      const table = S.createModel(S.unpack(m))
+      if (vectors.header.count !== engine.index.size || vectors.header.model !== table.header.sha256) throw new Error('the vectors are not for this index')
+      engine.model = table
+      engine.vectors = vectors
+      model.state = 'ready'
+    } catch (e) {
+      model.state = 'error'
+      model.error = e.message
+    }
+    if (dialog && dialog.open) render()
+  }
+
+  // ---- the commands ----
+
+  function themeButton() {
+    return document.querySelector('.sk-tools .theme-toggle')
+  }
+
+  /** The commands of the empty palette and of a query that names them. */
+  function commands() {
+    const out = []
+    const index = engine ? engine.index : { projects: [] }
+    // In the bundle viewer (conf.viewer), the routes are pages of the viewer, not panes of this page.
+    const viewer = Boolean(conf && conf.viewer)
+    out.push({ group: 'Go to', label: viewer ? 'Overview' : 'All tools', sub: viewer ? 'All the tools' : 'The first pane', href: viewer ? '#' : '#tools', icon: '⌂' })
+    for (const p of index.projects) if (p.href && (viewer || document.getElementById(p.href.slice(1)))) out.push({ group: 'Go to', label: p.name, sub: viewer ? 'Knowledge base' : 'Tool', href: p.href, logo: p.slug })
+    if (viewer || document.getElementById('whats-new')) out.push({ group: 'Go to', label: "What's new", sub: 'The changes of the last 30 days', href: '#whats-new', icon: '✦' })
+    const theme = themeButton()
+    if (theme) {
+      const dark = /Light/.test(theme.textContent || '')
+      out.push({ group: 'Actions', label: dark ? 'Switch to light mode' : 'Switch to dark mode', sub: 'Theme', icon: dark ? '☀' : '☾', words: 'theme dark light mode', run: () => theme.click() })
+    }
+    return out
+  }
+
+  /** True when each word of the query starts a word of the text. */
+  function names(text, query) {
+    const words = String(text).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    const q = String(query).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean)
+    return q.length > 0 && q.every((w) => words.some((x) => x.startsWith(w)))
+  }
+
+  // ---- the list ----
+
+  function clear() {
+    list.replaceChildren()
+    items = []
+    active = -1
+  }
+
+  function group(label, id) {
+    const g = make('div', 'wbp-group')
+    g.setAttribute('role', 'group')
+    const head = make('div', 'wbp-group-head', label)
+    head.id = id
+    head.setAttribute('aria-hidden', 'true')
+    g.setAttribute('aria-labelledby', id)
+    g.append(head)
+    list.append(g)
+    return g
+  }
+
+  /** One row: a link for a page or a section, or a button-like row for a command. */
+  function row(parent, opts) {
+    const el = make(opts.href ? 'a' : 'div', `wbp-item${opts.cls ? ' ' + opts.cls : ''}`)
+    el.id = `wbp-i-${items.length}`
+    el.setAttribute('role', 'option')
+    el.setAttribute('aria-selected', 'false')
+    el.tabIndex = -1
+    if (opts.href) el.href = opts.href
+    const lead = make('span', 'wbp-lead')
+    lead.setAttribute('aria-hidden', 'true')
+    if (opts.logo) {
+      const logo = make('span', 'wb-logo')
+      logo.dataset.project = opts.logo
+      lead.append(logo)
+    } else lead.textContent = opts.icon || '§'
+    const main = make('span', 'wbp-main')
+    const title = make('span', 'wbp-title')
+    fillParts(title, opts.title)
+    main.append(title)
+    if (opts.text) {
+      const text = make('span', 'wbp-text')
+      fillParts(text, opts.text)
+      main.append(text)
+    }
+    el.append(lead, main)
+    if (opts.tags && opts.tags.length) {
+      const why = make('span', 'wbp-why')
+      for (const [cls, label, tip] of opts.tags) {
+        const t = make('span', `wbp-tag ${cls}`, label)
+        if (tip) t.title = tip
+        why.append(t)
+      }
+      el.append(why)
+    }
+    const item = { el, href: opts.href, run: opts.run, recent: opts.recent }
+    el.addEventListener('mousemove', () => select(items.indexOf(item), false))
+    el.addEventListener('click', (e) => {
+      if (opts.href && (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1)) return remember(item)
+      e.preventDefault()
+      pick(item, false)
+    })
+    items.push(item)
+    parent.append(el)
+    return el
+  }
+
+  /** Text parts [{ t, mark }], or a plain string, as text with <mark> elements. */
+  function fillParts(el, parts) {
+    if (typeof parts === 'string') return (el.textContent = parts)
+    for (const p of parts) el.append(p.mark ? make('mark', '', p.t) : document.createTextNode(p.t))
+  }
+
+  function select(i, scroll = true) {
+    if (!items.length) return
+    if (active >= 0 && items[active]) items[active].el.setAttribute('aria-selected', 'false')
+    active = (i + items.length) % items.length
+    const el = items[active].el
+    el.setAttribute('aria-selected', 'true')
+    input.setAttribute('aria-activedescendant', el.id)
+    if (scroll) el.scrollIntoView({ block: 'nearest' })
+  }
+
+  function remember(item) {
+    if (!item.recent) return
+    const recent = store.get(RECENT, []).filter((r) => r && r.href !== item.recent.href)
+    recent.unshift(item.recent)
+    store.set(RECENT, recent.slice(0, 6))
+  }
+
+  function pick(item, newTab) {
+    if (!item) return
+    if (item.complete !== undefined) {
+      input.value = item.complete
+      input.focus()
+      return render()
+    }
+    if (item.run) {
+      item.run()
+      return render()
+    }
+    remember(item)
+    if (newTab) return void window.open(item.href, '_blank', 'noopener')
+    close()
+    location.href = item.href
+  }
+
+  /** The empty palette: the recent pages, the tools and the actions. */
+  function home() {
+    // Only http(s), #pane and relative links: never a javascript: URL from a changed localStorage.
+    const recent = store.get(RECENT, []).filter((r) => r && typeof r.href === 'string' && typeof r.title === 'string' && (/^https?:\/\//i.test(r.href) || !/^[a-z][a-z0-9+.-]*:/i.test(r.href.trim())))
+    if (recent.length) {
+      const g = group('Recent', 'wbp-g-recent')
+      for (const r of recent) row(g, { href: r.href, title: r.title, text: r.sub, icon: '↺', recent: r })
+    }
+    let g = null
+    let name = ''
+    for (const c of commands()) {
+      if (c.group !== name) {
+        name = c.group
+        g = group(c.group, `wbp-g-${c.group.replace(/\W+/g, '')}`)
+      }
+      row(g, { href: c.href, title: c.label, text: c.sub, icon: c.icon, logo: c.logo, run: c.run })
+    }
+    if (items.length) select(0, false)
+  }
+
+  /** The palette for a query: the suggestions of a filter, the commands, then the pages. */
+  function results(q) {
+    const searchMode = titlesOnly ? 'text' : mode === 'vector' && model.state !== 'ready' ? 'wait' : mode
+    if (searchMode === 'wait') return { groups: [], wait: true }
+    const r = S.search(engine, q, { mode: searchMode, limit: 15, sections: 3 })
+    if (r.suggestions.length) {
+      const g = group(r.query.open.mark === '@' ? 'Filter by tool' : 'Filter by kind of page', 'wbp-g-filter')
+      const before = q.slice(0, q.length - r.query.open.name.length - 1)
+      for (const s of r.suggestions.slice(0, 8)) {
+        const el = row(g, { title: `${s.mark}${s.value}`, text: s.label, icon: s.mark })
+        el.classList.add('wbp-filter')
+        items[items.length - 1].complete = `${before}${s.mark}${s.value} `
+      }
+    }
+    if (!r.query.open && r.query.text) {
+      const hits = commands().filter((c) => names(`${c.label} ${c.words || ''}`, r.query.text)).slice(0, 3)
+      if (hits.length) {
+        const g = group('Go to', 'wbp-g-cmd')
+        for (const c of hits) row(g, { href: c.href, title: c.label, text: c.sub, icon: c.icon, logo: c.logo, run: c.run })
+      }
+    }
+    r.groups.forEach((d) => {
+      const g = make('div', 'wbp-group wbp-page')
+      g.setAttribute('role', 'group')
+      g.setAttribute('aria-label', `${d.kindLabel}: ${d.title}`)
+      const head = make('div', 'wbp-page-head')
+      head.setAttribute('aria-hidden', 'true')
+      const kind = make('span', 'wbp-kind', d.kindLabel)
+      kind.dataset.kind = d.kind
+      const title = make('span', 'wbp-page-title')
+      fillParts(title, S.highlight(d.title, r.terms))
+      head.append(kind, title)
+      if (d.project) {
+        const p = make('span', 'wbp-project')
+        if (d.slug) {
+          const logo = make('span', 'wb-logo')
+          logo.dataset.project = d.slug
+          p.append(logo)
+        }
+        p.append(document.createTextNode(d.project))
+        head.append(p)
+      }
+      g.append(head)
+      for (const h of d.hits) {
+        const tags = []
+        if (searchMode === 'hybrid' || searchMode === 'vector') {
+          if (h.match.text) tags.push(['is-text', 'Text', 'The words of the query are in this section'])
+          if (h.match.vector) tags.push(['is-vector', `≈ ${h.cosine.toFixed(2)}`, 'The meaning is near the query (cosine similarity)'])
+        }
+        row(g, {
+          href: h.href,
+          title: h.heading ? S.highlight(h.heading, r.terms) : titlesOnly ? d.project || d.kindLabel : 'Top of the page',
+          text: titlesOnly ? '' : S.snippet(h.text, r.terms, 150),
+          icon: h.anchor ? '#' : '¶',
+          tags,
+          recent: { href: h.href, title: h.heading ? `${d.title} › ${h.heading}` : d.title, sub: `${d.kindLabel} · ${d.project || ''}` },
+        })
+      }
+      list.append(g)
+    })
+    if (items.length) select(0, false)
+    return r
+  }
+
+  function render() {
+    if (!dialog) return
+    clear()
+    input.removeAttribute('aria-activedescendant')
+    const q = input.value
+    if (!engine) {
+      showStatus()
+      return
+    }
+    last = q.trim() ? results(q) : (home(), null)
+    if (q.trim() && !items.length) {
+      const empty = make('div', 'wbp-empty')
+      if (last && last.wait) empty.textContent = 'The vector model is loading. The results show when it is ready.'
+      else if (last && last.query.projects.some((f) => !f.ids.length)) empty.textContent = 'No tool has that name.'
+      else if (last && last.query.kinds.some((f) => !f.ids.length)) empty.textContent = 'No kind of page has that name.'
+      else empty.textContent = mode === 'vector' ? 'No section is near enough in meaning. Try Hybrid or Full text.' : 'No results. Try other words, or the Vector mode.'
+      list.append(empty)
+    }
+    list.scrollTop = 0
+    showStatus()
+  }
+
+  function showStatus() {
+    if (!status) return
+    const parts = []
+    if (!engine) parts.push('Loading the index…')
+    else if (titlesOnly) parts.push(`Titles only: ${number(engine.index.size)} pages. The full text index did not load.`)
+    else if (last && !last.wait) {
+      const pages = last.groups.length
+      parts.push(`${number(pages)} ${pages === 1 ? 'page' : 'pages'} · ${last.ms < 1 ? '<1' : Math.round(last.ms)} ms`)
+    } else parts.push(`${number(engine.index.size)} sections in ${number(engine.index.docs.length)} pages`)
+    if (!titlesOnly && mode !== 'text') {
+      if (model.state === 'loading') parts.push(`Vector model ${model.total ? Math.min(99, Math.floor((model.done / model.total) * 100)) + '%' : mb(model.done)}`)
+      else if (model.state === 'error') parts.push('Vector search is off: the model did not load')
+      else if (model.state === 'idle' && conf && conf.model) parts.push(`Data saver is on: click ${mode === 'vector' ? 'Vector' : 'Hybrid'} to load the vector model (${mb(conf.modelBytes || 0)})`)
+    }
+    status.textContent = parts.join(' · ')
+    for (const b of modeButtons || []) b.disabled = titlesOnly && b.dataset.mode !== 'text'
+  }
+
+  function setMode(next) {
+    mode = next
+    store.set(MODE, next)
+    for (const b of modeButtons) b.setAttribute('aria-checked', String(b.dataset.mode === next))
+    if (next !== 'text') loadModel()
+    render()
+  }
+
+  // ---- the dialog ----
+
+  function build() {
+    dialog = make('dialog', 'wbp')
+    dialog.setAttribute('aria-label', 'Search the knowledge base')
+    const box = make('div', 'wbp-box')
+    const bar = make('div', 'wbp-bar')
+    input = make('input', 'wbp-input')
+    input.type = 'text'
+    input.placeholder = 'Search the plans, PRDs and ADRs'
+    input.autocomplete = 'off'
+    input.spellcheck = false
+    input.setAttribute('role', 'combobox')
+    input.setAttribute('aria-label', 'Search the knowledge base')
+    input.setAttribute('aria-expanded', 'true')
+    input.setAttribute('aria-controls', 'wbp-list')
+    input.setAttribute('aria-autocomplete', 'list')
+    input.setAttribute('enterkeyhint', 'go')
+    const esc = make('button', 'wbp-esc', 'Esc')
+    esc.type = 'button'
+    esc.setAttribute('aria-label', 'Close the search')
+    esc.addEventListener('click', close)
+    bar.append(svgIcon(SEARCH_ICON), input, esc)
+    list = make('div', 'wbp-list')
+    list.id = 'wbp-list'
+    list.setAttribute('role', 'listbox')
+    list.setAttribute('aria-label', 'Results')
+    const foot = make('div', 'wbp-foot')
+    const modes = make('div', 'wbp-modes')
+    modes.setAttribute('role', 'radiogroup')
+    modes.setAttribute('aria-label', 'Search mode')
+    modeButtons = MODES.map(([key, label, tip]) => {
+      const b = make('button', 'wbp-mode', label)
+      b.type = 'button'
+      b.dataset.mode = key
+      b.title = tip
+      b.setAttribute('role', 'radio')
+      b.setAttribute('aria-checked', String(key === mode))
+      b.addEventListener('click', () => {
+        setMode(key)
+        input.focus()
+      })
+      modes.append(b)
+      return b
+    })
+    status = make('span', 'wbp-status')
+    status.setAttribute('aria-live', 'polite')
+    const keys = make('span', 'wbp-keys')
+    keys.setAttribute('aria-hidden', 'true')
+    for (const [k, label] of [['↑↓', 'move'], ['↵', 'open'], ['@', 'tool'], ['#', 'kind']]) {
+      keys.append(make('kbd', '', k), document.createTextNode(` ${label} `))
+    }
+    foot.append(modes, status, keys)
+    box.append(bar, list, foot)
+    dialog.append(box)
+    document.body.append(dialog)
+
+    input.addEventListener('input', render)
+    input.addEventListener('keydown', (e) => {
+      const down = e.key === 'ArrowDown' || (e.ctrlKey && e.key === 'n')
+      const up = e.key === 'ArrowUp' || (e.ctrlKey && e.key === 'p')
+      if (down || up) {
+        e.preventDefault()
+        select(active + (down ? 1 : -1))
+      } else if (e.key === 'Enter') {
+        e.preventDefault()
+        pick(items[active], e.metaKey || e.ctrlKey)
+      } else if (e.key === 'Tab' && !e.shiftKey && items[active] && items[active].complete !== undefined) {
+        e.preventDefault()
+        pick(items[active], false)
+      }
+    })
+    // Esc clears the query first, then closes.
+    dialog.addEventListener('cancel', (e) => {
+      if (input.value) {
+        e.preventDefault()
+        input.value = ''
+        render()
+      }
+    })
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('wbp-lock')
+      if (trigger) trigger.focus({ preventScroll: true })
+    })
+    // A click on the backdrop closes the palette.
+    dialog.addEventListener('mousedown', (e) => {
+      if (e.target === dialog) close()
+    })
+  }
+
+  function open(text) {
+    if (!dialog) build()
+    if (dialog.open) return input.focus()
+    loadIndex()
+    if (typeof text === 'string') input.value = text
+    document.documentElement.classList.add('wbp-lock')
+    dialog.showModal()
+    input.focus()
+    input.select()
+    render()
+  }
+
+  function close() {
+    if (dialog && dialog.open) dialog.close()
+  }
+
+  // ---- the top bar ----
+
+  /** The search button of the top bar, in place of the title filter of base.js. */
+  function addTrigger() {
+    const tools = document.querySelector('.sk-top .sk-tools')
+    if (!tools) return
+    const old = tools.querySelector('input[type="search"]')
+    trigger = make('button', 'wbp-trigger')
+    trigger.type = 'button'
+    trigger.setAttribute('aria-label', 'Search the knowledge base')
+    trigger.setAttribute('aria-keyshortcuts', mac ? 'Meta+K /' : 'Control+K /')
+    trigger.setAttribute('aria-haspopup', 'dialog')
+    const label = make('span', 'wbp-trigger-label', 'Search')
+    const key = make('kbd', 'wbp-trigger-key', mac ? '⌘K' : 'Ctrl K')
+    trigger.append(svgIcon(SEARCH_ICON), label, key)
+    trigger.addEventListener('click', () => open())
+    // Get the index when the pointer is on the button, so the first search is fast.
+    trigger.addEventListener('pointerenter', loadIndex, { once: true })
+    trigger.addEventListener('focus', loadIndex, { once: true })
+    if (old) old.replaceWith(trigger)
+    else tools.prepend(trigger)
+  }
+
+  const typing = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+
+  function start() {
+    addTrigger()
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        if (dialog && dialog.open) close()
+        else open()
+      } else if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && !typing(e.target) && !(dialog && dialog.open)) {
+        e.preventDefault()
+        open()
+      }
+    })
+    // ?q=words opens the palette with a query, so a search can have a link.
+    const q = new URLSearchParams(location.search).get('q')
+    if (q) open(q)
+  }
+
+  window.WorkbenchPalette = { open, close, loadIndex, get engine() { return engine }, get model() { return model } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start)
+  else start()
+})()
+</script>
 <script>
 // skillsaw share control. `skillsaw <kind> build` inlines this file into each document page, after
 // the scripts of the kind. It adds a Share button to the header of the page (or to the top bar of a
