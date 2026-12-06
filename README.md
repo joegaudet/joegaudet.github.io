@@ -50,7 +50,7 @@ Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the pla
 
 Each build also writes `index.json` next to the page: the same tree as data, with the sections and
 the sha256 of each page. The public copy is at https://ember-workbench.dev/knowledge-base/index.json.
-Agents and the live knowledge base app (`ember-workbench/_kb/`) read it.
+Agents and Lumberyard, the live knowledge base app (`ember-workbench/_kb/`), read it.
 
 ```bash
 cd ember-workbench/_tree
