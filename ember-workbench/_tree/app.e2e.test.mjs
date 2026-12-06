@@ -8,10 +8,18 @@ import { createRequire } from 'node:module'
 import { extname, join } from 'node:path'
 import { after, before, describe, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+import { skillsawRepo } from './skillsaw.mjs'
 
 const HERE = fileURLToPath(new URL('.', import.meta.url))
 const DIR = process.env.WB_BUNDLE || join(HERE, 'out/bundle')
-const MERMAID = join(HERE, 'node_modules/mermaid/dist/mermaid.min.js')
+// Mermaid is a dependency of the skillsaw CLI: take it from the skillsaw checkout (skillsaw.mjs).
+const MERMAID = (() => {
+  try {
+    return join(skillsawRepo(), 'packages/cli/node_modules/mermaid/dist/mermaid.min.js')
+  } catch {
+    return join(HERE, 'node_modules/mermaid/dist/mermaid.min.js')
+  }
+})()
 const ORIGIN = 'https://kb.test'
 const KB_BUNDLE = 'skillsaw/prd/2026-12-04-kb-bundle'
 const LADDER = 'skillsaw/prd/2026-12-04-polish-ladder'
