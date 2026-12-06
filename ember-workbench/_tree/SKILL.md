@@ -1,6 +1,6 @@
 ---
 name: workbench-tree
-description: "Build one Skillsaw knowledge base for the whole Ember Workbench: Ember Workbench at the top, each project (Joinery, Formwright, Lattice, Switchyard, Real Enums, Millwork, Marquetry, Meridian, Harnessed, Jig, Benchdog, Skillsaw) under it, and under each project its skillsaw tree of one-pagers, PRDs, ADRs, design reviews, walkthroughs, quality reports and triage runs. Use when the user asks for the Workbench knowledge base, the tree or a map of the docs of all the projects or tools, to run the skillsaw tree for all projects, or where a PRD, ADR or other skillsaw page of a Workbench tool is."
+description: "Build one Skillsaw knowledge base for the whole Ember Workbench: Ember Workbench at the top, each project (Joinery, Formwright, Lattice, Switchyard, Real Enums, Millwork, Marquetry, Meridian, Harnessed, Jig, Benchdog, Skillsaw, Till) under it, and under each project its skillsaw tree of one-pagers, PRDs, ADRs, design reviews, walkthroughs, quality reports and triage runs. Use when the user asks for the Workbench knowledge base, the tree or a map of the docs of all the projects or tools, to run the skillsaw tree for all projects, or where a PRD, ADR or other skillsaw page of a Workbench tool is."
 ---
 
 # The Workbench tree
@@ -48,6 +48,7 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 |------|----------|
 | `workbench-tree.mjs` | The CLI. `node workbench-tree.mjs --help` prints its usage. |
 | `projects.txt` | The projects: `<owner/repo>:<local checkout>`. The names and the order come from `../footer/family.json`. |
+| `publish-kb.sh` | Clones or fetches each project, builds the public page from the default branch of each, then commits and pushes it. |
 | `template.html` | The Workbench page. It uses the CSS and the scripts of the skillsaw knowledge base. |
 | `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
 | `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
@@ -88,6 +89,24 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each page to publish: the `tree stale` of each project, then `workbench  tree` (the Workbench page). |
 | `publish-record <project> <key> --url URL` | Records a claude.ai link: for a page of a project, with `skillsaw tree publish-record` in its checkout; for the Workbench page, with `workbench tree`. Then it builds. |
 
+`publish-kb.sh` (next to this file) does step 5 of the procedure in one command. It is a shell
+script, not a command of `workbench-tree.mjs`:
+
+```sh
+ember-workbench/_tree/publish-kb.sh                        # build, commit and push the public page
+ember-workbench/_tree/publish-kb.sh --no-push              # commit, but do not push
+ember-workbench/_tree/publish-kb.sh --ref till=my-branch   # build one project from a branch that is not merged
+```
+
+1. It clones each repo of `projects.txt` that has no checkout, then fetches the default branch of
+   each repo (or the `--ref`). It reads each project from a temporary worktree of that commit, so
+   it does not change the branch or the files of your checkout.
+2. When `node_modules` has a `@skillsaw/cli` older than 0.5.0, it builds the CLI from the worktree
+   of `joegaudet/skillsaw` with pnpm and uses that build for this run only.
+3. It runs `build --public`, then commits `ember-workbench/knowledge-base/index.html` on the
+   current branch of the site, and pushes the branch. The commit message names the commit of each
+   project. A push to `master` publishes the page.
+
 `--projects FILE` and `--out FILE` change the project list and the page.
 
 ## Procedure
@@ -114,10 +133,10 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 
    Without such a tool, or with no request to publish: the page stays at `out/index.html`.
    Its links are relative paths to the checkouts, so they open only on this computer.
-5. To change the public page: check out the merged `main` of each project, run
-   `build --public`, and commit `ember-workbench/knowledge-base/index.html` in the site repo.
-   When it stops with `no URL for`, set `tracker.pagesUrl` in that project, and make its Pages
-   workflow copy `docs/` to `<site>/docs/`.
+5. To change the public page: run `publish-kb.sh`. It builds the page from the merged `main` of
+   each project, then commits and pushes `ember-workbench/knowledge-base/index.html` in the site
+   repo. When the build stops with `no URL for`, set `tracker.pagesUrl` in that project, and make
+   its Pages workflow copy `docs/` to `<site>/docs/`.
 6. Tell the user the link or the path of the Workbench page, and the count of pages in each
    project (`build` prints it).
 

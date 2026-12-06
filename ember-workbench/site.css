@@ -18,11 +18,14 @@
   --ember-joinery: #b45309;
   --ember-lattice: #a21caf;
   --meridian: #be123c;
+  --scribe: #1e40af;
   --switchyard: #2563eb;
   --ember-marquetry: #0f766e;
   --jig: #0369a1;
   --benchdog: #15803d;
   --skillsaw: #475569;
+  --dovetail: #0e7490;
+  --till: #a16207;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -47,11 +50,14 @@
     --ember-joinery: #fbbf24;
     --ember-lattice: #e879f9;
     --meridian: #fb7185;
+    --scribe: #93c5fd;
     --switchyard: #60a5fa;
     --ember-marquetry: #14b8a6;
     --jig: #38bdf8;
     --benchdog: #4ade80;
     --skillsaw: #94a3b8;
+    --dovetail: #22d3ee;
+    --till: #facc15;
     color-scheme: dark;
   }
 }
@@ -71,11 +77,14 @@
   --ember-joinery: #fbbf24;
   --ember-lattice: #e879f9;
   --meridian: #fb7185;
+  --scribe: #93c5fd;
   --switchyard: #60a5fa;
   --ember-marquetry: #14b8a6;
   --jig: #38bdf8;
   --benchdog: #4ade80;
   --skillsaw: #94a3b8;
+  --dovetail: #22d3ee;
+  --till: #facc15;
   color-scheme: dark;
 }
 
@@ -367,7 +376,7 @@ pre {
 /* The rack: the logos hung on the wall over the bench. */
 .rack {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
@@ -405,10 +414,10 @@ pre {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* Twelve logos make full rows: two columns on a phone, six from 576px. */
+/* Fifteen logos make full rows: five rows of three on a phone, three rows of five from 576px. */
 @media (min-width: 576px) {
   .rack {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
@@ -744,6 +753,11 @@ main > section + section {
   margin-top: auto !important;
   padding-top: 0.5rem;
   font-size: 0.9rem;
+}
+
+/* A tool on the bench with a public repo: the note sits on the links, at the foot of the card. */
+.card-note + .card-links {
+  margin-top: 0;
 }
 
 /* Install */

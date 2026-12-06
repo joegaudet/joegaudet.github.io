@@ -1,6 +1,6 @@
 ---
 name: release-workbench
-description: "Release the whole Ember Workbench (all tool repos in repos.txt) to npm, then update joegaudet.com with Claude to match. Use when the user asks to release, publish or ship the Workbench, all the Workbench tools, or to bring the Workbench site up to date after releases."
+description: "Release the whole Ember Workbench (all tool repos in repos.txt) to npm, then update joegaudet.com with Claude to match. Use when the user asks to release, publish or ship the Workbench, all the Workbench tools, to bring the Workbench site up to date after releases, or to set the trusted publishers on npm, PyPI and RubyGems.org."
 ---
 
 # Release the Workbench
@@ -49,7 +49,34 @@ checks the draft, and Claude fixes each problem. It is the skillsaw of the check
 
 Give the user the command for their own terminal tab, the same as for the script.
 
+## Trusted publishers
+
+Each repo publishes from `release.yml` with OIDC trusted publishing, so no token is stored. Each
+registry must name `release.yml` of that repo as the trusted publisher of each package.
+`trust-publishers.mjs` (next to this file) does this:
+
+- npm: it adds `<owner/repo>` / `release.yml` to each package that has no trusted publisher. It
+  uses `npm trust`, which needs npm 11.15 or later (the script uses `npx npm@11` if necessary).
+- PyPI and RubyGems.org: they have no API for this. The script prints the link to each form and
+  the values to type. The environment is `pypi` on PyPI and `rubygems` on RubyGems.org.
+
+Give the user this command, for their own terminal tab (npm asks for 2FA):
+
+```
+node ~/.claude/skills/release-workbench/trust-publishers.mjs
+```
+
+- Add `--check` to see what is missing, with no changes.
+- Add tool names (from `repos.txt`) to do only those tools.
+- Add `--open` to open the PyPI and RubyGems.org forms in the browser.
+
+On the npm 2FA page, the user can skip 2FA for 5 minutes. A token that bypasses 2FA does not
+work with `npm trust`, so the user must log in with `npm login`. A new npm package must publish
+once through `bootstrap-publish.yml` of its repo before it can have a trusted publisher. Run the
+script again after each new package.
+
 ## Add a tool
 
 Add `<owner/repo>:<local checkout>` to `repos.txt`. For a tool that is not released yet, also
 add its npm package and docs URL to the list in `site-prompt.md`.
+Then run `trust-publishers.mjs <tool>`.
