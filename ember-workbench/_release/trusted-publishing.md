@@ -584,6 +584,44 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 - [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
+## till (on the bench)
+
+Registries: npm (the gems and the Python packages come in a later release)  
+npm scope: `@till-ts/*`. Public packages: 13.  
+Audit before: 0 of 13 on npm. Till is not released.  
+Branch: `claude/friendly-euler-roe6xb` on `joegaudet/till`
+
+### 1. Adopt the kit (PR)
+
+- [x] `node scripts/release-kit/release-kit.mjs --from <workbench release-kit>`
+- [x] `release-kit.json` filled in; `.prettierignore` and the lint ignores list `scripts/release-kit/`
+- [x] `release.yml` written from the template; `scripts/release-kit.test.mjs` runs `--check` in CI
+- [x] the binaries job moved to `binaries.yml`, which runs after a successful release
+- [x] PR: https://github.com/joegaudet/till/pull/3
+- [ ] merge the PR
+
+### 2. The first release
+
+None of the names is on npm. Do one of these before the first tag:
+
+```bash
+cd ~/dev/till && node scripts/release-kit/claim.mjs <name> --yes   # each of the 13 names: stub, trust, lockdown
+```
+
+```bash
+cd ~/dev/joegaudet.github.io && node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes
+```
+
+Till is not in `family.json` until it ships, so `token.mjs` needs `--repo`. After a release with
+the token, set trust: `node scripts/release-kit/trust.mjs --yes`, at most 2 days before the
+next tag.
+
+### 3. Later
+
+- [ ] the gems `till`, `till-rails` and the PyPI packages `till-core`, `till-django`: add them to
+  `release-kit.json` with `rubygemsOwner`, and add the pending publishers
+- [ ] when Till ships: add it to `family.json`, then lock down as in step 5 of the other repos
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes
