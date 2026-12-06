@@ -17,7 +17,8 @@ For each tool:
    - Kiln: no npm package. Kiln ships as a desktop app on GitHub Releases and as a PWA.
      Docs at https://joegaudet.com/kiln/guide/, repo https://github.com/joegaudet/kiln. Kiln is
      released when `gh release view --repo joegaudet/kiln` finds a release AND its docs URL
-     answers 200. Do not use the npm rule for Kiln, and give it no `npm` link when it ships.
+     answers 200. Do not use the npm rule for Kiln. When it ships, give it no `npm` link and
+     no line in the install section, because it has no package.
      Kiln is in `ember-workbench/footer/family.json` already, because its PWA at
      https://joegaudet.com/kiln/ is live.
    - Skillsaw: `@skillsaw/cli`, docs at https://joegaudet.com/skillsaw/,
