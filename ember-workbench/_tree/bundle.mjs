@@ -23,7 +23,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, posix, relative, resolve } from 'node:path'
-import * as sk from '@skillsaw/cli'
+import { importSkillsaw } from './skillsaw.mjs'
 import * as search from './search-build.mjs'
 import {
   DEFAULTS,
@@ -45,6 +45,9 @@ import {
   toolId,
   walk,
 } from './workbench-tree.mjs'
+
+// Skillsaw comes from its checkout, not from npm (skillsaw.mjs).
+const sk = await importSkillsaw()
 
 export const BUNDLE_DIR = join(HERE, 'out/bundle')
 export const RECORD_FILE = join(HERE, 'bundle-record.json')

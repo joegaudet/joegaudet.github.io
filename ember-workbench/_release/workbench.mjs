@@ -18,6 +18,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { homedir, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { skillsawCli } from '../_tree/skillsaw.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OSS = join(homedir(), '.claude/skills/oss-release')
@@ -181,9 +182,17 @@ function draft(t, w) {
   return { text: fixed, problems: steProblems(fixed) }
 }
 
-// The STE problems of a text. None when the published @skillsaw/cli has no prose command yet.
+// The STE problems of a text, from `prose check` of the skillsaw checkout (../_tree/skillsaw.mjs),
+// not from npm. With no checkout or no build, it says so and gives no problems.
 function steProblems(text) {
-  const r = spawnSync('npx', ['--yes', '@skillsaw/cli', 'prose', 'check', '-'], { input: text, encoding: 'utf8' })
+  let cli
+  try {
+    cli = skillsawCli()
+  } catch (e) {
+    console.error(`warning: the notes are not checked for STE: ${e.message}`)
+    return []
+  }
+  const r = spawnSync(process.execPath, [cli, 'prose', 'check', '-'], { input: text, encoding: 'utf8' })
   return r.status === 1 ? proseProblems(r.stdout ?? '') : []
 }
 

@@ -6,9 +6,11 @@ import assert from 'node:assert/strict'
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { parse } from '@skillsaw/cli'
+import { importSkillsaw } from './skillsaw.mjs'
 import { MODEL, core as S, packModel, pageSections, readVocab, searchIndex, searchVectors } from './search-build.mjs'
 import { MODEL_FILE } from './workbench-tree.mjs'
+
+const { parse } = await importSkillsaw()
 
 const close = (a, b, eps = 1e-6) => Math.abs(a - b) <= eps
 

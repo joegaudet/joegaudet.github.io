@@ -1,16 +1,16 @@
 // Tests for workbench-tree.mjs. Run: npm test (in ember-workbench/_tree/, after npm install).
-// The last test makes real projects with the skillsaw CLI of this folder.
+// The last test makes real projects with the skillsaw CLI of the skillsaw checkout (skillsaw.mjs).
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs'
-import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
-import { parse } from '@skillsaw/cli'
+import { importSkillsaw, skillsawCli } from './skillsaw.mjs'
 import {
   MODEL_FILE,
   build,
+  bundleHref,
   check,
   childCounts,
   factsOf,
@@ -18,12 +18,15 @@ import {
   hrefFor,
   parseProjects,
   parseShow,
+  projectRows,
   publishRecord,
   show,
   stale,
   whatsNew,
   withFamily,
 } from './workbench-tree.mjs'
+
+const { parse } = await importSkillsaw()
 
 test('parseProjects reads each repo and its checkout, and skips comments', () => {
   const text = '# the tools\njoegaudet/jig:~/dev/jig\n\njoegaudet/ember-joinery:/src/joinery   # trailing\n# joegaudet/x:~/x\n'
@@ -75,6 +78,37 @@ test('hrefFor gives the claude.ai link, else a URL under pagesUrl, else a relati
   assert.equal(hrefFor(at), '../../dev/jig/docs/prd/x/index.html')
 })
 
+test('bundleHref gives the claude.ai link of the bundle with the page link, when tree.json records a bundle', () => {
+  const published = { tree: { url: 'https://claude.ai/a/kb', pages: { 'prd/2026-12-04-slug': 'h' } } }
+  assert.equal(bundleHref(published, 'prd/2026-12-04-slug'), 'https://claude.ai/a/kb#prd-2026-12-04-slug')
+  assert.equal(bundleHref(published, 'adr/0003-scroll'), 'https://claude.ai/a/kb#adr-0003-scroll')
+  assert.equal(bundleHref(published, 'prd/index'), 'https://claude.ai/a/kb#prd')
+  assert.equal(bundleHref(published, 'tree'), 'https://claude.ai/a/kb')
+  // skillsaw 0.4 recorded the knowledge base page alone: that page has no other page in it
+  assert.equal(bundleHref({ tree: { url: 'https://claude.ai/a/kb', hash: 'h' } }, 'prd/x'), undefined)
+  assert.equal(bundleHref({ tree: { url: 'https://example.com/kb', pages: {} } }, 'prd/x'), undefined)
+  assert.equal(bundleHref({}, 'prd/x'), undefined)
+})
+
+test('projectRows gives the bundle of a project, and only the pages with their own link', () => {
+  const out = [
+    'one-pager/2026-11-02-export  docs/one-pagers/2026-11-02-export/index.html',
+    'prd/2026-11-05-export  docs/prd/2026-11-05-export/index.html',
+    'prd/index  docs/prd/index.html',
+    'tree  docs/index.html',
+  ].join('\n')
+  const bundle = ['harnessed', 'tree', join('/c', '.skillsaw/publish/tree')]
+  // no record of the bundle: tree stale lists each page, and the bundle has each of them
+  assert.deepEqual(projectRows('harnessed', '/c', out, {}), [bundle])
+  assert.deepEqual(projectRows('harnessed', '/c', out, { 'prd/2026-11-05-export': { url: 'https://claude.ai/p' } }), [
+    ['harnessed', 'prd/2026-11-05-export', join('/c', 'docs/prd/2026-11-05-export/index.html')],
+    bundle,
+  ])
+  // a record of the bundle: tree stale lists only the bundle and the pages with their own link
+  assert.deepEqual(projectRows('harnessed', '/c', 'tree  docs/index.html', { tree: { url: 'https://claude.ai/kb', pages: {} } }), [bundle])
+  assert.deepEqual(projectRows('harnessed', '/c', 'none', {}), [])
+})
+
 test('whatsNew keeps 30 days up to the newest change, newest first, in the given order on a tie', () => {
   const rows = [
     { date: '2026-10-01', id: 'old' },
@@ -113,9 +147,7 @@ test('findProject accepts the slug, the repo, the name or the short name', () =>
 
 // ---- with real projects ----
 
-const require = createRequire(import.meta.url)
-const pkg = require.resolve('@skillsaw/cli/package.json')
-const CLI = join(dirname(pkg), JSON.parse(readFileSync(pkg, 'utf8')).bin.skillsaw)
+const CLI = skillsawCli()
 function run(cwd, cmd, args) {
   const r = spawnSync(cmd, args, { cwd, encoding: 'utf8' })
   assert.equal(r.status, 0, `${cmd} ${args.join(' ')}: ${r.stderr}`)
@@ -135,6 +167,9 @@ function fixture() {
   skillsaw(harnessed, 'prd', 'new', 'export', '--title', 'Billing export', '--owner', 'Ana', '--date', '2026-11-05', '--one-pager', 'docs/one-pagers/2026-11-02-export')
   skillsaw(harnessed, 'adr', 'new', 'csv', '--title', 'Use CSV for the export', '--owner', 'Ana', '--prd', 'docs/prd/2026-11-05-export')
   skillsaw(harnessed, 'adr', 'new', 'node', '--title', 'Pin the Node version', '--owner', 'Ana')
+  // `new` leaves the runtime of a PRD and an ADR empty, and a bundle has only built pages
+  skillsaw(harnessed, 'prd', 'build', 'docs/prd/2026-11-05-export')
+  for (const adr of ['docs/adr/0001-csv', 'docs/adr/0002-node']) skillsaw(harnessed, 'adr', 'build', adr)
   writeFileSync(
     join(harnessed, 'docs/tree.json'),
     JSON.stringify({
@@ -157,6 +192,8 @@ function fixture() {
 
 /** The tree of the side column: the JSON that base.js of skillsaw draws into nav.toc. */
 const navOf = (doc) => JSON.parse(doc.findAll('script').find((s) => s.attrs.class === 'sk-nav').text())
+/** The links of the Share button: the JSON that share.js of skillsaw reads. */
+const shareOf = (doc) => JSON.parse(doc.findAll('script').find((s) => s.attrs.class === 'sk-share').text())
 const pane = (doc, id) => doc.findAll('section').find((s) => s.attrs.class === 'kb-pane' && s.attrs.id === id)
 const rowsOf = (section) =>
   Object.fromEntries(section.findAll('div', 'kb-row').map((r) => [r.attrs['data-kind'] ?? r.attrs['data-project'], r.findAll('li').map((li) => li.findAll('a')[0].text())]))
@@ -256,9 +293,9 @@ test('build, show, stale, publish-record and check on real skillsaw projects', (
   assert.match(lines[at + 1], /^ {8}prd\/2026-11-05-export {2}draft {2}Billing export$/)
   assert.match(lines[at + 2], /^ {10}adr\/0001-csv {2}proposed {2}Use CSV for the export$/)
 
-  // stale: the pages of each project in publish order, then the Workbench page
+  // stale: the bundle of each project (the bundle has each page), then the Workbench page
   let rows = stale(opts)
-  assert.deepEqual(rows.find((r) => r[0] === 'harnessed'), ['harnessed', 'one-pager/2026-11-02-export', join(fx.harnessed, 'docs/one-pagers/2026-11-02-export/index.html')])
+  assert.deepEqual(rows.filter((r) => r[0] === 'harnessed'), [['harnessed', 'tree', join(fx.harnessed, '.skillsaw/publish/tree')]])
   assert.deepEqual(rows.at(-1), ['workbench', 'tree', fx.out])
 
   // publish-record of a project page: the project records it, and the Workbench page links it
@@ -266,6 +303,30 @@ test('build, show, stale, publish-record and check on real skillsaw projects', (
   const tree = JSON.parse(readFileSync(join(fx.harnessed, 'docs/tree.json'), 'utf8'))
   assert.equal(tree.published['prd/2026-11-05-export'].url, 'https://claude.ai/public/artifacts/prd-1')
   assert.match(readFileSync(fx.out, 'utf8'), /<a href="https:\/\/claude\.ai\/public\/artifacts\/prd-1">Billing export<\/a> <span class="tag">Draft/)
+
+  // publish-record of a bundle: publish each row of stale until none, as the skill does. The first
+  // publish of a bundle takes two passes: its new link goes into the crumbs of each page
+  const links = { tree: 'https://claude.ai/public/artifacts/kb-h', 'prd/2026-11-05-export': 'https://claude.ai/public/artifacts/prd-1' }
+  let rounds = 0
+  for (let todo; (todo = stale(opts).filter((r) => r[0] === 'harnessed')).length; rounds++) {
+    assert.ok(rounds < 3, `harnessed is still stale: ${JSON.stringify(todo)}`)
+    for (const [project, key] of todo) {
+      if (key === 'tree') skillsaw(fx.harnessed, 'publish', 'tree', '--assets', 'files')
+      publishRecord({ ...opts, project, key, url: links[key] })
+    }
+  }
+  assert.equal(rounds, 2)
+
+  // the Workbench page links each page into the bundle, at its page link. A page with its own link
+  // keeps it
+  const linked = readFileSync(fx.out, 'utf8')
+  assert.match(linked, /<a href="https:\/\/claude\.ai\/public\/artifacts\/kb-h#one-pager-2026-11-02-export">Billing export<\/a> <span class="tag">/)
+  assert.match(linked, /<a href="https:\/\/claude\.ai\/public\/artifacts\/kb-h#adr-0001-csv">Use CSV for the export<\/a>/)
+  assert.match(linked, /<a href="https:\/\/claude\.ai\/public\/artifacts\/prd-1">Billing export<\/a> <span class="tag">Draft/)
+  assert.match(linked, /<a href="https:\/\/claude\.ai\/public\/artifacts\/kb-h#p-one-pager-2026-11-02-export">Knowledge base<\/a>/)
+  const harnessedDocs = navOf(parse(linked)).groups.find((g) => g.title === 'Harnessed').projects[0].docs
+  assert.equal(harnessedDocs[0].href, 'https://claude.ai/public/artifacts/kb-h#one-pager-2026-11-02-export')
+  assert.ok(show({ projects: fx.projects, links: true }).some((l) => l.endsWith('Use CSV for the export  https://claude.ai/public/artifacts/kb-h#adr-0001-csv')))
 
   // publish-record of the Workbench page: it is not stale until it changes
   publishRecord({ ...opts, project: 'workbench', key: 'tree', url: 'https://claude.ai/public/artifacts/kb' })
@@ -321,6 +382,38 @@ test('build --public needs a URL for each page, and writes no local path', () =>
     for (const p of g.projects) for (const h of [p.href, ...p.docs.map((d) => d.href)]) assert.match(h, /^(https:\/\/|#)/)
   assert.ok(hrefs.includes('https://example.com/millwork/docs/prd/2026-11-20-codegen/index.html'))
   assert.ok(hrefs.includes('https://example.com/harnessed/docs/index.html'))
+
+  // a project with a public site and claude.ai links: the public page links to the site. A reader
+  // of the site cannot open a claude.ai link of the owner
+  const treeFile = join(fx.harnessed, 'docs/tree.json')
+  const tree = JSON.parse(readFileSync(treeFile, 'utf8'))
+  tree.published = {
+    ...tree.published,
+    tree: { url: 'https://claude.ai/artifact/kb-h', hash: 'h', pages: { 'prd/2026-11-05-export': 'h' } },
+    'adr/0001-csv': { url: 'https://claude.ai/artifact/adr-1', hash: 'h' },
+  }
+  writeFileSync(treeFile, JSON.stringify(tree))
+  build(opts)
+  const site = readFileSync(out, 'utf8')
+  assert.doesNotMatch(site, /https:\/\/claude\.ai/)
+  const siteHrefs = parse(site).findAll('a').map((a) => a.attrs.href)
+  assert.ok(siteHrefs.includes('https://example.com/harnessed/docs/adr/0001-csv/index.html'))
+  assert.ok(siteHrefs.includes('https://example.com/harnessed/docs/index.html'))
+  // the page of the team keeps the claude.ai links
+  build({ projects: fx.projects, out: fx.out })
+  assert.match(readFileSync(fx.out, 'utf8'), /href="https:\/\/claude\.ai\/artifact\/adr-1"/)
+  build(opts)
+
+  // the Share button and the Markdown view of skillsaw. The page has only its public link: a
+  // claude.ai link in the page would change the page that a publish sent
+  assert.deepEqual(shareOf(doc), {
+    key: 'tree',
+    title: 'Ember Workbench knowledge base',
+    publicBase: 'https://ember-workbench.dev',
+    links: [{ kind: 'public', url: 'https://ember-workbench.dev/knowledge-base/' }],
+  })
+  assert.match(text, /window\.SkillsawShare/)
+  assert.match(text, /window\.SkillsawMarkdown/)
 
   // a build that is not public has no canonical link and no crumbs
   build({ projects: fx.projects, out: fx.out })

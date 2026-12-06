@@ -10,7 +10,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "@skillsaw/cli": "^0.4.0",
     "marked": "^18.4.0"
   }
 }
