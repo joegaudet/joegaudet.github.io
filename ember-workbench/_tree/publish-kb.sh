@@ -21,16 +21,19 @@
 #    it for the build. Thus the page and the knowledge base of skillsaw come from the same commit.
 #    It runs `npm install` in this folder when node_modules has no `marked`.
 # 3. Build. It runs `workbench-tree.mjs build --public` on the worktrees. The build writes
-#    ember-workbench/knowledge-base/index.html. It stops when a project has a page with no URL.
-# 4. Publish. When the page changed, the script commits only that file on the current branch, and
-#    pushes the branch. The commit message names the commit of each project.
+#    ember-workbench/knowledge-base/index.html and its search/ files. It stops when a project has a
+#    page with no URL.
+# 4. Publish. When the page or its search files changed, the script commits only
+#    ember-workbench/knowledge-base/ on the current branch, and pushes the branch. The commit
+#    message names the commit of each project.
 #
 # The script works with the bash 3.2 of macOS.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 site="$(cd "$here/../.." && pwd)"
-page="ember-workbench/knowledge-base/index.html"
+kb="ember-workbench/knowledge-base"
+page="$kb/index.html"
 projects="$here/projects.txt"
 refs=""
 commit=1
@@ -61,7 +64,7 @@ done
 for tool in git node npm; do command -v "$tool" >/dev/null || die "$tool is not installed"; done
 [ -f "$projects" ] || die "no project list at $projects"
 [ -f "$site/$page" ] || die "no $page in $site"
-git -C "$site" diff --quiet -- "$page" || die "$page has changes that are not committed: commit or discard them first"
+[ -z "$(git -C "$site" status --porcelain -- "$kb")" ] || die "$kb has changes that are not committed: commit or discard them first"
 
 # The ref of a project from the --ref options, or nothing.
 ref_for() { printf '%s' "$refs" | awk -F= -v name="$1" '$1 == name { sub(/^[^=]*=/, ""); print; exit }'; }
@@ -148,16 +151,17 @@ node "$here/workbench-tree.mjs" build --public --projects "$tmp/projects.txt"
 # ---- 4. publish ----
 
 cd "$site"
-if git diff --quiet -- "$page"; then
-  say "no change: $page is current"
+if [ -z "$(git status --porcelain -- "$kb")" ]; then
+  say "no change: $kb is current"
   exit 0
 fi
 if [ "$commit" = 0 ]; then
-  say "wrote $page (not committed)"
+  say "wrote $kb (not committed)"
   exit 0
 fi
 branch="$(git symbolic-ref --quiet --short HEAD)" || die "the site checkout has no branch (detached HEAD)"
-git commit --quiet -m "Rebuild the Workbench knowledge base" -m "$(printf 'The commit of each project:\n\n'; cat "$tmp/sources")" -- "$page"
+git add -A -- "$kb"
+git commit --quiet -m "Rebuild the Workbench knowledge base" -m "$(printf 'The commit of each project:\n\n'; cat "$tmp/sources")" -- "$kb"
 say "commit  $(git rev-parse --short HEAD) on $branch"
 if [ "$push" = 0 ]; then
   say "not pushed (--no-push)"

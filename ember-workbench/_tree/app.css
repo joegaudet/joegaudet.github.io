@@ -1,0 +1,72 @@
+/* app.css: the controls of the Workbench app (app.js) in the viewer of the bundle.
+   The controls are Joinery parts (joinery-parts.css, in @layer joinery). The bundle declares the
+   layer order `wb-preflight, joinery` before both files, so the reset below is under the parts, as
+   Tailwind's preflight is in a Joinery app. It applies only in a .wb-jn root. */
+@layer wb-preflight {
+  .wb-jn, .wb-jn *, .wb-jn ::before, .wb-jn ::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0 }
+  /* The base of a Joinery app (shadcn/ui): borders and outlines take the colours of the tokens. */
+  .wb-jn, .wb-jn * { border-color: var(--border); outline-color: color-mix(in oklab, var(--ring) 50%, transparent) }
+  .wb-jn :is(button, input) { font: inherit; color: inherit; background-color: transparent; border-radius: 0 }
+  .wb-jn button { cursor: pointer }
+  .wb-jn a { color: inherit; text-decoration: inherit }
+  .wb-jn :is(h2, h3, p) { font-size: inherit; font-weight: inherit }
+  .wb-jn svg { display: block; vertical-align: middle }
+  .wb-jn img { display: block; max-width: 100%; height: auto }
+}
+
+/* In the joinery layer and after its rules: the rows of a menu are buttons and links. */
+@layer joinery {
+  :where(.wb-item) { width: 100%; text-align: start; text-decoration: none }
+  :where(.wb-item) .wb-item-text { display: grid; gap: 1px; min-width: 0 }
+  :where(.wb-item) .wb-item-sub { font-size: .75rem; color: var(--muted-foreground) }
+  :where(.wb-item):focus .wb-item-sub { color: inherit; opacity: .8 }
+}
+
+/* The page styles have no layer, so they win over the parts. These undo the ones that reach them. */
+.wb-jn :is(a, button):focus-visible { box-shadow: revert-layer; border-radius: revert-layer; outline: revert-layer }
+.wb-jn :is(h2, h3, p) { all: revert-layer }
+.wb-jn[hidden], .wb-jn [hidden] { display: none !important }
+dialog.wb-dialog:not([open]) { display: none }
+
+/* ---------- the top bar ---------- */
+.wb-app { display: flex; align-items: center; gap: 6px; font-family: var(--font-sans, system-ui, sans-serif) }
+.wb-app .wb-btn { white-space: nowrap }
+.wb-app .wb-icon { display: inline-flex }
+.wb-app .wb-btn[aria-pressed="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary) }
+@media (max-width: 1100px) { .wb-app .wb-label { display: none } }
+
+/* ---------- the menus ---------- */
+.wb-menu { position: fixed; z-index: 60; min-width: 15rem; max-width: min(22rem, calc(100vw - 16px)); font-family: var(--font-sans, system-ui, sans-serif) }
+.wb-menu a.wb-item { color: inherit }
+.wb-menu a.wb-item:focus { color: var(--accent-foreground) }
+.wb-menu .wb-item-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.wb-menu .wb-item-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.wb-menu .wb-note { font-weight: 400; overflow-wrap: anywhere }
+
+/* ---------- App settings ---------- */
+dialog.wb-dialog { inset: 0; margin: auto; translate: none; height: fit-content; max-height: calc(100% - 2rem); overflow: auto; font-family: var(--font-sans, system-ui, sans-serif) }
+dialog.wb-dialog::backdrop { background: rgb(0 0 0 / .18); backdrop-filter: blur(4px) }
+/* Two classes each: more than the reset of h2, h3 and p above. */
+.wb-dialog .wb-set { display: grid; gap: 1rem }
+.wb-dialog .wb-set-who { display: flex; align-items: center; gap: .75rem }
+.wb-dialog .wb-avatar { width: 32px; height: 32px; border-radius: 999px; flex: none }
+.wb-dialog .wb-set-sec { display: grid; gap: .5rem }
+.wb-dialog .wb-set-h { font-size: .75rem; font-weight: 500; color: var(--muted-foreground) }
+.wb-dialog .wb-set-row { display: flex; align-items: center; gap: .5rem }
+.wb-dialog .wb-set-words { flex: 1; min-width: 0 }
+.wb-dialog .wb-set-title { font-weight: 500 }
+.wb-dialog .wb-set-text { color: var(--muted-foreground) }
+.wb-dialog .wb-set-who .wb-set-text { color: inherit }
+
+/* ---------- the status line and the comment mode line ---------- */
+.wb-toast { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 70; max-width: min(36rem, calc(100vw - 32px)); padding: .5rem .875rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--popover); color: var(--popover-foreground); font: 400 .875rem/1.4 var(--font-sans, system-ui, sans-serif); box-shadow: 0 4px 12px rgb(0 0 0 / .12) }
+.wb-banner { position: absolute; top: 10px; left: 50%; translate: -50% 0; z-index: 4; max-width: calc(100% - 32px); padding: .375rem .875rem; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font: 500 .8125rem/1.3 var(--font-sans, system-ui, sans-serif); pointer-events: none; box-shadow: 0 2px 8px rgb(0 0 0 / .15) }
+
+/* ---------- the tree: the Indexes group folds ---------- */
+.wb-fold { all: unset; box-sizing: border-box; display: flex; gap: 6px; align-items: center; width: 100%; cursor: pointer; border-radius: var(--radius-sm) }
+.wb-fold::before { content: "\25B8"; font-size: 11px; transition: transform .15s }
+.wb-fold[aria-expanded="true"]::before { transform: rotate(90deg) }
+.wb-fold span { margin-left: auto; font: 500 11px/1.4 var(--font-mono, monospace) }
+.wb-fold:focus-visible { box-shadow: var(--focus-ring) }
+@media (prefers-reduced-motion: reduce) { .wb-fold::before { transition: none } }
+@media print { .wb-app, .wb-toast, .wb-banner { display: none } }

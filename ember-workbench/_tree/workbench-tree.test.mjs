@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { importSkillsaw, skillsawCli } from './skillsaw.mjs'
 import {
+  MODEL_FILE,
   build,
   bundleHref,
   check,
@@ -257,11 +258,31 @@ test('build, show, stale, publish-record and check on real skillsaw projects', (
   assert.ok(hrefs.length >= 8)
   for (const h of hrefs) assert.ok(existsSync(join(dirname(fx.out), h.split('#')[0])), `no file for ${h}`)
 
-  // the same projects give the same page, and the file is not written again
+  // search/ next to the page: the text of each section of each page, a vector for each section, and
+  // the model. The page names each file with the hash of its content.
+  const searchDir = join(dirname(fx.out), 'search')
+  const index = JSON.parse(readFileSync(join(searchDir, 'index.json'), 'utf8'))
+  assert.equal(index.docs.length, 5)
+  assert.deepEqual(index.projects.map((p) => p.slug), ['millwork', 'meridian', 'harnessed', 'jig'])
+  const exportPrd = index.docs.findIndex((d) => d.k === 'prd' && d.t === 'Billing export')
+  assert.ok(index.chunks.some((c) => c.d === exportPrd && c.a), 'no section with an anchor for the PRD')
+  const conf = JSON.parse(/window\.WB_SEARCH=(\{.*?\})<\/script>/.exec(text)[1])
+  assert.match(conf.index, /^search\/index\.json\?v=[0-9a-f]{12}$/)
+  assert.equal(conf.sections, index.chunks.length)
+  if (existsSync(MODEL_FILE)) {
+    assert.match(conf.vectors, /^search\/vectors\.bin\?v=[0-9a-f]{12}$/)
+    assert.equal(statSync(join(searchDir, 'model.bin')).size, conf.modelBytes)
+    assert.ok(existsSync(join(searchDir, 'vectors.bin')))
+  }
+  assert.match(text, /window\.WorkbenchSearch/, 'no search engine in the page')
+
+  // the same projects give the same page, and the files are not written again
   const mtime = statSync(fx.out).mtimeMs
+  const indexTime = statSync(join(searchDir, 'index.json')).mtimeMs
   build(opts)
   assert.equal(readFileSync(fx.out, 'utf8'), text)
   assert.equal(statSync(fx.out).mtimeMs, mtime)
+  assert.equal(statSync(join(searchDir, 'index.json')).mtimeMs, indexTime)
 
   // show
   const lines = show({ projects: fx.projects })
@@ -351,6 +372,9 @@ test('build --public needs a URL for each page, and writes no local path', () =>
   assert.match(text, /<link rel="canonical" href="https:\/\/ember-workbench\.dev\/knowledge-base\/">/)
   assert.match(text, /<nav class="sk-crumbs" aria-label="Breadcrumb"><ol><li><a href="\.\.\/">Ember Workbench<\/a><\/li><li><span aria-current="page">Knowledge base<\/span><\/li><\/ol><\/nav>/)
   assert.ok(!text.includes(fx.tmp), 'the page names a local path')
+  const index = readFileSync(join(dirname(out), 'search/index.json'), 'utf8')
+  assert.ok(!index.includes(fx.tmp), 'the search index names a local path')
+  for (const d of JSON.parse(index).docs) assert.match(d.u, /^https:\/\//)
   const doc = parse(text)
   const hrefs = doc.findAll('a').map((a) => a.attrs.href)
   for (const h of hrefs) assert.match(h, /^(https:\/\/|#|\.\.\/$)/)

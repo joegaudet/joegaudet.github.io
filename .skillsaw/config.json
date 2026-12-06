@@ -1,0 +1,31 @@
+{
+  "livery": {
+    "name": "Ember Workbench",
+    "logo": "ember-workbench/images/logo.svg",
+    "accent": "#c2410c",
+    "accentDark": "#fb923c"
+  },
+  "docs": {
+    "adr": "ember-workbench/_tree/docs/adr",
+    "prd": "ember-workbench/_tree/docs/prd",
+    "one-pager": "ember-workbench/_tree/docs/one-pagers",
+    "walkthrough": "ember-workbench/_tree/docs/walkthroughs",
+    "quality": "ember-workbench/_tree/docs/quality",
+    "design-review": "ember-workbench/_tree/docs/design-reviews"
+  },
+  "walkthrough": {
+    "start": [
+      "python3",
+      "-m",
+      "http.server",
+      "4327",
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      "ember-workbench/_tree/docs"
+    ],
+    "signIn": "none",
+    "baseUrl": "http://127.0.0.1:4327",
+    "seed": "None. The mock-ups of the one-pager have their data in the page."
+  }
+}
