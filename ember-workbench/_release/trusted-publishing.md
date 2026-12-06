@@ -590,7 +590,7 @@ Registries: npm now. The gems (`till`, `till-rails`) and the Python packages (`t
 `till-django`) come later: they carry the `till` binary, and the binary is not in them yet.  
 npm scope: `@till-ts/*`. Public packages: 13. None is on npm, and no name is taken on npm, PyPI or
 RubyGems.org (2026-12-06).  
-Branch: `claude/friendly-euler-roe6xb` on `joegaudet/till`
+Merged: https://github.com/joegaudet/till/pull/3 (606e740 on `main`)
 
 ### 1. Adopt the kit (PR)
 
@@ -599,9 +599,9 @@ Branch: `claude/friendly-euler-roe6xb` on `joegaudet/till`
 - [x] `binaries.yml` attaches the binaries to the GitHub release after `release.yml`. It publishes to
   no registry, so `--check` passes.
 - [x] PR: https://github.com/joegaudet/till/pull/3 (CI passes)
-- [ ] merge the PR, and close https://github.com/joegaudet/till/pull/4 (the same change, made a
+- [x] merge the PR, and close https://github.com/joegaudet/till/pull/4 (the same change, made a
   second time)
-- [ ] then uncomment `joegaudet/till` in `repos.txt`, so that `release-workbench.sh` releases it
+- [x] then add `joegaudet/till` to `repos.txt`, so that `release-workbench.sh` releases it
 
 ### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
 
