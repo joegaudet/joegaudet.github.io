@@ -95,6 +95,7 @@ fi
 say "Run the site tests"
 (cd "$WT/_tests" && npx playwright test --reporter=line) || die "the site tests failed. Look at $WT, or re-run with --no-release"
 (cd "$WT/_tests" && node check-links.mjs) || die "the site has dead links. Look at $WT, or re-run with --no-release"
+(cd "$WT/_tests" && node --test footer.test.mjs) || die "family.json does not match the shipped tools. Look at $WT, or re-run with --no-release"
 
 say "Publish the site change"
 mv "$SUMMARY" "$WT/../workbench-release-summary.md"
