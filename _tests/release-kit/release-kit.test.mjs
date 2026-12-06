@@ -19,7 +19,8 @@ import {
   write,
 } from '../../ember-workbench/release-kit/release-kit.mjs'
 
-const KIT_DIR = join(dirname(fileURLToPath(import.meta.url)), '../../ember-workbench/release-kit')
+const HERE = dirname(fileURLToPath(import.meta.url))
+const KIT_DIR = join(HERE, '../../ember-workbench/release-kit')
 const TEMPLATE = readFileSync(join(KIT_DIR, 'templates/release.yml'), 'utf8')
 
 const small = normalize({ repo: 'joegaudet/real-enums', npm: { packages: 'packages/*' } })
@@ -37,6 +38,13 @@ const full = normalize({
     { dir: 'ruby/lattice-grid', name: 'lattice-grid' },
     { dir: 'ruby/benchdog-rails', name: 'benchdog-rails' },
   ],
+})
+
+// A repo with no npm package: an Electron and PWA app, such as Kiln.
+const app = normalize({
+  repo: 'joegaudet/kiln',
+  pages: true,
+  app: { version: 'app/package.json', build: 'pnpm package:desktop', artifacts: 'desktop/out/make/**/*', os: ['macos-latest'] },
 })
 
 /** The lines of one job: from `  name:` to the next job. */
@@ -129,9 +137,58 @@ describe('render', () => {
   })
 
   it('pins each action by commit SHA, with the version in a comment', () => {
-    const uses = [...render(TEMPLATE, full).matchAll(/uses: (.+)$/gm)].map(m => m[1])
+    const uses = [render(TEMPLATE, full), render(TEMPLATE, app)].flatMap(text => [...text.matchAll(/uses: (.+)$/gm)].map(m => m[1]))
     assert.ok(uses.length > 10)
     for (const use of uses) assert.match(use, /^[\w-]+\/[\w-]+@[0-9a-f]{40} # v\d/, use)
+  })
+
+  it('gives the same release.yml as before to a repo with npm and no app', () => {
+    // The fixtures are the output of the template before the app target. Write them again only in
+    // a commit that must change the npm output, and review the diff of the fixtures.
+    assert.equal(render(TEMPLATE, small), readFileSync(join(HERE, 'fixtures/small.release.yml'), 'utf8'))
+    assert.equal(render(TEMPLATE, full), readFileSync(join(HERE, 'fixtures/full.release.yml'), 'utf8'))
+  })
+
+  it('gives an app with no npm package the app job, and no npm job or npm check', () => {
+    const text = render(TEMPLATE, app)
+    assert.deepEqual(jobs(text), ['version', 'tag', 'app', 'pages'])
+    assert.doesNotMatch(text, /@@|kit:/)
+    assert.doesNotMatch(uncommented(text), /NPM_TOKEN|NODE_AUTH_TOKEN|publish\.mjs|readdirSync/)
+    assert.match(job(text, 'pages'), /^ {4}needs: app$/m)
+    assert.match(job(text, 'tag'), /git merge-base --is-ancestor "\$GITHUB_SHA" origin\/main/)
+  })
+
+  it('builds, attests and uploads the app on each os, with only the permissions it needs', () => {
+    const text = render(TEMPLATE, app)
+    const appJob = job(text, 'app')
+    assert.match(appJob, /^ {4}needs: tag$/m)
+    assert.match(appJob, /^ {8}os: \["macos-latest"\]$/m)
+    assert.match(appJob, /^ {4}runs-on: \$\{\{ matrix\.os \}\}$/m)
+    assert.match(appJob, /^ {4}environment: release$/m)
+    assert.match(appJob, / {4}permissions:\n {6}contents: write\n {6}id-token: write\n {6}attestations: write\n {4}steps:/)
+    assert.match(appJob, /node-version: 24$/m)
+    assert.match(appJob, /run: pnpm install --frozen-lockfile$/m)
+    assert.match(appJob, /^ {8}run: pnpm package:desktop$/m)
+    assert.match(appJob, /uses: actions\/attest-build-provenance@[0-9a-f]{40} # v\d/)
+    assert.match(appJob, /subject-path: 'desktop\/out\/make\/\*\*\/\*'$/m)
+    assert.match(appJob, /gh release create "\$GITHUB_REF_NAME" --repo "\$GITHUB_REPOSITORY" --verify-tag --generate-notes/)
+    assert.match(appJob, /'release', 'upload'/)
+    assert.match(appJob, /'--clobber'/)
+    // The steps run in order: build, attest, release, upload.
+    const order = ['run: pnpm package:desktop', 'attest-build-provenance', 'gh release create', "'upload'"].map(s => appJob.indexOf(s))
+    assert.deepEqual([...order].sort((a, b) => a - b), order)
+    const withAttest = jobs(text).filter(name => /attestations: write/.test(job(text, name)))
+    assert.deepEqual(withAttest, ['app'])
+    const withToken = jobs(text).filter(name => /id-token: write/.test(job(text, name)))
+    assert.deepEqual(withToken, ['app'])
+  })
+
+  it('keeps the pages job after npm when the repo has both npm and an app', () => {
+    const both = normalize({ repo: 'a/b', npm: { packages: 'packages/*' }, pages: true, app: { version: 'package.json', build: 'pnpm make', artifacts: 'out/*' } })
+    const text = render(TEMPLATE, both)
+    assert.deepEqual(jobs(text), ['version', 'tag', 'npm', 'app', 'pages'])
+    assert.match(job(text, 'pages'), /^ {4}needs: npm$/m)
+    assert.match(job(text, 'app'), /^ {8}os: \["ubuntu-latest"\]$/m)
   })
 
   it('refuses a template with an unknown value or flag, or a block with no end', () => {
@@ -195,6 +252,48 @@ describe('the tag check', () => {
   })
 })
 
+// The app part of release.yml's tag check, run with bash. A stub `git` says the tag is on main.
+function checkAppTag(tag, version, extra = {}) {
+  const text = job(render(TEMPLATE, app), 'tag')
+  const step = /- name: Check the tag is on main and matches the app\n {8}run: \|\n((?: {10}.*\n?)+)/.exec(text)?.[1]
+  assert.ok(step, 'the app tag step')
+  const root = mkdtempSync(join(tmpdir(), 'release-app-tag-'))
+  try {
+    mkdirSync(join(root, 'bin'))
+    writeFileSync(join(root, 'bin/git'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
+    mkdirSync(join(root, 'app'))
+    writeFileSync(join(root, 'app/package.json'), JSON.stringify({ name: 'kiln', version, private: true, ...extra }))
+    writeFileSync(join(root, 'check.sh'), step.replace(/^ {10}/gm, ''))
+    const run = spawnSync('bash', ['check.sh'], {
+      cwd: root,
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${join(root, 'bin')}:${process.env.PATH}`, GITHUB_REF_NAME: tag, GITHUB_SHA: 'x' },
+    })
+    return { status: run.status, output: run.stdout + run.stderr }
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
+}
+
+describe('the app tag check', () => {
+  it('passes when the tag is v and the version of the app', () => {
+    assert.equal(checkAppTag('v1.2.0', '1.2.0').status, 0)
+    assert.equal(checkAppTag('v1.2.0-beta.1', '1.2.0-beta.1').status, 0)
+  })
+
+  it('fails for another version, or a v* tag that is not a version', () => {
+    const { status, output } = checkAppTag('v1.3.0', '1.2.0')
+    assert.equal(status, 1)
+    assert.match(output, /::error::app\/package\.json is 1\.2\.0, tag is v1\.3\.0/)
+    assert.equal(checkAppTag('vnext', '1.2.0').status, 1)
+    assert.equal(checkAppTag('v1.2.0x', '1.2.0').status, 1)
+  })
+
+  it('fails when the package.json has no version', () => {
+    assert.equal(checkAppTag('vundefined', undefined).status, 1)
+  })
+})
+
 describe('release-kit.json', () => {
   it('accepts the settings of the plan', () => {
     assert.deepEqual(
@@ -234,6 +333,29 @@ describe('release-kit.json', () => {
       assert.ok(problems.some(p => text.test(p)), `${text} in ${problems.join('; ')}`)
   })
 
+  it('accepts an app with no npm, and needs npm or app', () => {
+    assert.deepEqual(validate({ repo: 'joegaudet/kiln', app: { version: 'app/package.json', build: 'pnpm package:desktop', artifacts: 'desktop/out/make/**/*', os: ['macos-latest'] } }), [])
+    assert.deepEqual(validate({ repo: 'a/b' }), ['release-kit.json: "npm" or "app" is missing'])
+  })
+
+  it('names each problem of app', () => {
+    const problems = validate({
+      repo: 'a/b',
+      app: { version: '../package.json', build: 'a\nb', artifacts: "out/*'; rm -rf /", os: [], extra: 1 },
+    })
+    for (const text of [
+      /unknown key "app\.extra"/,
+      /"app\.version" must be the path of a package\.json/,
+      /"app\.build" must be one line of shell/,
+      /"app\.artifacts" must be a glob/,
+      /"app\.os" must be a list of runner names/,
+    ])
+      assert.ok(problems.some(p => text.test(p)), `${text} in ${problems.join('; ')}`)
+    assert.ok(validate({ repo: 'a/b', app: { build: 'x', artifacts: 'out/*' } }).some(p => /"app\.version"/.test(p)))
+    assert.ok(validate({ repo: 'a/b', app: { version: 'package.json', build: 'x', artifacts: '/etc/*' } }).some(p => /"app\.artifacts"/.test(p)))
+    assert.ok(validate({ repo: 'a/b', app: { version: 'package.json', build: 'x', artifacts: 'out/*', os: ['mac os'] } }).some(p => /"app\.os"/.test(p)))
+  })
+
   it('fills in the defaults', () => {
     assert.deepEqual(normalize({ repo: 'a/b', npm: { packages: 'pkgs/*' }, rubygems: [{ dir: 'ruby/x', name: 'x' }] }), {
       repo: 'a/b',
@@ -244,7 +366,15 @@ describe('release-kit.json', () => {
       prebuild: null,
       pypi: [],
       rubygems: [{ dir: 'ruby/x', name: 'x', gemspec: 'x.gemspec' }],
+      app: null,
     })
+    assert.deepEqual(normalize({ repo: 'a/b', app: { version: 'package.json', build: 'pnpm make', artifacts: 'out/*' } }).app, {
+      version: 'package.json',
+      build: 'pnpm make',
+      artifacts: 'out/*',
+      os: ['ubuntu-latest'],
+    })
+    assert.equal(normalize({ repo: 'a/b', app: { version: 'package.json', build: 'pnpm make', artifacts: 'out/*' } }).npm, null)
   })
 })
 
