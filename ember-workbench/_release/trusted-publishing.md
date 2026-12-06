@@ -626,6 +626,37 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes   # or: t
 - [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
 - [ ] a pending trusted publisher for each name: `joegaudet/till`, `release.yml`, environment `release`
 
+## spline (bench, not released yet)
+
+Registries: npm only.  
+npm scope: `@spline-ts/*`. Public packages: 7. None is on npm, and no name is taken on npm
+(2026-12-06). `main` has the 0.1.0 versions (the version PR
+https://github.com/joegaudet/spline/pull/1 is merged), and no `v*` tag is pushed yet.  
+The kit came with the scaffold (WI-1, c99912c on `main`), not in a PR of its own.
+
+### 1. Adopt the kit
+
+- [x] `release-kit.json`: npm, with `LICENSE` and `NOTICE` in each package. `pages` is false.
+- [x] `release.yml` written from the template, on `main`
+- [x] `joegaudet/spline` is in `repos.txt`, so that `release-workbench.sh` releases it
+
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+npm cannot set trust on a name that does not exist. Claim each name, or give the repo the token:
+
+```bash
+cd ~/dev/spline && git switch main && git pull
+node scripts/release-kit/claim.mjs @spline-ts/core          # dry run; add --yes for each of the 7 names
+node ember-workbench/release-kit/token.mjs --repo joegaudet/spline --yes   # or: the token (run in joegaudet.github.io)
+```
+
+- [ ] 7 packages: `@spline-ts/charts`, `@spline-ts/core`, `@spline-ts/ember`, `@spline-ts/io`, `@spline-ts/layout`, `@spline-ts/test-support`, `@spline-ts/webgl`
+
+### 3. Release through OIDC
+
+- [ ] push the tag of the 0.1.0 version: `git tag -a v0.1.0 -m v0.1.0 && git push origin v0.1.0`
+- [ ] `node scripts/release-kit/audit.mjs --check`: 7 of 7 latest via OIDC
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes

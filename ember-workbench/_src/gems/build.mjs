@@ -410,6 +410,25 @@ const gems = {
     ],
     marks: ink('M20.5 22.5l3 2.4M32 16.5v3.8M43.5 22.5l-3 2.4') + shine('M35.3 27.5c-.2 1.8.4 3.2 1.3 4.4'),
   },
+  spline: {
+    title: 'Spline',
+    // magenta, as a pen plotter draws: fuchsia is Lattice's color and rose is Meridian's
+    light: ['#db2777', '#831843', '#500724'],
+    dark: ['#f472b6', '#be185d', '#5c0a33'],
+    tint: '#fce7f3',
+    // two nodes of a flowchart and the curved edge between them: the edge is what Spline draws,
+    // so it and its two handles are in the accent
+    layers: [
+      (m) => `
+      <rect x="10.5" y="13" width="19" height="14" rx="3.5" fill="${m}"/>
+      <rect x="34.5" y="37" width="19" height="14" rx="3.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M29.5 20C42 20 22 44 34.5 44" fill="none" stroke="${k}" stroke-width="3.6" stroke-linecap="round"/>
+      <circle cx="29.5" cy="20" r="2.8" fill="${k}"/>
+      <circle cx="34.5" cy="44" r="2.8" fill="${k}"/>`,
+    ],
+    marks: ink('M14.5 20h8') + ink('M38.5 44h8') + shine('M31.2 18.6c2.6 0.2 4.2 1 5.2 2.4'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

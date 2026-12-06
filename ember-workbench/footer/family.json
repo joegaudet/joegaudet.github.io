@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "workbench": {
     "name": "Ember Workbench",
     "url": "https://joegaudet.com/ember-workbench/"
@@ -19,6 +19,7 @@
     { "slug": "dovetail", "name": "Dovetail", "url": "https://joegaudet.com/dovetail/" },
     { "slug": "ember-marquetry", "name": "Marquetry", "url": "https://joegaudet.com/ember-marquetry/" },
     { "slug": "meridian", "name": "Meridian", "url": "https://joegaudet.com/meridian/" },
+    { "slug": "spline", "name": "Spline", "url": "https://joegaudet.com/spline/" },
     { "slug": "scribe", "name": "Scribe", "url": "https://joegaudet.com/scribe/" },
     { "slug": "harnessed", "name": "Harnessed", "url": "https://joegaudet.com/harnessed/" },
     { "slug": "jig", "name": "Jig", "url": "https://joegaudet.com/jig/" },

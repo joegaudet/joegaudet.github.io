@@ -28,6 +28,7 @@
   --till: #a16207;
   --kiln: #b45309;
   --foreman: #1e40af;
+  --spline: #be185d;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -62,6 +63,7 @@
     --till: #facc15;
     --kiln: #f59e0b;
     --foreman: #93c5fd;
+    --spline: #f472b6;
     color-scheme: dark;
   }
 }
@@ -91,6 +93,7 @@
   --till: #facc15;
   --kiln: #f59e0b;
   --foreman: #93c5fd;
+  --spline: #f472b6;
   color-scheme: dark;
 }
 
@@ -420,20 +423,27 @@ pre {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* Seventeen logos: three columns on a phone, five from 576px. Each layout has two logos in the last row. */
+/* Eighteen logos: three columns on a phone, five from 576px. On a phone the logos fill six rows,
+   and the mark gets a row of its own. From 576px the last row has three logos and the mark. */
 @media (min-width: 576px) {
   .rack {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-/* The mark fills the last row after the seventeenth logo. */
+/* The mark fills the last row after the eighteenth logo. */
 .rack .bench-mark {
-  grid-column: 3 / -1;
+  grid-column: 1 / -1;
   justify-content: center;
   color: #fdba74;
   font-family: var(--mono);
   font-size: 0.75rem;
+}
+
+@media (min-width: 576px) {
+  .rack .bench-mark {
+    grid-column: 4 / -1;
+  }
 }
 
 /* Sections */
