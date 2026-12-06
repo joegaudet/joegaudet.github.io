@@ -584,7 +584,7 @@ gh api -X DELETE repos/joegaudet/harnessed/environments/npm-bootstrap  # if the 
 - [ ] repo and environments: no `NPM_TOKEN` secret, and no `npm-bootstrap` environment. With the token bridge, run `token.mjs --remove --yes` when every repo is locked.
 - [ ] `node scripts/release-kit/audit.mjs --check` passes
 
-## till (bench, not released yet)
+## till (on the bench)
 
 Registries: npm now. The gems (`till`, `till-rails`) and the Python packages (`till-core`,
 `till-django`) come later: they carry the `till` binary, and the binary is not in them yet.  
@@ -617,6 +617,9 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes   # or: t
 
 ### 3. Release through OIDC
 
+- [ ] turn on GitHub Pages with the source "GitHub Actions":
+  https://github.com/joegaudet/till/settings/pages. The `pages` run of 2026-12-06 failed with
+  "Get Pages site failed ... Not Found", because Pages is off.
 - [ ] merge the version PR; push the tag of its version
 - [ ] `binaries.yml` attached `till-*` and `SHA256SUMS` to the release
 - [ ] `node scripts/release-kit/audit.mjs --check`: 13 of 13 latest via OIDC
@@ -624,7 +627,54 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes   # or: t
 ### 4. PyPI and RubyGems (when the gem and the wheel carry the binary)
 
 - [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] set `"rubygemsOwner": "257293"` in `release-kit.json`: the gems are new, and RubyGems.org
+  creates a new gem only for the owner that the workflow names
 - [ ] a pending trusted publisher for each name: `joegaudet/till`, `release.yml`, environment `release`
+
+## foreman (on the bench)
+
+Registries: npm, RubyGems.org (`foreman-harness`, `foreman-rails`) and PyPI (`foreman-fastapi`).  
+npm scope: `@foreman-ts/*`. Public packages: 29. None is on npm, RubyGems.org or PyPI (2026-12-06).  
+The code is in https://github.com/joegaudet/foreman/pull/1 (`feat/joe/foreman-v1`). `main` has only
+the plans. Foreman releases after Dovetail, because its gems need the Dovetail gems (ADR 0190 of
+Foreman).
+
+### 1. Adopt the kit (PR)
+
+- [x] the kit is in `feat/joe/foreman-v1` (ADR 0197 of Foreman)
+- [ ] merge https://github.com/joegaudet/foreman/pull/2 into `feat/joe/foreman-v1`. It sets
+  `rubygemsOwner`, and `ship-foreman.sh` skips the site PR that merged (#31).
+
+### 2. Release the Dovetail gems
+
+- [ ] merge this repo's PR for `rubygemsOwner`, then https://github.com/joegaudet/dovetail/pull/8
+- [ ] a pending trusted publisher on RubyGems.org for `dovetail` and for `dovetail-rails`:
+  `joegaudet/dovetail`, `release.yml`, environment `release`
+- [ ] release Dovetail again. The tag must match a new npm version, so add a patch changeset,
+  merge the version PR, and push its tag. The gem job then makes both gems.
+
+### 3. Delete the vendor link (ADR 0190 of Foreman, step 2)
+
+- [ ] https://github.com/joegaudet/foreman/pull/3 (draft) takes Dovetail from npm and
+  RubyGems.org. Its CI fails until step 2 is done. Then run `bundle lock` in
+  `ruby/foreman-harness` and `ruby/foreman-rails`, commit the two lock files, and merge it into
+  `feat/joe/foreman-v1`.
+
+### 4. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+- [ ] set the versions of the gems and of `foreman-fastapi`. They are 0.0.0 (ADR 0190 of Foreman).
+- [ ] `scripts/setup-foreman.sh`: the npm org `foreman-ts`, `trust.mjs`, and `claim.mjs` for each
+  of the 29 names
+- [ ] a pending trusted publisher for `foreman-harness` and `foreman-rails` (RubyGems.org) and for
+  `foreman-fastapi` (PyPI): `joegaudet/foreman`, `release.yml`, environment `release`
+- [ ] turn on GitHub Pages with the source "GitHub Actions":
+  https://github.com/joegaudet/foreman/settings/pages
+
+### 5. Ship
+
+- [ ] `~/dev/ship-foreman.sh` (a copy of `scripts/ship-foreman.sh`): the release check, the
+  release of `feat/joe/foreman-v1`, the Jig PR (joegaudet/jig#13), and the site
+- [ ] then add `joegaudet/foreman` to `repos.txt`, and Foreman and Till to `family.json`
 
 ## Follow-ups that the adoption found
 
@@ -637,12 +687,12 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/till --yes   # or: t
 - The plans of switchyard, joinery, formwright and marquetry record the change of their release decision (a
   2026-12-05 row in each changelog). Other mentions of `bootstrap-publish.yml` tell of releases that shipped: the
   joinery copy-CLI plan and three harnessed plans. They stay as records.
-- dovetail: all 23 packages are on npm at 1.0.0. They came through staged publishing: each has a
-  `0.0.0-stage` placeholder. None came through OIDC. The adoption of the kit is a commit on the branch
-  `claude/friendly-euler-roe6xb` of dovetail, with ADR 0026. It is not pushed: the dovetail rules say "Do not
-  push". With the kit, `release.yml` also publishes the gems `dovetail` and `dovetail-rails`, so add their
-  RubyGems.org pending publishers before the next tag. `token.mjs` writes `NPM_TOKEN` to the repo and to
-  the `npm-bootstrap` environment.
+- dovetail: the kit came in with joegaudet/dovetail#5. All 23 npm packages are at 1.0.1 through OIDC. The
+  RubyGems job of v1.0.1 failed: RubyGems.org creates a new gem through a pending trusted publisher only when
+  the workflow names the account that owns it. The kit now takes that ID as `rubygemsOwner` in
+  `release-kit.json`. Each repo with gems sets it (257293). Then add the pending publishers of `dovetail`
+  and `dovetail-rails`, and release a new gem version.
+- A new gem in any repo: set `rubygemsOwner`, or the release fails. `audit.mjs` and `trust.mjs` say so.
 - Open questions of the plan: a `release` environment for the npm job; a patch release now, or at the next release
   of each repo (to wait, delete `.changeset/publish-through-oidc.md` before the merge); the secrets that still
   exist (`audit.mjs --github --secrets` lists them).
