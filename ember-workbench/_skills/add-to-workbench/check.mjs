@@ -3,7 +3,8 @@
 //
 //   node check.mjs <slug> --checkout <path> [--site <site root>] [--remote] [--npm <package>]
 //
-// <slug> is the GitHub repo name under joegaudet/, and the folder of its docs on joegaudet.com.
+// <slug> is the GitHub repo name under joegaudet/. Its Pages site is at joegaudet.com/<slug>/, and
+// the hub serves it at ember-workbench.dev/<slug>/ (ember-workbench/workbench-sites.js).
 // --remote also asks GitHub, npm and the docs URL. Exit code 1 when a check fails.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
@@ -55,8 +56,9 @@ export function localChecks({ slug, checkout, site }) {
     web('gem', 5, has(site, `ember-workbench/images/logos/${slug}.svg`), `gem images/logos/${slug}.svg (from _src/gems/build.mjs)`),
     web('tools', 5, new RegExp(`id: '${slug}'`).test(read(site, '_tests/tools.mjs')), 'entry in _tests/tools.mjs'),
     web('card', 5, read(site, 'ember-workbench/index.html').includes(`data-tool="${slug}"`), 'card on the Workbench page'),
-    web('homepage', 6, read(site, 'index.html').includes(`href="/${slug}/"`), 'project card on the homepage'),
-    web('sitemap', 6, read(site, 'sitemap.xml').includes(`joegaudet.com/${slug}/`), 'docs URL in sitemap.xml'),
+    web('proxy', 5, read(site, 'ember-workbench/workbench-sites.js').includes(`repo: '${slug}'`), 'entry in ember-workbench/workbench-sites.js (then run node ember-workbench/_src/sites.mjs)'),
+    web('homepage', 6, new RegExp(`href="(/|https://ember-workbench\\.dev/)${slug}/"`).test(read(site, 'index.html')), 'project card on the homepage'),
+    web('sitemap', 6, read(site, 'ember-workbench/sitemap.xml').includes(`ember-workbench.dev/${slug}/`), 'docs URL in ember-workbench/sitemap.xml'),
   ];
 }
 
@@ -72,15 +74,21 @@ export async function remoteChecks({ slug, checkout, npm }) {
   const visibility = quiet('gh', ['repo', 'view', `joegaudet/${slug}`, '--json', 'visibility', '-q', '.visibility']);
   const origin = quiet('git', ['-C', checkout, 'remote', 'get-url', 'origin']);
   const version = npm ? quiet('npm', ['view', npm, 'version']) : '';
-  let docs = 0;
-  try {
-    docs = (await fetch(`https://joegaudet.com/${slug}/`, { method: 'HEAD' })).status;
-  } catch {}
+  const head = async (url) => {
+    try {
+      return (await fetch(url, { method: 'HEAD' })).status;
+    } catch {
+      return 0;
+    }
+  };
+  const docs = await head(`https://joegaudet.com/${slug}/`);
+  const hub = await head(`https://ember-workbench.dev/${slug}/`);
   return [
     { id: 'remote.github', step: 2, ok: visibility === 'PUBLIC', what: `public repo joegaudet/${slug} (${visibility || 'missing'})` },
     { id: 'remote.origin', step: 2, ok: origin.includes(`joegaudet/${slug}`), what: `checkout has origin = joegaudet/${slug}` },
     { id: 'remote.npm', step: 7, ok: Boolean(version), what: `${npm || '<main package>'} on npm (${version || 'not published'})` },
-    { id: 'remote.docs', step: 7, ok: docs === 200, what: `https://joegaudet.com/${slug}/ answers 200 (${docs || 'no answer'})` },
+    { id: 'remote.docs', step: 7, ok: docs === 200, what: `Pages: https://joegaudet.com/${slug}/ answers 200 (${docs || 'no answer'})` },
+    { id: 'remote.hub', step: 7, ok: hub === 200, what: `hub: https://ember-workbench.dev/${slug}/ answers 200 (${hub || 'no answer'})` },
   ];
 }
 

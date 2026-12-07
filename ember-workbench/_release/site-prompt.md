@@ -1,4 +1,5 @@
-You are in a fresh worktree of joegaudet.github.io, the static site at joegaudet.com, on a new
+You are in a fresh worktree of joegaudet.github.io (the site at joegaudet.com, and in
+`ember-workbench/` the Workbench hub at ember-workbench.dev), on a new
 branch. The Workbench page (`ember-workbench/`) is published at https://ember-workbench.dev/. `release-workbench.sh` just released the Ember Workbench packages to npm. Make the site
 match what is now on npm and on the live docs sites. Do not commit, push or open a PR: the script
 does that after it runs the tests itself.
@@ -12,25 +13,34 @@ For each tool:
 
 1. Find its main npm package. For a shipped tool, it is in `links.npm`. For a tool on the bench,
    use this list:
-   - Lattice: `ember-lattice`, docs at https://joegaudet.com/ember-lattice/,
+   - Lattice: `ember-lattice`, docs at https://ember-workbench.dev/lattice/,
      repo https://github.com/joegaudet/ember-lattice
    - Kiln: no npm package. Kiln ships as a desktop app on GitHub Releases and as a PWA.
-     Docs at https://joegaudet.com/kiln/guide/, repo https://github.com/joegaudet/kiln. Kiln is
+     Docs at https://ember-workbench.dev/kiln/guide/, repo https://github.com/joegaudet/kiln. Kiln is
      released when `gh release view --repo joegaudet/kiln` finds a release AND its docs URL
      answers 200. Do not use the npm rule for Kiln. When it ships, give it no `npm` link and
      no line in the install section, because it has no package.
      Kiln is in `ember-workbench/footer/family.json` already, because its page at
-     https://joegaudet.com/kiln/ is live. The PWA is at https://joegaudet.com/kiln/app/ and the
-     demo at https://joegaudet.com/kiln/demo/.
-   - Skillsaw: `@skillsaw/cli`, docs at https://joegaudet.com/skillsaw/,
+     https://ember-workbench.dev/kiln/ is live. The PWA is at https://ember-workbench.dev/kiln/app/ and the
+     demo at https://ember-workbench.dev/kiln/demo/.
+   - Skillsaw: `@skillsaw/cli`, docs at https://ember-workbench.dev/skillsaw/,
      repo https://github.com/joegaudet/skillsaw
-   - Foreman: `@foreman-ts/core`, docs at https://joegaudet.com/foreman/,
+   - Foreman: `@foreman-ts/core`, docs at https://ember-workbench.dev/foreman/,
      repo https://github.com/joegaudet/foreman
-   - Till: `@till-ts/core`, docs at https://joegaudet.com/till/,
+   - Till: `@till-ts/core`, docs at https://ember-workbench.dev/till/,
      repo https://github.com/joegaudet/till
-   - Spline: `@spline-ts/ember`, docs at https://joegaudet.com/spline/,
+   - Spline: `@spline-ts/ember`, docs at https://ember-workbench.dev/spline/,
      repo https://github.com/joegaudet/spline. It is in `ember-workbench/footer/family.json`
      already, because its site is public before its first release (`site` in `tools.mjs`).
+   - Lumberyard: no npm package. Lumberyard is a hosted app (Vercel Functions and Postgres).
+     Guide at https://ember-workbench.dev/lumberyard/guide/, Jig stories at
+     https://ember-workbench.dev/lumberyard/stories/, repo https://github.com/joegaudet/lumberyard.
+     It is released when `gh release view --repo joegaudet/lumberyard` finds a release AND its
+     site URL answers 200. Do not use the npm rule for Lumberyard. When it ships, give it no `npm`
+     link and no line in the install section. It is in `ember-workbench/footer/family.json` already.
+   - Veneer: `@veneer-ts/ssr`, docs at https://ember-workbench.dev/veneer/,
+     repo https://github.com/joegaudet/veneer. It is in `ember-workbench/footer/family.json`
+     already, because its site and its demos are public before its first release.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

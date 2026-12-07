@@ -1,6 +1,6 @@
 ---
 name: release-workbench
-description: "Release the whole Ember Workbench (all tool repos in repos.txt) to npm, then update joegaudet.com with Claude to match. Use when the user asks to release, publish or ship the Workbench, all the Workbench tools, to bring the Workbench site up to date after releases, or to set the trusted publishers on npm, PyPI and RubyGems.org."
+description: "Release the whole Ember Workbench (all tool repos in repos.txt) to npm, then update the Workbench site (ember-workbench.dev and joegaudet.com) with Claude to match. Use when the user asks to release, publish or ship the Workbench, all the Workbench tools, to bring the Workbench site up to date after releases, or to set the trusted publishers on npm, PyPI and RubyGems.org."
 ---
 
 # Release the Workbench

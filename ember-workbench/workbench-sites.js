@@ -30,6 +30,7 @@ export const SITES = [
   { repo: 'scribe' },
   { repo: 'till' },
   { repo: 'kiln' },
+  { repo: 'lumberyard' },
   { repo: 'spline' },
   { repo: 'foreman' },
   { repo: 'veneer' },

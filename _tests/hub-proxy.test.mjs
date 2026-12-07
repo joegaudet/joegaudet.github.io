@@ -29,9 +29,13 @@ test('the old hub copy goes to the hub, with its images', () => {
     'src="https://ember-workbench.dev/images/logos/jig.svg"');
 });
 
-test('the personal site, change-set and Veneer keep joegaudet.com', () => {
-  const html = 'https://joegaudet.com/ https://joegaudet.com/change-set/ https://joegaudet.com/veneer/demos/';
+test('the personal site and change-set keep joegaudet.com', () => {
+  const html = 'https://joegaudet.com/ https://joegaudet.com/change-set/';
   assert.equal(rewriteLinks(html), html);
+});
+
+test('Veneer links go to ember-workbench.dev: its demos accept that origin', () => {
+  assert.equal(rewriteLinks('https://joegaudet.com/veneer/demos/'), 'https://ember-workbench.dev/veneer/demos/');
 });
 
 test('a Pages redirect to joegaudet.com stays on ember-workbench.dev', () => {
