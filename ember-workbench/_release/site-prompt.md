@@ -33,7 +33,7 @@ For each tool:
      repo https://github.com/joegaudet/spline. It is in `ember-workbench/footer/family.json`
      already, because its site is public before its first release (`site` in `tools.mjs`).
    - Lumberyard: no npm package. Lumberyard is a hosted app (Vercel Functions and Postgres).
-     Guide at https://ember-workbench.dev/lumberyard/guide/, Jig stories at
+     Demo at https://ember-workbench.dev/lumberyard/demo/, guide at https://ember-workbench.dev/lumberyard/guide/, Jig stories at
      https://ember-workbench.dev/lumberyard/stories/, repo https://github.com/joegaudet/lumberyard.
      It is released when `gh release view --repo joegaudet/lumberyard` finds a release AND its
      site URL answers 200. Do not use the npm rule for Lumberyard. When it ships, give it no `npm`
