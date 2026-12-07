@@ -61,11 +61,11 @@ const IN_TESTS = /(?:^|\/)tests?\//;
 // The three counts that the dogfood baseline holds. The repo's own components can use raw
 // elements: only guides, demos, examples and stories count.
 export function dogfoodCounts(checkout) {
-  const counts = { rawTests: 0, rawControls: 0, rawGuideSamples: 0 };
+  const counts = { rawTestLines: 0, rawControls: 0, rawGuideSamples: 0 };
   for (const f of files(checkout)) {
     if (TEST_FILE.test(f)) {
-      const body = read(checkout, f);
-      if (RAW_DOM.test(body) && !body.includes('.should.')) counts.rawTests += 1;
+      // Lines, not files: a file with one .should can still keep many raw DOM lines.
+      counts.rawTestLines += read(checkout, f).split('\n').filter((l) => RAW_DOM.test(l)).length;
     } else if (/\.(?:g[jt]s|hbs)$/.test(f) && DEMO_PATH.test(f) && !IN_TESTS.test(f)) {
       counts.rawControls += (read(checkout, f).match(RAW_CONTROL) ?? []).length;
     } else if (f.endsWith('.md') && /(?:^|\/)docs-app\//.test(f)) {
@@ -130,7 +130,7 @@ export function localChecks({ slug, checkout, site }) {
     repo('footer', 4, has(checkout, 'workbench-footer.json') && has(checkout, 'scripts/workbench-footer'), 'Workbench footer kit'),
     repo('test-support', 4, !d.components || has(checkout, 'packages/test-support') || has(checkout, 'packages/harnessed'), d.components ? 'Harnessed harnesses (packages/test-support or packages/harnessed)' : 'no components, so no harness package'),
     repo('stories', 4, !d.components || d.stories, d.components ? 'Jig stories (*.story.gts)' : 'no components, so no Jig stories'),
-    repo('dogfood-tests', 4, ...under('rawTests', 'test files with raw DOM helpers and no .should, not over the baseline')),
+    repo('dogfood-tests', 4, ...under('rawTestLines', 'test lines with raw DOM helpers, not over the baseline')),
     repo('dogfood-ui', 4, ...under('rawControls', 'raw <button|input|select|table|textarea> in guides and demos, not over the baseline')),
     repo('dogfood-guide', 4, ...under('rawGuideSamples', 'guide sample lines with raw DOM helpers, not over the baseline')),
     repo('knowledge-base', 4, has(checkout, '.skillsaw/config.json') && has(checkout, 'docs/tree.json'), 'Skillsaw knowledge base (.skillsaw/config.json, docs/tree.json)'),

@@ -61,8 +61,8 @@ Do the steps in this order. A later step uses the result of an earlier step.
    - `workbench-dogfood.json`: the baseline of three counts. `check.mjs` fails when a count goes
      over its baseline. Make it with `check.mjs <slug> --checkout <path> --baseline`. When you
      fix a count, run `--baseline` again to lower it. Never raise a baseline by hand.
-     - `rawTests`: test files with raw DOM helpers (`click(`, `fillIn(`, `find(`,
-       `querySelector`, `assert.dom(`) and no `.should`.
+     - `rawTestLines`: lines in test files with raw DOM helpers (`click(`, `fillIn(`, `find(`,
+       `querySelector`, `assert.dom(`).
      - `rawControls`: raw `<button>`, `<input>`, `<select>`, `<table>` and `<textarea>` in the
        `.gts`, `.gjs` and `.hbs` files of guides, demos, examples and stories.
      - `rawGuideSamples`: lines with raw DOM helpers in the guide's `.md` pages.

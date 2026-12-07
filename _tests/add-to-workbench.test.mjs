@@ -38,7 +38,7 @@ test('a complete repo and site pass every local check', () => {
     'test-app/app/stories/button.story.gts': '',
     '.skillsaw/config.json': '{}', 'docs/tree.json': '{}',
     'packages/skills/package.json': '{}', 'packages/skills/skills/kiln/SKILL.md': '',
-    'workbench-dogfood.json': JSON.stringify({ rawTests: 0, rawControls: 0, rawGuideSamples: 0 }),
+    'workbench-dogfood.json': JSON.stringify({ rawTestLines: 0, rawControls: 0, rawGuideSamples: 0 }),
   });
   const site = tree({
     'ember-workbench/_release/repos.txt': 'joegaudet/kiln:~/dev/kiln\n',
@@ -88,7 +88,7 @@ test('the tool must be in the table of the hub proxy, with its whole name', () =
 
 // The dogfood checks: the rules of ~/dev/workbench-dogfood-plan.md (Tier 1, and the skills package).
 
-const RAW_TEST = "test('x', async function (assert) { await click('button'); assert.dom('p').hasText('a'); });";
+const RAW_TEST = "test('x', async function (assert) {\n  await click('button');\n  assert.dom('p').hasText('a');\n});";
 const SHOULD_TEST = "test('x', async function () { await h.save.click(); await h.status.should.equal('a'); });";
 
 test('a repo with no components needs no harness package and no stories', () => {
@@ -105,9 +105,9 @@ test('a repo with components needs a harness package and stories', () => {
   assert.equal(s['repo.stories'], false);
 });
 
-test('dogfoodCounts counts raw test files, raw controls in demos and raw guide samples', () => {
+test('dogfoodCounts counts raw test lines, raw controls in demos and raw guide samples', () => {
   const checkout = tree({
-    'test-app/tests/integration/a-test.gts': RAW_TEST,
+    'test-app/tests/integration/a-test.gts': "test('x', async function (assert) { await click('button'); });",
     'test-app/tests/integration/b-test.gts': SHOULD_TEST,
     'test-app/tests/unit/c-test.ts': "test('x', function (assert) { assert.equal(add(1, 1), 2); });",
     'docs-app/app/components/demo.gts': '<template><button>A</button><input /><table></table><Button /></template>',
@@ -115,13 +115,13 @@ test('dogfoodCounts counts raw test files, raw controls in demos and raw guide s
     'packages/ember/src/button.gts': '<template><button></button></template>',
     'docs-app/node_modules/x/demo.gts': '<template><button></button></template>',
   });
-  assert.deepEqual(dogfoodCounts(checkout), { rawTests: 1, rawControls: 3, rawGuideSamples: 2 });
+  assert.deepEqual(dogfoodCounts(checkout), { rawTestLines: 1, rawControls: 3, rawGuideSamples: 2 });
 });
 
 test('a count above its baseline fails, and a count at or under it passes', () => {
   const files = { 'test-app/tests/a-test.gts': RAW_TEST, 'demos/app/x.gts': '<template><select></select></template>' };
-  const over = tree({ ...files, 'workbench-dogfood.json': JSON.stringify({ rawTests: 0, rawControls: 5, rawGuideSamples: 0 }) });
-  const at = tree({ ...files, 'workbench-dogfood.json': JSON.stringify({ rawTests: 1, rawControls: 1, rawGuideSamples: 0 }) });
+  const over = tree({ ...files, 'workbench-dogfood.json': JSON.stringify({ rawTestLines: 1, rawControls: 5, rawGuideSamples: 0 }) });
+  const at = tree({ ...files, 'workbench-dogfood.json': JSON.stringify({ rawTestLines: 2, rawControls: 1, rawGuideSamples: 0 }) });
   const so = status(localChecks({ slug: 'kiln', checkout: over, site: tree({ 'x': '' }) }));
   const sa = status(localChecks({ slug: 'kiln', checkout: at, site: tree({ 'x': '' }) }));
   assert.equal(so['repo.dogfood-tests'], false);
@@ -156,4 +156,9 @@ test('jigLinks finds the stories link by the long or the short slug', () => {
 test('a harness package in packages/harnessed counts, as in Jig and Switchyard', () => {
   const checkout = tree({ 'packages/ember/src/x.gts': '', 'packages/harnessed/package.json': '{}' });
   assert.equal(status(localChecks({ slug: 'jig', checkout, site: tree({ 'x': '' }) }))['repo.test-support'], true);
+});
+
+test('a file with one .should still counts each raw DOM line that it keeps', () => {
+  const checkout = tree({ 'tests/a-test.gts': "await h.x.should.equal(1);\nawait click('button');\nassert.dom('p').exists();" });
+  assert.equal(dogfoodCounts(checkout).rawTestLines, 2);
 });
