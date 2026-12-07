@@ -69,9 +69,10 @@ export function dogfoodCounts(checkout) {
     } else if (/\.(?:g[jt]s|hbs)$/.test(f) && DEMO_PATH.test(f) && !IN_TESTS.test(f)) {
       counts.rawControls += (read(checkout, f).match(RAW_CONTROL) ?? []).length;
     } else if (f.endsWith('.md') && /(?:^|\/)docs-app\//.test(f)) {
-      const body = read(checkout, f);
-      counts.rawGuideSamples += body.split('\n').filter((l) => RAW_DOM.test(l)).length;
-      counts.rawGuideSamples += (body.match(RAW_CONTROL) ?? []).length;
+      // Only the code samples count: prose can name an element or a query.
+      const code = (read(checkout, f).match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []).join('\n');
+      counts.rawGuideSamples += code.split('\n').filter((l) => RAW_DOM.test(l)).length;
+      counts.rawGuideSamples += (code.match(RAW_CONTROL) ?? []).length;
     }
   }
   return counts;

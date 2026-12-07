@@ -167,3 +167,9 @@ test('raw controls in a guide page count as raw guide samples', () => {
   const checkout = tree({ 'docs-app/app/templates/co-edit.md': '```gts\n<button {{on "click" this.save}}>Save</button>\n<input value={{x}} />\n```\n' });
   assert.equal(dogfoodCounts(checkout).rawGuideSamples, 2);
 });
+
+test('a guide page counts only its code samples, not prose that names an element or a query', () => {
+  const md = 'Use the `<input>` of Joinery, not `querySelector()`.\n\n| Part | Element |\n| --- | --- |\n| Field | `<input>` |\n\n```gts\n<button>Save</button>\nawait click(\'button\');\n```\n';
+  const checkout = tree({ 'docs-app/app/templates/x.md': md });
+  assert.equal(dogfoodCounts(checkout).rawGuideSamples, 2);
+});
