@@ -128,7 +128,7 @@ export function localChecks({ slug, checkout, site }) {
     repo('pages', 4, has(checkout, '.github/workflows/pages.yml'), '.github/workflows/pages.yml (docs site)'),
     repo('docs-app', 4, has(checkout, 'docs-app') || has(checkout, 'docs/site'), 'marketing site and guide (docs-app/)'),
     repo('footer', 4, has(checkout, 'workbench-footer.json') && has(checkout, 'scripts/workbench-footer'), 'Workbench footer kit'),
-    repo('test-support', 4, !d.components || has(checkout, 'packages/test-support'), d.components ? 'Harnessed harnesses (packages/test-support)' : 'no components, so no harness package'),
+    repo('test-support', 4, !d.components || has(checkout, 'packages/test-support') || has(checkout, 'packages/harnessed'), d.components ? 'Harnessed harnesses (packages/test-support or packages/harnessed)' : 'no components, so no harness package'),
     repo('stories', 4, !d.components || d.stories, d.components ? 'Jig stories (*.story.gts)' : 'no components, so no Jig stories'),
     repo('dogfood-tests', 4, ...under('rawTests', 'test files with raw DOM helpers and no .should, not over the baseline')),
     repo('dogfood-ui', 4, ...under('rawControls', 'raw <button|input|select|table|textarea> in guides and demos, not over the baseline')),

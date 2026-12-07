@@ -50,7 +50,7 @@ Do the steps in this order. A later step uses the result of an earlier step.
      that URL.
    - The footer kit: `node scripts/workbench-footer/footer.mjs --from <site>/ember-workbench/footer`
      and `workbench-footer.json`. See `ember-workbench/footer/README.md`.
-   - Every component has a Harnessed harness in `packages/test-support`. Every test sample in
+   - Every component has a Harnessed harness in `packages/test-support` (or `packages/harnessed`). Every test sample in
      the guide uses the harnesses and `@harnessed-ts/should`.
    - Demos and stories use Joinery components and styles. A project with components has Jig
      stories at `ember-workbench.dev/<slug>/stories/`, and the Jig homepage links to them.

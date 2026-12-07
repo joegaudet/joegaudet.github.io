@@ -152,3 +152,8 @@ test('jigLinks finds the stories link by the long or the short slug', () => {
   assert.equal(jigLinks('<a href="https://ember-workbench.dev/joinery/stories/">', 'ember-joinery'), true);
   assert.equal(jigLinks('<a href="https://ember-workbench.dev/joinery-extra/stories/">', 'ember-joinery'), false);
 });
+
+test('a harness package in packages/harnessed counts, as in Jig and Switchyard', () => {
+  const checkout = tree({ 'packages/ember/src/x.gts': '', 'packages/harnessed/package.json': '{}' });
+  assert.equal(status(localChecks({ slug: 'jig', checkout, site: tree({ 'x': '' }) }))['repo.test-support'], true);
+});
