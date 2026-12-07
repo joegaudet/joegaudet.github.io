@@ -1,18 +1,18 @@
 {
   "redirects": [
     {
-      "source": "/ember-joinery",
-      "destination": "/ember-joinery/",
-      "permanent": true
-    },
-    {
       "source": "/joinery",
       "destination": "/joinery/",
       "permanent": true
     },
     {
-      "source": "/ember-formwright",
-      "destination": "/ember-formwright/",
+      "source": "/ember-joinery",
+      "destination": "/joinery/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-joinery/:path(.*)",
+      "destination": "/joinery/:path",
       "permanent": true
     },
     {
@@ -21,8 +21,13 @@
       "permanent": true
     },
     {
-      "source": "/ember-lattice",
-      "destination": "/ember-lattice/",
+      "source": "/ember-formwright",
+      "destination": "/formwright/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-formwright/:path(.*)",
+      "destination": "/formwright/:path",
       "permanent": true
     },
     {
@@ -31,13 +36,28 @@
       "permanent": true
     },
     {
-      "source": "/ember-marquetry",
-      "destination": "/ember-marquetry/",
+      "source": "/ember-lattice",
+      "destination": "/lattice/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-lattice/:path(.*)",
+      "destination": "/lattice/:path",
       "permanent": true
     },
     {
       "source": "/marquetry",
       "destination": "/marquetry/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-marquetry",
+      "destination": "/marquetry/",
+      "permanent": true
+    },
+    {
+      "source": "/ember-marquetry/:path(.*)",
+      "destination": "/marquetry/:path",
       "permanent": true
     },
     {
@@ -128,32 +148,16 @@
   ],
   "rewrites": [
     {
-      "source": "/ember-joinery/:path(.*)",
-      "destination": "https://joegaudet.com/ember-joinery/:path"
-    },
-    {
       "source": "/joinery/:path(.*)",
       "destination": "https://joegaudet.com/ember-joinery/:path"
-    },
-    {
-      "source": "/ember-formwright/:path(.*)",
-      "destination": "https://joegaudet.com/ember-formwright/:path"
     },
     {
       "source": "/formwright/:path(.*)",
       "destination": "https://joegaudet.com/ember-formwright/:path"
     },
     {
-      "source": "/ember-lattice/:path(.*)",
-      "destination": "https://joegaudet.com/ember-lattice/:path"
-    },
-    {
       "source": "/lattice/:path(.*)",
       "destination": "https://joegaudet.com/ember-lattice/:path"
-    },
-    {
-      "source": "/ember-marquetry/:path(.*)",
-      "destination": "https://joegaudet.com/ember-marquetry/:path"
     },
     {
       "source": "/marquetry/:path(.*)",

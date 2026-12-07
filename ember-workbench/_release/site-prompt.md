@@ -13,7 +13,7 @@ For each tool:
 
 1. Find its main npm package. For a shipped tool, it is in `links.npm`. For a tool on the bench,
    use this list:
-   - Lattice: `ember-lattice`, docs at https://ember-workbench.dev/ember-lattice/,
+   - Lattice: `ember-lattice`, docs at https://ember-workbench.dev/lattice/,
      repo https://github.com/joegaudet/ember-lattice
    - Kiln: no npm package. Kiln ships as a desktop app on GitHub Releases and as a PWA.
      Docs at https://ember-workbench.dev/kiln/guide/, repo https://github.com/joegaudet/kiln. Kiln is

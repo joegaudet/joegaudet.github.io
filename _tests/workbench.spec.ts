@@ -408,7 +408,7 @@ test.describe('homepage and sitemap', () => {
   test('the homepage has a project card for each shipped tool', async ({ page }) => {
     await page.goto('/');
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
+    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(tool.links.docs);
   });
   test('the homepage and the Workbench show Lattice in the template form', async ({ page }) => {
     await page.goto('/');
