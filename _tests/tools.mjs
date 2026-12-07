@@ -43,6 +43,13 @@ export const tools = [
   // has the guide and a live demo before the first release.
   { id: 'kiln', name: 'Kiln', group: 'review', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
     links: { guide: 'https://ember-workbench.dev/kiln/guide/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
+  // Lumberyard has no npm package: it is a hosted app (Vercel and Postgres). Its site has the guide
+  // and the Jig stories before the first release.
+  { id: 'lumberyard', name: 'Lumberyard', group: 'review', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/lumberyard/',
+    links: { demo: 'https://ember-workbench.dev/lumberyard/demo/', guide: 'https://ember-workbench.dev/lumberyard/guide/', stories: 'https://ember-workbench.dev/lumberyard/stories/', github: 'https://github.com/joegaudet/lumberyard' } },
   { id: 'spline', name: 'Spline', group: 'diagrams', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/spline/', guide: 'https://ember-workbench.dev/spline/guide/', github: 'https://github.com/joegaudet/spline', npm: 'https://www.npmjs.com/package/@spline-ts/ember' } },
+  // Veneer has a public site and live demos before its first release.
+  { id: 'veneer', name: 'Veneer', group: 'rendering', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
+    links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
 ];

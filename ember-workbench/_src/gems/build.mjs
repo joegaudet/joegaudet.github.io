@@ -429,6 +429,41 @@ const gems = {
     ],
     marks: ink('M14.5 20h8') + ink('M38.5 44h8') + shine('M31.2 18.6c2.6 0.2 4.2 1 5.2 2.4'),
   },
+  lumberyard: {
+    title: 'Lumberyard',
+    // planed wood, the livery of the Lumberyard site: a muted brown, not the bright amber of Kiln
+    light: ['#b07a45', '#6b4423', '#2a1a0d'],
+    dark: ['#d9a46c', '#8a5a2b', '#2e1d0e'],
+    tint: '#f6ead9',
+    // a stack of three boards, the pages, and a comment bubble on top: the comment is what
+    // Lumberyard holds, so the bubble is in the accent
+    layers: [
+      (m) => `
+      <rect x="10.5" y="27" width="34" height="7.5" rx="2.4" fill="${m}"/>
+      <rect x="16" y="36.5" width="34" height="7.5" rx="2.4" fill="${m}"/>
+      <rect x="10.5" y="46" width="34" height="7.5" rx="2.4" fill="${m}"/>`,
+      (m, k) => `
+      <rect x="29" y="10.5" width="24.5" height="12.5" rx="4" fill="${k}"/>
+      <path d="M34.5 22.5L33 28L40.5 22.5Z" fill="${k}"/>`,
+    ],
+    marks: ink('M15 30.8h13M21 40.3h15M15 49.8h11') + shine('M32.5 12.6c3.4-.3 7.2-.3 10.6 0'),
+  },
+  veneer: {
+    title: 'Veneer',
+    // red, the one hue that no other tool has
+    light: ['#dc2626', '#7f1d1d', '#450a0a'],
+    dark: ['#f87171', '#b91c1c', '#4c0d0d'],
+    tint: '#fee2e2',
+    // a solid block with a thin sheet on it that lifts at one edge: the block is the Ember app,
+    // the sheet is the HTML that Veneer renders on the server, so the sheet is in the accent
+    layers: [
+      (m) => `
+      <rect x="11" y="27" width="42" height="23" rx="3.5" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M13 21.5H41c4.5 0 8-2.2 10-6.5" fill="none" stroke="${k}" stroke-width="4.4" stroke-linecap="round"/>`,
+    ],
+    marks: ink('M16.5 34h15M22.5 39.5h18M16.5 45h11') + shine('M18 20.2h12'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

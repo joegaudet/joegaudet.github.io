@@ -18,5 +18,7 @@ joegaudet/scribe:~/dev/scribe
 joegaudet/till:~/dev/till
 joegaudet/kiln:~/dev/kiln
 joegaudet/spline:~/dev/spline
+joegaudet/lumberyard:~/dev/lumberyard
+joegaudet/veneer:~/dev/veneer
 # Foreman ships first with its own script (scripts/ship-foreman.sh). Add it here after that:
 # joegaudet/foreman:~/dev/foreman
