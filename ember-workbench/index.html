@@ -227,6 +227,14 @@
           },
           {
             "@type": "SoftwareSourceCode",
+            "name": "Lumberyard",
+            "description": "A live knowledge base for Skillsaw pages: comment threads on each page, and shared notes that many people edit at the same time. A note goes to git as a Skillsaw page through a pull request. Each GitHub organization or account is a tenant.",
+            "codeRepository": "https://github.com/joegaudet/lumberyard",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
             "name": "Spline",
             "description": "Flowcharts, node editors, diagrams and relational charts for Ember, on the Glimmer renderer: a port of @xyflow/system, a WebGL layer for large graphs, auto layout, and importers for Mermaid, DOT, JSON Canvas and ELK JSON.",
             "url": "https://ember-workbench.dev/spline/",
@@ -317,6 +325,7 @@
           <li><a href="#dovetail"><img src="images/logos/dovetail.svg" alt="" width="72" height="72" />Dovetail</a></li>
           <li><a href="#till"><img src="images/logos/till.svg" alt="" width="72" height="72" />Till</a></li>
           <li><a href="#kiln"><img src="images/logos/kiln.svg" alt="" width="72" height="72" />Kiln</a></li>
+          <li><a href="#lumberyard"><img src="images/logos/lumberyard.svg" alt="" width="72" height="72" />Lumberyard</a></li>
           <li><a href="#spline"><img src="images/logos/spline.svg" alt="" width="72" height="72" />Spline</a></li>
           <li class="bench-mark" aria-hidden="true">18 tools<br />MIT licence</li>
         </ul>
@@ -398,8 +407,8 @@
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
-                tool. Under it is a second band, Kiln: the review app for stacks of pull requests, which
-                is on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
+                tool. Under it is a second band in two parts: Kiln, the review app for stacks of pull requests,
+                and Lumberyard, the live knowledge base with comments and notes on the Skillsaw pages. Both are on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, diagrams are Spline, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for flags, experiments, APM and access control,
@@ -416,10 +425,14 @@
                 <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
               </g>
               <g class="layer planned" style="--tint: var(--kiln)">
-                <rect x="0" y="84" width="760" height="64" rx="12" />
+                <rect x="0" y="84" width="370" height="64" rx="12" />
                 <text class="job" x="24" y="122">Review</text>
                 <text class="name" x="230" y="124">Kiln</text>
-                <text class="note" x="364" y="123">stacks of pull requests, from review to merge</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--lumberyard)">
+                <rect x="390" y="84" width="370" height="64" rx="12" />
+                <text class="job" x="414" y="122">Live docs</text>
+                <text class="name" x="560" y="124">Lumberyard</text>
               </g>
               <g transform="translate(0 168)">
               <g class="layer planned" style="--tint: var(--foreman)">
@@ -525,16 +538,21 @@
               </g>
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 1346" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, and Kiln, the review app for stacks of pull requests on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
                 <text class="name" x="18" y="47">Skillsaw</text>
               </g>
               <g class="layer planned" style="--tint: var(--kiln)">
-                <rect x="0" y="68" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="90">Review · pull request stacks</text>
+                <rect x="0" y="68" width="175" height="58" rx="12" />
+                <text class="job" x="18" y="90">Review</text>
                 <text class="name" x="18" y="115">Kiln</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--lumberyard)">
+                <rect x="185" y="68" width="175" height="58" rx="12" />
+                <text class="job" x="203" y="90">Live docs</text>
+                <text class="name" x="203" y="115">Lumberyard</text>
               </g>
               <g transform="translate(0 144)">
               <g class="layer planned" style="--tint: var(--foreman)">
@@ -1059,6 +1077,32 @@
                   </ul>
                 </div>
               </article>
+              <article class="card" id="lumberyard" data-tool="lumberyard" style="--tint: var(--lumberyard)">
+                <a class="hero-link" href="https://ember-workbench.dev/lumberyard/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/lumberyard.webp" alt="Lumberyard: a live knowledge base for Skillsaw pages" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/lumberyard.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/lumberyard/">Lumberyard</a></h4>
+                    <span class="status">On the bench</span>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    A live knowledge base for the Skillsaw pages of your repos. Your team adds comment
+                    threads to each one-pager, PRD and ADR, in place. A shared note has many editors at
+                    the same time, and Lumberyard sends it to git as a Skillsaw page through a pull
+                    request. Each GitHub organization or account is a tenant. Lumberyard is one Ember
+                    app on Dovetail and Millwork, and it runs on Vercel Functions with Postgres.
+                  </p>
+                  <p class="card-note">Not released yet. The guide and the Jig stories are online.</p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/lumberyard/guide/">Guide</a></li>
+                    <li><a href="https://ember-workbench.dev/lumberyard/stories/">Stories</a></li>
+                    <li><a href="https://github.com/joegaudet/lumberyard">GitHub</a></li>
+                  </ul>
+                </div>
+              </article>
             </div>
           </div>
 
@@ -1277,6 +1321,7 @@ npx @skillsaw/cli install</code></pre>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
 <li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
 <li><a href="https://ember-workbench.dev/kiln/"><img src="https://ember-workbench.dev/images/logos/kiln.svg" alt="" width="16" height="16">Kiln</a></li>
+<li><a href="https://ember-workbench.dev/lumberyard/"><img src="https://ember-workbench.dev/images/logos/lumberyard.svg" alt="" width="16" height="16">Lumberyard</a></li>
 <li><a href="https://ember-workbench.dev/benchdog/"><img src="https://ember-workbench.dev/images/logos/benchdog.svg" alt="" width="16" height="16">Benchdog</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>

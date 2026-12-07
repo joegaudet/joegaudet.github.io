@@ -101,6 +101,11 @@
       "permanent": true
     },
     {
+      "source": "/lumberyard",
+      "destination": "/lumberyard/",
+      "permanent": true
+    },
+    {
       "source": "/spline",
       "destination": "/spline/",
       "permanent": true
@@ -201,6 +206,10 @@
     {
       "source": "/kiln/:path(.*)",
       "destination": "https://joegaudet.com/kiln/:path"
+    },
+    {
+      "source": "/lumberyard/:path(.*)",
+      "destination": "https://joegaudet.com/lumberyard/:path"
     },
     {
       "source": "/spline/:path(.*)",
