@@ -233,3 +233,14 @@ test('a Noto Sans family for a demo in another writing system does not fail the 
   const results = localChecks({ slug: 'kiln', checkout: tree({ 'docs-app/app/styles/app.css': css }), site: tree({ 'x': '' }) });
   assert.equal(status(results)['repo.fonts'], true);
 });
+
+test('the site checks skip files that git ignores, such as a built guide bundle', () => {
+  const checkout = tree({
+    '.gitignore': 'docs/site/guide/assets/\n',
+    'docs-app/app/highlight.ts': "['github-light-high-contrast', 'github-dark-high-contrast']",
+    'docs/site/guide/assets/index-abc.js': "'github-dark-high-contrast-to'",
+  });
+  spawnSync('git', ['init', '-q'], { cwd: checkout });
+  spawnSync('git', ['add', '.'], { cwd: checkout });
+  assert.deepEqual(codeThemes(checkout), ['github-dark-high-contrast', 'github-light-high-contrast']);
+});

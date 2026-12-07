@@ -81,8 +81,22 @@ export function dogfoodCounts(checkout) {
 // The files of the marketing site and the guide, and the scripts that build them (BRAND.md sections
 // 10 and 11). Package sources do not count: a component can name a font in its own docs.
 const SITE_FILE = /(?:^|\/)(?:docs-app|docs\/site|site)\/.*\.(?:html|css|g?[jt]s|mjs|json)$|^scripts\/[^/]*(?:site|highlight|guide)[^/]*\.mjs$/;
-const siteFiles = (checkout) =>
-  files(checkout).filter((f) => SITE_FILE.test(f) && !f.startsWith('packages/') && !TEST_FILE.test(f) && !IN_TESTS.test(f));
+// Build output that git ignores (a guide bundle) can name a theme in a longer word: skip it.
+function ignored(checkout, paths) {
+  if (!paths.length) return new Set();
+  try {
+    const out = execFileSync('git', ['-C', checkout, 'check-ignore', '--stdin'], { input: paths.join('\n'), encoding: 'utf8', stdio: ['pipe', 'pipe', 'ignore'] });
+    return new Set(out.split('\n').filter(Boolean));
+  } catch {
+    // Exit code 1: no path is ignored. Also not a git checkout.
+    return new Set();
+  }
+}
+const siteFiles = (checkout) => {
+  const found = files(checkout).filter((f) => SITE_FILE.test(f) && !f.startsWith('packages/') && !TEST_FILE.test(f) && !IN_TESTS.test(f));
+  const skip = ignored(checkout, found);
+  return found.filter((f) => !skip.has(f));
+};
 export const FONTS = ['Inter', 'JetBrains Mono'];
 export const CODE_THEMES = ['github-dark-high-contrast', 'github-light-high-contrast'];
 // The keyword colours of the two themes: a highlighter of the repo's own uses them in its tokens.

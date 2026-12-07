@@ -435,6 +435,11 @@ pre {
 code {
   font-size: 0.86em;
 }
+code,
+pre {
+  /* JetBrains Mono joins |> and => into one glyph. Code must show each character. */
+  font-variant-ligatures: none;
+}
 pre {
   font-size: 0.82rem;
   line-height: 1.7;
@@ -477,7 +482,12 @@ pre {
 ```
 
 `light-dark()` needs `color-scheme: light dark` on `:root`. The theme toggle sets
-`color-scheme` to `light` or `dark`.
+`color-scheme` to `light` or `dark`. When the toggle puts a class on the page (`.dark`), set
+`color-scheme: dark` on that class and `color-scheme: light` on `:root`. With `light dark` on
+`:root` there, a light choice on a dark system shows dark code.
+
+A `font` shorthand after this rule sets `font-variant-ligatures` again. Put the ligature rule after
+the shorthand.
 
 ## 12. Guides
 
