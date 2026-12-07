@@ -54,6 +54,19 @@ Do the steps in this order. A later step uses the result of an earlier step.
      the guide uses the harnesses and `@harnessed-ts/should`.
    - Demos and stories use Joinery components and styles. A project with components has Jig
      stories at `ember-workbench.dev/<slug>/stories/`, and the Jig homepage links to them.
+     `check.mjs` counts a repo as a project with components when `packages/*/src` has a `.gts`
+     or `.gjs` file.
+   - A Skillsaw knowledge base (`.skillsaw/config.json`, `docs/tree.json`) and a skills package
+     (`packages/skills/` with one `SKILL.md` or more).
+   - `workbench-dogfood.json`: the baseline of three counts. `check.mjs` fails when a count goes
+     over its baseline. Make it with `check.mjs <slug> --checkout <path> --baseline`. When you
+     fix a count, run `--baseline` again to lower it. Never raise a baseline by hand.
+     - `rawTests`: test files with raw DOM helpers (`click(`, `fillIn(`, `find(`,
+       `querySelector`, `assert.dom(`) and no `.should`.
+     - `rawControls`: raw `<button>`, `<input>`, `<select>`, `<table>` and `<textarea>` in the
+       `.gts`, `.gjs` and `.hbs` files of guides, demos, examples and stories.
+     - `rawGuideSamples`: lines with raw DOM helpers in the guide's `.md` pages.
+   - All the rules are in `~/dev/workbench-dogfood-plan.md`.
 5. **Workbench page** (in a new worktree of `joegaudet.github.io`, on a new branch):
    - `ember-workbench/_release/repos.txt`: `joegaudet/<slug>:<local checkout>`.
    - `ember-workbench/workbench-sites.js`: the repo, then run `node ember-workbench/_src/sites.mjs`
@@ -83,6 +96,6 @@ Do the steps in this order. A later step uses the result of an earlier step.
 - Do not merge, tag or publish. The user runs the release command.
 - Never commit to `master` of the site. Use a worktree and a branch for each change.
 - Run the site gates before a site PR: `cd _tests && npx playwright test && node check-links.mjs
-  && node --test footer.test.mjs add-to-workbench.test.mjs`.
+  && node --test footer.test.mjs add-to-workbench.test.mjs code-variants.test.mjs`.
 - Each new rule for all Workbench repos goes in this skill and in `check.mjs`, with a test in
   `_tests/add-to-workbench.test.mjs`.
