@@ -22,7 +22,6 @@ joegaudet/till:~/dev/till
 joegaudet/foreman:~/dev/foreman
 joegaudet/spline:~/dev/spline
 joegaudet/veneer:~/dev/veneer
-# Kiln is an app of the Workbench, not a tool: it has a knowledge base, and no entry in family.json.
 joegaudet/kiln:~/dev/kiln
-# Lumberyard is an app of the Workbench too: the live knowledge base.
+# Lumberyard is the live knowledge base of the Workbench.
 joegaudet/lumberyard:~/dev/lumberyard

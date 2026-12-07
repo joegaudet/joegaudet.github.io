@@ -1,13 +1,15 @@
 #!/usr/bin/env node
 // Shows what a repo still needs to be a complete Ember Workbench tool.
 //
-//   node check.mjs <slug> --checkout <path> [--site <site root>] [--remote] [--npm <package>]
+//   node check.mjs <slug> --checkout <path> [--site <site root>] [--remote] [--npm <package>] [--baseline]
 //
 // <slug> is the GitHub repo name under joegaudet/. Its Pages site is at joegaudet.com/<slug>/, and
 // the hub serves it at ember-workbench.dev/<slug>/ (ember-workbench/workbench-sites.js).
 // --remote also asks GitHub, npm and the docs URL. Exit code 1 when a check fails.
-import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+// --baseline writes workbench-dogfood.json in the checkout: the counts that the dogfood checks
+// must not go over (plan: ~/dev/workbench-dogfood-plan.md, Phase 0).
+import { existsSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { join, resolve, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 
@@ -28,6 +30,78 @@ function inFamily(site, slug) {
   }
 }
 
+const SKIP = new Set(['node_modules', 'dist', '.git', 'declarations', 'tmp']);
+
+function files(root) {
+  const out = [];
+  const walk = (dir) => {
+    let entries;
+    try {
+      entries = readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return;
+    }
+    for (const e of entries) {
+      if (e.isDirectory()) {
+        if (!SKIP.has(e.name)) walk(join(dir, e.name));
+      } else if (e.isFile()) out.push(relative(root, join(dir, e.name)).split(sep).join('/'));
+    }
+  };
+  walk(root);
+  return out;
+}
+
+// A raw DOM helper or a raw DOM query. `.click(` on a harness does not count.
+const RAW_DOM = /(?<![.\w])(?:click|fillIn|find|findAll|triggerEvent|typeIn)\(|querySelector|assert\.dom\(/;
+const RAW_CONTROL = /<(?:button|input|select|table|textarea)\b/g;
+const TEST_FILE = /(?:-test|\.test|\.spec)\.(?:[cm]?[jt]s|g[jt]s)$/;
+const DEMO_PATH = /(?:^|\/)(?:docs-app|demos?|examples|stories)\//;
+const IN_TESTS = /(?:^|\/)tests?\//;
+
+// The three counts that the dogfood baseline holds. The repo's own components can use raw
+// elements: only guides, demos, examples and stories count.
+export function dogfoodCounts(checkout) {
+  const counts = { rawTestLines: 0, rawControls: 0, rawGuideSamples: 0 };
+  for (const f of files(checkout)) {
+    if (TEST_FILE.test(f)) {
+      // Lines, not files: a file with one .should can still keep many raw DOM lines.
+      counts.rawTestLines += read(checkout, f).split('\n').filter((l) => RAW_DOM.test(l)).length;
+    } else if (/\.(?:g[jt]s|hbs)$/.test(f) && DEMO_PATH.test(f) && !IN_TESTS.test(f)) {
+      counts.rawControls += (read(checkout, f).match(RAW_CONTROL) ?? []).length;
+    } else if (f.endsWith('.md') && /(?:^|\/)docs-app\//.test(f)) {
+      // Only the code samples count: prose can name an element or a query.
+      const code = (read(checkout, f).match(/^```[^\n]*\n[\s\S]*?^```/gm) ?? []).join('\n');
+      counts.rawGuideSamples += code.split('\n').filter((l) => RAW_DOM.test(l)).length;
+      counts.rawGuideSamples += (code.match(RAW_CONTROL) ?? []).length;
+    }
+  }
+  return counts;
+}
+
+// A Jig page links the stories of a tool by its repo name or its short slug.
+export function jigLinks(html, slug) {
+  const short = slug.replace(/^ember-/, '');
+  return new RegExp(`/(?:${slug}|${short})/stories/`).test(html);
+}
+
+function dogfood(checkout) {
+  const all = files(checkout);
+  const components = all.some((f) => /^packages\/[^/]+\/src\/.*\.g[jt]s$/.test(f));
+  let baseline;
+  try {
+    baseline = JSON.parse(read(checkout, 'workbench-dogfood.json'));
+  } catch {
+    baseline = undefined;
+  }
+  return {
+    components,
+    stories: all.some((f) => /\.(?:story|stories)\.(?:g[jt]s|[jt]s)$/.test(f)),
+    skills: all.some((f) => /^(?:packages\/skills|skills)\/.*SKILL\.md$/.test(f)),
+    counts: dogfoodCounts(checkout),
+    baseline,
+  };
+}
+
 // Each check: an id, the step of SKILL.md that fixes it, and the result.
 export function localChecks({ slug, checkout, site }) {
   const repo = (id, step, ok, what) => ({ id: `repo.${id}`, step, ok, what });
@@ -39,6 +113,13 @@ export function localChecks({ slug, checkout, site }) {
       return {};
     }
   })();
+  const d = dogfood(checkout);
+  const under = (key, what) => {
+    const max = d.baseline?.[key];
+    const ok = typeof max === 'number' && d.counts[key] <= max;
+    const note = d.baseline ? `${d.counts[key]}, baseline ${max}` : 'no workbench-dogfood.json: run check.mjs --baseline';
+    return [ok, `${what} (${note})`];
+  };
   return [
     repo('legal', 1, (has(checkout, 'LICENSE') || has(checkout, 'LICENSE.md')) && has(checkout, 'README.md'), 'LICENSE and README.md'),
     repo('claude-md', 1, has(checkout, 'CLAUDE.md'), 'CLAUDE.md with the gate commands'),
@@ -50,7 +131,13 @@ export function localChecks({ slug, checkout, site }) {
     repo('pages', 4, has(checkout, '.github/workflows/pages.yml'), '.github/workflows/pages.yml (docs site)'),
     repo('docs-app', 4, has(checkout, 'docs-app') || has(checkout, 'docs/site'), 'marketing site and guide (docs-app/)'),
     repo('footer', 4, has(checkout, 'workbench-footer.json') && has(checkout, 'scripts/workbench-footer'), 'Workbench footer kit'),
-    repo('test-support', 4, has(checkout, 'packages/test-support'), 'Harnessed harnesses (packages/test-support)'),
+    repo('test-support', 4, !d.components || has(checkout, 'packages/test-support') || has(checkout, 'packages/harnessed'), d.components ? 'Harnessed harnesses (packages/test-support or packages/harnessed)' : 'no components, so no harness package'),
+    repo('stories', 4, !d.components || d.stories, d.components ? 'Jig stories (*.story.gts)' : 'no components, so no Jig stories'),
+    repo('dogfood-tests', 4, ...under('rawTestLines', 'test lines with raw DOM helpers, not over the baseline')),
+    repo('dogfood-ui', 4, ...under('rawControls', 'raw <button|input|select|table|textarea> in guides and demos, not over the baseline')),
+    repo('dogfood-guide', 4, ...under('rawGuideSamples', 'guide sample lines with raw DOM helpers, not over the baseline')),
+    repo('knowledge-base', 4, has(checkout, '.skillsaw/config.json') && has(checkout, 'docs/tree.json'), 'Skillsaw knowledge base (.skillsaw/config.json, docs/tree.json)'),
+    repo('skills', 4, d.skills, 'skills package with a SKILL.md (packages/skills/ or skills/)'),
     web('repos-txt', 5, inReposTxt(site, slug), 'line in ember-workbench/_release/repos.txt'),
     web('family', 5, inFamily(site, slug), 'entry in ember-workbench/footer/family.json'),
     web('gem', 5, has(site, `ember-workbench/images/logos/${slug}.svg`), `gem images/logos/${slug}.svg (from _src/gems/build.mjs)`),
@@ -83,7 +170,15 @@ export async function remoteChecks({ slug, checkout, npm }) {
   };
   const docs = await head(`https://joegaudet.com/${slug}/`);
   const hub = await head(`https://ember-workbench.dev/${slug}/`);
+  let jig = '';
+  try {
+    jig = await (await fetch('https://ember-workbench.dev/jig/')).text();
+  } catch {
+    jig = '';
+  }
+  const components = dogfood(checkout).components;
   return [
+    { id: 'remote.jig', step: 7, ok: !components || jigLinks(jig, slug), what: components ? `the Jig page links ${slug}/stories/` : 'no components, so no Jig link' },
     { id: 'remote.github', step: 2, ok: visibility === 'PUBLIC', what: `public repo joegaudet/${slug} (${visibility || 'missing'})` },
     { id: 'remote.origin', step: 2, ok: origin.includes(`joegaudet/${slug}`), what: `checkout has origin = joegaudet/${slug}` },
     { id: 'remote.npm', step: 7, ok: Boolean(version), what: `${npm || '<main package>'} on npm (${version || 'not published'})` },
@@ -96,7 +191,7 @@ async function main(argv) {
   const slug = argv[0];
   const opt = (name) => (argv.includes(name) ? argv[argv.indexOf(name) + 1] : undefined);
   if (!slug || !opt('--checkout')) {
-    console.error('usage: check.mjs <slug> --checkout <path> [--site <root>] [--remote] [--npm <package>]');
+    console.error('usage: check.mjs <slug> --checkout <path> [--site <root>] [--remote] [--npm <package>] [--baseline]');
     process.exit(2);
   }
   const here = dirname(fileURLToPath(import.meta.url));
@@ -106,6 +201,11 @@ async function main(argv) {
     site: resolve(opt('--site') ?? join(here, '../../..')),
     npm: opt('--npm'),
   };
+  if (argv.includes('--baseline')) {
+    const counts = dogfoodCounts(args.checkout);
+    writeFileSync(join(args.checkout, 'workbench-dogfood.json'), JSON.stringify(counts, null, 2) + '\n');
+    console.log(`wrote workbench-dogfood.json: ${JSON.stringify(counts)}`);
+  }
   const results = [...localChecks(args), ...(argv.includes('--remote') ? await remoteChecks(args) : [])];
   for (const r of results.sort((a, b) => a.step - b.step)) {
     console.log(`${r.ok ? '✓' : '✗'} step ${r.step}  ${r.what}`);
