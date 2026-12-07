@@ -47,6 +47,26 @@ test.describe('Ember Workbench page', () => {
     }
   });
 
+  test('puts the cards of a group side by side, and the cards of a row at one height', async ({ page }) => {
+    await page.setViewportSize({ width: 1360, height: 900 });
+    await page.goto(PAGE);
+    const rows = await page.locator('[data-tool]').evaluateAll((cards) =>
+      cards.map((card) => {
+        const box = card.getBoundingClientRect();
+        return { id: card.id, group: card.closest('[data-group]')?.getAttribute('data-group'), top: Math.round(box.top), height: Math.round(box.height) };
+      }),
+    );
+    for (const group of new Set(rows.map((card) => card.group))) {
+      const tops = new Set(rows.filter((card) => card.group === group).map((card) => card.top));
+      expect(tops.size, `the cards of "${group}" are in one row`).toBe(1);
+    }
+    // A card that is much taller than the other cards of its row has a large empty area.
+    for (const top of new Set(rows.map((card) => card.top))) {
+      const heights = rows.filter((card) => card.top === top).map((card) => card.height);
+      expect(Math.max(...heights), `the cards at ${top}px have one height`).toBe(Math.min(...heights));
+    }
+  });
+
   test('loads a hero image for each card', async ({ page }) => {
     await page.goto(PAGE);
     for (const tool of tools) {

@@ -592,6 +592,7 @@ main > section + section {
 
 /* Tool cards, grouped by job */
 /* Groups sit in one grid; each two-tool group is two columns wide, and the three-tool group is a full row.
+   Keep the order of the groups so that each row is full: a two-tool group needs a one-tool group beside it.
    Each group takes two rows of that grid (its head, then its cards) through subgrid, so the heads
    of one row share a height, and the cards of one row start on one line with one height.
    The rows stay `auto`: a `1fr` row here takes the height of the tallest card row on the page. */
@@ -614,6 +615,7 @@ main > section + section {
   }
 
   .group[data-group='data'],
+  .group[data-group='review'],
   .group[data-group='agents'] {
     grid-column: span 2;
   }

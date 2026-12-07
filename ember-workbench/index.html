@@ -1103,63 +1103,33 @@
             </div>
           </div>
 
-          <div class="group" data-group="review">
+          <div class="group" data-group="config">
             <div class="group-head">
-              <h3>Review</h3>
-              <p>Review a stack of pull requests, then land the full stack.</p>
+              <h3>Config and secrets</h3>
+              <p>One typed list of the values that your app and your servers read.</p>
             </div>
             <div class="cards">
-              <article class="card" id="kiln" data-tool="kiln" style="--tint: var(--kiln)">
-                <a class="hero-link" href="https://ember-workbench.dev/kiln/" tabindex="-1" aria-hidden="true"
-                  ><img class="hero-img" src="images/tools/kiln.webp" alt="Kiln: a review app for stacks of GitHub pull requests" width="800" height="420" loading="lazy" decoding="async"
-                /></a>
+              <article class="card" id="till" data-tool="till" style="--tint: var(--till)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/till.webp" alt="Till: typed config and secrets for each environment" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
                 <div class="card-body">
                   <div class="card-title">
-                    <img src="images/logos/kiln.svg" alt="" width="28" height="28" />
-                    <h4><a href="https://ember-workbench.dev/kiln/">Kiln</a></h4>
+                    <img src="images/logos/till.svg" alt="" width="28" height="28" />
+                    <h4>Till</h4>
                     <span class="status">On the bench</span>
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    A review app for stacks of GitHub pull requests. Kiln shows your open pull requests
-                    as stacks, with the review, the checks, the restack need and the state of each one.
-                    Each pull request links to its issue, its work item and its ADRs, from the Skillsaw
-                    knowledge base of the repo. Next is a tracker for that plan, with three estimates for
-                    each item and forecasts in weeks. Kiln is one Ember app, with a desktop app on
-                    Electron and a PWA for the web and the phone.
+                    Typed config and secrets for Ember, Rails, Django and Node. One manifest,
+                    <code>till.yml</code>, names each env var, its type and the store that holds its
+                    value: 1Password, AWS, Vault, Google Cloud or Azure. Till checks each environment,
+                    writes typed code for TypeScript, Ruby and Python, and stops a secret value before
+                    it gets into browser code.
                   </p>
-                  <p class="card-note">Not released yet. The guide and the live demo are online. The desktop app comes with the first release.</p>
+                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
                   <ul class="card-links">
-                    <li><a href="https://ember-workbench.dev/kiln/guide/">Guide</a></li>
-                    <li><a href="https://ember-workbench.dev/kiln/demo/">Demo</a></li>
-                    <li><a href="https://github.com/joegaudet/kiln">GitHub</a></li>
-                  </ul>
-                </div>
-              </article>
-              <article class="card" id="lumberyard" data-tool="lumberyard" style="--tint: var(--lumberyard)">
-                <a class="hero-link" href="https://ember-workbench.dev/lumberyard/" tabindex="-1" aria-hidden="true"
-                  ><img class="hero-img" src="images/tools/lumberyard.webp" alt="Lumberyard: a live knowledge base for Skillsaw pages" width="800" height="420" loading="lazy" decoding="async"
-                /></a>
-                <div class="card-body">
-                  <div class="card-title">
-                    <img src="images/logos/lumberyard.svg" alt="" width="28" height="28" />
-                    <h4><a href="https://ember-workbench.dev/lumberyard/">Lumberyard</a></h4>
-                    <span class="status">On the bench</span>
-                    <span class="tag-anywhere">Works anywhere</span>
-                  </div>
-                  <p>
-                    A live knowledge base for the Skillsaw pages of your repos. Your team adds comment
-                    threads to each one-pager, PRD and ADR, in place. A shared note has many editors at
-                    the same time, and Lumberyard sends it to git as a Skillsaw page through a pull
-                    request. Each GitHub organization or account is a tenant. Lumberyard is one Ember
-                    app on Dovetail and Millwork, and it runs on Vercel Functions with Postgres.
-                  </p>
-                  <p class="card-note">Not released yet. The demo, the guide and the Jig stories are online.</p>
-                  <ul class="card-links">
-                    <li><a href="https://ember-workbench.dev/lumberyard/demo/">Demo</a></li>
-                    <li><a href="https://ember-workbench.dev/lumberyard/guide/">Guide</a></li>
-                    <li><a href="https://ember-workbench.dev/lumberyard/stories/">Stories</a></li>
-                    <li><a href="https://github.com/joegaudet/lumberyard">GitHub</a></li>
+                    <li><a href="https://github.com/joegaudet/till">GitHub</a></li>
                   </ul>
                 </div>
               </article>
@@ -1257,38 +1227,67 @@
             </div>
           </div>
 
-          <div class="group" data-group="config">
+          <div class="group" data-group="review">
             <div class="group-head">
-              <h3>Config and secrets</h3>
-              <p>One typed list of the values that your app and your servers read.</p>
+              <h3>Review</h3>
+              <p>Review a stack of pull requests, then land the full stack.</p>
             </div>
             <div class="cards">
-              <article class="card" id="till" data-tool="till" style="--tint: var(--till)">
-                <div class="hero-link"
-                  ><img class="hero-img" src="images/tools/till.webp" alt="Till: typed config and secrets for each environment" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+              <article class="card" id="kiln" data-tool="kiln" style="--tint: var(--kiln)">
+                <a class="hero-link" href="https://ember-workbench.dev/kiln/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/kiln.webp" alt="Kiln: a review app for stacks of GitHub pull requests" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
-                    <img src="images/logos/till.svg" alt="" width="28" height="28" />
-                    <h4>Till</h4>
+                    <img src="images/logos/kiln.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/kiln/">Kiln</a></h4>
                     <span class="status">On the bench</span>
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
-                    Typed config and secrets for Ember, Rails, Django and Node. One manifest,
-                    <code>till.yml</code>, names each env var, its type and the store that holds its
-                    value: 1Password, AWS, Vault, Google Cloud or Azure. Till checks each environment,
-                    writes typed code for TypeScript, Ruby and Python, and stops a secret value before
-                    it gets into browser code.
+                    A review app for stacks of GitHub pull requests. Kiln shows your open pull requests
+                    as stacks, with the review, the checks, the restack need and the state of each one.
+                    Each pull request links to its issue, its work item and its ADRs, from the Skillsaw
+                    knowledge base of the repo. Next is a tracker for that plan, with three estimates for
+                    each item and forecasts in weeks. Kiln is one Ember app, with a desktop app on
+                    Electron and a PWA for the web and the phone.
                   </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                  <p class="card-note">Not released yet. The guide and the live demo are online. The desktop app comes with the first release.</p>
                   <ul class="card-links">
-                    <li><a href="https://github.com/joegaudet/till">GitHub</a></li>
+                    <li><a href="https://ember-workbench.dev/kiln/guide/">Guide</a></li>
+                    <li><a href="https://ember-workbench.dev/kiln/demo/">Demo</a></li>
+                    <li><a href="https://github.com/joegaudet/kiln">GitHub</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" id="lumberyard" data-tool="lumberyard" style="--tint: var(--lumberyard)">
+                <a class="hero-link" href="https://ember-workbench.dev/lumberyard/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/lumberyard.webp" alt="Lumberyard: a live knowledge base for Skillsaw pages" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/lumberyard.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/lumberyard/">Lumberyard</a></h4>
+                    <span class="status">On the bench</span>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    A live knowledge base for the Skillsaw pages of your repos. Your team adds comment
+                    threads to each one-pager, PRD and ADR, in place. A shared note has many editors at
+                    the same time, and Lumberyard sends it to git as a Skillsaw page through a pull
+                    request. Each GitHub organization or account is a tenant. Lumberyard is one Ember
+                    app on Dovetail and Millwork, and it runs on Vercel Functions with Postgres.
+                  </p>
+                  <p class="card-note">Not released yet. The demo, the guide and the Jig stories are online.</p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/lumberyard/demo/">Demo</a></li>
+                    <li><a href="https://ember-workbench.dev/lumberyard/guide/">Guide</a></li>
+                    <li><a href="https://ember-workbench.dev/lumberyard/stories/">Stories</a></li>
+                    <li><a href="https://github.com/joegaudet/lumberyard">GitHub</a></li>
                   </ul>
                 </div>
               </article>
             </div>
-          </div>
           </div>
         </div>
       </section>
