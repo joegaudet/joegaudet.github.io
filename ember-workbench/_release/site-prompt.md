@@ -38,6 +38,9 @@ For each tool:
      It is released when `gh release view --repo joegaudet/lumberyard` finds a release AND its
      site URL answers 200. Do not use the npm rule for Lumberyard. When it ships, give it no `npm`
      link and no line in the install section. It is in `ember-workbench/footer/family.json` already.
+   - Veneer: `@veneer-ts/ssr`, docs at https://ember-workbench.dev/veneer/,
+     repo https://github.com/joegaudet/veneer. It is in `ember-workbench/footer/family.json`
+     already, because its site and its demos are public before its first release.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

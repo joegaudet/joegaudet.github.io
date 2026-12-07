@@ -24,6 +24,7 @@ render foreman-card.html tools/foreman.png
 render kiln-card.html tools/kiln.png
 render lumberyard-card.html tools/lumberyard.png
 render spline-card.html tools/spline.png
+render veneer-card.html tools/veneer.png
 for png in tools/*.png; do
   cwebp -quiet -q 82 -resize 800 0 "$png" -o "../images/tools/$(basename "${png%.png}").webp"
 done
