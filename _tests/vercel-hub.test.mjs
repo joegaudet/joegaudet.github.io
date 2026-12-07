@@ -74,3 +74,8 @@ test('.vercelignore keeps the "_" and dot folders off the site', () => {
   const ignore = readFileSync(hub + '.vercelignore', 'utf8').split('\n');
   assert.ok(ignore.includes('_*'));
 });
+
+test('.vercelignore publishes BRAND.md, because each tool CLAUDE.md links to ember-workbench.dev/BRAND.md', () => {
+  const ignore = readFileSync(hub + '.vercelignore', 'utf8').split('\n');
+  assert.ok(!ignore.includes('BRAND.md'));
+});

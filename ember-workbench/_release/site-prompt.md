@@ -84,3 +84,8 @@ docs URL does not answer, leave that tool as it is and say so.
 The script uses your reply as the commit message body and the PR description. Write it in
 Markdown, in STE, with no heading: one line for each tool that changed and what changed, then
 the test counts (passed and failed). If nothing changed, say "The site already matches npm."
+
+## The copy
+
+Write each new or changed text on the Workbench page with the rules of `ember-workbench/BRAND.md`
+section 6. Check it with `skillsaw prose check`.

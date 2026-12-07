@@ -300,6 +300,22 @@ the things.
 - Puns on the bench, the shop or the wood: "Stock the bench", "Built on the bench".
 - Vague praise: "Audit you can trust", "Fast reads", "UI included".
 - An em dash (—). Use a colon, a comma or a new sentence.
+- Words that agents use and people do not: "delve", "seamless", "robust", "leverage",
+  "crucial", "pivotal", "showcase", "vibrant", "elevate", "unlock", "supercharge".
+- A long verb in place of "is" or "has": "serves as", "stands as", "boasts", "features".
+- Three items because three sounds complete: "fast, flexible and fun". Keep a list of three only
+  when there are three real things.
+- A one-line paragraph that says the paragraph before it again: "That is the point."
+- Bold on the start of each list item, emoji in a heading, or Title Case in a heading. Headings
+  use sentence case.
+- Text about the page and not about the tool: "This page shows…", "Below you will find…".
+
+| Do not write                              | Write                            |
+| ----------------------------------------- | -------------------------------- |
+| Seamlessly leverage a robust grid engine. | A grid engine for Ember.         |
+| Switchyard serves as the state layer.     | Switchyard is the state layer.   |
+| Fast, flexible and fun.                   | A demo renders one million rows. |
+| ## Getting Started With Lattice           | ## Start with Lattice            |
 
 The theme of the family (a bench, joinery, wood) is in the names and in the look. Keep it out of
 the headings.
@@ -325,20 +341,165 @@ the headings.
 6. Make the share image.
 7. Add the tool to the Workbench: `footer/family.json`, `images/logos/<slug>.svg`, a card on the
    page, and `_tests/tools.mjs`. Then update the footer copy in each repo.
-8. Check the site (section 9).
+8. Use the type, the code theme and the guide rules of sections 10 to 13.
+9. Check the site (section 9).
 
 ## 9. Check a site
 
-Before a PR, take a screenshot of the landing page at 1280 × 800 and at 390 × 844, in light and in
-dark, and look at each one.
+Before a PR, take a screenshot of the landing page, a guide page with code, and the demo, at
+1280 × 800 and at 390 × 844, in light and in dark. Look at each one.
+
+`_tests/measure-sites.mjs` measures the live pages: the fonts, the h1 size, the code font and the
+code block in each theme. Run it before and after a site change, and compare the two tables.
 
 - The bar is the skillsaw bar: dark, 56px, the same type. The brand is on one line.
 - The gem shows one time above the fold.
 - The hero has the grid, the glow, the grain and a picture that is not empty.
 - No part of the page scrolls sideways on a phone (`document.documentElement.scrollWidth` is not
   more than `innerWidth`). A wide table or code block scrolls in its own box.
-- The copy has none of the patterns in section 6.
+- The copy has none of the patterns in section 6. `skillsaw prose check <file>` finds most of
+  them in the HTML or Markdown of a page.
+- The type, the code and the guide follow sections 10 to 13. `check.mjs` finds the wrong fonts
+  and the wrong code theme in the repo.
 - Prettier passes on each changed file.
 
 Put the screenshots of the sites side by side when you change more than one. A difference between
 the sites is easy to see that way.
+
+## 10. Type
+
+All sites use two fonts: Inter for the text and JetBrains Mono for code. A site loads no other
+family. A demo in a writing system that Inter does not have (Arabic, Hebrew) can add a Noto Sans
+family for it.
+
+Load the two fonts with this link, in the `<head>` of the page:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+/>
+```
+
+The type scale is the scale of the skillsaw site. Copy this block:
+
+```css
+:root {
+  --font-sans:
+    Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+body {
+  font: 400 1rem/1.65 var(--font-sans);
+}
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.hero h1 {
+  /* the landing page: 68px on a wide screen */
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.section-head h2 {
+  /* a section of the landing page */
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.guide h1 {
+  /* a guide page: 45px on a wide screen */
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.guide h2 {
+  font-size: 1.6rem;
+}
+.guide h3 {
+  font-size: 1.15rem;
+}
+code,
+pre {
+  font-family: var(--font-mono);
+}
+code {
+  font-size: 0.86em;
+}
+code,
+pre {
+  /* JetBrains Mono joins |> and => into one glyph. Code must show each character. */
+  font-variant-ligatures: none;
+}
+pre {
+  font-size: 0.82rem;
+  line-height: 1.7;
+}
+```
+
+Use the class names of the site. The values must be the same.
+
+## 11. Code
+
+Code uses the GitHub high-contrast pair: `github-light-high-contrast` in the light theme and
+`github-dark-high-contrast` in the dark theme. A code block follows the theme of the page. Only a
+code block in the dark hero band stays dark in both themes.
+
+- With Shiki, use the two theme names. Highlight at build time when you can, so the page loads no
+  highlighter.
+- A highlighter of the repo's own (for example the shell highlighter of skillsaw) uses the token
+  colours of the pair:
+
+```css
+:root {
+  --code-bg: light-dark(#ffffff, #0a0c10);
+  --code-fg: light-dark(#0e1116, #f0f3f6);
+  --code-line: light-dark(#d1d9e0, #3d444d);
+  --tok-key: light-dark(#a0111f, #ff9492); /* keywords, operators */
+  --tok-fn: light-dark(#622cbc, #dbb7ff); /* functions, commands */
+  --tok-str: light-dark(#032563, #addcff); /* strings */
+  --tok-num: light-dark(#023b95, #91cbff); /* numbers, constants, variables */
+  --tok-com: light-dark(#66707b, #bdc4cc); /* comments */
+  --tok-tag: light-dark(#024c1a, #72f088); /* tags, inserted lines */
+}
+pre {
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  border: 1px solid var(--code-line);
+  border-radius: 0.7rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+}
+```
+
+`light-dark()` needs `color-scheme: light dark` on `:root`. The theme toggle sets
+`color-scheme` to `light` or `dark`. When the toggle puts a class on the page (`.dark`), set
+`color-scheme: dark` on that class and `color-scheme: light` on `:root`. With `light dark` on
+`:root` there, a light choice on a dark system shows dark code.
+
+A `font` shorthand after this rule sets `font-variant-ligatures` again. Put the ligature rule after
+the shorthand.
+
+## 12. Guides
+
+A guide page has the bar, the type, the code and the footer of the landing page.
+
+- The text of a page is 46rem wide or less.
+- Each `h2` and `h3` has an anchor link, and `scroll-margin-top` clears the bar.
+- The side navigation and the search use the same fonts as the page.
+- A code sample that a reader can copy has a copy button.
+
+## 13. Demos
+
+A demo has the bar, the footer, the type and the code of sections 10 and 11. The content of the
+demo uses Joinery components and Joinery styles. Its colours can be the colours of the tool.

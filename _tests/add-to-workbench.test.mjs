@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
-import { localChecks, dogfoodCounts, jigLinks } from '../ember-workbench/_skills/add-to-workbench/check.mjs';
+import { localChecks, dogfoodCounts, jigLinks, siteFonts, codeThemes } from '../ember-workbench/_skills/add-to-workbench/check.mjs';
 
 function tree(files) {
   const root = mkdtempSync(join(tmpdir(), 'add-to-workbench-'));
@@ -27,8 +27,10 @@ test('an empty repo and an empty site fail every local check, except the checks 
 
 test('a complete repo and site pass every local check', () => {
   const checkout = tree({
-    'LICENSE': '', 'README.md': '', 'CLAUDE.md': '',
+    'LICENSE': '', 'README.md': '', 'CLAUDE.md': 'Read https://ember-workbench.dev/BRAND.md before a site change.',
     'package.json': JSON.stringify({ name: 'kiln-monorepo', private: true }),
+    'docs-app/app/styles/app.css': "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono&display=swap');",
+    'docs-app/app/highlight.ts': "const THEMES = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' };",
     'pnpm-workspace.yaml': '', '.changeset/config.json': '{}',
     '.github/workflows/ci.yml': '', '.github/workflows/release.yml': '', '.github/workflows/pages.yml': '',
     'workbench-footer.json': '{}', 'scripts/workbench-footer/footer.mjs': '',
@@ -172,4 +174,73 @@ test('a guide page counts only its code samples, not prose that names an element
   const md = 'Use the `<input>` of Joinery, not `querySelector()`.\n\n| Part | Element |\n| --- | --- |\n| Field | `<input>` |\n\n```gts\n<button>Save</button>\nawait click(\'button\');\n```\n';
   const checkout = tree({ 'docs-app/app/templates/x.md': md });
   assert.equal(dogfoodCounts(checkout).rawGuideSamples, 2);
+});
+
+test('siteFonts finds the families that a site loads from Google Fonts, Fontsource and @font-face', () => {
+  const checkout = tree({
+    'docs-app/index.html': '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400&family=Geist+Mono&display=swap" rel="stylesheet">',
+    'docs-app/package.json': JSON.stringify({ dependencies: { '@fontsource-variable/geist': '5.0.0' } }),
+    'site/site.css': "@font-face { font-family: 'JetBrains Mono'; src: url(x.woff2); }",
+    'packages/ember/src/x.css': "@import url('https://fonts.googleapis.com/css2?family=Roboto');",
+  });
+  assert.deepEqual(siteFonts(checkout), ['Geist', 'Geist Mono', 'Inter', 'JetBrains Mono']);
+});
+
+test('the site must load Inter and JetBrains Mono, and no other family', () => {
+  const site = tree({ 'x': '' });
+  const fonts = (css) => status(localChecks({ slug: 'kiln', checkout: tree({ 'docs/site/site.css': css }), site }))['repo.fonts'];
+  assert.equal(fonts("@import url('https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono');"), true);
+  assert.equal(fonts("@import url('https://fonts.googleapis.com/css2?family=Inter');"), false);
+  assert.equal(fonts("@import url('https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono&family=Geist');"), false);
+});
+
+test('codeThemes finds the GitHub Shiki themes that a site names', () => {
+  const checkout = tree({
+    'docs-app/app/highlight.ts': "themes: { light: 'github-light', dark: 'github-dark-default' }",
+    'scripts/site-highlight.mjs': "theme: 'github-dark-high-contrast'",
+  });
+  assert.deepEqual(codeThemes(checkout), ['github-dark-default', 'github-dark-high-contrast', 'github-light']);
+});
+
+test('the code theme is the high-contrast pair, by its Shiki names or by its token colours', () => {
+  const site = tree({ 'x': '' });
+  const theme = (files) => status(localChecks({ slug: 'kiln', checkout: tree(files), site }))['repo.code-theme'];
+  assert.equal(theme({ 'scripts/site-highlight.mjs': "['github-light-high-contrast', 'github-dark-high-contrast']" }), true);
+  // A small highlighter of its own uses the keyword colours of the two themes.
+  assert.equal(theme({ 'site/site.css': '--tok-key: light-dark(#a0111f, #ff9492);' }), true);
+  assert.equal(theme({ 'scripts/site-highlight.mjs': "['github-light-high-contrast', 'github-dark-default']" }), false);
+  assert.equal(theme({ 'site/site.css': 'pre { background: #0d1117; }' }), false);
+});
+
+test('CLAUDE.md tells the agent to read BRAND.md', () => {
+  const site = tree({ 'x': '' });
+  const link = (md) => status(localChecks({ slug: 'kiln', checkout: tree({ 'CLAUDE.md': md }), site }))['repo.brand'];
+  assert.equal(link('Before a site change, read https://ember-workbench.dev/BRAND.md.'), true);
+  assert.equal(link('# Kiln'), false);
+});
+
+test('siteFonts skips test files and scripts that do not build the site', () => {
+  const checkout = tree({
+    'scripts/parity.mjs': "@font-face { font-family: 'Broken Face'; src: url(x); }",
+    'docs-app/tests/fonts-test.ts': "@font-face { font-family: 'Broken'; src: url(x); }",
+    'scripts/site-highlight.mjs': "fonts.googleapis.com/css2?family=JetBrains+Mono",
+  });
+  assert.deepEqual(siteFonts(checkout), ['JetBrains Mono']);
+});
+
+test('a Noto Sans family for a demo in another writing system does not fail the font check', () => {
+  const css = "@import url('https://fonts.googleapis.com/css2?family=Inter&family=JetBrains+Mono&family=Noto+Sans+Arabic');";
+  const results = localChecks({ slug: 'kiln', checkout: tree({ 'docs-app/app/styles/app.css': css }), site: tree({ 'x': '' }) });
+  assert.equal(status(results)['repo.fonts'], true);
+});
+
+test('the site checks skip files that git ignores, such as a built guide bundle', () => {
+  const checkout = tree({
+    '.gitignore': 'docs/site/guide/assets/\n',
+    'docs-app/app/highlight.ts': "['github-light-high-contrast', 'github-dark-high-contrast']",
+    'docs/site/guide/assets/index-abc.js': "'github-dark-high-contrast-to'",
+  });
+  spawnSync('git', ['init', '-q'], { cwd: checkout });
+  spawnSync('git', ['add', '.'], { cwd: checkout });
+  assert.deepEqual(codeThemes(checkout), ['github-dark-high-contrast', 'github-light-high-contrast']);
 });

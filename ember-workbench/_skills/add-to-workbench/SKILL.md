@@ -67,6 +67,22 @@ Do the steps in this order. A later step uses the result of an earlier step.
        `.gts`, `.gjs` and `.hbs` files of guides, demos, examples and stories.
      - `rawGuideSamples`: lines with raw DOM helpers, and raw controls, in the guide's `.md` pages.
    - All the rules are in `~/dev/workbench-dogfood-plan.md`.
+   - The site follows `ember-workbench/BRAND.md` (https://ember-workbench.dev/BRAND.md): the bar,
+     the hero and the copy (sections 1 to 6), and the type, the code, the guide and the demo
+     (sections 10 to 13). `check.mjs` checks the fonts (`repo.fonts`) and the code theme
+     (`repo.code-theme`). `CLAUDE.md` of the repo tells its agent to read BRAND.md before a site
+     change (`repo.brand`).
+   - Before a site PR, review the changed pages with these skills, in this order. When two of
+     them disagree, the first one wins:
+     1. ASD-STE100 and BRAND.md. For example, BRAND.md uses a colon in place of an em dash.
+     2. The skillsaw site, where BRAND.md says nothing.
+     3. `web-design-guidelines` (accessibility, focus, motion) and the audit of impeccable
+        (`pbakaus/impeccable`, `reference/audit.md`). Do not use their rules for Title Case
+        headings or curly quotes: BRAND.md uses sentence case and straight quotes.
+     4. `humanizer` and `skillsaw prose check` for the copy.
+     5. `frontend-design`, only to find a choice that was not made on purpose. Do not take its
+        advice to use fonts that other sites do not use.
+   - Measure the live site before and after: `cd _tests && node measure-sites.mjs <dir> <slug>`.
 5. **Workbench page** (in a new worktree of `joegaudet.github.io`, on a new branch):
    - `ember-workbench/_release/repos.txt`: `joegaudet/<slug>:<local checkout>`.
    - `ember-workbench/workbench-sites.js`: the repo, then run `node ember-workbench/_src/sites.mjs`
@@ -99,3 +115,5 @@ Do the steps in this order. A later step uses the result of an earlier step.
   && node --test footer.test.mjs add-to-workbench.test.mjs code-variants.test.mjs`.
 - Each new rule for all Workbench repos goes in this skill and in `check.mjs`, with a test in
   `_tests/add-to-workbench.test.mjs`.
+- The rules for the look and the copy of a site are in `ember-workbench/BRAND.md`. Change them
+  there, and keep this skill and `check.mjs` the same as BRAND.md.
