@@ -69,7 +69,9 @@ export function dogfoodCounts(checkout) {
     } else if (/\.(?:g[jt]s|hbs)$/.test(f) && DEMO_PATH.test(f) && !IN_TESTS.test(f)) {
       counts.rawControls += (read(checkout, f).match(RAW_CONTROL) ?? []).length;
     } else if (f.endsWith('.md') && /(?:^|\/)docs-app\//.test(f)) {
-      counts.rawGuideSamples += read(checkout, f).split('\n').filter((l) => RAW_DOM.test(l)).length;
+      const body = read(checkout, f);
+      counts.rawGuideSamples += body.split('\n').filter((l) => RAW_DOM.test(l)).length;
+      counts.rawGuideSamples += (body.match(RAW_CONTROL) ?? []).length;
     }
   }
   return counts;

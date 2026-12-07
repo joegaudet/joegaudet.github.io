@@ -162,3 +162,8 @@ test('a file with one .should still counts each raw DOM line that it keeps', () 
   const checkout = tree({ 'tests/a-test.gts': "await h.x.should.equal(1);\nawait click('button');\nassert.dom('p').exists();" });
   assert.equal(dogfoodCounts(checkout).rawTestLines, 2);
 });
+
+test('raw controls in a guide page count as raw guide samples', () => {
+  const checkout = tree({ 'docs-app/app/templates/co-edit.md': '```gts\n<button {{on "click" this.save}}>Save</button>\n<input value={{x}} />\n```\n' });
+  assert.equal(dogfoodCounts(checkout).rawGuideSamples, 2);
+});

@@ -65,7 +65,7 @@ Do the steps in this order. A later step uses the result of an earlier step.
        `querySelector`, `assert.dom(`).
      - `rawControls`: raw `<button>`, `<input>`, `<select>`, `<table>` and `<textarea>` in the
        `.gts`, `.gjs` and `.hbs` files of guides, demos, examples and stories.
-     - `rawGuideSamples`: lines with raw DOM helpers in the guide's `.md` pages.
+     - `rawGuideSamples`: lines with raw DOM helpers, and raw controls, in the guide's `.md` pages.
    - All the rules are in `~/dev/workbench-dogfood-plan.md`.
 5. **Workbench page** (in a new worktree of `joegaudet.github.io`, on a new branch):
    - `ember-workbench/_release/repos.txt`: `joegaudet/<slug>:<local checkout>`.
