@@ -431,10 +431,10 @@ const gems = {
   },
   lumberyard: {
     title: 'Lumberyard',
-    // red, as a lumber stamp: rose is Meridian's color and orange is a different library's
-    light: ['#dc2626', '#7f1d1d', '#450a0a'],
-    dark: ['#f87171', '#b91c1c', '#5c0d0d'],
-    tint: '#fee2e2',
+    // planed wood, the livery of the Lumberyard site: a muted brown, not the bright amber of Kiln
+    light: ['#b07a45', '#6b4423', '#2a1a0d'],
+    dark: ['#d9a46c', '#8a5a2b', '#2e1d0e'],
+    tint: '#f6ead9',
     // a stack of three boards, the pages, and a comment bubble on top: the comment is what
     // Lumberyard holds, so the bubble is in the accent
     layers: [

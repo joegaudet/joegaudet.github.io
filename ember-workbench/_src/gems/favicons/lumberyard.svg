@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
   <title id="t">Lumberyard</title>
   <style>
-    .a { stop-color: #dc2626; }
-    .b { stop-color: #7f1d1d; }
-    .d { color: #450a0a; }
+    .a { stop-color: #b07a45; }
+    .b { stop-color: #6b4423; }
+    .d { color: #2a1a0d; }
     @media (prefers-color-scheme: dark) {
-      .a { stop-color: #f87171; }
-      .b { stop-color: #b91c1c; }
-      .d { color: #5c0d0d; }
+      .a { stop-color: #d9a46c; }
+      .b { stop-color: #8a5a2b; }
+      .d { color: #2e1d0e; }
     }
   </style>
   <defs>
@@ -27,7 +27,7 @@
     </linearGradient>
     <linearGradient id="f" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fff"/>
-      <stop offset="1" stop-color="#fee2e2"/>
+      <stop offset="1" stop-color="#f6ead9"/>
     </linearGradient>
     <linearGradient id="o" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#fde68a"/>
