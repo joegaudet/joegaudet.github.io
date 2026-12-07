@@ -3,6 +3,11 @@
   "owner": "Joe Gaudet",
   "groups": [
     {
+      "id": "workbench-rules",
+      "title": "Workbench rules",
+      "summary": "The rules that each Workbench tool follows, and the check that enforces them."
+    },
+    {
       "id": "kb-electron",
       "title": "Workbench Desktop",
       "summary": "Our own Electron app for the knowledge base: Markdown parts for agents through MCP, comments in a git repo, planning grids, and the cited code from GitHub."
@@ -25,6 +30,10 @@
     "walkthrough/2026-12-05-kb-electron-app-comments": {
       "group": "kb-electron",
       "order": 2
+    },
+    "adr/0007-workbench-tools-use-workbench-tools": {
+      "group": "workbench-rules",
+      "order": 1
     }
   },
   "published": {

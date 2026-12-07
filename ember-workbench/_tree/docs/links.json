@@ -1,0 +1,443 @@
+{
+  "issues": {},
+  "items": {
+    "prd/2026-12-05-kb-desktop-comments#WI-1": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [],
+      "issue": null,
+      "reqs": [
+        "FR-1",
+        "NFR-3"
+      ],
+      "title": "The bundle command"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-2": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [
+        "WI-1"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-2"
+      ],
+      "title": "The bundle record and the publish of changed files"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-3": {
+      "adrs": [
+        "adr/0001-kb-app-is-an-installed-artifact"
+      ],
+      "decisions": [
+        "DEC-1"
+      ],
+      "depends": [
+        "WI-1"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-3",
+        "FR-10"
+      ],
+      "title": "The app script: install button, icon, window and Go menu"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-4": {
+      "adrs": [
+        "adr/0001-kb-app-is-an-installed-artifact"
+      ],
+      "decisions": [
+        "DEC-1"
+      ],
+      "depends": [
+        "WI-3"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-4",
+        "FR-5",
+        "NFR-1"
+      ],
+      "title": "The menu bar item, the shortcut, App settings and the signed-in name"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-5": {
+      "adrs": [
+        "adr/0002-comments-anchor-to-parts-by-name"
+      ],
+      "decisions": [
+        "DEC-2"
+      ],
+      "depends": [],
+      "issue": null,
+      "reqs": [
+        "FR-6",
+        "NFR-4"
+      ],
+      "title": "Comment mode, part boxes and the Comment button in a page"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-6": {
+      "adrs": [
+        "adr/0002-comments-anchor-to-parts-by-name"
+      ],
+      "decisions": [
+        "DEC-2"
+      ],
+      "depends": [
+        "WI-5"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "NFR-2"
+      ],
+      "title": "Custom anchors in the viewer"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-7": {
+      "adrs": [
+        "adr/0002-comments-anchor-to-parts-by-name"
+      ],
+      "decisions": [
+        "DEC-2"
+      ],
+      "depends": [
+        "WI-6",
+        "WI-2"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-6",
+        "FR-10"
+      ],
+      "title": "skillsaw 0.6.0 and the comments declaration"
+    },
+    "prd/2026-12-05-kb-desktop-comments#WI-8": {
+      "adrs": [],
+      "decisions": [
+        "DEC-3"
+      ],
+      "depends": [
+        "WI-7"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-9",
+        "NFR-5"
+      ],
+      "title": "The kb-comments skill"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-1": {
+      "adrs": [],
+      "decisions": [
+        "DEC-6",
+        "DEC-7"
+      ],
+      "depends": [],
+      "issue": null,
+      "reqs": [
+        "FR-1",
+        "FR-2"
+      ],
+      "title": "Move the core into @ember-workbench/kb"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-10": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [
+        "WI-9"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-13"
+      ],
+      "title": "figure.code-sample in skillsaw and in the app"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-11": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [
+        "WI-3",
+        "WI-4"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-14"
+      ],
+      "title": "Planning: plan items, the grids, kb_list, kb_trace and kb_item"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-12": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [
+        "WI-6"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-15"
+      ],
+      "title": "Parity tests, the import bridge and the artifact link fix"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-13": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [
+        "WI-7"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-16",
+        "FR-17"
+      ],
+      "title": "Desktop features: tray, shortcut, notifications, workbench://"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-14": {
+      "adrs": [],
+      "decisions": [
+        "DEC-6",
+        "DEC-8"
+      ],
+      "depends": [
+        "WI-3",
+        "WI-9",
+        "WI-11",
+        "WI-12"
+      ],
+      "issue": null,
+      "reqs": [
+        "NFR-3",
+        "NFR-7",
+        "NFR-8"
+      ],
+      "title": "Packaging, signing, updates, the speed script and the allowlist check"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-2": {
+      "adrs": [],
+      "decisions": [
+        "DEC-6",
+        "DEC-7"
+      ],
+      "depends": [
+        "WI-1"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-1",
+        "NFR-2"
+      ],
+      "title": "The Electron shell: main, preload and the kb:// protocol"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-3": {
+      "adrs": [],
+      "decisions": [
+        "DEC-6",
+        "DEC-7"
+      ],
+      "depends": [
+        "WI-2"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-1",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "NFR-5"
+      ],
+      "title": "Reader screens: shell, sidebar, search, Markdown view, watcher"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-4": {
+      "adrs": [
+        "adr/0003-kb-app-is-electron-with-mcp",
+        "adr/0004-agents-read-markdown-parts"
+      ],
+      "decisions": [
+        "DEC-1",
+        "DEC-3",
+        "DEC-5"
+      ],
+      "depends": [
+        "WI-1"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-8",
+        "FR-10",
+        "NFR-1",
+        "NFR-6"
+      ],
+      "title": "The MCP server: read tools, resources, prompts and workbench mcp"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-5": {
+      "adrs": [
+        "adr/0003-kb-app-is-electron-with-mcp"
+      ],
+      "decisions": [
+        "DEC-1",
+        "DEC-5"
+      ],
+      "depends": [
+        "WI-4"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-10",
+        "NFR-2"
+      ],
+      "title": "The .mcpb extension and the loopback HTTP server"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-6": {
+      "adrs": [
+        "adr/0005-comments-in-a-git-repo"
+      ],
+      "decisions": [
+        "DEC-2"
+      ],
+      "depends": [
+        "WI-4"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-9",
+        "NFR-4",
+        "NFR-6"
+      ],
+      "title": "Comment store, sync and the MCP comment tools"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-7": {
+      "adrs": [
+        "adr/0003-kb-app-is-electron-with-mcp",
+        "adr/0005-comments-in-a-git-repo"
+      ],
+      "decisions": [
+        "DEC-1",
+        "DEC-2"
+      ],
+      "depends": [
+        "WI-3",
+        "WI-6"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-5",
+        "FR-7",
+        "FR-17"
+      ],
+      "title": "Comment mode, the composer, the Inbox and Send to Claude"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-8": {
+      "adrs": [
+        "adr/0006-code-loads-at-the-page-commit"
+      ],
+      "decisions": [
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-2"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-11"
+      ],
+      "title": "GitHub device flow and GitHubClient"
+    },
+    "prd/2026-12-05-kb-electron-app#WI-9": {
+      "adrs": [
+        "adr/0006-code-loads-at-the-page-commit"
+      ],
+      "decisions": [
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-7",
+        "WI-8"
+      ],
+      "issue": null,
+      "reqs": [
+        "FR-6",
+        "FR-12"
+      ],
+      "title": "The code panel, the stale mark and comments on lines"
+    }
+  },
+  "pages": {
+    "adr/0001-kb-app-is-an-installed-artifact": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0001-kb-app-is-an-installed-artifact/index.html",
+      "title": "The Knowledge Base App Is an Installed Claude Artifact",
+      "tracker": null
+    },
+    "adr/0002-comments-anchor-to-parts-by-name": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0002-comments-anchor-to-parts-by-name/index.html",
+      "title": "Comments Anchor to Page Parts by Name in One Bundle",
+      "tracker": null
+    },
+    "adr/0003-kb-app-is-electron-with-mcp": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0003-kb-app-is-electron-with-mcp/index.html",
+      "title": "Workbench Desktop Is Our Own Electron App That Claude Reaches Through MCP",
+      "tracker": null
+    },
+    "adr/0004-agents-read-markdown-parts": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0004-agents-read-markdown-parts/index.html",
+      "title": "Agents Read the Knowledge Base as Markdown Parts Through MCP",
+      "tracker": null
+    },
+    "adr/0005-comments-in-a-git-repo": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0005-comments-in-a-git-repo/index.html",
+      "title": "Comments Live in a Private Git Repo, One File for Each Thread",
+      "tracker": null
+    },
+    "adr/0006-code-loads-at-the-page-commit": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0006-code-loads-at-the-page-commit/index.html",
+      "title": "Cited Code Loads From the Checkout, Then GitHub, at the Commit of the Page",
+      "tracker": null
+    },
+    "adr/0007-workbench-tools-use-workbench-tools": {
+      "kind": "adr",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/adr/0007-workbench-tools-use-workbench-tools/index.html",
+      "title": "Each Workbench tool uses the other Workbench tools",
+      "tracker": null
+    },
+    "one-pager/2026-12-05-kb-desktop-comments": {
+      "kind": "one-pager",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/one-pagers/2026-12-05-kb-desktop-comments/index.html",
+      "title": "The Knowledge Base as a Desktop App with Comments",
+      "tracker": null
+    },
+    "one-pager/2026-12-05-kb-electron-app": {
+      "kind": "one-pager",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/one-pagers/2026-12-05-kb-electron-app/index.html",
+      "title": "Workbench Desktop: The Knowledge Base as an Electron App",
+      "tracker": null
+    },
+    "prd/2026-12-05-kb-desktop-comments": {
+      "kind": "prd",
+      "onePager": "one-pager/2026-12-05-kb-desktop-comments",
+      "path": "ember-workbench/_tree/docs/prd/2026-12-05-kb-desktop-comments/index.html",
+      "title": "The Knowledge Base as a Desktop App with Comments",
+      "tracker": null
+    },
+    "prd/2026-12-05-kb-electron-app": {
+      "kind": "prd",
+      "onePager": "one-pager/2026-12-05-kb-electron-app",
+      "path": "ember-workbench/_tree/docs/prd/2026-12-05-kb-electron-app/index.html",
+      "title": "Workbench Desktop: The Knowledge Base as an Electron App",
+      "tracker": null
+    }
+  },
+  "tracker": null,
+  "version": 1
+}
