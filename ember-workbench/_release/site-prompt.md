@@ -32,6 +32,12 @@ For each tool:
    - Spline: `@spline-ts/ember`, docs at https://ember-workbench.dev/spline/,
      repo https://github.com/joegaudet/spline. It is in `ember-workbench/footer/family.json`
      already, because its site is public before its first release (`site` in `tools.mjs`).
+   - Lumberyard: no npm package. Lumberyard is a hosted app (Vercel Functions and Postgres).
+     Guide at https://ember-workbench.dev/lumberyard/guide/, Jig stories at
+     https://ember-workbench.dev/lumberyard/stories/, repo https://github.com/joegaudet/lumberyard.
+     It is released when `gh release view --repo joegaudet/lumberyard` finds a release AND its
+     site URL answers 200. Do not use the npm rule for Lumberyard. When it ships, give it no `npm`
+     link and no line in the install section. It is in `ember-workbench/footer/family.json` already.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

@@ -429,6 +429,25 @@ const gems = {
     ],
     marks: ink('M14.5 20h8') + ink('M38.5 44h8') + shine('M31.2 18.6c2.6 0.2 4.2 1 5.2 2.4'),
   },
+  lumberyard: {
+    title: 'Lumberyard',
+    // planed wood, the livery of the Lumberyard site: a muted brown, not the bright amber of Kiln
+    light: ['#b07a45', '#6b4423', '#2a1a0d'],
+    dark: ['#d9a46c', '#8a5a2b', '#2e1d0e'],
+    tint: '#f6ead9',
+    // a stack of three boards, the pages, and a comment bubble on top: the comment is what
+    // Lumberyard holds, so the bubble is in the accent
+    layers: [
+      (m) => `
+      <rect x="10.5" y="27" width="34" height="7.5" rx="2.4" fill="${m}"/>
+      <rect x="16" y="36.5" width="34" height="7.5" rx="2.4" fill="${m}"/>
+      <rect x="10.5" y="46" width="34" height="7.5" rx="2.4" fill="${m}"/>`,
+      (m, k) => `
+      <rect x="29" y="10.5" width="24.5" height="12.5" rx="4" fill="${k}"/>
+      <path d="M34.5 22.5L33 28L40.5 22.5Z" fill="${k}"/>`,
+    ],
+    marks: ink('M15 30.8h13M21 40.3h15M15 49.8h11') + shine('M32.5 12.6c3.4-.3 7.2-.3 10.6 0'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

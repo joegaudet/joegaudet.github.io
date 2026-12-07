@@ -27,6 +27,7 @@
   --dovetail: #0e7490;
   --till: #a16207;
   --kiln: #b45309;
+  --lumberyard: #8a5a2b;
   --foreman: #1e40af;
   --spline: #be185d;
   --space-gutter: clamp(1rem, 4vw, 2rem);
@@ -62,6 +63,7 @@
     --dovetail: #22d3ee;
     --till: #facc15;
     --kiln: #f59e0b;
+    --lumberyard: #d9a46c;
     --foreman: #93c5fd;
     --spline: #f472b6;
     color-scheme: dark;
@@ -92,6 +94,7 @@
   --dovetail: #22d3ee;
   --till: #facc15;
   --kiln: #f59e0b;
+  --lumberyard: #d9a46c;
   --foreman: #93c5fd;
   --spline: #f472b6;
   color-scheme: dark;
