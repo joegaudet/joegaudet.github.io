@@ -14,10 +14,10 @@ export function site(s) {
 }
 
 export const SITES = [
-  { repo: 'ember-joinery', short: 'joinery', stage: 'both' },
-  { repo: 'ember-formwright', short: 'formwright', stage: 'both' },
-  { repo: 'ember-lattice', short: 'lattice', stage: 'both' },
-  { repo: 'ember-marquetry', short: 'marquetry', stage: 'both' },
+  { repo: 'ember-joinery', short: 'joinery', stage: 'short' },
+  { repo: 'ember-formwright', short: 'formwright', stage: 'short' },
+  { repo: 'ember-lattice', short: 'lattice', stage: 'short' },
+  { repo: 'ember-marquetry', short: 'marquetry', stage: 'short' },
   { repo: 'harnessed' },
   { repo: 'real-enums' },
   { repo: 'millwork' },
@@ -30,6 +30,7 @@ export const SITES = [
   { repo: 'scribe' },
   { repo: 'till' },
   { repo: 'kiln' },
+  { repo: 'lumberyard' },
   { repo: 'spline' },
   { repo: 'foreman' },
   { repo: 'veneer' },

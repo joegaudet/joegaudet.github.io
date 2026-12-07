@@ -13,7 +13,7 @@ For each tool:
 
 1. Find its main npm package. For a shipped tool, it is in `links.npm`. For a tool on the bench,
    use this list:
-   - Lattice: `ember-lattice`, docs at https://ember-workbench.dev/ember-lattice/,
+   - Lattice: `ember-lattice`, docs at https://ember-workbench.dev/lattice/,
      repo https://github.com/joegaudet/ember-lattice
    - Kiln: no npm package. Kiln ships as a desktop app on GitHub Releases and as a PWA.
      Docs at https://ember-workbench.dev/kiln/guide/, repo https://github.com/joegaudet/kiln. Kiln is
@@ -32,6 +32,15 @@ For each tool:
    - Spline: `@spline-ts/ember`, docs at https://ember-workbench.dev/spline/,
      repo https://github.com/joegaudet/spline. It is in `ember-workbench/footer/family.json`
      already, because its site is public before its first release (`site` in `tools.mjs`).
+   - Lumberyard: no npm package. Lumberyard is a hosted app (Vercel Functions and Postgres).
+     Demo at https://ember-workbench.dev/lumberyard/demo/, guide at https://ember-workbench.dev/lumberyard/guide/, Jig stories at
+     https://ember-workbench.dev/lumberyard/stories/, repo https://github.com/joegaudet/lumberyard.
+     It is released when `gh release view --repo joegaudet/lumberyard` finds a release AND its
+     site URL answers 200. Do not use the npm rule for Lumberyard. When it ships, give it no `npm`
+     link and no line in the install section. It is in `ember-workbench/footer/family.json` already.
+   - Veneer: `@veneer-ts/ssr`, docs at https://ember-workbench.dev/veneer/,
+     repo https://github.com/joegaudet/veneer. It is in `ember-workbench/footer/family.json`
+     already, because its site and its demos are public before its first release.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

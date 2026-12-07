@@ -8,8 +8,6 @@ const UPSTREAM = 'https://joegaudet.com';
 const HOME = 'https://ember-workbench.dev';
 const TEXT = /^(text\/|application\/(javascript|json|xml|ld\+json|manifest\+json)|image\/svg\+xml)/;
 const FORWARD = ['accept', 'range', 'if-none-match', 'if-modified-since'];
-// Veneer keeps joegaudet.com links: its demos accept steps only from that origin (plan step 5).
-const LINKED = SITES.filter((s) => s.repo !== 'veneer');
 
 export function upstreamFor(pathname, sites = SITES) {
   for (const { repo, paths } of sites) {
@@ -21,7 +19,7 @@ export function upstreamFor(pathname, sites = SITES) {
 
 export function rewriteLinks(text) {
   let out = text.replaceAll(`${UPSTREAM}/ember-workbench/`, `${HOME}/`);
-  for (const { repo, slug } of LINKED) out = out.replaceAll(`${UPSTREAM}/${repo}/`, `${HOME}/${slug}/`);
+  for (const { repo, slug } of SITES) out = out.replaceAll(`${UPSTREAM}/${repo}/`, `${HOME}/${slug}/`);
   return out;
 }
 

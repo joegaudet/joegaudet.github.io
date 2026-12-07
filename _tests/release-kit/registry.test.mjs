@@ -7,7 +7,7 @@ import { dirname, join } from 'node:path'
 import { describe, it } from 'node:test'
 
 import { auditRepo, githubSource, judge, localSource, report, totals } from '../../ember-workbench/release-kit/audit.mjs'
-import { claimSteps, stubManifest } from '../../ember-workbench/release-kit/claim.mjs'
+import { claimSteps, stubManifest, waitForStub } from '../../ember-workbench/release-kit/claim.mjs'
 import {
   compareVersions,
   gemspecName,
@@ -188,6 +188,21 @@ describe('trust.mjs and claim.mjs', () => {
     assert.deepEqual(steps[0], ['publish', '/tmp/stub', '--access', 'public'])
     assert.equal(steps[2][1], '@b/new@0.0.0')
     assert.deepEqual(stubManifest('@b/new', config).repository, { type: 'git', url: 'git+https://github.com/joegaudet/benchdog.git' })
+  })
+  it('waits until the registry shows the stub, because npm processes a new package first', async () => {
+    let calls = 0
+    const fetch = async url => {
+      calls += 1
+      return calls < 3
+        ? { ok: false, status: 404, json: async () => ({}) }
+        : { ok: true, status: 200, json: async () => npmDoc('0.0.0') }
+    }
+    const waits = []
+    assert.equal(await waitForStub('@b/new', fetch, { sleep: async ms => waits.push(ms) }), true)
+    assert.equal(calls, 3)
+    assert.equal(waits.length, 2)
+    const never = fakeFetch({})
+    assert.equal(await waitForStub('@b/new', never, { sleep: async () => {}, tries: 4 }), false)
   })
 })
 

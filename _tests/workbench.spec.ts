@@ -32,7 +32,7 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('eighteen tools');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('twenty tools');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
@@ -44,6 +44,26 @@ test.describe('Ember Workbench page', () => {
       await expect(card).toBeVisible();
       await expect(card.getByRole('heading')).toHaveText(tool.name);
       await expect(card.locator(`xpath=ancestor::*[@data-group="${tool.group}"]`)).toHaveCount(1);
+    }
+  });
+
+  test('puts the cards of a group side by side, and the cards of a row at one height', async ({ page }) => {
+    await page.setViewportSize({ width: 1360, height: 900 });
+    await page.goto(PAGE);
+    const rows = await page.locator('[data-tool]').evaluateAll((cards) =>
+      cards.map((card) => {
+        const box = card.getBoundingClientRect();
+        return { id: card.id, group: card.closest('[data-group]')?.getAttribute('data-group'), top: Math.round(box.top), height: Math.round(box.height) };
+      }),
+    );
+    for (const group of new Set(rows.map((card) => card.group))) {
+      const tops = new Set(rows.filter((card) => card.group === group).map((card) => card.top));
+      expect(tops.size, `the cards of "${group}" are in one row`).toBe(1);
+    }
+    // A card that is much taller than the other cards of its row has a large empty area.
+    for (const top of new Set(rows.map((card) => card.top))) {
+      const heights = rows.filter((card) => card.top === top).map((card) => card.height);
+      expect(Math.max(...heights), `the cards at ${top}px have one height`).toBe(Math.min(...heights));
     }
   });
 
@@ -408,7 +428,7 @@ test.describe('homepage and sitemap', () => {
   test('the homepage has a project card for each shipped tool', async ({ page }) => {
     await page.goto('/');
     const hrefs = await page.locator('.projects .project h3 a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(new URL(tool.links.docs!).pathname);
+    for (const tool of tools.filter((t) => t.status === 'shipped')) expect(hrefs).toContain(tool.links.docs);
   });
   test('the homepage and the Workbench show Lattice in the template form', async ({ page }) => {
     await page.goto('/');

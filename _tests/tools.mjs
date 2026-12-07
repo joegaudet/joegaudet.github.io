@@ -14,11 +14,11 @@ export const tools = [
   { id: 'millwork', name: 'Millwork', group: 'data', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/millwork/', codegen: 'https://ember-workbench.dev/millwork/codegen/', github: 'https://github.com/joegaudet/millwork', npm: 'https://www.npmjs.com/package/@millwork-ts/core' } },
   { id: 'ember-formwright', name: 'Formwright', group: 'forms', status: 'shipped',
-    links: { docs: 'https://ember-workbench.dev/ember-formwright/', github: 'https://github.com/joegaudet/ember-formwright', npm: 'https://www.npmjs.com/package/@ember-formwright/ember' } },
+    links: { docs: 'https://ember-workbench.dev/formwright/', github: 'https://github.com/joegaudet/ember-formwright', npm: 'https://www.npmjs.com/package/@ember-formwright/ember' } },
   { id: 'ember-joinery', name: 'Joinery', group: 'forms', status: 'shipped',
-    links: { docs: 'https://ember-workbench.dev/ember-joinery/', github: 'https://github.com/joegaudet/ember-joinery', npm: 'https://www.npmjs.com/package/@ember-joinery/ember' } },
+    links: { docs: 'https://ember-workbench.dev/joinery/', github: 'https://github.com/joegaudet/ember-joinery', npm: 'https://www.npmjs.com/package/@ember-joinery/ember' } },
   { id: 'ember-lattice', name: 'Lattice', group: 'forms', status: 'shipped', preview: true,
-    links: { docs: 'https://ember-workbench.dev/ember-lattice/', github: 'https://github.com/joegaudet/ember-lattice', npm: 'https://www.npmjs.com/package/@ember-lattice/ember' } },
+    links: { docs: 'https://ember-workbench.dev/lattice/', github: 'https://github.com/joegaudet/ember-lattice', npm: 'https://www.npmjs.com/package/@ember-lattice/ember' } },
   { id: 'meridian', name: 'Meridian', group: 'maps', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
   { id: 'scribe', name: 'Scribe', group: 'search', status: 'shipped',
@@ -28,7 +28,7 @@ export const tools = [
   { id: 'benchdog', name: 'Benchdog', group: 'release', status: 'shipped', anywhere: true,
     links: { docs: 'https://ember-workbench.dev/benchdog/guide/', demo: 'https://ember-workbench.dev/benchdog/#demo-title', github: 'https://github.com/joegaudet/benchdog', npm: 'https://www.npmjs.com/package/@benchdog-ts/core' } },
   { id: 'ember-marquetry', name: 'Marquetry', group: 'ui', status: 'shipped',
-    links: { docs: 'https://ember-workbench.dev/ember-marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
+    links: { docs: 'https://ember-workbench.dev/marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
   { id: 'jig', name: 'Jig', group: 'workshop', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/jig/', github: 'https://github.com/joegaudet/jig', npm: 'https://www.npmjs.com/package/@jig-ts/ember' } },
   { id: 'skillsaw', name: 'Skillsaw', group: 'agents', status: 'shipped', anywhere: true,
@@ -43,6 +43,13 @@ export const tools = [
   // has the guide and a live demo before the first release.
   { id: 'kiln', name: 'Kiln', group: 'review', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
     links: { guide: 'https://ember-workbench.dev/kiln/guide/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
+  // Lumberyard has no npm package: it is a hosted app (Vercel and Postgres). Its site has the guide
+  // and the Jig stories before the first release.
+  { id: 'lumberyard', name: 'Lumberyard', group: 'review', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/lumberyard/',
+    links: { demo: 'https://ember-workbench.dev/lumberyard/demo/', guide: 'https://ember-workbench.dev/lumberyard/guide/', stories: 'https://ember-workbench.dev/lumberyard/stories/', github: 'https://github.com/joegaudet/lumberyard' } },
   { id: 'spline', name: 'Spline', group: 'diagrams', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/spline/', guide: 'https://ember-workbench.dev/spline/guide/', github: 'https://github.com/joegaudet/spline', npm: 'https://www.npmjs.com/package/@spline-ts/ember' } },
+  // Veneer has a public site and live demos before its first release.
+  { id: 'veneer', name: 'Veneer', group: 'rendering', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
+    links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
 ];

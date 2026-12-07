@@ -199,6 +199,7 @@ The colours of the tools now:
 | Jig        | `#38bdf8`                        |
 | Till       | `#facc15`                        |
 | Spline     | `#f472b6`                        |
+| Veneer     | `#f87171`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 
