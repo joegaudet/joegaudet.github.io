@@ -52,4 +52,8 @@ export const tools = [
   // Veneer has a public site and live demos before its first release.
   { id: 'veneer', name: 'Veneer', group: 'rendering', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
     links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
+  // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
+  // The repo is private, so the card has no GitHub link yet. Add it when the repo is public.
+  { id: 'truss', name: 'Truss', group: 'rules', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',
+    links: {} },
 ];
