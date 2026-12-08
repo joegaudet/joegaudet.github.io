@@ -56,4 +56,7 @@ export const tools = [
   // The repo is private, so the card has no GitHub link yet. Add it when the repo is public.
   { id: 'truss', name: 'Truss', group: 'rules', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',
     links: { github: 'https://github.com/joegaudet/truss' } },
+  // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
+  { id: 'inlay', name: 'Inlay', group: 'documents', status: 'bench', site: 'https://ember-workbench.dev/inlay/',
+    links: { github: 'https://github.com/joegaudet/inlay' } },
 ];

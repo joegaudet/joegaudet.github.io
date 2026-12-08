@@ -44,6 +44,9 @@ For each tool:
    - Truss: `@truss-ts/spec`, docs at https://ember-workbench.dev/truss/,
      repo https://github.com/joegaudet/truss. It is in `ember-workbench/footer/family.json`
      already (`site` in `tools.mjs`). The repo is public, and the card has its GitHub link.
+   - Inlay: `@inlay-ts/core`, docs at https://ember-workbench.dev/inlay/,
+     repo https://github.com/joegaudet/inlay. It is in `ember-workbench/footer/family.json`
+     already (`site` in `tools.mjs`). The repo is public, and the card has its GitHub link.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

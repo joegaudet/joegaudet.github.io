@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ember Workbench: the twenty-one tools in my Ember tool set</title>
+    <title>Ember Workbench: the twenty-two tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of twenty-one open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync, Veneer server rendering, Till typed config, Truss constraints and rules, and the Kiln review app for pull request stacks."
+      content="Ember Workbench is a set of twenty-two open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync, Inlay co-edited documents, Veneer server rendering, Till typed config, Truss constraints and rules, and the Kiln review app for pull request stacks."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ember Workbench" />
-    <meta property="og:title" content="Ember Workbench: the twenty-one tools in my Ember tool set" />
+    <meta property="og:title" content="Ember Workbench: the twenty-two tools in my Ember tool set" />
     <meta
       property="og:description"
-      content="Twenty-one open source tools that fit together: components, grids, maps, flowcharts, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync, typed config, server rendering, constraints and rules, and a review app for pull request stacks."
+      content="Twenty-two open source tools that fit together: components, grids, maps, flowcharts, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync, co-edited documents, typed config, server rendering, constraints and rules, and a review app for pull request stacks."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ember Workbench: the twenty-one tools in my Ember tool set." />
+    <meta property="og:image:alt" content="Ember Workbench: the twenty-two tools in my Ember tool set." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0b14" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -257,6 +257,14 @@
             "codeRepository": "https://github.com/joegaudet/truss",
             "programmingLanguage": ["TypeScript", "Ruby"],
             "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Inlay",
+            "description": "Co-edited documents for Ember: boards, outlines, code, whiteboards, slides, polls, forms and maps. Each document is a set of records with a string rank, and the records sync through a Dovetail CRDT engine.",
+            "codeRepository": "https://github.com/joegaudet/inlay",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -310,10 +318,10 @@
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Open source for Ember</p>
-          <h1>The twenty-one tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
+          <h1>The twenty-two tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, flowcharts and diagrams, search, a command palette, enums, value objects,
-            statecharts, live and offline sync, test harnesses, a component workshop, feature flags, experiments, APM, access control,
+            statecharts, live and offline sync, co-edited documents, test harnesses, a component workshop, feature flags, experiments, APM, access control,
             typed config, server rendering, constraints and rules, AI agent skills, an agent harness and a review app for pull request stacks. I made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
@@ -345,7 +353,8 @@
           <li><a href="#spline"><img src="images/logos/spline.svg" alt="" width="72" height="72" />Spline</a></li>
           <li><a href="#veneer"><img src="images/logos/veneer.svg" alt="" width="72" height="72" />Veneer</a></li>
           <li><a href="#truss"><img src="images/logos/truss.svg" alt="" width="72" height="72" />Truss</a></li>
-          <li class="bench-mark" aria-hidden="true">21 tools<br />MIT licence</li>
+          <li><a href="#inlay"><img src="images/logos/inlay.svg" alt="" width="72" height="72" />Inlay</a></li>
+          <li class="bench-mark" aria-hidden="true">22 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -407,6 +416,8 @@
               request: Rails, Django, Laravel or Node renders the Ember app to HTML, and the islands
               boot in the browser. Truss is under Veneer: it solves constraints and runs rules and step
               pipelines in the browser and on the server, and it tells you why each solve gave its answer.
+              Inlay is on Dovetail: it gives co-edited boards, outlines, code, whiteboards, slides, polls,
+              forms and maps, and each document is a set of records that Dovetail syncs.
             </p>
             <p>
               Skillsaw is not a library in the app. It is a set of skills. An AI agent uses them for
@@ -424,7 +435,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1394" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1478" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -441,7 +452,8 @@
                 Till is Veneer: your backend renders the Ember app to HTML, then the islands boot in the
                 browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
                 pipelines for the app and the backend, with an explanation of each solve. Truss is on
-                the bench.
+                the bench. Under Truss is Inlay: co-edited documents on records that Dovetail syncs.
+                Inlay is on the bench.
               </desc>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -572,10 +584,16 @@
                 <text class="name" x="230" y="1202">Truss</text>
                 <text class="note" x="364" y="1201">constraints, rules and pipelines that explain each solve</text>
               </g>
+              <g class="layer planned" style="--tint: var(--inlay)">
+                <rect x="0" y="1246" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1284">Documents</text>
+                <text class="name" x="230" y="1286">Inlay</text>
+                <text class="note" x="364" y="1285">co-edited documents on records that Dovetail syncs</text>
+              </g>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1482" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, Veneer for server rendering, on the bench, and Truss for constraints and rules at the bottom, on the bench</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1550" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, Veneer for server rendering, on the bench, Truss for constraints and rules, on the bench, and Inlay for co-edited documents at the bottom, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -689,6 +707,11 @@
                 <rect x="0" y="1280" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1302">Rules · app and backend</text>
                 <text class="name" x="18" y="1327">Truss</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--inlay)">
+                <rect x="0" y="1348" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1370">Documents · on Dovetail</text>
+                <text class="name" x="18" y="1395">Inlay</text>
               </g>
               </g>
             </svg>
@@ -934,6 +957,36 @@
                     <li><a href="https://ember-workbench.dev/dovetail/stories/">Stories</a></li>
                     <li><a href="https://github.com/joegaudet/dovetail">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@dovetail-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="documents">
+            <div class="group-head">
+              <h3>Documents</h3>
+              <p>Boards, outlines, slides and more, which many people edit at the same time.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="inlay" data-tool="inlay" style="--tint: var(--inlay)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/inlay.webp" alt="Inlay: co-edited documents for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/inlay.svg" alt="" width="28" height="28" />
+                    <h4>Inlay</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    Co-edited documents for Ember: boards, outlines, code, whiteboards, slides, polls,
+                    forms and maps. Each document is a set of records with a string rank. The records
+                    sync through a Dovetail CRDT engine: Yjs, Loro or Automerge.
+                  </p>
+                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                  <ul class="card-links">
+                    <li><a href="https://github.com/joegaudet/inlay">GitHub</a></li>
                   </ul>
                 </div>
               </article>

@@ -481,6 +481,23 @@ const gems = {
     ],
     marks: ink('M14.5 42h7M42.5 42h7') + shine('M28.5 19.2h7'),
   },
+  inlay: {
+    title: 'Inlay',
+    // emerald: the Inlay livery. Benchdog green is lighter and more yellow
+    light: ['#10b981', '#065f46', '#022c22'],
+    dark: ['#34d399', '#047857', '#053b2c'],
+    tint: '#d1fae5',
+    // an inlay: a panel with a diamond of a different wood set into it, flush. A small gap shows
+    // that each piece keeps its own grain. The diamond is the document that Inlay holds, so it is
+    // in the accent
+    layers: [
+      (m) => `
+      <path d="M14 14H50a4 4 0 0 1 4 4V46a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4ZM32 17.6 17.6 32 32 46.4 46.4 32Z" fill="${m}" fill-rule="evenodd"/>`,
+      (m, k) => `
+      <rect x="-8.5" y="-8.5" width="17" height="17" rx="2.4" fill="${k}" transform="translate(32 32) rotate(45)"/>`,
+    ],
+    marks: ink('M14 19.5h9M41 19.5h9M14 44.5h9M41 44.5h9M14 25h3.5M46.5 39h3.5') + shine('M26.6 24.6l3.6-3.6'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.
