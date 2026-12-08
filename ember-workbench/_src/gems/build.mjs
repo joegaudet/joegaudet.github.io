@@ -466,10 +466,10 @@ const gems = {
   },
   truss: {
     title: 'Truss',
-    // deep cyan, the Truss livery: darker than the Dovetail tile, so the two differ
-    light: ['#0e7490', '#164e63', '#06252f'],
-    dark: ['#0891b2', '#155e75', '#0a3340'],
-    tint: '#cffafe',
+    // rust, the red-oxide primer of structural steel: the Truss livery, which no other tool uses
+    light: ['#9a3412', '#7c2d12', '#3b1306'],
+    dark: ['#c2410c', '#9a3412', '#4a1a08'],
+    tint: '#ffedd5',
     // a Warren truss: two chords and the zigzag webs between them. The gusset plate at the
     // center joint is where the members meet, the point that the solver fixes, so it is in the accent
     layers: [
