@@ -41,6 +41,9 @@ For each tool:
    - Veneer: `@veneer-ts/ssr`, docs at https://ember-workbench.dev/veneer/,
      repo https://github.com/joegaudet/veneer. It is in `ember-workbench/footer/family.json`
      already, because its site and its demos are public before its first release.
+   - Truss: `@truss-ts/spec`, docs at https://ember-workbench.dev/truss/,
+     repo https://github.com/joegaudet/truss. It is in `ember-workbench/footer/family.json`
+     already (`site` in `tools.mjs`). The repo is public, and the card has its GitHub link.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

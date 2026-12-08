@@ -141,6 +141,11 @@
       "permanent": true
     },
     {
+      "source": "/truss",
+      "destination": "/truss/",
+      "permanent": true
+    },
+    {
       "source": "/msgid",
       "destination": "/msgid/",
       "permanent": true
@@ -226,6 +231,10 @@
     {
       "source": "/veneer/:path(.*)",
       "destination": "https://joegaudet.com/veneer/:path"
+    },
+    {
+      "source": "/truss/:path(.*)",
+      "destination": "https://joegaudet.com/truss/:path"
     },
     {
       "source": "/msgid/:path(.*)",

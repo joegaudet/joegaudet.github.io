@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "workbench": {
     "name": "Ember Workbench",
     "url": "https://ember-workbench.dev/"
@@ -14,6 +14,7 @@
     { "slug": "ember-formwright", "name": "Formwright", "url": "https://ember-workbench.dev/formwright/" },
     { "slug": "ember-lattice", "name": "Lattice", "url": "https://ember-workbench.dev/lattice/" },
     { "slug": "switchyard", "name": "Switchyard", "url": "https://ember-workbench.dev/switchyard/" },
+    { "slug": "truss", "name": "Truss", "url": "https://ember-workbench.dev/truss/" },
     { "slug": "real-enums", "name": "Real Enums", "url": "https://ember-workbench.dev/real-enums/" },
     { "slug": "millwork", "name": "Millwork", "url": "https://ember-workbench.dev/millwork/" },
     { "slug": "dovetail", "name": "Dovetail", "url": "https://ember-workbench.dev/dovetail/" },
@@ -24,9 +25,9 @@
     { "slug": "scribe", "name": "Scribe", "url": "https://ember-workbench.dev/scribe/" },
     { "slug": "harnessed", "name": "Harnessed", "url": "https://ember-workbench.dev/harnessed/" },
     { "slug": "jig", "name": "Jig", "url": "https://ember-workbench.dev/jig/" },
-    { "slug": "kiln", "name": "Kiln", "url": "https://ember-workbench.dev/kiln/" },
-    { "slug": "lumberyard", "name": "Lumberyard", "url": "https://ember-workbench.dev/lumberyard/" },
     { "slug": "benchdog", "name": "Benchdog", "url": "https://ember-workbench.dev/benchdog/" },
-    { "slug": "skillsaw", "name": "Skillsaw", "url": "https://ember-workbench.dev/skillsaw/" }
+    { "slug": "skillsaw", "name": "Skillsaw", "url": "https://ember-workbench.dev/skillsaw/" },
+    { "slug": "kiln", "name": "Kiln", "url": "https://ember-workbench.dev/kiln/" },
+    { "slug": "lumberyard", "name": "Lumberyard", "url": "https://ember-workbench.dev/lumberyard/" }
   ]
 }

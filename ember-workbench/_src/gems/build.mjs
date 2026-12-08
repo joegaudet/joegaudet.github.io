@@ -464,6 +464,23 @@ const gems = {
     ],
     marks: ink('M16.5 34h15M22.5 39.5h18M16.5 45h11') + shine('M18 20.2h12'),
   },
+  truss: {
+    title: 'Truss',
+    // rust, the red-oxide primer of structural steel: the Truss livery, which no other tool uses
+    light: ['#9a3412', '#7c2d12', '#3b1306'],
+    dark: ['#c2410c', '#9a3412', '#4a1a08'],
+    tint: '#ffedd5',
+    // a Warren truss: two chords and the zigzag webs between them. The gusset plate at the
+    // center joint is where the members meet, the point that the solver fixes, so it is in the accent
+    layers: [
+      (m) => `
+      <path d="M18.5 23H45.5M12 42H52" fill="none" stroke="${m}" stroke-width="4" stroke-linecap="round"/>
+      <path d="M12 42 18.5 23 25 42 32 23 39 42 45.5 23 52 42" fill="none" stroke="${m}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`,
+      (m, k) => `
+      <rect x="26.5" y="17.5" width="11" height="10" rx="2.4" fill="${k}"/>`,
+    ],
+    marks: ink('M14.5 42h7M42.5 42h7') + shine('M28.5 19.2h7'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

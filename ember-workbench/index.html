@@ -3,24 +3,24 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ember Workbench: the twenty tools in my Ember tool set</title>
+    <title>Ember Workbench: the twenty-one tools in my Ember tool set</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of twenty open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync, Veneer server rendering, Till typed config and the Kiln review app for pull request stacks."
+      content="Ember Workbench is a set of twenty-one open-source tools for Ember apps. It has Joinery components, Lattice grids, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, and Formwright forms. It has Real Enums values, Millwork shapes and codegen, Switchyard statecharts and Harnessed tests. It also has Benchdog flags, experiments, APM and access control, Marquetry generative UI, the Jig workshop, Skillsaw skills for AI coding agents, the Foreman agent harness, Dovetail live and offline sync, Veneer server rendering, Till typed config, Truss constraints and rules, and the Kiln review app for pull request stacks."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ember Workbench" />
-    <meta property="og:title" content="Ember Workbench: the twenty tools in my Ember tool set" />
+    <meta property="og:title" content="Ember Workbench: the twenty-one tools in my Ember tool set" />
     <meta
       property="og:description"
-      content="Twenty open source tools that fit together: components, grids, maps, flowcharts, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync, typed config, server rendering and a review app for pull request stacks."
+      content="Twenty-one open source tools that fit together: components, grids, maps, flowcharts, search, forms, values, shapes, statecharts, tests, feature flags, experiments, APM, access control, generative UI, a component workshop, skills for AI coding agents, an agent harness, live sync, typed config, server rendering, constraints and rules, and a review app for pull request stacks."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ember Workbench: the twenty tools in my Ember tool set." />
+    <meta property="og:image:alt" content="Ember Workbench: the twenty-one tools in my Ember tool set." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0b0b14" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -249,6 +249,14 @@
             "codeRepository": "https://github.com/joegaudet/veneer",
             "programmingLanguage": "TypeScript",
             "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Truss",
+            "description": "Constraints, reactive rules and step pipelines for Ember and Rails on Google OR-Tools CP-SAT, in the browser (WASM), Node and Ruby, with a control plane that explains each solve.",
+            "codeRepository": "https://github.com/joegaudet/truss",
+            "programmingLanguage": ["TypeScript", "Ruby"],
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -302,11 +310,11 @@
       <div class="container hero">
         <div class="hero-copy">
           <p class="eyebrow">Open source for Ember</p>
-          <h1>The twenty tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
+          <h1>The twenty-one tools <span class="gradient-text">in my Ember tool&nbsp;set</span>.</h1>
           <p class="hero-sub">
             Components, forms, grids, maps, flowcharts and diagrams, search, a command palette, enums, value objects,
             statecharts, live and offline sync, test harnesses, a component workshop, feature flags, experiments, APM, access control,
-            typed config, server rendering, AI agent skills, an agent harness and a review app for pull request stacks. I made each one for client work. Each tool works alone, and the tools share
+            typed config, server rendering, constraints and rules, AI agent skills, an agent harness and a review app for pull request stacks. I made each one for client work. Each tool works alone, and the tools share
             their types, tokens and harnesses.
           </p>
           <div class="hero-actions">
@@ -336,7 +344,8 @@
           <li><a href="#lumberyard"><img src="images/logos/lumberyard.svg" alt="" width="72" height="72" />Lumberyard</a></li>
           <li><a href="#spline"><img src="images/logos/spline.svg" alt="" width="72" height="72" />Spline</a></li>
           <li><a href="#veneer"><img src="images/logos/veneer.svg" alt="" width="72" height="72" />Veneer</a></li>
-          <li class="bench-mark" aria-hidden="true">20 tools<br />MIT licence</li>
+          <li><a href="#truss"><img src="images/logos/truss.svg" alt="" width="72" height="72" />Truss</a></li>
+          <li class="bench-mark" aria-hidden="true">21 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -396,7 +405,8 @@
               gives typed config from your secret stores to the app and to each server, and keeps the
               secret values on the servers. Veneer connects the app and the backend at the first
               request: Rails, Django, Laravel or Node renders the Ember app to HTML, and the islands
-              boot in the browser.
+              boot in the browser. Truss is under Veneer: it solves constraints and runs rules and step
+              pipelines in the browser and on the server, and it tells you why each solve gave its answer.
             </p>
             <p>
               Skillsaw is not a library in the app. It is a set of skills. An AI agent uses them for
@@ -414,7 +424,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1310" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1394" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -429,7 +439,9 @@
                 Real Enums, Formwright and Harnessed layers from that one source. A band across the
                 bottom is Till: typed config for the app and the backend. Till is on the bench. Under
                 Till is Veneer: your backend renders the Ember app to HTML, then the islands boot in the
-                browser. Veneer is on the bench.
+                browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
+                pipelines for the app and the backend, with an explanation of each solve. Truss is on
+                the bench.
               </desc>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -554,10 +566,16 @@
                 <text class="name" x="230" y="1118">Veneer</text>
                 <text class="note" x="364" y="1117">the backend renders the app, then the islands boot</text>
               </g>
+              <g class="layer planned" style="--tint: var(--truss)">
+                <rect x="0" y="1162" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1200">Rules</text>
+                <text class="name" x="230" y="1202">Truss</text>
+                <text class="note" x="364" y="1201">constraints, rules and pipelines that explain each solve</text>
+              </g>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1414" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, and Veneer for server rendering at the bottom, on the bench</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1482" role="img" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, Veneer for server rendering, on the bench, and Truss for constraints and rules at the bottom, on the bench</title>
               <g class="layer" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -666,6 +684,11 @@
                 <rect x="0" y="1212" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1234">Server rendering · app and backend</text>
                 <text class="name" x="18" y="1259">Veneer</text>
+              </g>
+              <g class="layer planned" style="--tint: var(--truss)">
+                <rect x="0" y="1280" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1302">Rules · app and backend</text>
+                <text class="name" x="18" y="1327">Truss</text>
               </g>
               </g>
             </svg>
@@ -789,6 +812,39 @@
                     <li><a href="https://ember-workbench.dev/switchyard/">Docs</a></li>
                     <li><a href="https://github.com/joegaudet/switchyard">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@switchyard-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="rules">
+            <div class="group-head">
+              <h3>Rules and constraints</h3>
+              <p>Find a valid answer to a hard choice, and see why the other answers are not valid.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/truss.svg" alt="" width="28" height="28" />
+                    <h4>Truss</h4>
+                    <span class="status">On the bench</span>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Constraints, reactive rules and step pipelines for Ember and Rails, on Google
+                    OR-Tools CP-SAT. The solver runs in the browser as WASM, in Node and in Ruby. A
+                    control plane explains each solve. Three examples show it: a configurator for step
+                    pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
+                    of Foreman agents.
+                  </p>
+                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                  <ul class="card-links">
+                    <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
                   </ul>
                 </div>
               </article>

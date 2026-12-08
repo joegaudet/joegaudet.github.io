@@ -22,6 +22,7 @@ joegaudet/till:~/dev/till
 joegaudet/foreman:~/dev/foreman
 joegaudet/spline:~/dev/spline
 joegaudet/veneer:~/dev/veneer
+joegaudet/truss:~/dev/truss
 joegaudet/kiln:~/dev/kiln
 # Lumberyard is the live knowledge base of the Workbench.
 joegaudet/lumberyard:~/dev/lumberyard
