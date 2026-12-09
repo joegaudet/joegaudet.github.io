@@ -440,7 +440,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1394" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1394" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -459,94 +459,110 @@
                 pipelines for the app and the backend, with an explanation of each solve. Truss is on
                 the bench.
               </desc>
-              <g class="layer" style="--tint: var(--skillsaw)">
+              <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent skills</text>
                 <text class="name" x="230" y="40">Skillsaw</text>
                 <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--kiln)">
+                <image href="images/logos/skillsaw.svg" x="198" y="20" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
                 <rect x="0" y="84" width="370" height="64" rx="12" />
                 <text class="job" x="24" y="122">Review</text>
                 <text class="name" x="230" y="124">Kiln</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--lumberyard)">
+                <image href="images/logos/kiln.svg" x="198" y="104" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#lumberyard" aria-label="Lumberyard" style="--tint: var(--lumberyard)">
                 <rect x="390" y="84" width="370" height="64" rx="12" />
                 <text class="job" x="414" y="122">Live docs</text>
                 <text class="name" x="560" y="124">Lumberyard</text>
-              </g>
+                <image href="images/logos/lumberyard.svg" x="528" y="104" width="24" height="24" />
+              </a>
               <g transform="translate(0 168)">
-              <g class="layer planned" style="--tint: var(--foreman)">
+              <a class="layer planned" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent harness</text>
                 <text class="name" x="230" y="40">Foreman</text>
                 <text class="note" x="364" y="39">chat, voice and tools</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-marquetry)">
+                <image href="images/logos/foreman.svg" x="198" y="20" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ember-marquetry" aria-label="Marquetry" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="76" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="114">Generative UI</text>
                 <text class="name" x="230" y="116">Marquetry</text>
                 <text class="note" x="364" y="115">a model lays out the parts</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-joinery)">
+                <image href="images/logos/ember-marquetry.svg" x="198" y="96" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ember-joinery" aria-label="Joinery" style="--tint: var(--ember-joinery)">
                 <rect x="0" y="152" width="540" height="290" rx="12" />
                 <text class="job" x="24" y="302">Components</text>
                 <text class="name" x="230" y="190">Joinery</text>
                 <text class="note" x="364" y="189">shadcn/ui, accessible</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-lattice)">
+                <image href="images/logos/ember-joinery.svg" x="198" y="170" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ember-lattice" aria-label="Lattice" style="--tint: var(--ember-lattice)">
                 <rect x="212" y="208" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="241">Lattice</text>
+                <text class="name" x="246" y="241">Lattice</text>
                 <text class="note" x="364" y="240">lists, tables, boards</text>
-              </g>
-              <g class="layer" style="--tint: var(--meridian)">
+                <image href="images/logos/ember-lattice.svg" x="220" y="224" width="20" height="20" />
+              </a>
+              <a class="layer" href="#meridian" aria-label="Meridian" style="--tint: var(--meridian)">
                 <rect x="212" y="266" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="299">Meridian</text>
+                <text class="name" x="246" y="299">Meridian</text>
                 <text class="note" x="364" y="298">maps, places, routes</text>
-              </g>
-              <g class="layer" style="--tint: var(--scribe)">
+                <image href="images/logos/meridian.svg" x="220" y="282" width="20" height="20" />
+              </a>
+              <a class="layer" href="#scribe" aria-label="Scribe" style="--tint: var(--scribe)">
                 <rect x="212" y="324" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="357">Scribe</text>
+                <text class="name" x="246" y="357">Scribe</text>
                 <text class="note" x="364" y="356">search, commands</text>
-              </g>
-              <g class="layer" style="--tint: var(--spline)">
+                <image href="images/logos/scribe.svg" x="220" y="340" width="20" height="20" />
+              </a>
+              <a class="layer" href="#spline" aria-label="Spline" style="--tint: var(--spline)">
                 <rect x="212" y="382" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="415">Spline</text>
+                <text class="name" x="246" y="415">Spline</text>
                 <text class="note" x="364" y="414">flowcharts, diagrams</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-formwright)">
+                <image href="images/logos/spline.svg" x="220" y="398" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-formwright" aria-label="Formwright" style="--tint: var(--ember-formwright)">
                 <rect x="0" y="454" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="492">Forms</text>
                 <text class="name" x="230" y="494">Formwright</text>
                 <text class="note" x="364" y="493">fields, errors, saves</text>
-              </g>
-              <g class="layer" style="--tint: var(--switchyard)">
+                <image href="images/logos/ember-formwright.svg" x="198" y="474" width="24" height="24" />
+              </a>
+              <a class="layer" href="#switchyard" aria-label="Switchyard" style="--tint: var(--switchyard)">
                 <rect x="0" y="530" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="568">Behaviour</text>
                 <text class="name" x="230" y="570">Switchyard</text>
                 <text class="note" x="364" y="569">statecharts as classes</text>
-              </g>
-              <g class="layer" style="--tint: var(--real-enums)">
+                <image href="images/logos/switchyard.svg" x="198" y="550" width="24" height="24" />
+              </a>
+              <a class="layer" href="#real-enums" aria-label="Real Enums" style="--tint: var(--real-enums)">
                 <rect x="0" y="606" width="540" height="116" rx="12" />
                 <text class="job" x="24" y="669">Domain values</text>
                 <text class="name" x="230" y="644">Real Enums</text>
                 <text class="note" x="364" y="643">enums as classes</text>
-              </g>
-              <g class="layer" style="--tint: var(--millwork)">
+                <image href="images/logos/real-enums.svg" x="198" y="624" width="24" height="24" />
+              </a>
+              <a class="layer" href="#millwork" aria-label="Millwork" style="--tint: var(--millwork)">
                 <rect x="212" y="662" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="695">Millwork</text>
+                <text class="name" x="246" y="695">Millwork</text>
                 <text class="note" x="364" y="694">money, dates, shapes</text>
-              </g>
-              <g class="layer" style="--tint: var(--harnessed)">
+                <image href="images/logos/millwork.svg" x="220" y="678" width="20" height="20" />
+              </a>
+              <a class="layer" href="#harnessed" aria-label="Harnessed" style="--tint: var(--harnessed)">
                 <rect x="560" y="0" width="90" height="722" rx="12" />
                 <text class="name" transform="translate(612 361) rotate(-90)" text-anchor="middle">Harnessed</text>
                 <text class="job" transform="translate(636 361) rotate(-90)" text-anchor="middle">tests</text>
-              </g>
-              <g class="layer" style="--tint: var(--jig)">
+                <image href="images/logos/harnessed.svg" x="591" y="14" width="28" height="28" />
+              </a>
+              <a class="layer" href="#jig" aria-label="Jig" style="--tint: var(--jig)">
                 <rect x="670" y="0" width="90" height="722" rx="12" />
                 <text class="name" transform="translate(722 361) rotate(-90)" text-anchor="middle">Jig</text>
                 <text class="job" transform="translate(746 361) rotate(-90)" text-anchor="middle">workshop</text>
-              </g>
+                <image href="images/logos/jig.svg" x="701" y="14" width="28" height="28" />
+              </a>
               <g class="base">
                 <rect x="0" y="742" width="540" height="64" rx="12" />
                 <text x="270" y="780" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
@@ -560,114 +576,135 @@
                 <rect x="0" y="910" width="540" height="64" rx="12" />
                 <text x="270" y="948" text-anchor="middle">Your backend · Rails, Django or Node</text>
               </g>
-              <g class="layer" style="--tint: var(--dovetail)">
+              <a class="layer" href="#dovetail" aria-label="Dovetail" style="--tint: var(--dovetail)">
                 <rect x="560" y="742" width="90" height="232" rx="12" />
                 <text class="name" transform="translate(612 858) rotate(-90)" text-anchor="middle">Dovetail</text>
                 <text class="job" transform="translate(636 858) rotate(-90)" text-anchor="middle">sync</text>
-              </g>
-              <g class="layer" style="--tint: var(--benchdog)">
+                <image href="images/logos/dovetail.svg" x="591" y="756" width="28" height="28" />
+              </a>
+              <a class="layer" href="#benchdog" aria-label="Benchdog" style="--tint: var(--benchdog)">
                 <rect x="670" y="742" width="90" height="232" rx="12" />
                 <text class="name" transform="translate(722 858) rotate(-90)" text-anchor="middle">Benchdog</text>
                 <text class="job" transform="translate(746 858) rotate(-90)" text-anchor="middle">flags · APM · access</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--till)">
+                <image href="images/logos/benchdog.svg" x="701" y="756" width="28" height="28" />
+              </a>
+              <a class="layer planned" href="#till" aria-label="Till" style="--tint: var(--till)">
                 <rect x="0" y="994" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1032">Config</text>
                 <text class="name" x="230" y="1034">Till</text>
                 <text class="note" x="364" y="1033">typed config for the app and the backend</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--veneer)">
+                <image href="images/logos/till.svg" x="198" y="1014" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#veneer" aria-label="Veneer" style="--tint: var(--veneer)">
                 <rect x="0" y="1078" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1116">Server rendering</text>
                 <text class="name" x="230" y="1118">Veneer</text>
                 <text class="note" x="364" y="1117">the backend renders the app, then the islands boot</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--truss)">
+                <image href="images/logos/veneer.svg" x="198" y="1098" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1162" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1200">Rules</text>
                 <text class="name" x="230" y="1202">Truss</text>
                 <text class="note" x="364" y="1201">constraints, rules and pipelines that explain each solve</text>
-              </g>
+                <image href="images/logos/truss.svg" x="198" y="1182" width="24" height="24" />
+              </a>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1482" role="img" aria-labelledby="fit-svg-title-n">
+            <svg class="fit fit-narrow" viewBox="0 0 360 1482" role="group" aria-labelledby="fit-svg-title-n">
               <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, Veneer for server rendering, on the bench, and Truss for constraints and rules at the bottom, on the bench</title>
-              <g class="layer" style="--tint: var(--skillsaw)">
+              <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
-                <text class="name" x="18" y="47">Skillsaw</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--kiln)">
+                <text class="name" x="44" y="47">Skillsaw</text>
+                <image href="images/logos/skillsaw.svg" x="18" y="30" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
                 <rect x="0" y="68" width="175" height="58" rx="12" />
                 <text class="job" x="18" y="90">Review</text>
-                <text class="name" x="18" y="115">Kiln</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--lumberyard)">
+                <text class="name" x="44" y="115">Kiln</text>
+                <image href="images/logos/kiln.svg" x="18" y="98" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#lumberyard" aria-label="Lumberyard" style="--tint: var(--lumberyard)">
                 <rect x="185" y="68" width="175" height="58" rx="12" />
                 <text class="job" x="203" y="90">Live docs</text>
-                <text class="name" x="203" y="115">Lumberyard</text>
-              </g>
+                <text class="name" x="229" y="115">Lumberyard</text>
+                <image href="images/logos/lumberyard.svg" x="203" y="98" width="20" height="20" />
+              </a>
               <g transform="translate(0 144)">
-              <g class="layer planned" style="--tint: var(--foreman)">
+              <a class="layer planned" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent harness · in the app</text>
-                <text class="name" x="18" y="47">Foreman</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-marquetry)">
+                <text class="name" x="44" y="47">Foreman</text>
+                <image href="images/logos/foreman.svg" x="18" y="30" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-marquetry" aria-label="Marquetry" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="68" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="90">Generative UI</text>
-                <text class="name" x="18" y="115">Marquetry</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-joinery)">
+                <text class="name" x="44" y="115">Marquetry</text>
+                <image href="images/logos/ember-marquetry.svg" x="18" y="98" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-joinery" aria-label="Joinery" style="--tint: var(--ember-joinery)">
                 <rect x="0" y="136" width="360" height="252" rx="12" />
                 <text class="job" x="18" y="158">Components</text>
-                <text class="name" x="18" y="183">Joinery</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-lattice)">
+                <text class="name" x="44" y="183">Joinery</text>
+                <image href="images/logos/ember-joinery.svg" x="18" y="166" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-lattice" aria-label="Lattice" style="--tint: var(--ember-lattice)">
                 <rect x="8" y="196" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="224">Lattice</text>
-              </g>
-              <g class="layer" style="--tint: var(--meridian)">
+                <text class="name" x="44" y="224">Lattice</text>
+                <image href="images/logos/ember-lattice.svg" x="18" y="207" width="20" height="20" />
+              </a>
+              <a class="layer" href="#meridian" aria-label="Meridian" style="--tint: var(--meridian)">
                 <rect x="8" y="244" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="272">Meridian</text>
-              </g>
-              <g class="layer" style="--tint: var(--scribe)">
+                <text class="name" x="44" y="272">Meridian</text>
+                <image href="images/logos/meridian.svg" x="18" y="255" width="20" height="20" />
+              </a>
+              <a class="layer" href="#scribe" aria-label="Scribe" style="--tint: var(--scribe)">
                 <rect x="8" y="292" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="320">Scribe</text>
-              </g>
-              <g class="layer" style="--tint: var(--spline)">
+                <text class="name" x="44" y="320">Scribe</text>
+                <image href="images/logos/scribe.svg" x="18" y="303" width="20" height="20" />
+              </a>
+              <a class="layer" href="#spline" aria-label="Spline" style="--tint: var(--spline)">
                 <rect x="8" y="340" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="368">Spline</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-formwright)">
+                <text class="name" x="44" y="368">Spline</text>
+                <image href="images/logos/spline.svg" x="18" y="351" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-formwright" aria-label="Formwright" style="--tint: var(--ember-formwright)">
                 <rect x="0" y="398" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="420">Forms</text>
-                <text class="name" x="18" y="445">Formwright</text>
-              </g>
-              <g class="layer" style="--tint: var(--switchyard)">
+                <text class="name" x="44" y="445">Formwright</text>
+                <image href="images/logos/ember-formwright.svg" x="18" y="428" width="20" height="20" />
+              </a>
+              <a class="layer" href="#switchyard" aria-label="Switchyard" style="--tint: var(--switchyard)">
                 <rect x="0" y="466" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="488">Behaviour</text>
-                <text class="name" x="18" y="513">Switchyard</text>
-              </g>
-              <g class="layer" style="--tint: var(--real-enums)">
+                <text class="name" x="44" y="513">Switchyard</text>
+                <image href="images/logos/switchyard.svg" x="18" y="496" width="20" height="20" />
+              </a>
+              <a class="layer" href="#real-enums" aria-label="Real Enums" style="--tint: var(--real-enums)">
                 <rect x="0" y="534" width="360" height="108" rx="12" />
                 <text class="job" x="18" y="556">Domain values</text>
-                <text class="name" x="18" y="581">Real Enums</text>
-              </g>
-              <g class="layer" style="--tint: var(--millwork)">
+                <text class="name" x="44" y="581">Real Enums</text>
+                <image href="images/logos/real-enums.svg" x="18" y="564" width="20" height="20" />
+              </a>
+              <a class="layer" href="#millwork" aria-label="Millwork" style="--tint: var(--millwork)">
                 <rect x="8" y="594" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="622">Millwork</text>
-              </g>
-              <g class="layer" style="--tint: var(--harnessed)">
+                <text class="name" x="44" y="622">Millwork</text>
+                <image href="images/logos/millwork.svg" x="18" y="605" width="20" height="20" />
+              </a>
+              <a class="layer" href="#harnessed" aria-label="Harnessed" style="--tint: var(--harnessed)">
                 <rect x="0" y="660" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="682">Tests · every layer</text>
-                <text class="name" x="18" y="707">Harnessed</text>
-              </g>
-              <g class="layer" style="--tint: var(--jig)">
+                <text class="name" x="44" y="707">Harnessed</text>
+                <image href="images/logos/harnessed.svg" x="18" y="690" width="20" height="20" />
+              </a>
+              <a class="layer" href="#jig" aria-label="Jig" style="--tint: var(--jig)">
                 <rect x="0" y="728" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="750">Workshop · every layer</text>
-                <text class="name" x="18" y="775">Jig</text>
-              </g>
+                <text class="name" x="44" y="775">Jig</text>
+                <image href="images/logos/jig.svg" x="18" y="758" width="20" height="20" />
+              </a>
               <g class="base">
                 <rect x="0" y="804" width="360" height="58" rx="12" />
                 <text x="180" y="838" text-anchor="middle">Your Ember app</text>
@@ -681,31 +718,36 @@
                 <rect x="0" y="940" width="360" height="58" rx="12" />
                 <text x="180" y="974" text-anchor="middle">Your backend</text>
               </g>
-              <g class="layer" style="--tint: var(--benchdog)">
+              <a class="layer" href="#benchdog" aria-label="Benchdog" style="--tint: var(--benchdog)">
                 <rect x="0" y="1008" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1030">Flags · APM · access · app and backend</text>
-                <text class="name" x="18" y="1055">Benchdog</text>
-              </g>
-              <g class="layer" style="--tint: var(--dovetail)">
+                <text class="name" x="44" y="1055">Benchdog</text>
+                <image href="images/logos/benchdog.svg" x="18" y="1038" width="20" height="20" />
+              </a>
+              <a class="layer" href="#dovetail" aria-label="Dovetail" style="--tint: var(--dovetail)">
                 <rect x="0" y="1076" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1098">Sync · app and backend</text>
-                <text class="name" x="18" y="1123">Dovetail</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--till)">
+                <text class="name" x="44" y="1123">Dovetail</text>
+                <image href="images/logos/dovetail.svg" x="18" y="1106" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#till" aria-label="Till" style="--tint: var(--till)">
                 <rect x="0" y="1144" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1166">Config · app and backend</text>
-                <text class="name" x="18" y="1191">Till</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--veneer)">
+                <text class="name" x="44" y="1191">Till</text>
+                <image href="images/logos/till.svg" x="18" y="1174" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#veneer" aria-label="Veneer" style="--tint: var(--veneer)">
                 <rect x="0" y="1212" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1234">Server rendering · app and backend</text>
-                <text class="name" x="18" y="1259">Veneer</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--truss)">
+                <text class="name" x="44" y="1259">Veneer</text>
+                <image href="images/logos/veneer.svg" x="18" y="1242" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1280" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1302">Rules · app and backend</text>
-                <text class="name" x="18" y="1327">Truss</text>
-              </g>
+                <text class="name" x="44" y="1327">Truss</text>
+                <image href="images/logos/truss.svg" x="18" y="1310" width="20" height="20" />
+              </a>
               </g>
             </svg>
             <figcaption>
