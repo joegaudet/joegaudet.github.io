@@ -43,9 +43,9 @@ test('a complete repo and site pass every local check', () => {
   const site = tree({
     'ember-workbench/_release/repos.txt': 'joegaudet/kiln:~/dev/kiln\n',
     'ember-workbench/footer/family.json': JSON.stringify({ tools: [{ slug: 'kiln' }] }),
-    '_tests/tools.mjs': "{ id: 'kiln', name: 'Kiln' }",
+    '_tests/tools.mjs': "{ id: 'kiln', name: 'Kiln', kind: 'app' }",
     'ember-workbench/images/logos/kiln.svg': '<svg/>',
-    'ember-workbench/index.html': 'data-tool="kiln"',
+    'ember-workbench/index.html': '<section id="libraries"></section><section id="apps"><article data-tool="kiln"></article></section>',
     'index.html': '<a href="https://ember-workbench.dev/kiln/">Docs</a>',
     'ember-workbench/sitemap.xml': 'https://ember-workbench.dev/kiln/',
     'ember-workbench/workbench-sites.js': "{ repo: 'kiln' },",
@@ -84,6 +84,20 @@ test('the tool must be in the table of the hub proxy, with its whole name', () =
   const site = tree({ 'ember-workbench/workbench-sites.js': "{ repo: 'kiln-extra' }," });
   const results = localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site });
   assert.equal(status(results)['site.proxy'], false);
+});
+
+test('the card must be in the section of the kind of the tool', () => {
+  const site = (html, kind = 'app') =>
+    tree({ '_tests/tools.mjs': `{ id: 'kiln', name: 'Kiln', kind: '${kind}', status: 'bench' },`, 'ember-workbench/index.html': html });
+  const at = (html, kind) => status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: site(html, kind) }))['site.section'];
+  const page = '<section id="libraries"><article data-tool="kiln"></article></section><section id="apps"></section><section id="tooling"></section>';
+  assert.equal(at(page, 'app'), false);
+  assert.equal(at(page, 'library'), true);
+  assert.equal(at('<section id="apps"></section><section id="tooling"><article data-tool="kiln"></article></section>', 'tooling'), true);
+  assert.equal(at('<section id="apps"><article data-tool="kiln"></article></section>', 'app'), true);
+  // A tool with no kind, or with no card, fails.
+  assert.equal(status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: tree({ '_tests/tools.mjs': "{ id: 'kiln' }", 'ember-workbench/index.html': page }) }))['site.section'], false);
+  assert.equal(at('<section id="apps"></section>', 'app'), false);
 });
 
 // The dogfood checks: the rules of ~/dev/workbench-dogfood-plan.md (Tier 1, and the skills package).

@@ -49,6 +49,24 @@ test('withFamily gives the name and docs link of family.json, in its order; othe
   ])
 })
 
+test('withFamily gives the kind of family.json, and of _tests/tools.mjs for a tool that family.json does not list', () => {
+  const family = { tools: [{ slug: 'jig', name: 'Jig', url: 'https://jig/', kind: 'tooling' }] }
+  const got = withFamily(parseProjects('joegaudet/jig:/a\njoegaudet/till:/b\njoegaudet/foreman:/c\njoegaudet/ember-new-thing:/d', '/h'), family)
+  assert.deepEqual(got.map((p) => [p.slug, p.kind]), [
+    ['jig', 'tooling'],
+    ['ember-new-thing', undefined],
+    ['foreman', 'library'],
+    ['till', 'tooling'],
+  ])
+})
+
+test('each project of projects.txt has a kind', () => {
+  const here = dirname(new URL(import.meta.url).pathname)
+  const family = JSON.parse(readFileSync(join(here, '../footer/family.json'), 'utf8'))
+  const projects = withFamily(parseProjects(readFileSync(join(here, 'projects.txt'), 'utf8'), '/h'), family)
+  for (const p of projects) assert.match(p.kind ?? '', /^(library|app|tooling)$/, p.slug)
+})
+
 test('projects.txt has Kiln, a tool in family.json, with the URL of its site', () => {
   const here = dirname(new URL(import.meta.url).pathname)
   const family = JSON.parse(readFileSync(join(here, '../footer/family.json'), 'utf8'))
@@ -230,6 +248,15 @@ test('build, show, stale, publish-record and check on real skillsaw projects', (
   // the tools pane: one row for each project, also with no pages or no checkout
   const tools = pane(doc, 'tools')
   assert.deepEqual(tools.findAll('div', 'kb-row').map((r) => r.attrs.id), ['t-millwork', 't-meridian', 't-harnessed', 't-jig'])
+  // the rows are under Libraries, Apps and Tooling, the kinds of family.json; a kind with no project has no heading
+  const kinds = tools.findAll('div', 'wb-kind')
+  assert.deepEqual(
+    kinds.map((k) => [k.attrs['data-kind'], k.findAll('h3')[0].text().trim(), k.findAll('div', 'kb-row').map((r) => r.attrs.id)]),
+    [
+      ['library', 'Libraries 3', ['t-millwork', 't-meridian', 't-harnessed']],
+      ['tooling', 'Tooling 1', ['t-jig']],
+    ],
+  )
   const none = tools.findAll('p', 'kb-none').map((p) => p.text())
   assert.equal(none.length, 2)
   assert.match(none[0], /^Not read: no checkout at .*missing\.$/)

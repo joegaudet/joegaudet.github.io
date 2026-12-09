@@ -272,7 +272,7 @@ and no two-part saying.
 | ------------------------------------------- | ------------------------------------------- |
 | Hold one part still.                        | A component workshop inside your Ember app. |
 | Your API sends strings. Your UI gets enums. | Turn API strings into enums with behaviour. |
-| The tools on my bench for ambitious apps.   | The thirteen tools in my Ember tool set.    |
+| The tools on my bench for ambitious apps.   | The libraries that go in your Ember app.    |
 
 **Make only true claims.** Do not say "every", "any" or "all" when it is not true. Count, or name
 the things.
@@ -314,6 +314,15 @@ the headings.
   render the image again.
 - The Workbench page has a card for each tool. Its image comes from `_src/<tool>-card.html` (or
   the social card of the tool) and `_src/render-cards.sh`.
+- The Workbench page has three sections: Libraries (`#libraries`), Apps (`#apps`) and Tooling
+  (`#tooling`). The `kind` of a tool (in `_tests/tools.mjs` and `footer/family.json`) gives its
+  section. Choose the kind with these rules:
+  - **Library** (`library`): a package that goes in the Ember app. Its card also goes in a job
+    group of Libraries.
+  - **App** (`app`): it runs on its own, beside the app. It can also add a package to the app.
+  - **Tooling** (`tooling`): it works on the code, its config or its agents. It does not ship in
+    the app.
+- A tool on the bench stays in the section of its kind, with the "On the bench" badge.
 
 ## 8. A new tool: the checklist
 
@@ -325,7 +334,9 @@ the headings.
 5. Add the footer kit and `workbench-footer.json` (section 7).
 6. Make the share image.
 7. Add the tool to the Workbench: `footer/family.json`, `images/logos/<slug>.svg`, a card on the
-   page, and `_tests/tools.mjs`. Then update the footer copy in each repo.
+   page, and `_tests/tools.mjs`. First choose the section (section 7): Libraries, Apps or
+   Tooling. For a library, then choose its job group. Give the tool its `kind` in
+   `_tests/tools.mjs` and in `footer/family.json`. Then update the footer copy in each repo.
 8. Check the site (section 9).
 
 ## 9. Check a site
