@@ -1,5 +1,5 @@
 {
-  "version": 8,
+  "version": 9,
   "workbench": {
     "name": "Ember Workbench",
     "url": "https://ember-workbench.dev/"
@@ -28,6 +28,7 @@
     { "slug": "kiln", "name": "Kiln", "kind": "app", "url": "https://ember-workbench.dev/kiln/" },
     { "slug": "lumberyard", "name": "Lumberyard", "kind": "app", "url": "https://ember-workbench.dev/lumberyard/" },
     { "slug": "jig", "name": "Jig", "kind": "tooling", "url": "https://ember-workbench.dev/jig/" },
+    { "slug": "railyard", "name": "Railyard", "kind": "tooling", "url": "https://ember-workbench.dev/railyard/" },
     { "slug": "skillsaw", "name": "Skillsaw", "kind": "tooling", "url": "https://ember-workbench.dev/skillsaw/" }
   ]
 }
