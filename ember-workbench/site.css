@@ -584,6 +584,11 @@ main > section ~ section {
   font-size: 12px;
 }
 
+/* Lumberyard fits in its half-width box with its gem. */
+.fit.fit-narrow .name {
+  font-size: 20px;
+}
+
 .fit-figure figcaption {
   margin-top: 0.75rem;
   color: var(--muted);
@@ -598,6 +603,18 @@ main > section ~ section {
 
 .fit .layer.planned rect {
   stroke-dasharray: 6 5;
+}
+
+/* Each tool in the diagram links to its card. */
+.fit a.layer:hover rect,
+.fit a.layer:focus-visible rect {
+  fill: color-mix(in srgb, var(--tint) 22%, var(--surface));
+  stroke: var(--tint);
+  stroke-width: 2.5;
+}
+
+.fit a.layer:focus-visible {
+  outline: none;
 }
 
 .fit .job {

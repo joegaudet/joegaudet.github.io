@@ -158,6 +158,24 @@ test.describe('Ember Workbench page', () => {
     }
   });
 
+  test('links each tool in the fit diagrams to its card, with its gem upright', async ({ page }) => {
+    await page.goto(PAGE);
+    for (const svg of ['.fit-wide', '.fit-narrow']) {
+      const links = page.locator(`#fit ${svg} a.layer`);
+      expect(await links.count(), svg).toBe(await page.locator(`#fit ${svg} .layer`).count());
+      for (const link of await links.all()) {
+        const id = (await link.getAttribute('href'))!.slice(1);
+        await expect(page.locator(`[data-tool="${id}"]`), `${svg} #${id}`).toHaveCount(1);
+        const gem = link.locator('image');
+        await expect(gem, `${svg} #${id}`).toHaveAttribute('href', `images/logos/${id}.svg`);
+        // Upright: the gem is not in a rotated element.
+        expect(await gem.getAttribute('transform'), `${svg} #${id}`).toBeNull();
+      }
+    }
+    await page.locator('#fit .fit-wide a[href="#veneer"]').click();
+    await expect(page).toHaveURL(/#veneer$/);
+  });
+
   test('has a diagram, an install quickstart and an about section', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('#fit svg.fit:visible')).toHaveCount(1);
