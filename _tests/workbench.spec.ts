@@ -78,7 +78,7 @@ test.describe('Ember Workbench page', () => {
       await expect(shelf.locator('.shelf-count'), kind).toHaveText(String(count));
       for (const tool of tools.filter((t) => t.kind === kind)) await expect(shelf.locator(`a[href="#${tool.id}"]`)).toHaveCount(1);
     }
-    await expect(page.locator('.rack .bench-mark')).toContainText('15 libraries, 3 apps, 3 tools');
+    await expect(page.locator('.rack .bench-mark')).toContainText('15 libraries, 3 apps, 4 tools');
   });
 
   test('puts the cards of a group side by side, and the cards of a row at one height', async ({ page }) => {
@@ -88,20 +88,21 @@ test.describe('Ember Workbench page', () => {
       cards.map((card) => {
         const box = card.getBoundingClientRect();
         // A library card is in a job group; an app or a tooling card is in its section only.
-        const group = card.closest('[data-group]')?.getAttribute('data-group') ?? card.closest('section')?.id;
+        const group = card.closest('[data-group]')?.getAttribute('data-group');
         return { id: card.id, section: card.closest('section')?.id, group, top: Math.round(box.top), height: Math.round(box.height) };
       }),
     );
-    for (const group of new Set(rows.map((card) => card.group))) {
+    for (const group of new Set(rows.map((card) => card.group).filter(Boolean))) {
       const tops = new Set(rows.filter((card) => card.group === group).map((card) => card.top));
       expect(tops.size, `the cards of "${group}" are in one row`).toBe(1);
     }
-    // Each section fills rows of three cards on a wide screen: five in Libraries, one each in Apps and Tooling.
-    for (const [section, count] of [['libraries', 5], ['apps', 1], ['tooling', 1]] as const) {
+    // Each section has rows of three cards on a wide screen: five full rows in Libraries, one in
+    // Apps, and in Tooling one full row and one card (Railyard) in the second row.
+    const layout = { libraries: [3, 3, 3, 3, 3], apps: [3], tooling: [3, 1] };
+    for (const [section, perRow] of Object.entries(layout)) {
       const of = rows.filter((card) => card.section === section);
-      const tops = new Set(of.map((card) => card.top));
-      expect(tops.size, `the rows of #${section}`).toBe(count);
-      for (const top of tops) expect(of.filter((card) => card.top === top).length, `a row of #${section}`).toBe(3);
+      const tops = [...new Set(of.map((card) => card.top))].sort((a, b) => a - b);
+      expect(tops.map((top) => of.filter((card) => card.top === top).length), `the rows of #${section}`).toEqual(perRow);
     }
     // A card that is much taller than the other cards of its row has a large empty area.
     for (const top of new Set(rows.map((card) => card.top))) {

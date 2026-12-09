@@ -736,6 +736,34 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/veneer --yes   # or:
 - [ ] a version PR with the first version, then push its tag
 - [ ] `node scripts/release-kit/audit.mjs --check`: 13 of 13 latest via OIDC
 
+## railyard (bench, not released yet)
+
+Registries: npm only.  
+npm scope: `@railyard-ts/*`. Public packages: 1 (`@railyard-ts/core`). `@railyard-ts/test-support`
+is private. The package is not on npm (2026-12-09), and its version is 0.1.0. `main` has only the
+first commit. The kit is on the branch `feat/joe/railyard-core`, not on `main` yet.
+
+### 1. Adopt the kit
+
+- [ ] `release-kit.json`: npm, with `LICENSE` in each package. `pages` is false.
+- [ ] `release.yml` written from the template, on `main`
+- [x] `joegaudet/railyard` is in `repos.txt`, so that `release-workbench.sh` releases it
+
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+```bash
+cd ~/dev/railyard && git switch main && git pull
+node scripts/release-kit/claim.mjs @railyard-ts/core        # dry run; add --yes
+node ember-workbench/release-kit/token.mjs --repo joegaudet/railyard --yes   # or: the token (run in joegaudet.github.io)
+```
+
+- [ ] 1 package: `@railyard-ts/core`
+
+### 3. Release through OIDC
+
+- [ ] a version PR with the first version, then push its tag
+- [ ] `node scripts/release-kit/audit.mjs --check`: 1 of 1 latest via OIDC
+
 ## Follow-ups that the adoption found
 
 - benchdog: `CONTRIBUTING.md` still says that the `oss-release` skill "publishes what CI cannot". CI now publishes

@@ -44,6 +44,10 @@ For each tool:
    - Truss: `@truss-ts/spec`, docs at https://ember-workbench.dev/truss/,
      repo https://github.com/joegaudet/truss. It is in `ember-workbench/footer/family.json`
      already (`site` in `tools.mjs`). The repo is public, and the card has its GitHub link.
+   - Railyard: `@railyard-ts/core`, docs at https://ember-workbench.dev/railyard/,
+     repo https://github.com/joegaudet/railyard. It is in `ember-workbench/footer/family.json`
+     already (`site` in `tools.mjs`). It is tooling, so its install line goes in the apps and
+     tooling block, not in the libraries block.
 2. Run `npm view <package> version`, and `curl -sI <docs URL>` for the docs.
 
 A tool on the bench is released when its package is on npm AND its docs URL answers 200. Only

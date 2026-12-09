@@ -60,4 +60,8 @@ export const tools = [
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
   { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',
     links: { github: 'https://github.com/joegaudet/truss' } },
+  // Railyard is not in the Ember app: it deploys services to Railway. It has a `site` so that
+  // family.json lists it and its site can show the Workbench footer.
+  { id: 'railyard', name: 'Railyard', kind: 'tooling', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/railyard/',
+    links: { github: 'https://github.com/joegaudet/railyard' } },
 ];
