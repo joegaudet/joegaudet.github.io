@@ -51,14 +51,17 @@ then, change it to shipped everywhere, the same way as the other shipped tools:
 
 - `_tests/tools.mjs`: `status: 'shipped'` and its `links` (docs, guide if there is one, GitHub,
   npm). Run the tests and make sure that they fail.
-- `ember-workbench/footer/family.json`: the tool, in the order of the catalog on the Workbench
-  page, if it is not there yet. `footer.test.mjs` checks that this list has each shipped tool of
-  `_tests/tools.mjs`, and each tool on the bench with a `site`.
-- `ember-workbench/index.html`: the card gets its links and loses the "On the bench" status and
-  the "Not released yet" note; both diagrams (`.fit-wide` and `.fit-narrow`) lose the `planned`
+- `ember-workbench/footer/family.json`: the tool, with its `kind`, in the order of the catalog on
+  the Workbench page, if it is not there yet. `footer.test.mjs` checks that this list has each
+  shipped tool of `_tests/tools.mjs`, and each tool on the bench with a `site`.
+- `ember-workbench/index.html`: the page has three sections: Libraries (`#libraries`), Apps
+  (`#apps`) and Tooling (`#tooling`). Edit the card in the section of its `kind` in
+  `_tests/tools.mjs`. Do not move it to a different section. The card gets its links and loses the
+  "On the bench" status and the "Not released yet" note; both diagrams (`.fit-wide` and `.fit-narrow`) lose the `planned`
   class and the "dashed border" note, if no tool on the bench is left; the JSON-LD entry gets
   `url`, `codeRepository` and `license` and loses `creativeWorkStatus`; the install section
-  gets the package, if the other released tools are there.
+  gets the package: a library in the "Libraries" block, an app or a tool in the "Apps and
+  tooling" block, in place of its "not released yet" line.
 - `index.html` (the homepage): a project card, like the other tool cards.
 - `sitemap.xml`: the docs and guide URLs.
 - If the card hero image or the share image (`ember-workbench/_src/*-card.html`,

@@ -76,9 +76,9 @@ for (const pagePath of pages) {
   }
 }
 
-// Every package in the Workbench install block must exist in the registry.
+// Every package in the Workbench install blocks (the libraries, and the apps and tooling) must exist in the registry.
 const workbench = readFileSync(join(root, 'ember-workbench/index.html'), 'utf8');
-const install = workbench.match(/<code id="install-commands">([\s\S]*?)<\/code>/)?.[1] ?? '';
+const install = [...workbench.matchAll(/<code id="install-[a-z]+">([\s\S]*?)<\/code>/g)].map((m) => m[1]).join('\n');
 const packages = install
   .replace(/<[^>]+>/g, '')
   .split('\n')

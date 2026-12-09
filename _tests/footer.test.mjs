@@ -47,9 +47,14 @@ describe('family.json', () => {
     }
   })
 
+  it('is version 8, and gives each tool the kind of tools.mjs', () => {
+    assert.equal(family.version, 8)
+    for (const t of family.tools) assert.equal(t.kind, tools.find(x => x.id === t.slug).kind, t.slug)
+  })
+
   it('lists the tools in the order of the catalog on the Workbench page', () => {
     // The order of the cards. A bench card has no link to its site, so use data-tool.
-    const catalog = page.slice(page.indexOf('id="tools-title"'))
+    const catalog = page.slice(page.indexOf('id="libraries"'))
     const order = [...catalog.matchAll(/data-tool="([a-z-]+)"/g)]
       .map(m => m[1])
       .filter((slug, i, all) => all.indexOf(slug) === i && family.tools.some(t => t.slug === slug))
@@ -92,12 +97,18 @@ describe('renderFooter', () => {
     assert.match(html, /<img\s+src="https:\/\/ember-workbench\.dev\/images\/logo\.svg"\s+alt=""/)
   })
 
-  it('lists each tool once, and marks only the current tool', () => {
-    const list = /<ul class="wb-tools">([\s\S]*?)<\/ul>/.exec(html)[1]
+  it('lists each tool once, in three labelled rows by kind, and marks only the current tool', () => {
+    const rows = [...html.matchAll(/<div class="wb-kind"><span>([^<]+)<\/span>\s*<ul class="wb-tools" data-kind="([a-z]+)">([\s\S]*?)<\/ul>/g)]
     assert.deepEqual(
-      [...list.matchAll(/>([^<>]+)<\/a>/g)].map(m => m[1]),
-      family.tools.map(t => t.name),
+      rows.map(m => [m[1], m[2]]),
+      [['Libraries', 'library'], ['Apps', 'app'], ['Tooling', 'tooling']],
     )
+    for (const [, , kind, list] of rows)
+      assert.deepEqual(
+        [...list.matchAll(/>([^<>]+)<\/a>/g)].map(m => m[1]),
+        family.tools.filter(t => t.kind === kind).map(t => t.name),
+        kind,
+      )
     assert.equal(html.match(/aria-current/g).length, 1)
     assert.match(html, /href="https:\/\/ember-workbench\.dev\/switchyard\/" aria-current="page"/)
   })
@@ -132,10 +143,16 @@ describe('renderFooter', () => {
     assert.match(sub, /<a href="\.\.\/guide\/index\.html">Guide<\/a>/)
   })
 
-  it('on the Workbench page: names the bench, with no badge', () => {
+  it('on the Workbench page: names the tools, with no badge', () => {
     const hub = renderFooter({ slug: null, hub: true, name: 'Ember Workbench', logo: 'images/logo.svg', links: [] }, family)
-    assert.match(hub, /The tools on the bench/)
+    assert.match(hub, /<strong>The Ember Workbench tools<\/strong>/)
     assert.doesNotMatch(hub, /Part of Ember Workbench/)
+  })
+})
+
+describe('the Workbench page', () => {
+  it('has the current footer: run node ember-workbench/footer/footer.mjs from the repo root', () => {
+    assert.deepEqual(check(new URL('..', import.meta.url).pathname), [])
   })
 })
 

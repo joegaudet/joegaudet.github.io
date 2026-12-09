@@ -30,6 +30,22 @@ function inFamily(site, slug) {
   }
 }
 
+// The section of the Workbench page for each kind of tool in _tests/tools.mjs.
+const SECTIONS = { library: 'libraries', app: 'apps', tooling: 'tooling' };
+
+/** True when the card of the tool is in the section of its kind: the last <section id> before the card. */
+export function inSection(site, slug) {
+  const entry = read(site, '_tests/tools.mjs')
+    .split('\n')
+    .find((line) => line.includes(`id: '${slug}'`));
+  const kind = /kind: '([a-z]+)'/.exec(entry ?? '')?.[1];
+  const html = read(site, 'ember-workbench/index.html');
+  const card = html.indexOf(`data-tool="${slug}"`);
+  if (!SECTIONS[kind] || card < 0) return false;
+  const sections = [...html.slice(0, card).matchAll(/<section[^>]*\sid="([a-z-]+)"/g)];
+  return sections.at(-1)?.[1] === SECTIONS[kind];
+}
+
 const SKIP = new Set(['node_modules', 'dist', '.git', 'declarations', 'tmp']);
 
 function files(root) {
@@ -143,6 +159,7 @@ export function localChecks({ slug, checkout, site }) {
     web('gem', 5, has(site, `ember-workbench/images/logos/${slug}.svg`), `gem images/logos/${slug}.svg (from _src/gems/build.mjs)`),
     web('tools', 5, new RegExp(`id: '${slug}'`).test(read(site, '_tests/tools.mjs')), 'entry in _tests/tools.mjs'),
     web('card', 5, read(site, 'ember-workbench/index.html').includes(`data-tool="${slug}"`), 'card on the Workbench page'),
+    web('section', 5, inSection(site, slug), 'card in the section of its kind (kind in _tests/tools.mjs: library, app or tooling)'),
     web('proxy', 5, read(site, 'ember-workbench/workbench-sites.js').includes(`repo: '${slug}'`), 'entry in ember-workbench/workbench-sites.js (then run node ember-workbench/_src/sites.mjs)'),
     web('homepage', 6, new RegExp(`href="(/|https://ember-workbench\\.dev/)${slug}/"`).test(read(site, 'index.html')), 'project card on the homepage'),
     web('sitemap', 6, read(site, 'ember-workbench/sitemap.xml').includes(`ember-workbench.dev/${slug}/`), 'docs URL in ember-workbench/sitemap.xml'),

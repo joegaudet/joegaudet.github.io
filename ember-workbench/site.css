@@ -252,6 +252,13 @@ pre {
   }
 }
 
+/* "Libraries" is longer than the old "Tools" link: a smaller gap keeps the bar in 320px. */
+@media (max-width: 359px) {
+  .site-nav ul {
+    gap: 0.3rem;
+  }
+}
+
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -391,11 +398,12 @@ pre {
   border-color: rgb(255 255 255 / 0.5);
 }
 
-/* The rack: the logos hung on the wall over the bench. */
+/* The rack: the logos hung on the wall over the bench, on three shelves: Libraries, Apps and
+   Tooling. Libraries is a full row; Apps and Tooling sit side by side from 576px. */
 .rack {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem) clamp(0.75rem, 2vw, 1.25rem);
   margin: 0;
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid rgb(255 255 255 / 0.1);
@@ -404,7 +412,46 @@ pre {
   list-style: none;
 }
 
-.rack li {
+.rack .shelf {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+@media (min-width: 576px) {
+  .rack .shelf[data-kind='app'],
+  .rack .shelf[data-kind='tooling'] {
+    grid-column: auto;
+  }
+}
+
+.shelf-label {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+  color: #fdba74;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shelf-count {
+  color: #cbd5e1;
+}
+
+.shelf ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem) clamp(0.5rem, 1.5vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shelf li {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -415,44 +462,37 @@ pre {
   white-space: nowrap;
 }
 
-.rack a {
+.shelf a {
   display: contents;
   color: inherit;
   text-decoration: none;
 }
 
-.rack img {
+.shelf img {
   width: clamp(3rem, 8vw, 4.5rem);
   height: auto;
   aspect-ratio: 1;
   transition: transform 0.2s ease;
 }
 
-.rack a:hover img {
+.shelf a:hover img {
   transform: translateY(-3px) rotate(-3deg);
 }
 
-/* Twenty logos: three columns on a phone, five from 576px. On a phone the last row has two logos
-   and the mark. From 576px the logos fill four rows, and the mark gets a row of its own. */
+/* Fifteen libraries: three columns on a phone, five from 576px, so each row is full. */
 @media (min-width: 576px) {
-  .rack {
+  .shelf[data-kind='library'] ul {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-/* The mark fills the last row after the twentieth logo. */
+/* The mark gets a row of its own under the shelves. */
 .rack .bench-mark {
-  grid-column: 3 / -1;
-  justify-content: center;
+  grid-column: 1 / -1;
   color: #fdba74;
   font-family: var(--mono);
   font-size: 0.75rem;
-}
-
-@media (min-width: 576px) {
-  .rack .bench-mark {
-    grid-column: 1 / -1;
-  }
+  text-align: center;
 }
 
 /* Sections */
@@ -460,7 +500,7 @@ main > section {
   padding-block: var(--space-section);
 }
 
-main > section + section {
+main > section ~ section {
   border-top: 1px solid var(--line);
 }
 
@@ -593,15 +633,17 @@ main > section + section {
   font: 500 13px var(--font);
 }
 
-/* Tool cards, grouped by job */
-/* Groups sit in one grid; each two-tool group is two columns wide, and the three-tool group is a full row.
-   Keep the order of the groups so that each row is full: a two-tool group needs a one-tool group beside it.
+/* Tool cards. The libraries are grouped by job; the apps and the tooling are not.
+   From 760px, the groups sit in one grid of three columns. A group takes one column for each of its
+   tools: the two-tool group is two columns wide, and the three-tool group is a full row. Keep the
+   order of the groups so that each row is full: a two-tool group needs a one-tool group beside it.
    Each group takes two rows of that grid (its head, then its cards) through subgrid, so the heads
-   of one row share a height, and the cards of one row start on one line with one height.
+   of one row share a height, and the cards of one row start on one line with one height. The
+   columns of a group and of its cards are subgrids too, so each card is one column of the grid.
    The rows stay `auto`: a `1fr` row here takes the height of the tallest card row on the page. */
 .groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem 1.5rem;
 }
 
@@ -613,13 +655,28 @@ main > section + section {
 }
 
 @media (min-width: 760px) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .group {
+    grid-template-columns: subgrid;
+  }
+
+  .group > .group-head,
+  .group > .cards {
+    grid-column: 1 / -1;
+  }
+
+  .group > .cards {
+    grid-template-columns: subgrid;
+  }
+
   .group[data-group='forms'] {
     grid-column: 1 / -1;
   }
 
-  .group[data-group='data'],
-  .group[data-group='review'],
-  .group[data-group='agents'] {
+  .group[data-group='data'] {
     grid-column: span 2;
   }
 }
@@ -652,6 +709,17 @@ main > section + section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
   gap: 1.5rem;
+}
+
+/* The cards of Apps and Tooling: the same three columns, and one height in a row. */
+.kind-cards {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 760px) {
+  .kind-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .card {
@@ -781,7 +849,17 @@ main > section + section {
   margin-top: 0;
 }
 
-/* Install */
+/* Install: one block for the libraries, one for the apps and the tooling. */
+.install-head {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.section-head + .install-head {
+  margin-top: 0;
+}
+
 .terminal {
   position: relative;
   max-width: 52rem;
@@ -872,12 +950,12 @@ main > section + section {
   }
 
   .card,
-  .rack img {
+  .shelf img {
     transition: none;
   }
 
   .card:hover,
-  .rack a:hover img {
+  .shelf a:hover img {
     transform: none;
   }
 }

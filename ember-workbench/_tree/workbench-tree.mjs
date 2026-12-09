@@ -55,6 +55,8 @@ import { homedir } from 'node:os'
 import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { importSkillsaw, skillsawCli } from './skillsaw.mjs'
+// family.json lists only the tools with a site. tools.mjs also has the kind of a bench tool with no site (Till, Foreman).
+import { tools as PAGE_TOOLS } from '../../_tests/tools.mjs'
 
 export const HERE = dirname(fileURLToPath(import.meta.url))
 export const SITE = resolve(HERE, '../..')
@@ -155,7 +157,8 @@ export function withFamily(projects, family) {
   return projects
     .map((p) => {
       const tool = tools.find((t) => t.slug === p.slug)
-      return { ...p, name: tool?.name ?? nameOf(p.slug), url: tool?.url ?? '' }
+      const kind = tool?.kind ?? PAGE_TOOLS.find((t) => t.id === p.slug)?.kind
+      return { ...p, name: tool?.name ?? nameOf(p.slug), url: tool?.url ?? '', kind }
     })
     .sort((a, b) => at(a.slug) - at(b.slug) || a.slug.localeCompare(b.slug))
 }
@@ -519,6 +522,28 @@ ${body}
 </div></div>`
 }
 
+/** The sections of the Workbench page, in its order. A project with no kind goes last, under "Other". */
+const KINDS = [
+  ['library', 'Libraries'],
+  ['app', 'Apps'],
+  ['tooling', 'Tooling'],
+]
+
+/** The rows of the tools pane under Libraries, Apps and Tooling. A kind with no project has no heading. */
+function kindGroups(projects, from) {
+  const known = KINDS.map(([kind]) => kind)
+  return [...KINDS, ['other', 'Other']]
+    .map(([kind, title]) => {
+      const of = projects.filter((p) => (known.includes(p.kind) ? p.kind : 'other') === kind)
+      if (!of.length) return ''
+      return `<div class="wb-kind" data-kind="${kind}"><h3 class="wb-kind-head">${esc(title)} <span>${of.length}</span></h3>
+${of.map((p) => toolRow(p, from)).join('\n')}
+</div>`
+    })
+    .filter(Boolean)
+    .join('\n')
+}
+
 /** The tree of the side column, which base.js of skillsaw draws into nav.toc: each project with pages,
  * its root pages, and the documents under each. `tool` and `logo` are for the JS of this page. */
 function navData(projects, from) {
@@ -554,6 +579,8 @@ export const CSS = `.wb-logo{display:inline-block;flex:0 0 auto;width:20px;heigh
 .kb-pane,.wb-tool{scroll-margin-top:96px}
 .wb-tool>h3{display:flex;align-items:flex-start}
 .wb-tool .kb-note{margin:var(--space-2) 0 0}
+.wb-kind-head{margin:var(--space-6,1.5rem) 0 var(--space-2);color:var(--ink-3,var(--muted));font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.wb-kind-head span{font-family:var(--font-mono,ui-monospace,monospace);letter-spacing:0}
 .toc .sk-tree .sk-group-title a{display:flex;align-items:center;padding:0;font:inherit;color:inherit;text-decoration:none}
 .toc .sk-tree .sk-group-title a:hover{color:var(--accent-strong)}
 .sk-group-title .wb-logo{width:14px;height:14px;margin-right:6px}
@@ -673,7 +700,7 @@ export function render(projects, from, family = readJson(FAMILY, {}), pub = fals
 <h2 id="tools-h">${esc(name)}</h2>
 <p class="kb-tags"><span class="tag">Current</span><span>${esc(owner)}</span>${changed ? `<span>Changed ${esc(changed)}</span>` : ''}</p>
 <p class="kb-lead">${esc(lead)}</p>
-${projects.map((p) => toolRow(p, from)).join('\n')}
+${kindGroups(projects, from)}
 </section>`
   const panes = projects.flatMap((p) => p.groups.flatMap((g) => g.nodes.map((n) => paneHtml(p, g, n, from))))
   // The Share button has only the public link, as a skillsaw page: a claude.ai link in the page

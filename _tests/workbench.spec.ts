@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test';
 import { tools } from './tools.mjs';
 
+// The section of each kind of tool on the page.
+const SECTION = { library: 'libraries', app: 'apps', tooling: 'tooling' } as const;
+
 const PAGE = '/ember-workbench/';
 // The Workbench has its own domain. A workflow publishes the folder there (see the README).
 const SITE = 'https://ember-workbench.dev/';
@@ -32,19 +35,50 @@ test.describe('Ember Workbench page', () => {
   test('has a title, a hero and the suite pitch', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('twenty-one tools');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'The libraries that go in your Ember app, and the tools that work beside it.',
+    );
+    await expect(page.locator('h1 .gradient-text')).toHaveText('and the tools that work beside it');
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
-  test('shows one card for each tool, in its job group', async ({ page }) => {
+  test('shows one card for each tool, in the section of its kind, and a library in its job group', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('[data-tool]')).toHaveCount(tools.length);
     for (const tool of tools) {
       const card = page.locator(`[data-tool="${tool.id}"]`);
       await expect(card).toBeVisible();
       await expect(card.getByRole('heading')).toHaveText(tool.name);
-      await expect(card.locator(`xpath=ancestor::*[@data-group="${tool.group}"]`)).toHaveCount(1);
+      await expect(card.locator(`xpath=ancestor::section[@id="${SECTION[tool.kind]}"]`), tool.id).toHaveCount(1);
+      const group = card.locator('xpath=ancestor::*[@data-group]');
+      if (tool.kind === 'library') await expect(card.locator(`xpath=ancestor::*[@data-group="${tool.group}"]`), tool.id).toHaveCount(1);
+      else await expect(group, tool.id).toHaveCount(0);
     }
+    await expect(page.locator('#apps [data-group], #tooling [data-group]')).toHaveCount(0);
+  });
+
+  test('keeps an empty #tools anchor just before #libraries, so old links still land', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#tools')).toHaveCount(1);
+    const next = await page.locator('#tools').evaluate((el) => el.nextElementSibling?.id);
+    expect(next).toBe('libraries');
+    await expect(page.locator('#tools')).toHaveText('');
+  });
+
+  test('has the three sections in the nav, the hero actions and the rack shelves', async ({ page }) => {
+    await page.goto(PAGE);
+    const nav = page.locator('nav.site-nav ul a');
+    await expect(nav).toHaveText(['How they fit', 'Libraries', 'Apps', 'Tooling', 'Install', 'Knowledge base']);
+    await expect(page.locator('.hero-actions a')).toHaveText(['See the libraries', 'Install']);
+    await expect(page.locator('.hero-actions a').first()).toHaveAttribute('href', '#libraries');
+    for (const kind of ['library', 'app', 'tooling'] as const) {
+      const shelf = page.locator(`.rack .shelf[data-kind="${kind}"]`);
+      const count = tools.filter((t) => t.kind === kind).length;
+      await expect(shelf.locator('a'), kind).toHaveCount(count);
+      await expect(shelf.locator('.shelf-count'), kind).toHaveText(String(count));
+      for (const tool of tools.filter((t) => t.kind === kind)) await expect(shelf.locator(`a[href="#${tool.id}"]`)).toHaveCount(1);
+    }
+    await expect(page.locator('.rack .bench-mark')).toContainText('15 libraries, 3 apps, 3 tools');
   });
 
   test('puts the cards of a group side by side, and the cards of a row at one height', async ({ page }) => {
@@ -53,12 +87,21 @@ test.describe('Ember Workbench page', () => {
     const rows = await page.locator('[data-tool]').evaluateAll((cards) =>
       cards.map((card) => {
         const box = card.getBoundingClientRect();
-        return { id: card.id, group: card.closest('[data-group]')?.getAttribute('data-group'), top: Math.round(box.top), height: Math.round(box.height) };
+        // A library card is in a job group; an app or a tooling card is in its section only.
+        const group = card.closest('[data-group]')?.getAttribute('data-group') ?? card.closest('section')?.id;
+        return { id: card.id, section: card.closest('section')?.id, group, top: Math.round(box.top), height: Math.round(box.height) };
       }),
     );
     for (const group of new Set(rows.map((card) => card.group))) {
       const tops = new Set(rows.filter((card) => card.group === group).map((card) => card.top));
       expect(tops.size, `the cards of "${group}" are in one row`).toBe(1);
+    }
+    // Each section fills rows of three cards on a wide screen: five in Libraries, one each in Apps and Tooling.
+    for (const [section, count] of [['libraries', 5], ['apps', 1], ['tooling', 1]] as const) {
+      const of = rows.filter((card) => card.section === section);
+      const tops = new Set(of.map((card) => card.top));
+      expect(tops.size, `the rows of #${section}`).toBe(count);
+      for (const top of tops) expect(of.filter((card) => card.top === top).length, `a row of #${section}`).toBe(3);
     }
     // A card that is much taller than the other cards of its row has a large empty area.
     for (const top of new Set(rows.map((card) => card.top))) {
@@ -118,11 +161,30 @@ test.describe('Ember Workbench page', () => {
   test('has a diagram, an install quickstart and an about section', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('#fit svg.fit:visible')).toHaveCount(1);
-    await expect(page.locator('#install pre code')).toContainText('npm i');
-    await expect(page.locator('#install button.copy')).toBeVisible();
+    await expect(page.locator('#install pre code').first()).toContainText('npm i');
+    await expect(page.locator('#install button.copy')).toHaveCount(2);
     const about = page.locator('#about');
     await expect(about.locator('img')).toHaveAttribute('alt', 'Joe Gaudet');
     await expect(about.locator('a[href="https://joegaudet.com/"]').first()).toBeVisible();
+  });
+
+  test('has an install block for the libraries and one for the apps and tooling, and each Copy button copies its own block', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(PAGE);
+    const libraries = page.locator('#install-libraries');
+    const others = page.locator('#install-apps');
+    await expect(libraries).toContainText('npm i @ember-formwright/ember');
+    for (const text of ['@benchdog-ts', '@jig-ts/cli', '@skillsaw/cli']) await expect(libraries).not.toContainText(text);
+    for (const text of ['npm i @benchdog-ts/ember', 'npx @jig-ts/cli init', 'npx @skillsaw/cli install', 'Kiln', 'Lumberyard', 'Till']) {
+      await expect(others).toContainText(text);
+    }
+    for (const [id, has, hasNot] of [['#install-libraries', '@dovetail-ts/core', '@skillsaw/cli'], ['#install-apps', '@skillsaw/cli', '@dovetail-ts/core']]) {
+      await page.locator(`#install button.copy[data-copy="${id}"]`).click();
+      const text = await page.evaluate(() => navigator.clipboard.readText());
+      expect(text, id).toContain(has);
+      expect(text, id).not.toContain(hasNot);
+      expect(text, id).not.toMatch(/^#/m);
+    }
   });
 
   test('toggles between light and dark and keeps the choice', async ({ page }) => {
@@ -239,9 +301,9 @@ test.describe('Ember Workbench knowledge base', () => {
   // ember-workbench/_tree/workbench-tree.mjs writes this page with `build --public`.
   const KB = `${PAGE}knowledge-base/`;
 
-  test('the Workbench page links to the knowledge base from the tools section and the nav', async ({ page }) => {
+  test('the Workbench page links to the knowledge base from the libraries section and the nav', async ({ page }) => {
     await page.goto(PAGE);
-    await expect(page.locator('#tools a[href="knowledge-base/"]')).toHaveText('knowledge base');
+    await expect(page.locator('#libraries a[href="knowledge-base/"]')).toHaveText('knowledge base');
     await expect(page.locator('nav a[href="knowledge-base/"]')).toHaveText('Knowledge base');
   });
 
