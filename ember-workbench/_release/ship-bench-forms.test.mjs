@@ -79,11 +79,20 @@ function rubygemsList(state) {
 
 function rubygems(req, body, state) {
   const path = new URL(req.url, 'http://x').pathname
-  if (path === '/sign_in') return [200, html('<form method="post" action="/session"><button id="login">Log in</button></form>')]
+  if (path === '/sign_in') return [200, html('<form method="post" action="/session"><input type="text" name="session[who]"><input type="password" name="session[password]"><button id="login">Log in</button></form>')]
   if (path === '/session' && req.method === 'POST') { state.signedIn = true; return [302, '', '/dashboard'] }
   if (path === '/dashboard') return [200, html('<h1>Dashboard</h1>')]
-  if (path === '/session/verify') return [200, html('<form method="post" action="/session/authenticate"><button id="verify">Confirm</button></form>')]
-  if (path === '/session/authenticate') { state.verified = true; return [302, '', state.redirect] }
+  if (path === '/session/verify') {
+    return [200, html('<form method="post" action="/session/authenticate"><label for="verify_password_password">Password</label>' +
+      '<input type="password" name="verify_password[password]" id="verify_password_password" autocomplete="current-password">' +
+      '<button id="verify">Confirm</button></form>')]
+  }
+  if (path === '/session/authenticate') {
+    state.password = body.get('verify_password[password]')
+    if (state.want && state.password !== state.want) return [302, '', '/session/verify']
+    state.verified = true
+    return [302, '', state.redirect]
+  }
   if (!path.startsWith('/profile/')) return [404, html('not found')]
   if (!state.signedIn) return [302, '', '/sign_in']
   if (!state.verified) { state.redirect = path; return [302, '', '/session/verify'] }
@@ -102,6 +111,42 @@ function rubygems(req, body, state) {
 const gem = { owner: 'joegaudet', repo: 'dovetail', workflow: 'release.yml', environment: 'release' }
 
 describe('rubygemsAddPending', () => {
+  it('asks for the password in the terminal and types it on the password check', async () => {
+    const state = { signedIn: true, verified: false, pending: [], posts: [] }
+    const s = await site(rubygems, state)
+    const asked = []
+    const askPassword = async (name) => { asked.push(name); return 's3cret' }
+    try {
+      assert.equal(await rubygemsAddPending(page, { base: s.base, gem: 'dovetail', ...gem, ...fast, askPassword }), 'added')
+      assert.deepEqual(asked, ['RubyGems.org'])
+      assert.equal(state.password, 's3cret')
+    } finally { s.close() }
+  })
+
+  it('asks again when the password is wrong', async () => {
+    const state = { signedIn: true, verified: false, want: 'right', pending: [], posts: [] }
+    const s = await site(rubygems, state)
+    const answers = ['wrong', 'right']
+    const askPassword = async () => answers.shift()
+    try {
+      assert.equal(await rubygemsAddPending(page, { base: s.base, gem: 'dovetail', ...gem, ...fast, askPassword }), 'added')
+      assert.equal(answers.length, 0)
+    } finally { s.close() }
+  })
+
+  it('does not ask on a sign-in page, where you type the user name too', async () => {
+    const state = { signedIn: false, verified: true, pending: [], posts: [] }
+    const s = await site(rubygems, state)
+    let asked = 0
+    try {
+      const done = rubygemsAddPending(page, { base: s.base, gem: 'dovetail', ...gem, ...fast, askPassword: async () => { asked += 1; return 'x' } })
+      await page.waitForURL('**/sign_in')
+      await page.click('#login')
+      assert.equal(await done, 'added')
+      assert.equal(asked, 0)
+    } finally { s.close() }
+  })
+
   it('waits for the login and the password check, then posts the GitHub Actions form', async () => {
     const state = { signedIn: false, verified: false, pending: [], posts: [] }
     const s = await site(rubygems, state)
@@ -212,11 +257,15 @@ function pypi(req, body, state) {
     if (req.method === 'POST') { state.signedIn = true; return [303, '', url.searchParams.get('next')] }
     return [200, html(`<form method="post" action="${url.pathname}${url.search}"><button id="login">Log in</button></form>`)]
   }
-  if (url.pathname === '/account/reauthenticate/') { state.reauthed = true; return [303, '', '/manage/account/publishing/'] }
+  if (url.pathname === '/account/reauthenticate/') {
+    state.password = body.get('password')
+    state.reauthed = true
+    return [303, '', '/manage/account/publishing/']
+  }
   if (url.pathname !== '/manage/account/publishing/') return [404, html('not found')]
   if (!state.signedIn) return [303, '', `/account/login/?next=${encodeURIComponent(url.pathname)}`]
   if (!state.reauthed) {
-    return [200, html('<h1>Confirm password to continue</h1><form method="post" action="/account/reauthenticate/"><button id="reauth">Confirm</button></form>')]
+    return [200, html('<h1>Confirm password to continue</h1><form method="post" action="/account/reauthenticate/"><input type="hidden" name="username" value="joegaudet"><input type="password" name="password" id="password"><button id="reauth">Confirm</button></form>')]
   }
   if (req.method === 'POST') {
     state.posts.push(Object.fromEntries(body))
@@ -230,6 +279,15 @@ function pypi(req, body, state) {
 const wheel = { project: 'foreman-fastapi', owner: 'joegaudet', repo: 'foreman', workflow: 'release.yml', environment: 'release' }
 
 describe('pypiAddPending', () => {
+  it('asks for the password in the terminal and types it on the password check', async () => {
+    const state = { signedIn: true, reauthed: false, pending: [], posts: [] }
+    const s = await site(pypi, state)
+    try {
+      assert.equal(await pypiAddPending(page, { base: s.base, ...wheel, ...fast, askPassword: async () => 'pypi-pw' }), 'added')
+      assert.equal(state.password, 'pypi-pw')
+    } finally { s.close() }
+  })
+
   it('waits for the login and the password, then posts only the GitHub form', async () => {
     const state = { signedIn: false, reauthed: false, pending: [], posts: [] }
     const s = await site(pypi, state)

@@ -449,7 +449,7 @@ async function gemPublishers(ctx, repo, gems) {
   if (!todoGems.length) return
   const page = await ctx.browser.page()
   for (const gem of todoGems) {
-    await rubygemsAddPending(page, { gem, owner: GH_USER, repo: repoName(repo), workflow: WORKFLOW, environment: GEM_ENV })
+    await rubygemsAddPending(page, { gem, owner: GH_USER, repo: repoName(repo), workflow: WORKFLOW, environment: GEM_ENV, askPassword })
   }
 }
 
@@ -626,7 +626,7 @@ export function steps(opts) {
         await gemPublishers(ctx, FOREMAN, FOREMAN_GEMS)
         if (!(await pypiExists('foreman-fastapi'))) {
           await pypiAddPending(await ctx.browser.page(), {
-            project: 'foreman-fastapi', owner: GH_USER, repo: repoName(FOREMAN), workflow: WORKFLOW, environment: PYPI_ENV,
+            project: 'foreman-fastapi', owner: GH_USER, repo: repoName(FOREMAN), workflow: WORKFLOW, environment: PYPI_ENV, askPassword,
           })
         }
       },
@@ -771,6 +771,23 @@ async function ask(question) {
   if (!process.stdin.isTTY) return false
   const rl = createInterface({ input: process.stdin, output: process.stdout })
   try { return /^y(es)?$/i.test((await rl.question(question)).trim()) } finally { rl.close() }
+}
+
+/**
+ * Asks in the terminal for the password of a site that checks it again, with no echo. The browser
+ * step types it in the page. The script does not store it.
+ */
+async function askPassword(site) {
+  process.stdout.write(`\n${site} asks for your password again. Type it here (it does not show, and the script does not store it): `)
+  spawnSync('stty', ['-echo'], { stdio: 'inherit' })
+  const rl = createInterface({ input: process.stdin })
+  try {
+    return await new Promise((resolve) => rl.once('line', resolve))
+  } finally {
+    rl.close()
+    spawnSync('stty', ['echo'], { stdio: 'inherit' })
+    process.stdout.write('\n')
+  }
 }
 
 async function main(argv) {
