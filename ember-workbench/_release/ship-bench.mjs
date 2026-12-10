@@ -283,8 +283,12 @@ async function notOnNpm(repo, ref) {
   return { names, missing: await missing(names, async (n) => (await npmLatest(n)) !== null) }
 }
 
-function npmOrgExists(org) {
-  return call('npm', ['org', 'ls', org]).status === 0
+/** Asks the public registry, so it needs no npm login. */
+export async function npmOrgExists(org, get = fetch) {
+  const res = await get(`https://registry.npmjs.org/-/org/${org}/package`)
+  if (res.status === 404) return false
+  if (!res.ok) throw new Error(`the npm registry answered ${res.status} for the org ${org}`)
+  return true
 }
 
 // ---- git ----
@@ -604,13 +608,15 @@ export function steps(opts) {
     },
     {
       name: 'npm-orgs',
+      // The org check uses the registry, and you create an org in the browser.
+      npm: false,
       title: 'the npm orgs foreman-ts and till-ts',
       async check() {
-        const left = ['foreman-ts', 'till-ts'].filter((org) => !npmOrgExists(org))
-        return { done: !left.length, note: left.length ? `missing (or no npm login): ${left.join(', ')}` : '' }
+        const left = await missing(['foreman-ts', 'till-ts'], npmOrgExists)
+        return { done: !left.length, note: left.length ? `missing: ${left.join(', ')}` : '' }
       },
       async run(ctx) {
-        for (const org of ['foreman-ts', 'till-ts'].filter((o) => !npmOrgExists(o))) {
+        for (const org of await missing(['foreman-ts', 'till-ts'], npmOrgExists)) {
           const page = await ctx.browser.page()
           await page.goto('https://www.npmjs.com/org/create')
           console.log(`  In the browser window, create the npm org "${org}" (the free plan: public packages). The script waits.`)

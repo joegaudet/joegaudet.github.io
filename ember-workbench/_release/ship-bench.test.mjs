@@ -11,6 +11,7 @@ import {
   gemVersion,
   hasOwnerInput,
   latestVersionTag,
+  npmOrgExists,
   needsNpm,
   parseArgs,
   pyprojectVersion,
@@ -188,6 +189,16 @@ describe('steps', () => {
 
   it('sets the footer slug of Till only after the site update puts till in family.json', () => {
     assert.ok(names.indexOf('site-update') < names.indexOf('till-footer'))
+  })
+
+  it('finds an npm org in the public registry, with no npm login', async () => {
+    const seen = []
+    const fake = (code) => async (url) => { seen.push(url); return { status: code, ok: code === 200 } }
+    assert.equal(await npmOrgExists('foreman-ts', fake(200)), true)
+    assert.equal(await npmOrgExists('no-org', fake(404)), false)
+    assert.equal(seen[0], 'https://registry.npmjs.org/-/org/foreman-ts/package')
+    await assert.rejects(npmOrgExists('foreman-ts', fake(500)), /500/)
+    assert.equal(steps(parseArgs([])).find((s) => s.name === 'npm-orgs').npm, false)
   })
 
   it('needs an npm login only for a step that uses npm', () => {
