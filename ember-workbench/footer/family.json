@@ -16,6 +16,7 @@
     { "slug": "switchyard", "name": "Switchyard", "kind": "library", "url": "https://ember-workbench.dev/switchyard/" },
     { "slug": "truss", "name": "Truss", "kind": "library", "url": "https://ember-workbench.dev/truss/" },
     { "slug": "dovetail", "name": "Dovetail", "kind": "library", "url": "https://ember-workbench.dev/dovetail/" },
+    { "slug": "inlay", "name": "Inlay", "kind": "library", "url": "https://ember-workbench.dev/inlay/" },
     { "slug": "real-enums", "name": "Real Enums", "kind": "library", "url": "https://ember-workbench.dev/real-enums/" },
     { "slug": "millwork", "name": "Millwork", "kind": "library", "url": "https://ember-workbench.dev/millwork/" },
     { "slug": "veneer", "name": "Veneer", "kind": "library", "url": "https://ember-workbench.dev/veneer/" },

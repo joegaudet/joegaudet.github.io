@@ -201,6 +201,7 @@ The colours of the tools now:
 | Spline     | `#f472b6`                        |
 | Veneer     | `#f87171`                        |
 | Truss      | `#fdba74`                        |
+| Inlay      | `#34d399`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 

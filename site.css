@@ -21,6 +21,7 @@
     --skillsaw: #475569;
     --lattice: #a21caf;
     --dovetail: #0e7490;
+    --inlay: #047857;
     --truss: #9a3412;
     --spline: #be185d;
     --photo-filter: none;
@@ -51,6 +52,7 @@
         --skillsaw: #94a3b8;
         --lattice: #e879f9;
         --dovetail: #22d3ee;
+        --inlay: #34d399;
     --truss: #fdba74;
         --truss: #fdba74;
         --spline: #f472b6;
@@ -82,6 +84,7 @@
     --skillsaw: #94a3b8;
     --lattice: #e879f9;
     --dovetail: #22d3ee;
+    --inlay: #34d399;
     --spline: #f472b6;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
@@ -410,6 +413,10 @@ code, pre {
 
 .project.dovetail {
     --tint: var(--dovetail);
+}
+
+.project.inlay {
+    --tint: var(--inlay);
 }
 
 .project.truss {

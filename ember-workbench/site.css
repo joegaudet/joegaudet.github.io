@@ -32,6 +32,7 @@
   --spline: #be185d;
   --veneer: #b91c1c;
   --truss: #9a3412;
+  --inlay: #047857;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -70,6 +71,7 @@
     --spline: #f472b6;
   --veneer: #f87171;
   --truss: #fdba74;
+  --inlay: #34d399;
     color-scheme: dark;
   }
 }
@@ -103,6 +105,7 @@
   --spline: #f472b6;
   --veneer: #f87171;
   --truss: #fdba74;
+  --inlay: #34d399;
   color-scheme: dark;
 }
 
