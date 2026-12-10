@@ -33,8 +33,9 @@
 //   till-npm             scripts/release-kit/claim.mjs for each npm name of Till
 //   till-pages           GitHub Pages from GitHub Actions for joegaudet/till
 //   till-release         release.sh of the oss-release skill releases Till
-//   till-footer          "slug": "till" in workbench-footer.json of Till (a PR, merged)
 //   site-update          release-workbench.sh --no-release, when the docs of both tools answer
+//   till-footer          "slug": "till" in workbench-footer.json of Till, and the family.json
+//                        of the site (a PR, merged)
 //   site-repos           joegaudet/foreman in repos.txt (a site PR, merged)
 //
 // A pending publisher on RubyGems.org expires after 12 hours, and a new npm trust expires after
@@ -172,6 +173,17 @@ export function setFooterSlug(text, slug) {
   return text
     .replace(/("slug"\s*:\s*)(null|"[^"]*")/, `$1"${slug}"`)
     .replace(/^\s*"logo"\s*:\s*"[^"]*",?\n/m, '')
+}
+
+/**
+ * The change of the Till footer PR. The footer of Till looks up its slug in its own copy of the
+ * footer kit (family.json), so sync that copy from the site (kit), then build the pages again.
+ */
+export function tillFooter(dir, kit, run = live) {
+  const file = join(dir, 'workbench-footer.json')
+  writeFileSync(file, setFooterSlug(readFileSync(file, 'utf8'), 'till'))
+  run('node', ['scripts/workbench-footer/footer.mjs', '--from', kit], { cwd: dir })
+  run('node', ['scripts/build-site.mjs'], { cwd: dir })
 }
 
 /** The status of a tool in _tests/tools.mjs of the site ('shipped' or 'bench'), or null. */
@@ -385,7 +397,7 @@ async function shipBranch(repo, base, branch, { title, body, change }) {
   if (!pr) {
     const wt = worktree(repo, base, { branch })
     try {
-      const message = change(wt.dir)
+      const message = await change(wt.dir)
       wt.git('add', '-A')
       wt.git('commit', '-q', '-m', message)
       sha = wt.git('rev-parse', 'HEAD')
@@ -687,23 +699,6 @@ export function steps(opts) {
       },
     },
     {
-      name: 'till-footer',
-      title: '"slug": "till" in workbench-footer.json of Till',
-      async check() {
-        const slug = JSON.parse((await ghFile(TILL, 'main', 'workbench-footer.json')) ?? '{}').slug
-        return { done: slug === 'till', note: `slug ${JSON.stringify(slug ?? null)}` }
-      },
-      run: () => shipBranch(TILL, 'main', 'chore/workbench-footer-slug', {
-        title: 'Show Till as a tool of the Ember Workbench in the footer',
-        body: 'Till is released and is in `family.json` of the Workbench. The footer now gets its name and its gem from there.',
-        change(dir) {
-          const file = join(dir, 'workbench-footer.json')
-          writeFileSync(file, setFooterSlug(readFileSync(file, 'utf8'), 'till'))
-          return 'Show Till as a tool of the Ember Workbench in the footer'
-        },
-      }),
-    },
-    {
       name: 'site-update',
       title: 'release-workbench.sh --no-release: Foreman and Till become shipped tools on the site',
       async check() {
@@ -725,6 +720,33 @@ export function steps(opts) {
         }
         live('bash', [join(HERE, 'release-workbench.sh'), '--no-release'])
       },
+    },
+    {
+      name: 'till-footer',
+      title: '"slug": "till" in workbench-footer.json of Till',
+      async check() {
+        const slug = JSON.parse((await ghFile(TILL, 'main', 'workbench-footer.json')) ?? '{}').slug
+        return { done: slug === 'till', note: `slug ${JSON.stringify(slug ?? null)}` }
+      },
+      run: () => shipBranch(TILL, 'main', 'chore/workbench-footer-slug', {
+        title: 'Show Till as a tool of the Ember Workbench in the footer',
+        body: 'Till is released and is in `family.json` of the Workbench. The footer now gets its name and its gem from there.',
+        async change(dir) {
+          // site-update put till in family.json of the site (master), so copy it from there.
+          // The footer kit of the site on master: site-update put till in its family.json.
+          const kit = mkdtempSync(join(tmpdir(), 'workbench-footer-'))
+          for (const name of ['README.md', 'family.json', 'footer.css', 'footer.mjs']) {
+            const text = await ghFile(SITE_REPO, 'master', `ember-workbench/footer/${name}`)
+            if (text === null || text === undefined) throw new Error(`no ember-workbench/footer/${name} on master of ${SITE_REPO}`)
+            writeFileSync(join(kit, name), text)
+          }
+          if (!readFileSync(join(kit, 'family.json'), 'utf8').includes('"slug": "till"')) {
+            throw new Error('family.json of the site has no till. Run the site-update step first.')
+          }
+          tillFooter(dir, kit)
+          return 'Show Till as a tool of the Ember Workbench in the footer'
+        },
+      }),
     },
     {
       name: 'site-repos',
