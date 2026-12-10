@@ -205,25 +205,28 @@
             "@type": "SoftwareSourceCode",
             "name": "Till",
             "description": "Typed config and secrets for Ember, Rails, Django and Node, from one manifest that names each env var, its type and the secret store that holds its value.",
+            "url": "https://ember-workbench.dev/till/",
             "codeRepository": "https://github.com/joegaudet/till",
             "programmingLanguage": ["TypeScript", "Ruby", "Python"],
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "Foreman",
             "description": "An agent harness for Ember: it connects model providers, open-weight models, agent SDKs and CLI agents to your app, with a chat, voice, a skill store and a registry.",
+            "url": "https://ember-workbench.dev/foreman/",
             "codeRepository": "https://github.com/joegaudet/foreman",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "Kiln",
             "description": "A review app for stacks of GitHub pull requests: the review state, the checks and the merge line of each pull request, the full GitHub review, and the Skillsaw pages of each change in place. A desktop app and a PWA.",
+            "url": "https://ember-workbench.dev/kiln/",
             "codeRepository": "https://github.com/joegaudet/kiln",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -257,7 +260,7 @@
             "description": "Constraints, reactive rules and step pipelines for Ember and Rails on Google OR-Tools CP-SAT, in the browser (WASM), Node and Ruby, with a control plane that explains each solve.",
             "codeRepository": "https://github.com/joegaudet/truss",
             "programmingLanguage": ["TypeScript", "Ruby"],
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -457,7 +460,7 @@
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
                 tool. Under it is a second band in two parts: Kiln, the review app for stacks of pull requests,
-                and Lumberyard, the live knowledge base with comments and notes on the Skillsaw pages. Both are on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
+                and Lumberyard, the live knowledge base with comments and notes on the Skillsaw pages. Lumberyard is on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, diagrams are Spline, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for flags, experiments, APM and access control,
@@ -465,11 +468,11 @@
                 both. Between the app and the backend is your contract:
                 OpenAPI, JSON:API or GraphQL. Millwork codegen reads it and feeds the WarpDrive, Millwork,
                 Real Enums, Formwright and Harnessed layers from that one source. A band across the
-                bottom is Till: typed config for the app and the backend. Till is on the bench. Under
+                bottom is Till: typed config for the app and the backend. Under
                 Till is Veneer: your backend renders the Ember app to HTML, then the islands boot in the
                 browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
-                pipelines for the app and the backend, with an explanation of each solve. Truss is on
-                the bench. Under Truss is Inlay: co-edited documents on records that Dovetail syncs.
+                pipelines for the app and the backend, with an explanation of each solve. Under Truss is Inlay: co-edited
+                documents on records that Dovetail syncs.
               </desc>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -478,7 +481,7 @@
                 <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
                 <image href="images/logos/skillsaw.svg" x="198" y="20" width="24" height="24" />
               </a>
-              <a class="layer planned" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
+              <a class="layer" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
                 <rect x="0" y="84" width="370" height="64" rx="12" />
                 <text class="job" x="24" y="122">Review</text>
                 <text class="name" x="230" y="124">Kiln</text>
@@ -491,7 +494,7 @@
                 <image href="images/logos/lumberyard.svg" x="528" y="104" width="24" height="24" />
               </a>
               <g transform="translate(0 168)">
-              <a class="layer planned" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
+              <a class="layer" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent harness</text>
                 <text class="name" x="230" y="40">Foreman</text>
@@ -600,7 +603,7 @@
                 <text class="job" transform="translate(746 858) rotate(-90)" text-anchor="middle">flags · APM · access</text>
                 <image href="images/logos/benchdog.svg" x="701" y="756" width="28" height="28" />
               </a>
-              <a class="layer planned" href="#till" aria-label="Till" style="--tint: var(--till)">
+              <a class="layer" href="#till" aria-label="Till" style="--tint: var(--till)">
                 <rect x="0" y="994" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1032">Config</text>
                 <text class="name" x="230" y="1034">Till</text>
@@ -614,7 +617,7 @@
                 <text class="note" x="364" y="1117">the backend renders the app, then the islands boot</text>
                 <image href="images/logos/veneer.svg" x="198" y="1098" width="24" height="24" />
               </a>
-              <a class="layer planned" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
+              <a class="layer" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1162" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1200">Rules</text>
                 <text class="name" x="230" y="1202">Truss</text>
@@ -631,14 +634,14 @@
               </g>
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 1550" role="group" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, Veneer for server rendering, on the bench, and Truss for constraints and rules at the bottom, on the bench</title>
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, and Truss for constraints and rules at the bottom</title>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
                 <text class="name" x="44" y="47">Skillsaw</text>
                 <image href="images/logos/skillsaw.svg" x="18" y="30" width="20" height="20" />
               </a>
-              <a class="layer planned" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
+              <a class="layer" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
                 <rect x="0" y="68" width="175" height="58" rx="12" />
                 <text class="job" x="18" y="90">Review</text>
                 <text class="name" x="44" y="115">Kiln</text>
@@ -651,7 +654,7 @@
                 <image href="images/logos/lumberyard.svg" x="203" y="98" width="20" height="20" />
               </a>
               <g transform="translate(0 144)">
-              <a class="layer planned" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
+              <a class="layer" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent harness · in the app</text>
                 <text class="name" x="44" y="47">Foreman</text>
@@ -749,7 +752,7 @@
                 <text class="name" x="44" y="1123">Dovetail</text>
                 <image href="images/logos/dovetail.svg" x="18" y="1106" width="20" height="20" />
               </a>
-              <a class="layer planned" href="#till" aria-label="Till" style="--tint: var(--till)">
+              <a class="layer" href="#till" aria-label="Till" style="--tint: var(--till)">
                 <rect x="0" y="1144" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1166">Config · app and backend</text>
                 <text class="name" x="44" y="1191">Till</text>
@@ -761,7 +764,7 @@
                 <text class="name" x="44" y="1259">Veneer</text>
                 <image href="images/logos/veneer.svg" x="18" y="1242" width="20" height="20" />
               </a>
-              <a class="layer planned" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
+              <a class="layer" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1280" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1302">Rules · app and backend</text>
                 <text class="name" x="44" y="1327">Truss</text>
@@ -907,14 +910,13 @@
             </div>
             <div class="cards">
               <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://ember-workbench.dev/truss/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/truss.svg" alt="" width="28" height="28" />
-                    <h4>Truss</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://ember-workbench.dev/truss/">Truss</a></h4>
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
@@ -924,9 +926,11 @@
                     pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
                     of Foreman agents.
                   </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
                   <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/truss/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/truss/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@truss-ts/spec">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -1248,14 +1252,13 @@
             </div>
             <div class="cards">
               <article class="card" id="foreman" data-tool="foreman" style="--tint: var(--foreman)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://ember-workbench.dev/foreman/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/foreman.webp" alt="Foreman: an agent harness for Ember" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/foreman.svg" alt="" width="28" height="28" />
-                    <h4>Foreman</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://ember-workbench.dev/foreman/">Foreman</a></h4>
                   </div>
                   <p>
                     An agent harness for Ember. It connects model providers, open-weight models, agent SDKs
@@ -1263,9 +1266,11 @@
                     generative UI, voice in and out, a skill store, and a registry for tools, rules, skills,
                     agents and MCP servers. Switchyard machines hold all the state.
                   </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
                   <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/foreman/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/foreman/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/foreman">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@foreman-ts/core">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -1316,7 +1321,6 @@
                 <div class="card-title">
                   <img src="images/logos/kiln.svg" alt="" width="28" height="28" />
                   <h4><a href="https://ember-workbench.dev/kiln/">Kiln</a></h4>
-                  <span class="status">On the bench</span>
                   <span class="tag-anywhere">Works anywhere</span>
                 </div>
                 <p>
@@ -1327,9 +1331,9 @@
                   each item and forecasts in weeks. Kiln is one Ember app, with a desktop app on
                   Electron and a PWA for the web and the phone.
                 </p>
-                <p class="card-note">Not released yet. The guide and the live demo are online. The desktop app comes with the first release.</p>
                 <ul class="card-links">
-                  <li><a href="https://ember-workbench.dev/kiln/guide/">Guide</a></li>
+                  <li><a href="https://ember-workbench.dev/kiln/guide/">Docs</a></li>
+                  <li><a href="https://ember-workbench.dev/kiln/app/">App</a></li>
                   <li><a href="https://ember-workbench.dev/kiln/demo/">Demo</a></li>
                   <li><a href="https://github.com/joegaudet/kiln">GitHub</a></li>
                 </ul>
@@ -1396,14 +1400,13 @@
               </div>
             </article>
             <article class="card" id="till" data-tool="till" style="--tint: var(--till)">
-              <div class="hero-link"
+              <a class="hero-link" href="https://ember-workbench.dev/till/" tabindex="-1" aria-hidden="true"
                 ><img class="hero-img" src="images/tools/till.webp" alt="Till: typed config and secrets for each environment" width="800" height="420" loading="lazy" decoding="async"
-              /></div>
+              /></a>
               <div class="card-body">
                 <div class="card-title">
                   <img src="images/logos/till.svg" alt="" width="28" height="28" />
-                  <h4>Till</h4>
-                  <span class="status">On the bench</span>
+                  <h4><a href="https://ember-workbench.dev/till/">Till</a></h4>
                   <span class="tag-anywhere">Works anywhere</span>
                 </div>
                 <p>
@@ -1413,9 +1416,11 @@
                   writes typed code for TypeScript, Ruby and Python, and stops a secret value before
                   it gets into browser code.
                 </p>
-                <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
                 <ul class="card-links">
+                  <li><a href="https://ember-workbench.dev/till/">Docs</a></li>
+                  <li><a href="https://ember-workbench.dev/till/guide/">Guide</a></li>
                   <li><a href="https://github.com/joegaudet/till">GitHub</a></li>
+                  <li><a href="https://www.npmjs.com/package/@till-ts/core">npm</a></li>
                 </ul>
               </div>
             </article>
@@ -1473,6 +1478,10 @@ npm i @spline-ts/core @spline-ts/ember
 npm i @ember-lattice/core @ember-lattice/ember
 <span class="c"># live and offline sync</span>
 npm i @dovetail-ts/core @dovetail-ts/ember
+<span class="c"># the spec of a Truss model, for constraints and rules</span>
+npm i @truss-ts/spec
+<span class="c"># the agent harness: the chat in the app</span>
+npm i @foreman-ts/ember
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
           </div>
@@ -1491,11 +1500,11 @@ npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formw
             <button class="copy" type="button" data-copy="#install-apps" aria-live="polite">Copy</button>
             <pre><code id="install-apps"><span class="c"># Benchdog: feature flags, experiments, APM and access control (also a package on your server)</span>
 npm i @benchdog-ts/ember
-<span class="c"># Kiln: not released yet. The guide and the live demo are online.</span>
 <span class="c"># Lumberyard: not released yet. The demo, the guide and the stories are online.</span>
 <span class="c"># Jig: the workshop, with stories, controls and docs pages</span>
 npx @jig-ts/cli init
-<span class="c"># Till: not released yet. The code is on GitHub.</span>
+<span class="c"># Till: typed config and secrets from one manifest</span>
+npm i -D @till-ts/cli
 <span class="c"># Skillsaw: skills for your AI coding agent</span>
 npx @skillsaw/cli install</code></pre>
           </div>
@@ -1553,6 +1562,7 @@ npx @skillsaw/cli install</code></pre>
 <li><a href="https://ember-workbench.dev/spline/"><img src="https://ember-workbench.dev/images/logos/spline.svg" alt="" width="16" height="16">Spline</a></li>
 <li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
+<li><a href="https://ember-workbench.dev/foreman/"><img src="https://ember-workbench.dev/images/logos/foreman.svg" alt="" width="16" height="16">Foreman</a></li>
 </ul>
 </div>
 <div class="wb-kind"><span>Apps</span>
@@ -1565,6 +1575,7 @@ npx @skillsaw/cli install</code></pre>
 <div class="wb-kind"><span>Tooling</span>
 <ul class="wb-tools" data-kind="tooling">
 <li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
+<li><a href="https://ember-workbench.dev/till/"><img src="https://ember-workbench.dev/images/logos/till.svg" alt="" width="16" height="16">Till</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>
 </div>

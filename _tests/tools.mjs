@@ -40,14 +40,13 @@ export const tools = [
     links: { docs: 'https://ember-workbench.dev/skillsaw/', guide: 'https://ember-workbench.dev/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
   { id: 'dovetail', name: 'Dovetail', kind: 'library', group: 'sync', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/dovetail/', guide: 'https://ember-workbench.dev/dovetail/guide/', stories: 'https://ember-workbench.dev/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
-  { id: 'till', name: 'Till', kind: 'tooling', status: 'bench', anywhere: true,
-    links: { github: 'https://github.com/joegaudet/till' } },
-  { id: 'foreman', name: 'Foreman', kind: 'library', group: 'agents', status: 'bench',
-    links: { github: 'https://github.com/joegaudet/foreman' } },
-  // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA. Its site
-  // has the guide and a live demo before the first release.
-  { id: 'kiln', name: 'Kiln', kind: 'app', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
-    links: { guide: 'https://ember-workbench.dev/kiln/guide/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
+  { id: 'till', name: 'Till', kind: 'tooling', status: 'shipped', anywhere: true,
+    links: { docs: 'https://ember-workbench.dev/till/', guide: 'https://ember-workbench.dev/till/guide/', github: 'https://github.com/joegaudet/till', npm: 'https://www.npmjs.com/package/@till-ts/core' } },
+  { id: 'foreman', name: 'Foreman', kind: 'library', group: 'agents', status: 'shipped',
+    links: { docs: 'https://ember-workbench.dev/foreman/', guide: 'https://ember-workbench.dev/foreman/guide/', github: 'https://github.com/joegaudet/foreman', npm: 'https://www.npmjs.com/package/@foreman-ts/core' } },
+  // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA.
+  { id: 'kiln', name: 'Kiln', kind: 'app', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
+    links: { docs: 'https://ember-workbench.dev/kiln/guide/', app: 'https://ember-workbench.dev/kiln/app/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
   // Lumberyard has no npm package: it is a hosted app (Vercel and Postgres). Its site has the guide
   // and the Jig stories before the first release.
   { id: 'lumberyard', name: 'Lumberyard', kind: 'app', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/lumberyard/',
@@ -58,8 +57,8 @@ export const tools = [
   { id: 'veneer', name: 'Veneer', kind: 'library', group: 'rendering', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
     links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
-  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',
-    links: { github: 'https://github.com/joegaudet/truss' } },
+  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/truss/',
+    links: { docs: 'https://ember-workbench.dev/truss/', guide: 'https://ember-workbench.dev/truss/guide/', github: 'https://github.com/joegaudet/truss', npm: 'https://www.npmjs.com/package/@truss-ts/spec' } },
   // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
   { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
