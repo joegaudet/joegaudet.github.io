@@ -167,7 +167,8 @@ async function rubygemsList(page) {
 export async function rubygemsAddPending(page, { base = RUBYGEMS, gem, owner, repo, workflow, environment, log = console.log, now = () => Date.now(), ...wait }) {
   const listUrl = `${base}${RUBYGEMS_LIST}`
   await gotoSignedIn(page, listUrl, {
-    ready: `a[href$="${RUBYGEMS_NEW}"]`, auth: RUBYGEMS_AUTH, site: 'RubyGems.org', log, ...wait,
+    // The Create button is a GET form since the RubyGems.org redesign (button_to), an <a> before.
+    ready: `a[href$="${RUBYGEMS_NEW}"], form[action$="${RUBYGEMS_NEW}"]`, auth: RUBYGEMS_AUTH, site: 'RubyGems.org', log, ...wait,
   })
   const found = (await rubygemsList(page)).find((p) => p.name === gem)
   if (found && (!found.expires || Date.parse(found.expires) - now() > 30 * 60_000)) {
