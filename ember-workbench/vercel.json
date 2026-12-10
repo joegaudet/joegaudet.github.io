@@ -146,6 +146,11 @@
       "permanent": true
     },
     {
+      "source": "/inlay",
+      "destination": "/inlay/",
+      "permanent": true
+    },
+    {
       "source": "/msgid",
       "destination": "/msgid/",
       "permanent": true
@@ -235,6 +240,10 @@
     {
       "source": "/truss/:path(.*)",
       "destination": "https://joegaudet.com/truss/:path"
+    },
+    {
+      "source": "/inlay/:path(.*)",
+      "destination": "https://joegaudet.com/inlay/:path"
     },
     {
       "source": "/msgid/:path(.*)",

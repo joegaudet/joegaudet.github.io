@@ -78,7 +78,7 @@ test.describe('Ember Workbench page', () => {
       await expect(shelf.locator('.shelf-count'), kind).toHaveText(String(count));
       for (const tool of tools.filter((t) => t.kind === kind)) await expect(shelf.locator(`a[href="#${tool.id}"]`)).toHaveCount(1);
     }
-    await expect(page.locator('.rack .bench-mark')).toContainText('15 libraries, 3 apps, 3 tools');
+    await expect(page.locator('.rack .bench-mark')).toContainText('16 libraries, 3 apps, 3 tools');
   });
 
   test('puts the cards of a group side by side, and the cards of a row at one height', async ({ page }) => {
@@ -96,12 +96,13 @@ test.describe('Ember Workbench page', () => {
       const tops = new Set(rows.filter((card) => card.group === group).map((card) => card.top));
       expect(tops.size, `the cards of "${group}" are in one row`).toBe(1);
     }
-    // Each section fills rows of three cards on a wide screen: five in Libraries, one each in Apps and Tooling.
-    for (const [section, count] of [['libraries', 5], ['apps', 1], ['tooling', 1]] as const) {
+    // Each section fills rows of three cards on a wide screen. Only the last row can have fewer
+    // cards, when the number of cards is not a multiple of three (16 libraries: the last row has one).
+    for (const section of ['libraries', 'apps', 'tooling']) {
       const of = rows.filter((card) => card.section === section);
-      const tops = new Set(of.map((card) => card.top));
-      expect(tops.size, `the rows of #${section}`).toBe(count);
-      for (const top of tops) expect(of.filter((card) => card.top === top).length, `a row of #${section}`).toBe(3);
+      const tops = [...new Set(of.map((card) => card.top))].sort((a, b) => a - b);
+      expect(tops.length, `the rows of #${section}`).toBe(Math.ceil(of.length / 3));
+      for (const top of tops.slice(0, -1)) expect(of.filter((card) => card.top === top).length, `a row of #${section}`).toBe(3);
     }
     // A card that is much taller than the other cards of its row has a large empty area.
     for (const top of new Set(rows.map((card) => card.top))) {

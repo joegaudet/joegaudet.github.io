@@ -59,4 +59,7 @@ export const tools = [
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
   { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/truss/',
     links: { docs: 'https://ember-workbench.dev/truss/', guide: 'https://ember-workbench.dev/truss/guide/', github: 'https://github.com/joegaudet/truss', npm: 'https://www.npmjs.com/package/@truss-ts/spec' } },
+  // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
+  { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', status: 'shipped',
+    links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
 ];
