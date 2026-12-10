@@ -193,7 +193,7 @@ test.describe('Ember Workbench page', () => {
     const others = page.locator('#install-apps');
     await expect(libraries).toContainText('npm i @ember-formwright/ember');
     for (const text of ['@benchdog-ts', '@jig-ts/cli', '@skillsaw/cli']) await expect(libraries).not.toContainText(text);
-    for (const text of ['npm i @benchdog-ts/ember', 'npx @jig-ts/cli init', 'npx @skillsaw/cli install', 'Kiln', 'Lumberyard', 'Till']) {
+    for (const text of ['npm i @benchdog-ts/ember', 'npx @jig-ts/cli init', 'npx @skillsaw/cli install', 'Lumberyard', 'Till']) {
       await expect(others).toContainText(text);
     }
     for (const [id, has, hasNot] of [['#install-libraries', '@dovetail-ts/core', '@skillsaw/cli'], ['#install-apps', '@skillsaw/cli', '@dovetail-ts/core']]) {

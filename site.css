@@ -22,6 +22,9 @@
     --lattice: #a21caf;
     --dovetail: #0e7490;
     --truss: #9a3412;
+    --till: #a16207;
+    --kiln: #b45309;
+    --foreman: #1e40af;
     --spline: #be185d;
     --photo-filter: none;
     --hero-ink: #0f1720;
@@ -53,6 +56,9 @@
         --dovetail: #22d3ee;
     --truss: #fdba74;
         --truss: #fdba74;
+        --till: #facc15;
+        --kiln: #f59e0b;
+        --foreman: #93c5fd;
         --spline: #f472b6;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
@@ -414,6 +420,18 @@ code, pre {
 
 .project.truss {
     --tint: var(--truss);
+}
+
+.project.till {
+    --tint: var(--till);
+}
+
+.project.foreman {
+    --tint: var(--foreman);
+}
+
+.project.kiln {
+    --tint: var(--kiln);
 }
 
 .project h3 {
