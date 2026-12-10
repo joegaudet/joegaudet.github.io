@@ -11,6 +11,7 @@ import {
   gemVersion,
   hasOwnerInput,
   latestVersionTag,
+  needsNpm,
   parseArgs,
   pyprojectVersion,
   released,
@@ -187,6 +188,14 @@ describe('steps', () => {
 
   it('sets the footer slug of Till only after the site update puts till in family.json', () => {
     assert.ok(names.indexOf('site-update') < names.indexOf('till-footer'))
+  })
+
+  it('needs an npm login only for a step that uses npm', () => {
+    const all = steps(parseArgs([]))
+    const pick = (...n) => all.filter((s) => n.includes(s.name))
+    assert.equal(needsNpm(pick('site-update', 'till-footer', 'site-repos', 'site-kit')), false)
+    assert.equal(needsNpm(pick('till-footer', 'till-release')), true)
+    assert.equal(needsNpm(pick('foreman-ship')), true)
   })
 
   it('checks the result of each step after its run, except the publisher steps', () => {
