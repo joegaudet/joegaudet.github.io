@@ -22,5 +22,4 @@ joegaudet/lumberyard:~/dev/lumberyard
 joegaudet/veneer:~/dev/veneer
 joegaudet/truss:/Users/joegaudet/dev/truss
 joegaudet/inlay:~/dev/inlay
-# Foreman ships first with its own script (scripts/ship-foreman.sh). Add it here after that:
-# joegaudet/foreman:~/dev/foreman
+joegaudet/foreman:~/dev/foreman
