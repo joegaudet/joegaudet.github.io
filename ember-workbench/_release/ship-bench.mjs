@@ -469,6 +469,7 @@ function mergeStep(name, repo, n, what) {
   return {
     name,
     title: `merge ${repo}#${n} (${what})`,
+    npm: false,
     async check() {
       const pr = await prView(repo, n)
       return { done: pr.state === 'MERGED', note: pr.state.toLowerCase() }
@@ -493,6 +494,11 @@ function pagesStep(name, repo) {
       if (runs?.[0]?.conclusion === 'failure') live('gh', ['run', 'rerun', String(runs[0].databaseId), '--repo', repo, '--failed'])
     },
   }
+}
+
+/** True when one of the steps uses npm. A step with `npm: false` needs no npm login. */
+export function needsNpm(list) {
+  return list.some((s) => s.npm !== false)
 }
 
 export function steps(opts) {
@@ -700,6 +706,7 @@ export function steps(opts) {
     },
     {
       name: 'site-update',
+      npm: false,
       title: 'release-workbench.sh --no-release: Foreman and Till become shipped tools on the site',
       async check() {
         const tools = (await ghFile(SITE_REPO, 'master', '_tests/tools.mjs')) ?? ''
@@ -723,6 +730,7 @@ export function steps(opts) {
     },
     {
       name: 'till-footer',
+      npm: false,
       title: '"slug": "till" in workbench-footer.json of Till',
       async check() {
         const slug = JSON.parse((await ghFile(TILL, 'main', 'workbench-footer.json')) ?? '{}').slug
@@ -750,6 +758,7 @@ export function steps(opts) {
     },
     {
       name: 'site-repos',
+      npm: false,
       title: 'joegaudet/foreman in repos.txt, so release-workbench.sh releases it',
       async check() {
         const text = (await ghFile(SITE_REPO, 'master', 'ember-workbench/_release/repos.txt')) ?? ''
@@ -775,12 +784,12 @@ function preflight() {
   }
 }
 
-function tools() {
+function tools(left) {
   const problems = []
   if (call('gh', ['api', 'user', '--jq', '.login']).stdout !== GH_USER) problems.push(`gh is not logged in as ${GH_USER} (gh auth login)`)
   const npm = call('npm', ['--version'])
   if (npm.status !== 0 || !atLeast(npm.stdout)) problems.push('npm must be 11.15.0 or later (npm install -g npm@latest)')
-  else if (call('npm', ['whoami']).status !== 0) problems.push('npm has no login (npm login)')
+  else if (needsNpm(left) && call('npm', ['whoami']).status !== 0) problems.push('npm has no login (npm login)')
   if (call('bundle', ['--version']).status !== 0) problems.push('no Bundler (gem install bundler)')
   if (!existsSync(join(OSS, 'release.sh'))) problems.push(`no oss-release skill at ${OSS}`)
   for (const [repo, dir] of Object.entries(checkouts())) {
@@ -838,7 +847,7 @@ async function main(argv) {
   if (!left.length) { console.log('\nEach step is done.'); return 0 }
   if (opts.check) { console.log(`\n${left.length} steps to do. Run the script without --check to do them.`); return 0 }
 
-  const problems = tools()
+  const problems = tools(left)
   if (problems.length) throw new Error(`fix these first:\n${problems.map((p) => `  - ${p}`).join('\n')}`)
   if (!opts.yes && !(await ask(`\nDo the ${left.length} steps in order? Some merge PRs and publish packages. [y/N] `))) {
     console.log('Nothing done.')
