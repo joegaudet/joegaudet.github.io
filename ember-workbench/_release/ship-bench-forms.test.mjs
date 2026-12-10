@@ -67,14 +67,14 @@ function rubygemsNew(flash = '') {
     </form>`)
 }
 
-// The list: an h2 with the gem name, then the expiry in a time tag, for each pending publisher.
+// The list: the Create button is a GET form (ButtonComponent with a path uses button_to). Then an h2 with the gem name, then the expiry in a time tag, for each pending publisher.
 function rubygemsList(state) {
   const rows = state.pending.map((p) => `
     <div class="py-6"><div class="flex"><h2>${p.name}</h2>
       <form method="post" action="/profile/oidc/pending_trusted_publishers/1"><button>Delete</button></form></div>
       <p>GitHub Actions · Valid for <time datetime="${p.expires}">about 12 hours</time></p></div>`)
   return html(`<h1>Pending trusted publishers</h1>
-    <div><a href="/profile/oidc/pending_trusted_publishers/new">Create</a></div>${rows.join('')}`)
+    <div><form class="button_to" method="get" action="/profile/oidc/pending_trusted_publishers/new"><button type="submit">Create</button></form></div>${rows.join('')}`)
 }
 
 function rubygems(req, body, state) {
