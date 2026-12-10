@@ -73,12 +73,19 @@ Do the steps in this order. A later step uses the result of an earlier step.
      to write `vercel.json`. The hub proxy serves the site at `ember-workbench.dev/<slug>/`.
    - `ember-workbench/sitemap.xml`: `https://ember-workbench.dev/<slug>/`.
    - `ember-workbench/footer/family.json`: the tool, in the order of the catalog, with the URL
-     `https://ember-workbench.dev/<slug>/`.
+     `https://ember-workbench.dev/<slug>/` and its `kind`.
    - The gem: add it to `ember-workbench/_src/gems/build.mjs` and run `node build.mjs`. Follow
      the motif rules in its `README.md`. Do not edit an SVG by hand.
-   - `_tests/tools.mjs`: the tool with `status: 'bench'` until it is on npm and its docs answer
-     200. Then `status: 'shipped'` and its links.
-   - `ember-workbench/index.html`: the card (`data-tool="<slug>"`), the diagrams and the JSON-LD.
+   - `_tests/tools.mjs`: the tool with its `kind` and `status: 'bench'` until it is on npm and its
+     docs answer 200. Then `status: 'shipped'` and its links.
+   - The kind: `library` (a package that goes in the Ember app), `app` (it runs on its own beside
+     the app, and can also add a package) or `tooling` (it works on the code, its config or its
+     agents, and does not ship in the app). See BRAND.md section 7. Use the same `kind` in
+     `_tests/tools.mjs` and in `family.json`.
+   - `ember-workbench/index.html`: the card (`data-tool="<slug>"`) in the section of its kind:
+     `#libraries`, `#apps` or `#tooling`. A library card also goes in a job group
+     (`.group[data-group]`) of `#libraries`; keep each row of the groups full (see `site.css`).
+     Then the diagrams and the JSON-LD. `check.mjs` checks the section (`site.section`).
    - For a tool on the bench, add its package and docs URL to the bench list in
      `ember-workbench/_release/site-prompt.md`, so `release-workbench.sh` ships it later.
 6. **Homepage.** When the tool ships: a project card in `index.html` and the docs URL in

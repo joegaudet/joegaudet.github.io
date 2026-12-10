@@ -1,6 +1,8 @@
 // The browser steps of ship-bench.mjs: the pending trusted publishers of RubyGems.org and PyPI,
 // and the wait for a login. They drive the real forms with Playwright, in a window that you see.
-// You log in and do 2FA in that window. The script never reads or stores a password.
+// You log in and do 2FA in that window. On a password check (one password field and no user name
+// field), askPassword asks for the password in the terminal, and the script types it in the page.
+// The script never stores a password.
 //
 // The field names come from the source of each site, not from memory:
 //
@@ -94,12 +96,20 @@ export function lazyBrowser({ channel = 'chrome', profile = PROFILE, log = conso
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+/** The password field of a password check: one visible password field and no user name field. */
+async function passwordCheck(page) {
+  const field = page.locator('input[type=password]:visible')
+  if ((await field.count().catch(() => 0)) !== 1) return null
+  if (await page.locator('input[type=text]:visible, input[type=email]:visible').count().catch(() => 0)) return null
+  return field
+}
+
 /**
  * Opens url and waits until the element `ready` shows. While the site shows a login, 2FA or
  * password page (`auth` matches its path), the script waits for you. When the site sends the
  * browser to a different page after the login, the script opens url again.
  */
-export async function gotoSignedIn(page, url, { ready, auth, site, log = console.log, timeout = 20 * 60_000, poll = 1000 }) {
+export async function gotoSignedIn(page, url, { ready, auth, site, askPassword, log = console.log, timeout = 20 * 60_000, poll = 1000 }) {
   const target = new URL(url).pathname
   await page.goto(url)
   let told = false
@@ -107,6 +117,12 @@ export async function gotoSignedIn(page, url, { ready, auth, site, log = console
   const end = Date.now() + timeout
   while (Date.now() < end) {
     if (await page.locator(ready).first().isVisible().catch(() => false)) return
+    const field = askPassword && (await passwordCheck(page))
+    if (field) {
+      const password = await askPassword(site)
+      await Promise.all([page.waitForNavigation().catch(() => {}), field.fill(password).then(() => field.press('Enter'))])
+      continue
+    }
     const path = new URL(page.url()).pathname
     if (!auth.test(path) && path !== target && Date.now() - lastGoto > 5 * poll) {
       await page.goto(url).catch(() => {})
@@ -151,7 +167,8 @@ async function rubygemsList(page) {
 export async function rubygemsAddPending(page, { base = RUBYGEMS, gem, owner, repo, workflow, environment, log = console.log, now = () => Date.now(), ...wait }) {
   const listUrl = `${base}${RUBYGEMS_LIST}`
   await gotoSignedIn(page, listUrl, {
-    ready: `a[href$="${RUBYGEMS_NEW}"]`, auth: RUBYGEMS_AUTH, site: 'RubyGems.org', log, ...wait,
+    // The Create button is a GET form since the RubyGems.org redesign (button_to), an <a> before.
+    ready: `a[href$="${RUBYGEMS_NEW}"], form[action$="${RUBYGEMS_NEW}"]`, auth: RUBYGEMS_AUTH, site: 'RubyGems.org', log, ...wait,
   })
   const found = (await rubygemsList(page)).find((p) => p.name === gem)
   if (found && (!found.expires || Date.parse(found.expires) - now() > 30 * 60_000)) {

@@ -29,7 +29,8 @@ base, with the livery of the Workbench:
   page (see *Search*).
 - The side column shows each project, its root pages and the documents under each root page.
 - The main column shows one pane at a time. The first pane shows each project, also a project
-  with no pages. Each root page has a pane, with one row for each kind of document. The last
+  with no pages, under Libraries, Apps and Tooling: the `kind` of the tool in `../footer/family.json`
+  (or in `_tests/tools.mjs`, for a tool on the bench with no site). Each root page has a pane, with one row for each kind of document. The last
   pane is the What's new feed.
 
 The tree has three layers, and each layer links to the next:
