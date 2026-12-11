@@ -330,7 +330,7 @@ the headings.
 
 1. Choose a slug, a name and a colour (section 3). Make the gem: `logo.svg` (and a favicon).
 2. Build the site with Pico and `site.css`, from a sibling site: copy the bar (section 2), the hero
-   band (section 3) and the grain (section 4).
+   band (section 3), the grain (section 4) and the section links (section 10).
 3. Write the copy with the rules of section 6. Read each heading again and remove each formula.
 4. Draw the hero picture (section 5).
 5. Add the footer kit and `workbench-footer.json` (section 7).
@@ -352,7 +352,56 @@ dark, and look at each one.
 - No part of the page scrolls sideways on a phone (`document.documentElement.scrollWidth` is not
   more than `innerWidth`). A wide table or code block scrolls in its own box.
 - The copy has none of the patterns in section 6.
+- Each section heading has its "#" link (section 10), and the label of the link has the text of
+  the heading.
 - Prettier passes on each changed file.
 
 Put the screenshots of the sites side by side when you change more than one. A difference between
 the sites is easy to see that way.
+
+## 10. Section links
+
+Each `h2` of a section has a "#" link to its section, at the end of the heading. A reader can copy
+the link to share the section. The link shows when the pointer is on the heading and when the link
+has focus. On a touch screen it always shows.
+
+```html
+<section id="install">
+  <h2>Install<a class="section-link" href="#install" aria-label="Link to “Install”">#</a></h2>
+</section>
+```
+
+- The `href` is the `id` of the section. If the section has no `id`, use the `id` of the heading.
+  Do not change an `id` that the page has: the bar and other pages link to it.
+- The `aria-label` is "Link to" and the text of the heading in curly quotes. When you change the
+  heading, change the label too. Do not put a badge in the label (for example "Built").
+- Put no space between the text and the link. The CSS gives the gap.
+- Do not add the link to the `h1`, or to a heading in the hero, in the hero picture or in the footer.
+- A jump to the link stops below the bar. Give `html` a `scroll-padding-top` of 72px, unless the
+  site already has an offset (`scroll-padding-top` on `html`, or `scroll-margin-top` on the targets).
+
+Put this rule in `site.css`, before the bar block. Use the muted colour of the site:
+`var(--pico-muted-color)` on a Pico site, `var(--muted-foreground)` on a site with Joinery tokens.
+
+```css
+/* The "#" link of a section heading, to share it. It shows on hover or focus. */
+.section-link {
+  margin-inline-start: 0.4rem;
+  color: var(--pico-muted-color);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+h2:hover > .section-link,
+.section-link:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .section-link {
+    opacity: 0.6;
+  }
+}
+```
