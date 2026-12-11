@@ -756,3 +756,27 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/veneer --yes   # or:
 - Open questions of the plan: a `release` environment for the npm job; a patch release now, or at the next release
   of each repo (to wait, delete `.changeset/publish-through-oidc.md` before the merge); the secrets that still
   exist (`audit.mjs --github --secrets` lists them).
+
+## biscuit (on the bench)
+
+Registries: npm only, for now. The gem and the Python package are not in `release-kit.json`.  
+npm scope: `@biscuit-ts/*`. Public packages: 19. None is on npm (2026-12-11). The npm org
+`biscuit-ts` does not exist yet.  
+The gem name is not decided: `biscuit-rails` is taken on RubyGems.org.
+
+### 1. Adopt the kit
+
+- [x] the kit is on `main` of https://github.com/joegaudet/biscuit
+- [x] GitHub Pages has the source "GitHub Actions", and the `release` environment exists
+
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+- [ ] the release command of the `oss-release` skill: it makes the npm org `biscuit-ts`,
+  publishes the 19 packages, and sets the trusted publisher of each:
+  `joegaudet/biscuit`, `release.yml`, environment `release`
+- [ ] `node scripts/release-kit/audit.mjs --check`: 19 of 19 latest via OIDC
+
+### 3. PyPI and RubyGems (after the gem name is decided)
+
+- [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] a pending trusted publisher for each name: `joegaudet/biscuit`, `release.yml`, environment `release`

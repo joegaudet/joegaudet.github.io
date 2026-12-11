@@ -33,6 +33,7 @@
   --veneer: #b91c1c;
   --truss: #9a3412;
   --inlay: #047857;
+  --biscuit: #7e22ce;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
   --radius: 14px;
@@ -72,6 +73,7 @@
   --veneer: #f87171;
   --truss: #fdba74;
   --inlay: #34d399;
+  --biscuit: #c084fc;
     color-scheme: dark;
   }
 }
@@ -106,6 +108,7 @@
   --veneer: #f87171;
   --truss: #fdba74;
   --inlay: #34d399;
+  --biscuit: #c084fc;
   color-scheme: dark;
 }
 
@@ -696,7 +699,8 @@ main > section ~ section {
     grid-column: 1 / -1;
   }
 
-  .group[data-group='data'] {
+  .group[data-group='data'],
+  .group[data-group='agents'] {
     grid-column: span 2;
   }
 }
