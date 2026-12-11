@@ -6,7 +6,7 @@
     <title>Ember Workbench: libraries for your Ember app, and the tools that work beside it</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Sixteen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests and the Foreman agent harness. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Three tools work on the code: the Jig workshop, Till typed config and Skillsaw skills for AI coding agents."
+      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Seventeen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests, the Foreman agent harness and Biscuit connectors for agents. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Three tools work on the code: the Jig workshop, Till typed config and Skillsaw skills for AI coding agents."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: libraries for your Ember app, and the tools that work beside it" />
     <meta
       property="og:description"
-      content="Sixteen open-source libraries that go in your Ember app, three apps that run beside it, and three tools for your code, your config and your agents. Each one works alone."
+      content="Seventeen open-source libraries that go in your Ember app, three apps that run beside it, and three tools for your code, your config and your agents. Each one works alone."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
@@ -72,7 +72,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Sixteen open-source libraries for Ember apps, three apps that run beside them, and three tools for the code, the config and the agents.",
+        "description": "Seventeen open-source libraries for Ember apps, three apps that run beside them, and three tools for the code, the config and the agents.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -221,6 +221,14 @@
           },
           {
             "@type": "SoftwareSourceCode",
+            "name": "Biscuit",
+            "description": "Connectors for agents and Ember apps: typed tools for GitHub, Slack, Linear, Notion, Benchdog, Kiln and Lumberyard, a Postgres mirror that keeps a linked copy of the data, and typed records, live updates and UI for an Ember app. A 0.x preview: no connector has run against a live service yet.",
+            "codeRepository": "https://github.com/joegaudet/biscuit",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
+          },
+          {
+            "@type": "SoftwareSourceCode",
             "name": "Kiln",
             "description": "A review app for stacks of GitHub pull requests: the review state, the checks and the merge line of each pull request, the full GitHub review, and the Skillsaw pages of each change in place. A desktop app and a PWA.",
             "url": "https://ember-workbench.dev/kiln/",
@@ -326,7 +334,7 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The libraries that go in your Ember app, <span class="gradient-text">and the tools that work beside&nbsp;it</span>.</h1>
           <p class="hero-sub">
-            Sixteen libraries go in your Ember app. Three apps and three tools work beside it. I made
+            Seventeen libraries go in your Ember app. Three apps and three tools work beside it. I made
             each one for client work, and each one works alone. The libraries share their types, tokens
             and harnesses.
           </p>
@@ -338,7 +346,7 @@
 
         <ul class="rack" aria-label="The tools">
           <li class="shelf" data-kind="library">
-            <p class="shelf-label" id="shelf-library">Libraries <span class="shelf-count">16</span></p>
+            <p class="shelf-label" id="shelf-library">Libraries <span class="shelf-count">17</span></p>
             <ul aria-labelledby="shelf-library">
               <li><a href="#ember-joinery"><img src="images/logos/ember-joinery.svg" alt="" width="72" height="72" />Joinery</a></li>
               <li><a href="#ember-formwright"><img src="images/logos/ember-formwright.svg" alt="" width="72" height="72" />Formwright</a></li>
@@ -356,6 +364,7 @@
               <li><a href="#scribe"><img src="images/logos/scribe.svg" alt="" width="72" height="72" />Scribe</a></li>
               <li><a href="#harnessed"><img src="images/logos/harnessed.svg" alt="" width="72" height="72" />Harnessed</a></li>
               <li><a href="#foreman"><img src="images/logos/foreman.svg" alt="" width="72" height="72" />Foreman</a></li>
+              <li><a href="#biscuit"><img src="images/logos/biscuit.svg" alt="" width="72" height="72" />Biscuit</a></li>
             </ul>
           </li>
           <li class="shelf" data-kind="app">
@@ -374,7 +383,7 @@
               <li><a href="#skillsaw"><img src="images/logos/skillsaw.svg" alt="" width="72" height="72" />Skillsaw</a></li>
             </ul>
           </li>
-          <li class="bench-mark" aria-hidden="true">16 libraries, 3 apps, 3 tools<br />MIT licence</li>
+          <li class="bench-mark" aria-hidden="true">17 libraries, 3 apps, 3 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -444,7 +453,9 @@
               uses them for plans, decisions, reviews and walkthroughs on each tool. Skillsaw ships the Switchyard
               skills, and its state machine and enum rules name Switchyard and Real Enums. Foreman
               puts AI agents in the app: a chat on Joinery that shows Marquetry generative UI, with
-              voice, skills and tools, and Switchyard holds its state. Kiln is not in the app either.
+              voice, skills and tools, and Switchyard holds its state. Biscuit is beside Foreman: it
+              connects the app and its agents to the services of your team, such as GitHub, Slack and
+              Linear, and a Postgres mirror keeps a linked copy of the data. Kiln is not in the app either.
               It is one of the apps: a review app for stacks of GitHub pull requests, and it opens the
               Skillsaw pages of each change in place.
             </p>
@@ -455,7 +466,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1478" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1562" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -472,7 +483,8 @@
                 Till is Veneer: your backend renders the Ember app to HTML, then the islands boot in the
                 browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
                 pipelines for the app and the backend, with an explanation of each solve. Under Truss is Inlay: co-edited
-                documents on records that Dovetail syncs.
+                documents on records that Dovetail syncs. Under Inlay is Biscuit: connectors from the
+                app and its agents to the services of a team. Biscuit is on the bench.
               </desc>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -631,10 +643,17 @@
                 <text class="note" x="364" y="1285">co-edited documents on records that Dovetail syncs</text>
                 <image href="images/logos/inlay.svg" x="198" y="1266" width="24" height="24" />
               </a>
+              <a class="layer planned" href="#biscuit" aria-label="Biscuit" style="--tint: var(--biscuit)">
+                <rect x="0" y="1330" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1368">Connectors</text>
+                <text class="name" x="230" y="1370">Biscuit</text>
+                <text class="note" x="364" y="1369">typed tools and a data mirror for the services of a team</text>
+                <image href="images/logos/biscuit.svg" x="198" y="1350" width="24" height="24" />
+              </a>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1550" role="group" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, and Truss for constraints and rules at the bottom</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1618" role="group" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, Inlay for co-edited documents, and Biscuit for connectors, on the bench, at the bottom</title>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -775,6 +794,12 @@
                 <text class="job" x="18" y="1370">Documents · on Dovetail</text>
                 <text class="name" x="44" y="1395">Inlay</text>
                 <image href="images/logos/inlay.svg" x="18" y="1378" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#biscuit" aria-label="Biscuit" style="--tint: var(--biscuit)">
+                <rect x="0" y="1416" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1438">Connectors · app and agents</text>
+                <text class="name" x="44" y="1463">Biscuit</text>
+                <image href="images/logos/biscuit.svg" x="18" y="1446" width="20" height="20" />
               </a>
               </g>
             </svg>
@@ -1248,7 +1273,7 @@
           <div class="group" data-group="agents">
             <div class="group-head">
               <h3>AI agents</h3>
-              <p>A harness for the AI agents in your app.</p>
+              <p>A harness for the AI agents in your app, and connectors to the services that they use.</p>
             </div>
             <div class="cards">
               <article class="card" id="foreman" data-tool="foreman" style="--tint: var(--foreman)">
@@ -1271,6 +1296,29 @@
                     <li><a href="https://ember-workbench.dev/foreman/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/foreman">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@foreman-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" id="biscuit" data-tool="biscuit" style="--tint: var(--biscuit)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/biscuit.webp" alt="Biscuit: connectors for agents and Ember apps" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/biscuit.svg" alt="" width="28" height="28" />
+                    <h4>Biscuit</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    Connectors for agents and Ember apps. An agent reads and writes GitHub, Slack, Linear,
+                    Notion, Benchdog, Kiln and Lumberyard through typed tools. A Postgres mirror keeps a
+                    linked copy of the data, and you can search it. An Ember app gets typed records, live
+                    updates and UI. Biscuit is a library and a server runtime in the stack of your app,
+                    and your app owns the policy.
+                  </p>
+                  <p class="card-note">Not released yet. Biscuit is a 0.x preview: no connector has run against a live service yet.</p>
+                  <ul class="card-links">
+                    <li><a href="https://github.com/joegaudet/biscuit">GitHub</a></li>
                   </ul>
                 </div>
               </article>
@@ -1482,6 +1530,7 @@ npm i @dovetail-ts/core @dovetail-ts/ember
 npm i @truss-ts/spec
 <span class="c"># the agent harness: the chat in the app</span>
 npm i @foreman-ts/ember
+<span class="c"># Biscuit: not released yet. Connectors for agents and Ember apps.</span>
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
           </div>
@@ -1563,6 +1612,7 @@ npx @skillsaw/cli install</code></pre>
 <li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
 <li><a href="https://ember-workbench.dev/foreman/"><img src="https://ember-workbench.dev/images/logos/foreman.svg" alt="" width="16" height="16">Foreman</a></li>
+<li><a href="https://ember-workbench.dev/biscuit/"><img src="https://ember-workbench.dev/images/logos/biscuit.svg" alt="" width="16" height="16">Biscuit</a></li>
 </ul>
 </div>
 <div class="wb-kind"><span>Apps</span>

@@ -151,6 +151,11 @@
       "permanent": true
     },
     {
+      "source": "/biscuit",
+      "destination": "/biscuit/",
+      "permanent": true
+    },
+    {
       "source": "/msgid",
       "destination": "/msgid/",
       "permanent": true
@@ -244,6 +249,10 @@
     {
       "source": "/inlay/:path(.*)",
       "destination": "https://joegaudet.com/inlay/:path"
+    },
+    {
+      "source": "/biscuit/:path(.*)",
+      "destination": "https://joegaudet.com/biscuit/:path"
     },
     {
       "source": "/msgid/:path(.*)",

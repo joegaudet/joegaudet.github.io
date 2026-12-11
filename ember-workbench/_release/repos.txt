@@ -23,3 +23,4 @@ joegaudet/veneer:~/dev/veneer
 joegaudet/truss:/Users/joegaudet/dev/truss
 joegaudet/inlay:~/dev/inlay
 joegaudet/foreman:~/dev/foreman
+joegaudet/biscuit:~/dev/biscuit

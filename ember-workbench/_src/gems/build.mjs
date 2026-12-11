@@ -498,6 +498,24 @@ const gems = {
     ],
     marks: ink('M14 19.5h9M41 19.5h9M14 44.5h9M41 44.5h9M14 25h3.5M46.5 39h3.5') + shine('M26.6 24.6l3.6-3.6'),
   },
+  biscuit: {
+    title: 'Biscuit',
+    // purple, the Biscuit livery. Harnessed violet is more blue, and Lattice fuchsia is more pink
+    light: ['#9333ea', '#581c87', '#2e0f4d'],
+    dark: ['#c084fc', '#7e22ce', '#3b1466'],
+    tint: '#f3e8ff',
+    // a biscuit joint: two boards, edge to edge, and the oval wafer that sits across the seam.
+    // The boards are the app and a service. The wafer is the connector that Biscuit makes, so it
+    // is in the accent
+    layers: [
+      (m) => `
+      <rect x="10.5" y="15" width="19.5" height="34" rx="3" fill="${m}"/>
+      <rect x="34" y="15" width="19.5" height="34" rx="3" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M18.5 32C22.5 24.6 27 22.5 32 22.5S41.5 24.6 45.5 32C41.5 39.4 37 41.5 32 41.5S22.5 39.4 18.5 32Z" fill="${k}"/>`,
+    ],
+    marks: ink('M15 21v22M20.5 44.5v-6M43.5 19.5v6M49 21v22') + shine('M24.5 28.6c4.6-3.2 10.4-3.2 15 0'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

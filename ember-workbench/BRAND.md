@@ -202,6 +202,7 @@ The colours of the tools now:
 | Veneer     | `#f87171`                        |
 | Truss      | `#fdba74`                        |
 | Inlay      | `#34d399`                        |
+| Biscuit    | `#c084fc`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 

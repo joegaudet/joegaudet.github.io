@@ -44,6 +44,10 @@ export const tools = [
     links: { docs: 'https://ember-workbench.dev/till/', guide: 'https://ember-workbench.dev/till/guide/', github: 'https://github.com/joegaudet/till', npm: 'https://www.npmjs.com/package/@till-ts/core' } },
   { id: 'foreman', name: 'Foreman', kind: 'library', group: 'agents', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/foreman/', guide: 'https://ember-workbench.dev/foreman/guide/', github: 'https://github.com/joegaudet/foreman', npm: 'https://www.npmjs.com/package/@foreman-ts/core' } },
+  // Biscuit has a public site before its first release, so family.json lists it. No connector has
+  // run against a live service yet. The card links only to the code until the first release.
+  { id: 'biscuit', name: 'Biscuit', kind: 'library', group: 'agents', status: 'bench', site: 'https://ember-workbench.dev/biscuit/',
+    links: { github: 'https://github.com/joegaudet/biscuit' } },
   // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA.
   { id: 'kiln', name: 'Kiln', kind: 'app', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
     links: { docs: 'https://ember-workbench.dev/kiln/guide/', app: 'https://ember-workbench.dev/kiln/app/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
