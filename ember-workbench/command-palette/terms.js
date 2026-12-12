@@ -100,6 +100,20 @@ export const TERMS = {
       ['Supabase Realtime and PartyKit adapters', 'supabase', 'partykit', 'neon'],
     ],
   },
+  ledger: {
+    install: 'npm i @ledger-ts/ember',
+    provides: [
+      ['Event sourcing', 'event store', 'event sourced', 'cqrs', 'eventide'],
+      ['Commands, events, entities and handlers as classes', 'commands', 'domain events', 'aggregate', 'ddd'],
+      ['Servers on Rails, Django, FastAPI and Node', 'rails', 'django', 'fastapi', 'python', 'ruby', 'backend'],
+      ['The events in one SQL table', 'sql', 'append only', 'audit log'],
+      ['A command has an effect one time only', 'idempotent', 'idempotency', 'exactly once', 'duplicate'],
+      ['Projections, views and processes', 'projection', 'read model', 'saga', 'process manager'],
+      ['Snapshots and clocks', 'snapshot', 'scheduled', 'expiry'],
+      ['An Ember client with entities that stay current', 'ember client', 'live entities'],
+      ['A command line, an inspector and test kits', 'cli', 'inspector'],
+    ],
+  },
   inlay: {
     install: 'npm i @inlay-ts/core @inlay-ts/ember',
     provides: [

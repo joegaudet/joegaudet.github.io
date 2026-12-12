@@ -68,6 +68,7 @@ kbd {
   --truss: #9a3412;
   --inlay: #047857;
   --biscuit: #7e22ce;
+  --ledger: #23704a;
   --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   color-scheme: light;
@@ -104,6 +105,7 @@ kbd {
   --truss: #fdba74;
   --inlay: #34d399;
   --biscuit: #c084fc;
+  --ledger: #8fd6a6;
   color-scheme: dark;
 }
 
@@ -908,6 +910,7 @@ kbd {
   --truss: #fdba74;
   --inlay: #34d399;
   --biscuit: #c084fc;
+  --ledger: #8fd6a6;
   --accent-bench: #fb923c;
   --bg: #0b0b14;
   --surface: #0b0b14;

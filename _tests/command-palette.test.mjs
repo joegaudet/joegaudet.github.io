@@ -116,6 +116,8 @@ test('a thing that a tool provides finds that tool first', () => {
     'agent skills': 'Skillsaw',
     shadcn: 'Joinery',
     offline: 'Dovetail',
+    'event sourcing': 'Ledger',
+    idempotent: 'Ledger',
   };
   for (const [q, name] of Object.entries(cases)) assert.equal(top(q), name, q);
 });
