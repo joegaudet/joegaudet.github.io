@@ -1,4 +1,4 @@
-// Tests for the pure helpers of the workbench CLI. Run: node --test ember-workbench/_release/
+// Tests for the pure helpers of the workbench CLI. Run: node --test ember-workbench/_release/*.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
@@ -13,8 +13,11 @@ import {
   fixPrompt,
   loadPlugin,
   parseDraft,
+  otherPackages,
   parseRepos,
   proseProblems,
+  registryLine,
+  registryVersions,
   steComments,
 } from './workbench.mjs'
 
@@ -120,4 +123,66 @@ test('fixPrompt gives the problems and the draft, and steComments makes help lin
   const file = `${steComments(['line 3: STE-CONTRAST'])}bump: minor\n\n- Add \`Story\`.`
   assert.equal(file.split('\n')[0], '# STE: line 3: STE-CONTRAST')
   assert.deepEqual(parseDraft(file), { bump: 'minor', notes: '- Add `Story`.' })
+})
+
+test('otherPackages finds the PyPI projects and the gems of a tree, with their names', () => {
+  const files = {
+    'python/dovetail-sync/pyproject.toml': '[project]\nname = "dovetail-sync"\nversion = "1.0.0"\n',
+    'python/odd/pyproject.toml': '[tool.uv]\nname = "not-this"\n',
+    'ruby/dovetail-rails/dovetail-rails.gemspec': 'Gem::Specification.new do |spec|\n  spec.name = "dovetail-rails"\nend\n',
+    'ruby/plain/plain.gemspec': 'Gem::Specification.new do |s|\nend\n',
+  }
+  const paths = [...Object.keys(files), 'python/dovetail-sync/README.md', 'packages/core/package.json']
+  assert.deepEqual(otherPackages(paths, (path) => files[path]), [
+    { registry: 'PyPI', name: 'dovetail-sync' },
+    // With no name in the file, the name is the folder of the project or the file of the gem.
+    { registry: 'PyPI', name: 'odd' },
+    { registry: 'RubyGems', name: 'dovetail-rails' },
+    { registry: 'RubyGems', name: 'plain' },
+  ])
+  assert.deepEqual(otherPackages(['packages/core/package.json'], () => ''), [])
+})
+
+test('registryVersions asks PyPI and RubyGems.org for the latest version, or gives unreleased', async () => {
+  const asked = []
+  const fetch = async (url) => {
+    asked.push(url)
+    const docs = {
+      'https://pypi.org/pypi/dovetail-sync/json': { info: { version: '1.0.1' }, urls: [] },
+      'https://rubygems.org/api/v1/gems/dovetail-rails.json': { version: '1.2.0' },
+    }
+    return url in docs ? new Response(JSON.stringify(docs[url])) : new Response('', { status: 404 })
+  }
+  const found = await registryVersions(
+    [
+      { registry: 'PyPI', name: 'dovetail-sync' },
+      { registry: 'PyPI', name: 'dovetail-django' },
+      { registry: 'RubyGems', name: 'dovetail-rails' },
+    ],
+    fetch,
+  )
+  assert.deepEqual(found, [
+    { registry: 'PyPI', name: 'dovetail-sync', version: '1.0.1' },
+    { registry: 'PyPI', name: 'dovetail-django', version: 'unreleased' },
+    { registry: 'RubyGems', name: 'dovetail-rails', version: '1.2.0' },
+  ])
+  assert.ok(asked.includes('https://pypi.org/pypi/dovetail-django/json'))
+})
+
+test('registryVersions gives unknown when a registry does not answer', async () => {
+  const fetch = async () => new Response('', { status: 503 })
+  assert.deepEqual(await registryVersions([{ registry: 'PyPI', name: 'dovetail-sync' }], fetch), [
+    { registry: 'PyPI', name: 'dovetail-sync', version: 'unknown' },
+  ])
+})
+
+test('registryLine lists the PyPI projects and the gems under the line of the tool', () => {
+  assert.equal(
+    registryLine([
+      { registry: 'PyPI', name: 'dovetail-sync', version: 'unreleased' },
+      { registry: 'RubyGems', name: 'dovetail-rails', version: '1.2.0' },
+    ]),
+    '             PyPI dovetail-sync unreleased, RubyGems dovetail-rails 1.2.0',
+  )
+  assert.equal(registryLine([]), null)
 })

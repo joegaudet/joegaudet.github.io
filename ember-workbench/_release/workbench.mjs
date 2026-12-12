@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The Ember Workbench CLI: release one tool or the whole bench, with release notes.
 //
-//   workbench status                     what each tool has that is not released yet
+//   workbench status                     what each tool has that is not released yet, and the
+//                                        version of each PyPI project and gem of the tool
 //   workbench notes <tool> [--dry-run]   write release notes (Claude makes a draft) as a changeset PR;
 //                                        --dry-run shows the changeset and pushes nothing
 //   workbench release <tool>             notes, then release the tool, then update the site
@@ -23,9 +24,11 @@ import { spawnSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { homedir, tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { basename, dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { pypiLatest, rubygemsLatest } from '../release-kit/registry.mjs'
 import { skillsawCli } from '../_tree/skillsaw.mjs'
+import { gemspecName, manifests, pyprojectName } from './trust-publishers.mjs'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const OSS = join(homedir(), '.claude/skills/oss-release')
@@ -115,6 +118,42 @@ export function checkPlugin(mod, name) {
   return p
 }
 
+/**
+ * The PyPI projects and the gems in the paths of a git tree: a pyproject.toml in a folder of
+ * python/, and a .gemspec in a folder of ruby/. `read(path)` gives the text of a file. With no name in the file, the name is
+ * the folder of the project or the file of the gem, as in trust-publishers.mjs.
+ */
+export function otherPackages(paths, read) {
+  const m = manifests(paths)
+  return [
+    ...m.pypi.map((p) => ({ registry: 'PyPI', name: pyprojectName(read(p)) ?? basename(dirname(p)) })),
+    ...m.gems.map((p) => ({ registry: 'RubyGems', name: gemspecName(read(p)) ?? basename(p, '.gemspec') })),
+  ]
+}
+
+/**
+ * The latest version of each package on its registry: 'unreleased' when the registry does not
+ * have the name, and 'unknown' when the registry does not answer.
+ */
+export async function registryVersions(packages, fetch = globalThis.fetch) {
+  return Promise.all(
+    packages.map(async (p) => {
+      try {
+        const latest = await (p.registry === 'PyPI' ? pypiLatest : rubygemsLatest)(p.name, fetch)
+        return { ...p, version: latest.exists ? latest.version : 'unreleased' }
+      } catch {
+        return { ...p, version: 'unknown' }
+      }
+    }),
+  )
+}
+
+/** The second line of a tool in `workbench status`: its PyPI projects and gems, or null. */
+export function registryLine(packages) {
+  if (!packages.length) return null
+  return `${' '.repeat(13)}${packages.map((p) => `${p.registry} ${p.name} ${p.version}`).join(', ')}`
+}
+
 // Finds the module of a plugin from the folder `from` up, then loads and checks it.
 export async function loadPlugin(name, from = process.cwd()) {
   const spec = PLUGINS[name]
@@ -183,16 +222,25 @@ function packages(t) {
     .map((p) => p.name)
 }
 
+// The PyPI projects and the gems on main, with their versions on PyPI and RubyGems.org.
+function otherVersions(t) {
+  fetchMain(t)
+  const paths = git(t, 'ls-tree', '-r', '--name-only', MAIN, '--', 'python', 'ruby').split('\n').filter(Boolean)
+  return registryVersions(otherPackages(paths, (path) => git(t, 'show', `${MAIN}:${path}`)))
+}
+
 function npmVersion(pkg) {
   return run('npm', ['view', pkg, 'version', '--prefer-online'], { allowFail: true }) || 'unreleased'
 }
 
-function status() {
+async function status() {
   for (const t of tools()) {
     const w = pendingWork(t)
     const [pkg] = packages(t)
     console.log(`${nameOf(t).padEnd(12)} npm ${npmVersion(pkg).padEnd(11)} tag ${(w.tag || '-').padEnd(9)} ` +
       `${String(w.commits.length).padStart(3)} commits since, ${w.changesets.length} changesets waiting`)
+    const line = registryLine(await otherVersions(t))
+    if (line) console.log(line)
   }
 }
 

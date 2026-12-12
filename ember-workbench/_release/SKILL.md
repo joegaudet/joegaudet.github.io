@@ -40,7 +40,8 @@ checks the draft, and Claude fixes each problem. It is the skillsaw of the check
 `../_tree/projects.txt` (or `SKILLSAW_REPO`), not of npm: see `../_tree/skillsaw.mjs`. A problem that is left shows as a
 `# STE:` line in `$EDITOR`, where the user edits the notes. The notes become a changeset, so they go into the CHANGELOG and the GitHub release.
 
-- `workbench status`: the npm version, the last tag and the new commits of each tool.
+- `workbench status`: the npm version, the last tag and the new commits of each tool. A tool
+  with PyPI projects or gems gets a second line with the version of each on its registry.
 - `workbench notes <tool> [--dry-run]`: only the notes PR (`--dry-run` pushes nothing).
 - `workbench release <tool>`: the notes, the release, then the site update.
 - `workbench release --all`: the notes for each changed tool, then the release of all of them,
