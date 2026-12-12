@@ -156,6 +156,11 @@
       "permanent": true
     },
     {
+      "source": "/ledger",
+      "destination": "/ledger/",
+      "permanent": true
+    },
+    {
       "source": "/msgid",
       "destination": "/msgid/",
       "permanent": true
@@ -253,6 +258,10 @@
     {
       "source": "/biscuit/:path(.*)",
       "destination": "https://joegaudet.com/biscuit/:path"
+    },
+    {
+      "source": "/ledger/:path(.*)",
+      "destination": "https://joegaudet.com/ledger/:path"
     },
     {
       "source": "/msgid/:path(.*)",

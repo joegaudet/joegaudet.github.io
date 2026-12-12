@@ -37,5 +37,6 @@ export const SITES = [
   { repo: 'truss' },
   { repo: 'inlay' },
   { repo: 'biscuit' },
+  { repo: 'ledger' },
   { repo: 'msgid' },
 ].map(site);
