@@ -23,6 +23,11 @@ libraries use this kit.
   default folder and the notes.
 - `tests/copy-engine.test.mjs` tests both files on a small repo in a temporary folder.
 
+A note of `copy.config.json` shows after `add`. Give it `"unless": "<package>"` to hide it when
+the app has that package. Give it `"items": [...]` to show it only when `add` copies one of
+those items, or an item that imports one of them. A `.d.ts` file that declares a module
+(`declare module 'js-quantities'`) is copied with each item that imports that module.
+
 Run the tests: `node --test tests/*.test.mjs`.
 
 ## Add the CLI to a library
