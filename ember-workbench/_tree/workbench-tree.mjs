@@ -4,7 +4,9 @@
 //   workbench-tree build              write the Workbench page (out/index.html) in the frame of the
 //                                     skillsaw knowledge base: the side column has each project, its root
 //                                     pages and the documents under each; the main column has one pane for
-//                                     the tools, then one for each root page, with a row for each kind
+//                                     the tools, then one for each root page, with a row for each kind.
+//                                     It also writes index.json next to the page: the same tree as data,
+//                                     for the Lumberyard server and for agents
 //   workbench-tree build --public     write the public Workbench page of the site
 //                                     (../knowledge-base/index.html, https://ember-workbench.dev/knowledge-base/).
 //                                     Each page link must be a URL: a URL under tracker.pagesUrl, else a
@@ -85,6 +87,10 @@ const BUNDLE_DIR = '.skillsaw/publish/tree'
 /** The mark of a Workbench page. The build never writes over a file with no mark. */
 const MARK = '<meta name="workbench-tree" content="1">'
 const SKILLSAW_KB = '<meta name="skillsaw:tree" content="1">'
+/** The file name of the index, next to the Workbench page, and its mark. */
+const INDEX = 'index.json'
+const INDEX_VERSION = 1
+const GENERATOR = 'workbench-tree'
 const CLAUDE_URL = /^https:\/\/claude\.ai\/[^\s"'<>]*$/
 const HTTP = /^https?:\/\/[^\s"'<>]+$/
 const SCHEME = /^[a-z][a-z0-9+.-]*:/i
@@ -339,9 +345,10 @@ export function readJson(file, fallback) {
 /** What the tree needs from one page: the parts that `skillsaw tree` reads too. */
 function readPage(file, node) {
   const kind = node.key.split('/')[0]
-  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '', sections: [] }
-  if (!existsSync(file)) return page
-  const doc = sk.parse(readFileSync(file, 'utf8'))
+  const page = { kind, file, title: node.title || node.key, status: node.state, state: node.state, owner: '', summary: '', date: '', changes: [], facts: '', sections: [], anchors: [], sha256: '' }
+  if (!file || !existsSync(file)) return page
+  const bytes = readFileSync(file)
+  const doc = sk.parse(bytes.toString('utf8'))
   const cells = doc.findAll('dd').filter((dd) => dd.attrs['data-meta'])
   const cell = (name) => cells.find((dd) => dd.attrs['data-meta'] === name)
   const status = cell('status')
@@ -362,7 +369,20 @@ function readPage(file, node) {
     replacedBy: status?.findAll('a')[0]?.attrs.href,
     facts: factsOf(kind, doc),
     sections: search.pageSections(doc),
+    anchors: anchorsOf(doc),
+    sha256: createHash('sha256').update(bytes).digest('hex'),
   }
+}
+
+/** Each `main.sheet section[id]` with an `h2` child, in page order: the parts that a comment can name. */
+function anchorsOf(doc) {
+  const main = doc.findAll('main', 'sheet')[0] ?? doc
+  return main
+    .findAll('section')
+    .filter((s) => s.attrs.id)
+    .map((s) => ({ id: s.attrs.id, h2: s.elements().find((e) => e.tag === 'h2') }))
+    .filter((s) => s.h2)
+    .map((s) => ({ id: s.id, title: flat(s.h2.text()) }))
 }
 
 /** One project: its groups, with the pages as nodes, and the files and links of its knowledge base. */
@@ -771,6 +791,63 @@ function writeIfChanged(file, data) {
   return true
 }
 
+/**
+ * The tree as data: the `index.json` that the Lumberyard server reads (server/src/index-source.ts).
+ * Like `render`, it writes nothing, and the same projects give the same data on each day.
+ */
+export function indexOf(projects, from, family = readJson(FAMILY, {}), pub = false) {
+  const pages = []
+  const out = projects.map((p) => ({
+    slug: p.slug,
+    repo: p.repo,
+    name: p.name,
+    docs: p.url ?? '',
+    pagesUrl: p.pagesUrl ?? '',
+    kb: kbHref(p, from),
+    problem: p.problem ?? '',
+    groups: p.groups.map((g) => {
+      const ids = []
+      const visit = (nodes, parent) =>
+        nodes.forEach((n) => {
+          const id = `${p.slug}/${n.key}`
+          ids.push(id)
+          pages.push({
+            id,
+            project: p.slug,
+            key: n.key,
+            kind: n.kind,
+            title: n.title,
+            status: n.status,
+            state: n.state,
+            owner: n.owner,
+            summary: n.summary,
+            date: n.date,
+            url: pageHref(p, n, from),
+            parent,
+            group: g.title,
+            sections: n.anchors ?? [],
+            sha256: n.sha256 ?? '',
+            changes: n.changes,
+          })
+          visit(n.children, id)
+        })
+      visit(g.nodes, null)
+      return { id: g.id, title: g.title, summary: g.summary, pages: ids }
+    }),
+  }))
+  const changed = pages.flatMap((page) => page.changes.map((c) => c.date)).filter((d) => DATE.test(d)).sort().at(-1) ?? ''
+  return { version: INDEX_VERSION, generator: GENERATOR, name: family.workbench?.name ?? 'Ember Workbench', url: pub ? PUBLIC.url : null, changed, projects: out, pages }
+}
+
+/** The `generator` of an index file, or '' when the file is not such an index. */
+function indexGenerator(file) {
+  try {
+    return JSON.parse(readFileSync(file, 'utf8'))?.generator ?? ''
+  } catch {
+    return ''
+  }
+}
+
 // ---- the actions ----
 
 const sha256 = (file) => createHash('sha256').update(readFileSync(file)).digest('hex')
@@ -784,6 +861,9 @@ export function build({ projects: list = DEFAULTS.projects, out, public: pub = f
   out = resolve(out ?? (pub ? PUBLIC.out : DEFAULTS.out))
   if (existsSync(out) && !readFileSync(out, 'utf8').includes(MARK))
     throw new Error(`${out} is not a Workbench page of workbench-tree: give a different --out`)
+  const index = join(dirname(out), INDEX)
+  if (existsSync(index) && indexGenerator(index) !== GENERATOR)
+    throw new Error(`${index} is not an index of workbench-tree: give a different --out`)
   let projects = loadProjects(list).map(readProject)
   if (pub) {
     projects = projects.map(publicView)
@@ -799,9 +879,10 @@ export function build({ projects: list = DEFAULTS.projects, out, public: pub = f
   const found = searchFiles(projects, out, pub)
   const text = render(projects, out, undefined, pub, found.conf)
   writeIfChanged(out, text)
+  writeIfChanged(index, `${JSON.stringify(indexOf(projects, out, undefined, pub), null, 2)}\n`)
   for (const [name, data] of found.files) writeIfChanged(join(found.dir, name), data)
   const pages = projects.reduce((sum, p) => sum + walk(p.groups).length, 0)
-  return { out, projects, pages, sections: found.index.chunks.length, vectors: Boolean(found.conf.vectors) }
+  return { out, index, projects, pages, sections: found.index.chunks.length, vectors: Boolean(found.conf.vectors) }
 }
 
 /** Writes model.bin from the files of the model: from Hugging Face, or from the folder `from`. */
@@ -903,9 +984,10 @@ async function main(argv) {
   const [action, ...args] = rest
   const opts = { projects: flags.projects ? resolve(flags.projects) : DEFAULTS.projects, out: flags.out ? resolve(flags.out) : DEFAULTS.out }
   if (action === 'build') {
-    const { out, projects, pages, sections, vectors } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
+    const { out, index, projects, pages, sections, vectors } = build({ ...opts, out: flags.out ? opts.out : undefined, public: flags.public })
     const full = projects.filter((p) => walk(p.groups).length)
     console.log(`${tilde(out)}: ${plural(pages, 'page')} in ${plural(full.length, 'project')}`)
+    console.log(`${tilde(index)}: the same tree as data`)
     console.log(`  search: ${plural(sections, 'section')}, ${vectors ? 'full text and vectors' : 'full text only'}`)
     for (const p of full) console.log(`  ${p.name}: ${walk(p.groups).length}`)
   } else if (action === 'show') console.log(show({ ...opts, links: flags.links }).join('\n'))
