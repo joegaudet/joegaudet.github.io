@@ -164,13 +164,20 @@ export function pageIsDark() {
 
 /** The tool of a tool site: the tool whose home is a folder of this address. */
 export function toolOfPage(tools, path = location.pathname) {
+  const folder = path.split('/')[1] ?? '';
   return (
     tools.find((t) => {
       const home = new URL(t.href).pathname;
       return home.length > 1 && (path === home.replace(/\/$/, '') || path.startsWith(home));
-    }) ?? null
+    }) ??
+    // The card of a tool on the bench has no link to its site. Its site is the folder of its ID.
+    tools.find((t) => folder && (t.id === folder || t.id === `ember-${folder}`)) ??
+    null
   );
 }
+
+/** The home page of the open tool site: its first folder. */
+const siteHome = () => new URL(`/${location.pathname.split('/')[1]}/`, location.origin).href;
 
 /** The address of a page with no hash, so that two links to one page are the same. */
 const pageKey = (href) => {
@@ -202,7 +209,7 @@ function pageCommands(ui, ctx) {
           keywords: [ctx.here.name, a.id, ...(a.id === 'install' ? ['npm'] : [])],
           glyph: a.run ? '$' : '↗',
           stay: Boolean(a.run),
-          href: a.href,
+          href: a.id === 'open' ? siteHome() : a.href,
           run: a.run,
         }))
     : [];
