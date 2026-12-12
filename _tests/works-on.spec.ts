@@ -31,7 +31,13 @@ const rack = renderRack(
         label: 'Command servers',
         entries: ['rails', 'django', 'fastapi', 'express', 'fastify', 'hono', 'nextjs'].map((h) => entry(h)).concat(entry('laravel', null)),
       },
-      { label: 'Stores and telemetry', entries: ['elasticsearch', 'otel', 'efcore', 'opa'].map((h) => entry(h)) },
+      {
+        label: 'Stores and telemetry',
+        entries: ['elasticsearch', 'otel', 'efcore', 'opa']
+          .map((h) => entry(h))
+          // A long command, as a scoped npm package and its peer have.
+          .map((e) => (e.host === 'otel' ? { ...e, install: 'pnpm add @fixture-ts/authz @fixture-ts/identity-supabase-adapter' } : e)),
+      },
     ],
     targets: [],
   },
@@ -159,6 +165,26 @@ test.describe('Works on rack', () => {
       await expect(panel(page, 'django').locator('.wo-panel-head')).not.toBeInViewport();
       await gem(page, 'Django').click();
       await expect(panel(page, 'django').locator('.wo-panel-head')).toBeInViewport({ ratio: 1 });
+    });
+
+    test('a long install command wraps inside its box, with no scroll area', async ({ page }) => {
+      await page.goto(`${ORIGIN}/#servers-otel`);
+      const code = panel(page, 'otel').locator('.wo-install code');
+      await expect(code).toBeVisible();
+      const { scroll, client, right, boxRight } = await code.evaluate((node) => ({
+        scroll: node.scrollWidth,
+        client: node.clientWidth,
+        right: node.getBoundingClientRect().right,
+        boxRight: node.parentElement!.getBoundingClientRect().right,
+      }));
+      expect(scroll).toBeLessThanOrEqual(client);
+      expect(right).toBeLessThanOrEqual(boxRight);
+    });
+
+    test('the address of a panel heading opens that panel (a search index links the heading)', async ({ page }) => {
+      await page.goto(`${ORIGIN}/#servers-hono-title`);
+      await expect(panel(page, 'hono')).toBeVisible();
+      await expect(gem(page, 'Hono')).toHaveAttribute('aria-current', 'true');
     });
 
     test('a link to a host shows its panel', async ({ page }) => {

@@ -416,7 +416,9 @@ plugs into, such as Rails, Postgres or Vault. The kit in `works-on/` writes the 
 
 - Put the rack at the top of the server section, `<section id="servers">`. A site with no server
   section gets one before Install, and the bar gets a Servers link. Keep each `id` that the page
-  has.
+  has. When the server packages are the subject of a section with another id (Formwright:
+  `#idempotency`), put the rack at the top of that section. The panels keep the ids
+  `servers-<host>`.
 - The eyebrow of the section is "Works on". The heading names the hosts, for example "Server
   packages for Rails, Django, FastAPI, Laravel and Node". Do not write "Works on" as the heading.
 - Put the hosts in shelves by kind, for example "Command servers" and "Search engines". Put the
@@ -426,7 +428,10 @@ plugs into, such as Rails, Postgres or Vault. The kit in `works-on/` writes the 
 - Do not draw a host gem by hand, and do not use the logo of a host. Add the host to
   `works-on/hosts.json`, and build the gems (`_src/gems/README.md`).
 - The text and the tables of the section stay under the rack. Move a code sample of one host into
-  the `snippet` of its entry, so the sample shows in its panel.
+  the `snippet` of its entry, so the sample shows in its panel. A site that colours its code when
+  it builds (Shiki) has no snippets yet: the kit writes a snippet as plain text.
+- A package with no release shows its install command with no Copy button, and "After the
+  release". A line for a build file (Gradle, Maven) has `"shell": false`, so it has no `$`.
 - Each panel has the id `servers-<host>`. A link from another page or from the command palette
   opens that panel.
 

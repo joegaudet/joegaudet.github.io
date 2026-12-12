@@ -1,6 +1,7 @@
 // Tests for the Works on kit (ember-workbench/works-on/) and the host gems.
 // Run with `node --test _tests/works-on.test.mjs` from the repo root.
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -168,8 +169,29 @@ describe('renderRack', () => {
 
   it('escapes the text of the settings, and shows a sample as text', () => {
     assert.match(html, /Rails &lt;with&gt; undo &amp; redo\./)
-    assert.match(html, /<pre class="wo-snippet"><code class="language-ruby">class RenameNote &lt; Scribe::Command\nend<\/code><\/pre>/)
+    assert.match(html, /<pre class="wo-snippet" tabindex="0"><code class="language-ruby">class RenameNote &lt; Scribe::Command\nend<\/code><\/pre>/)
     assert.match(html, /data-copy="bundle add scribe-rails" hidden>Copy<\/button>/)
+  })
+
+  it('gives a package with no release no Copy button, and says when the command works', () => {
+    const panel = html.slice(html.indexOf('id="servers-laravel"'), html.indexOf('id="servers-meilisearch"'))
+    assert.match(panel, /<div class="wo-install"><code>composer require joegaudet\/scribe-laravel<\/code><span class="wo-later">After the release<\/span><\/div>/)
+    assert.doesNotMatch(panel, /wo-copy/)
+  })
+
+  it('does not repeat the language when it is the name of the host', () => {
+    const c = config()
+    c.shelves[1].entries[0] = { ...c.shelves[1].entries[0], host: 'node' }
+    const node = renderRack(c, hosts)
+    assert.match(node, /<h3 id="servers-node-title">Node<\/h3>/)
+    assert.match(html, /<h3 id="servers-rails-title">Rails <span class="wo-lang">Ruby<\/span><\/h3>/)
+  })
+
+  it('shows a line for a build file with no shell prompt', () => {
+    const c = config()
+    Object.assign(c.shelves[1].entries[0], { install: 'implementation("com.example:scribe:1.0.0")', shell: false })
+    assert.match(renderRack(c, hosts), /<div class="wo-install is-line"><code>implementation\(&quot;com.example:scribe:1.0.0&quot;\)<\/code>/)
+    assert.match(html, /<div class="wo-install"><code>bundle add scribe-rails<\/code>/)
   })
 
   it('sets the accent of the site', () => {
@@ -251,6 +273,19 @@ describe('a repo with a copy of the kit', () => {
     assert.match(problems, /rack.css has a hand edit/)
   })
 
+  it('--from writes the racks with the new copy, not with the old script that runs', async () => {
+    const root = repo()
+    await copyKit(root, kit)
+    // An old copy: its rack has another shelf label.
+    const copy = join(root, 'scripts/workbench-works-on/works-on.mjs')
+    writeFileSync(copy, readFileSync(copy, 'utf8').replace('<span>${esc(shelf.label)}</span>', '<span>OLD ${esc(shelf.label)}</span>'))
+    execFileSync(process.execPath, [copy], { cwd: root })
+    assert.match(readFileSync(join(root, 'docs/site/index.html'), 'utf8'), /OLD Command servers/)
+    execFileSync(process.execPath, [copy, '--from', kit], { cwd: root })
+    assert.doesNotMatch(readFileSync(join(root, 'docs/site/index.html'), 'utf8'), /OLD/)
+    assert.deepEqual(check(root), [])
+  })
+
   it('finds an entry whose folder is not in the repo', async () => {
     const root = repo()
     await copyKit(root, kit)
@@ -311,6 +346,20 @@ describe('registries', () => {
 
 // A host page can style `nav`, `nav ul` and `nav li a` (Pico does). The rack is a nav, so the kit
 // CSS must set each property that those rules change, with a selector that wins.
+describe('hosts.json aliases', () => {
+  it('gives no host the name of a job of a tool, so "offline" finds Dovetail and not a host', () => {
+    const jobs = ['offline', 'realtime', 'search', 'forms', 'maps', 'auth', 'undo']
+    for (const h of hosts.hosts) for (const job of jobs) assert.ok(!h.aliases.includes(job), `${h.id} has the alias "${job}"`)
+  })
+})
+
+describe('rack.js', () => {
+  const js = readFileSync(join(kit, 'rack.js'), 'utf8')
+  it('opens a panel from the address of its heading too (#servers-<host>-title, from a search index)', () => {
+    assert.match(js, /\(\?:-title\)\?\$/)
+  })
+})
+
 describe('rack.css', () => {
   const css = readFileSync(join(kit, 'rack.css'), 'utf8')
   const rule = selector => {
@@ -330,5 +379,159 @@ describe('rack.css', () => {
 
   it('keeps a gap between a shelf label and its count', () => {
     assert.match(rule('.wo-shelf-label'), /gap: \d+px;/)
+  })
+
+  it('wraps a long install command, so the line is not a scroll area that a keyboard cannot reach', () => {
+    assert.match(rule('.wo-install code'), /white-space: normal;/)
+    assert.match(rule('.wo-install code'), /overflow-wrap: anywhere;/)
+    assert.doesNotMatch(rule('.wo-install code'), /overflow-x: auto/)
+    assert.match(rule('.wo-install.is-line code::before'), /content: none;/)
+  })
+})
+
+// The hub side: collect.mjs reads the works-on file of each tool and writes works-on.js, the
+// "Works on" row of each card and the filter of the Workbench page.
+describe('collect.mjs', async () => {
+  const { FILTER_END, FILTER_START, ROW_END, ROW_START, cardsOf, collect, renderModule, stampHub } = await import(
+    '../ember-workbench/works-on/collect.mjs'
+  )
+  const card = (id, site) => `<article class="card" id="${id}" data-tool="${id}" style="--tint: var(--${id})">
+  <div class="card-body">
+    <div class="card-title"><img src="images/logos/${id}.svg" alt="" width="28" height="28" /><h4><a href="${site}">${id}</a></h4></div>
+    <p>The text of ${id}.</p>
+    <ul class="card-links">
+      <li><a href="${site}">Docs</a></li>
+    </ul>
+  </div>
+</article>`
+  const hub = `<section id="libraries"><div class="section-head"><h2>Libraries</h2><p>Text.</p>
+${FILTER_START}
+${FILTER_END}
+</div>
+${card('scribe', 'https://ember-workbench.dev/scribe/')}
+${card('ember-joinery', 'https://ember-workbench.dev/joinery/')}
+</section>
+<section id="apps">${card('benchdog', 'https://ember-workbench.dev/benchdog/')}</section>`
+  const many = ['express', 'fastify', 'hono', 'koa', 'nestjs', 'nextjs', 'remix', 'rails', 'django', 'fastapi', 'flask']
+  const benchdog = {
+    tool: 'benchdog',
+    name: 'Benchdog',
+    repo: 'https://github.com/joegaudet/benchdog',
+    shelves: [
+      {
+        label: 'Server frameworks',
+        entries: many.map(host => ({
+          host,
+          package: `benchdog-${host}`,
+          registry: 'npm',
+          version: host === 'fastapi' ? null : '0.1.0',
+          path: `packages/${host}`,
+          install: `npm i benchdog-${host}`,
+          note: 'A note.',
+        })),
+      },
+      {
+        label: 'Stores',
+        entries: [{ host: 'redis', package: 'benchdog-redis', registry: 'npm', version: '0.1.0', path: 'packages/redis', install: 'npm i benchdog-redis', note: 'A note.' }],
+      },
+    ],
+    targets: [],
+  }
+  const configs = new Map([
+    ['scribe', config()],
+    ['benchdog', benchdog],
+  ])
+
+  it('reads the tools and their sites from the cards of the page, in the order of the page', () => {
+    assert.deepEqual(cardsOf(hub), [
+      { id: 'scribe', site: 'https://ember-workbench.dev/scribe/' },
+      { id: 'ember-joinery', site: 'https://ember-workbench.dev/joinery/' },
+      { id: 'benchdog', site: 'https://ember-workbench.dev/benchdog/' },
+    ])
+  })
+
+  it('keeps only the tools with a works-on file, and only the hosts that a tool uses', () => {
+    const data = collect(cardsOf(hub), configs, hosts)
+    assert.deepEqual(Object.keys(data.TOOLS), ['scribe', 'benchdog'])
+    assert.equal(data.TOOLS.scribe.site, 'https://ember-workbench.dev/scribe/')
+    assert.deepEqual(data.TOOLS.scribe.entries[1], {
+      host: 'laravel',
+      package: 'joegaudet/scribe-laravel',
+      registry: 'packagist',
+      version: null,
+      install: 'composer require joegaudet/scribe-laravel',
+      shelf: 0,
+    })
+    assert.deepEqual(Object.keys(data.HOSTS).sort(), [...many, 'laravel', 'meilisearch', 'rails', 'redis'].filter((h, i, a) => a.indexOf(h) === i).sort())
+    assert.deepEqual(data.HOSTS.rails, { name: 'Rails', kind: 'framework', language: 'Ruby', aliases: ['ruby on rails', 'ror', 'ruby'] })
+  })
+
+  it('refuses a works-on file that the kit does not accept', () => {
+    const bad = new Map([['scribe', { ...config(), shelves: [{ label: 'X', entries: [{ ...config().shelves[0].entries[0], host: 'nope' }] }] }]])
+    assert.throws(() => collect(cardsOf(hub), bad, hosts), /scribe: .*nope/)
+  })
+
+  it('writes a module that the palette and the page import', async () => {
+    const data = collect(cardsOf(hub), configs, hosts)
+    const text = renderModule(data)
+    assert.match(text, /^\/\/ Written by ember-workbench\/works-on\/collect\.mjs/)
+    const dir = mkdtempSync(join(tmpdir(), 'wo-collect-'))
+    writeFileSync(join(dir, 'works-on.js'), text)
+    const mod = await import(join(dir, 'works-on.js'))
+    assert.deepEqual(mod.TOOLS, data.TOOLS)
+    assert.deepEqual(mod.HOSTS, data.HOSTS)
+  })
+
+  it('writes a row of host gems in each card with a works-on file, with the first shelf in view', () => {
+    const out = stampHub(hub, collect(cardsOf(hub), configs, hosts))
+    const row = id => {
+      const at = out.indexOf(`data-tool="${id}"`)
+      const end = out.indexOf('</article>', at)
+      return out.slice(at, end)
+    }
+    assert.equal(row('ember-joinery').includes(ROW_START), false)
+    const scribe = row('scribe')
+    assert.ok(scribe.indexOf(ROW_START) < scribe.indexOf('<ul class="card-links">'))
+    assert.match(scribe, /data-hosts="rails laravel meilisearch"/)
+    assert.match(scribe, /<li data-host="laravel" data-package="joegaudet\/scribe-laravel" class="is-next"><img src="images\/hosts\/laravel\.svg" alt="Laravel, next release"/)
+    // The search engine is on the second shelf: it is in the row, hidden, until the filter needs it.
+    assert.match(scribe, /<li data-host="meilisearch" data-package="@scribe-ts\/meilisearch" hidden>/)
+    assert.match(scribe, /<a class="wo-card-more" href="https:\/\/ember-workbench\.dev\/scribe\/#servers">\+1 more<span class="wo-sr"> host<\/span><\/a>/)
+    // At most ten gems are in view.
+    const bench = row('benchdog')
+    assert.equal((bench.match(/<li data-host="[^"]+" data-package="[^"]+"( class="is-next")?>/g) ?? []).length, 10)
+    assert.match(bench, />\+2 more<span class="wo-sr"> hosts<\/span>/)
+  })
+
+  it('writes the filter: the frameworks and runtimes by language, with the number of tools', () => {
+    const out = stampHub(hub, collect(cardsOf(hub), configs, hosts))
+    const filter = out.slice(out.indexOf(FILTER_START), out.indexOf(FILTER_END))
+    const chips = [...filter.matchAll(/data-on="([^"]+)"/g)].map(m => m[1])
+    assert.deepEqual(chips, ['rails', 'django', 'fastapi', 'flask', 'laravel', 'express', 'fastify', 'hono', 'koa', 'nestjs', 'nextjs', 'remix'])
+    assert.match(filter, /data-on="rails" aria-pressed="false"><img src="images\/hosts\/rails\.svg" alt="" width="22" height="22" \/>Rails <span class="wo-chip-count">2<span class="wo-sr"> tools<\/span><\/span><\/button>/)
+    assert.match(filter, /<span class="wo-lang-name">PHP<\/span>/)
+    assert.doesNotMatch(filter, /data-on="redis"/)
+  })
+
+  it('is stable: a second run changes nothing, and a card with no file loses its row', () => {
+    const data = collect(cardsOf(hub), configs, hosts)
+    const once = stampHub(hub, data)
+    assert.equal(stampHub(once, data), once)
+    const fewer = collect(cardsOf(hub), new Map([['benchdog', benchdog]]), hosts)
+    assert.equal(stampHub(once, fewer).includes('data-tool="scribe"') && stampHub(once, fewer).split(ROW_START).length, 2)
+  })
+})
+
+describe('the Workbench page', async () => {
+  const { stampHub } = await import('../ember-workbench/works-on/collect.mjs')
+  const data = await import('../ember-workbench/works-on/works-on.js')
+  const page = readFileSync(new URL('../ember-workbench/index.html', import.meta.url), 'utf8')
+
+  it('has the card rows and the filter of works-on.js (run collect.mjs after a change)', () => {
+    assert.equal(squash(stampHub(page, data)), squash(page))
+  })
+
+  it('has a gem for each host of works-on.js', () => {
+    for (const id of Object.keys(data.HOSTS)) assert.ok(existsSync(join(images, `${id}.svg`)), id)
   })
 })
