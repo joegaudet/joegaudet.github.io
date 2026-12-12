@@ -129,10 +129,15 @@ export function toolFields(tool) {
   return fields;
 }
 
-/** An item to search: `fields` is a list of { key, text, entry?, decay? }. */
-export function prepareItem(item, fields) {
+/**
+ * An item to search: `fields` is a list of { key, text, entry?, decay? }. With `fuzzy: false`, a
+ * word must be in a field: the letters of a word in order ("dvtl") do not match. The sections of a
+ * page use it, because their titles are many and long.
+ */
+export function prepareItem(item, fields, { fuzzy = true } = {}) {
   return {
     item,
+    fuzzy,
     fields: fields.map((f) => ({ ...f, weight: WEIGHT[f.key] ?? 1, decay: f.decay ?? 1, p: prepare(f.text) })),
   };
 }
@@ -179,7 +184,7 @@ export function search(index, query) {
         mark(i, [m.range], pts);
         best = Math.max(best, pts);
       });
-      if (!best) {
+      if (!best && p.fuzzy !== false) {
         const name = p.fields.findIndex((f) => f.key === 'name');
         const ranges = name >= 0 ? fuzzyField(p.fields[name].p, token) : null;
         if (ranges) {
@@ -233,4 +238,29 @@ export function search(index, query) {
 export function marksOf(result, key) {
   const i = result.fields.findIndex((f) => f.key === key);
   return i >= 0 ? (result.marks.get(i) ?? []) : [];
+}
+
+/**
+ * A part of a long text, about `width` characters, around its first marked range. The ranges move
+ * to the part. "…" shows where the part cuts the text.
+ */
+export function snippet(text, ranges = [], width = 160) {
+  const merged = mergeRanges(ranges);
+  if (text.length <= width) return { text, ranges: merged };
+  const first = merged[0];
+  let start = 0;
+  if (first && first[1] > width - 24) {
+    start = Math.max(0, first[0] - Math.floor(width / 3));
+    const space = text.indexOf(' ', start);
+    if (space >= 0 && space < first[0]) start = space + 1;
+  }
+  let end = Math.min(text.length, start + width);
+  const space = text.lastIndexOf(' ', end);
+  if (end < text.length && space > start + width / 2 && (!first || space >= first[1])) end = space;
+  const pre = start > 0 ? '…' : '';
+  const shift = pre.length - start;
+  return {
+    text: pre + text.slice(start, end).trimEnd() + (end < text.length ? '…' : ''),
+    ranges: merged.filter(([s, e]) => e > start && s < end).map(([s, e]) => [Math.max(s, start) + shift, Math.min(e, end) + shift]),
+  };
 }

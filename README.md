@@ -39,6 +39,27 @@ and its root directory is `ember-workbench/`.
   (and www) to ember-workbench.dev with a permanent redirect.
 - The plan for the move is `~/dev/workbench-domain-move-plan.md`.
 
+## The command palette
+
+`ember-workbench/command-palette/` is the search of the Workbench (⌘K, Ctrl+K, `/` or the search
+button in the bar). It is on the Workbench page and on each tool site: the middleware
+(`ember-workbench/middleware.js`) adds `page.css` and `boot.js` to each HTML page that it proxies.
+A page with `<meta name="workbench-palette" content="off">` does not get it. The palette is in a
+shadow root, so the CSS of a site does not change it.
+
+On a tool site, the palette shows three groups: the sections of the open page, the sections of the
+guide of the tool, then the other tools. A site with a Scribe palette gives its own
+`search-index.json`. For the other sites, `command-palette/guides/<id>.json` is the guide index.
+Make these files again after a guide changes (Playwright opens each page of each guide):
+
+```bash
+node ember-workbench/_src/palette-guides.mjs                # all the tools
+node ember-workbench/_src/palette-guides.mjs --only dovetail
+```
+
+On a site with a Scribe palette or a Kolay guide search, the Workbench button takes the place of
+that search, and the palette gets Ctrl+K. On other sites, a Ctrl+K handler of the site stays first.
+
 ## The Workbench tree
 
 `ember-workbench/_tree/` is a Claude Code skill that is only for us (`workbench-tree`). It makes one

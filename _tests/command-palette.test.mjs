@@ -1,10 +1,19 @@
 // The search and the terms of the command palette (ember-workbench/command-palette/).
 // Run: node --test command-palette.test.mjs
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { TERMS } from '../ember-workbench/command-palette/terms.js';
-import { matchField, prepare, prepareItem, search, segments, tokenize, toolFields } from '../ember-workbench/command-palette/search.js';
+import {
+  matchField,
+  prepare,
+  prepareItem,
+  search,
+  segments,
+  snippet,
+  tokenize,
+  toolFields,
+} from '../ember-workbench/command-palette/search.js';
 import { tools } from './tools.mjs';
 
 const page = readFileSync(new URL('../ember-workbench/index.html', import.meta.url), 'utf8');
@@ -141,4 +150,60 @@ test('an empty query gives each tool, in the order of the page', () => {
     tools.map((t) => t.id),
   );
   assert.deepEqual(tokenize(' Real-Time  SYNC '), ['realtime', 'sync']);
+});
+
+test('a snippet shows the part of a long text around the match', () => {
+  const text = 'one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen';
+  const at = text.indexOf('twelve');
+  const cut = snippet(text, [[at, at + 6]], 40);
+  assert.ok(cut.text.length <= 42);
+  assert.ok(cut.text.startsWith('…') && cut.text.endsWith('…'));
+  const [[from, to]] = cut.ranges;
+  assert.equal(cut.text.slice(from, to), 'twelve');
+  // A short text, or no match: the start of the text.
+  assert.deepEqual(snippet('short text', []), { text: 'short text', ranges: [] });
+  assert.equal(snippet(text, [], 20).text.startsWith('one two'), true);
+});
+
+test('a section matches words, not scattered letters', () => {
+  const section = { name: 'The offline queue', description: 'Writes wait in a queue until the network comes back.' };
+  const fields = [
+    { key: 'name', text: section.name, weight: 10 },
+    { key: 'description', text: section.description, weight: 2 },
+  ];
+  const strict = prepareItem(section, fields, { fuzzy: false });
+  const loose = prepareItem(section, fields);
+  assert.equal(search([strict], 'offline').length, 1);
+  assert.equal(search([strict], 'toq').length, 0);
+  assert.equal(search([loose], 'toq').length, 1);
+});
+
+// The guide indexes (command-palette/guides/), from _src/palette-guides.mjs.
+const GUIDES = new URL('../ember-workbench/command-palette/guides/', import.meta.url);
+const guides = readdirSync(GUIDES).filter((f) => f.endsWith('.json'));
+
+test('each guide index is for a tool, and its pages are in the folder of that tool', () => {
+  assert.ok(guides.length >= 10, `only ${guides.length} guide indexes`);
+  for (const file of guides) {
+    const data = JSON.parse(readFileSync(new URL(file, GUIDES), 'utf8'));
+    const tool = tools.find((t) => `${t.id}.json` === file);
+    assert.ok(tool, `${file} names no tool`);
+    assert.equal(data.v, 1);
+    assert.equal(data.tool, tool.id);
+    // The first folder of the site, the guide or the docs of the tool: /dovetail/.
+    const start = tool.site ?? tool.links.guide ?? tool.links.docs;
+    const site = `/${new URL(start).pathname.split('/')[1]}/`;
+    assert.ok(data.root.startsWith(site), `${file}: ${data.root} is not in ${site}`);
+    assert.ok(data.pages.length > 0, `${file} has no pages`);
+    for (const page of data.pages) {
+      assert.ok(page.url.startsWith(site), `${file}: ${page.url}`);
+      assert.ok(page.title, `${file}: ${page.url} has no title`);
+      for (const s of page.sections) {
+        assert.equal(typeof s.title, 'string');
+        assert.ok(s.title.length > 0 && !/[#¶§]$/.test(s.title), `${file}: "${s.title}"`);
+        assert.ok([1, 2, 3, 4].includes(s.level));
+        assert.ok(s.text.length <= 320);
+      }
+    }
+  }
 });

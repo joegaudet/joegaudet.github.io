@@ -1,0 +1,202 @@
+/* The rules of the command palette for the page itself: the search button of the bar, the lock of
+   the scroll, and the flash of a part of the page that the palette goes to. The palette has its
+   own rules in palette.css, in its shadow root.
+
+   Each Workbench site loads this file: the Workbench page in its <head>, a tool site through the
+   middleware of ember-workbench.dev. The bar is the same on each site (BRAND.md, section 2), so
+   the button is the same too. The sizes are in pixels, because Pico makes rem larger. */
+
+html.cp-lock {
+  overflow: hidden;
+}
+
+/* The search button. These rules fit a light or a dark header (the header of an Ember guide); the
+   rules after them are for the dark bar of a site. */
+.cp-trigger {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font:
+    500 14px/1 Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cp-trigger:hover {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.cp-trigger svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+}
+
+.cp-trigger .cp-trigger-label,
+.cp-trigger .cp-trigger-key {
+  display: none;
+}
+
+body .site-nav .cp-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: auto;
+  height: 36px;
+  margin: 0;
+  padding: 0 5.6px 0 12px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  border-radius: 999px;
+  outline-offset: 2px;
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: none;
+  color: #cbd5e1;
+  font:
+    500 14px/1 Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+body .site-nav .cp-trigger:hover {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.06);
+  color: #f8fafc;
+}
+
+body .site-nav .cp-trigger svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: currentColor;
+}
+
+/* The key is generated content, so the visible text of the button is "Search": its name has that
+   text (WCAG 2.5.3). */
+body .site-nav .cp-trigger-label,
+body .site-nav .cp-trigger-key {
+  display: inline;
+}
+
+body .site-nav .cp-trigger-key::after {
+  content: attr(data-key);
+}
+
+body .site-nav .cp-trigger-key {
+  padding: 4px 6px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: #cbd5e1;
+  font:
+    500 11px/1 'JetBrains Mono',
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+
+/* A narrow window, or a bar with no room (boot.js adds "is-tight"): only the glass. */
+@media (max-width: 1099px) {
+  body .site-nav .cp-trigger {
+    justify-content: center;
+    width: 36px;
+    padding: 0;
+  }
+
+  body .site-nav .cp-trigger-label,
+  body .site-nav .cp-trigger-key {
+    display: none;
+  }
+}
+
+body .site-nav .cp-trigger.is-tight {
+  justify-content: center;
+  width: 36px;
+  padding: 0;
+}
+
+body .site-nav .cp-trigger.is-tight .cp-trigger-label,
+body .site-nav .cp-trigger.is-tight .cp-trigger-key {
+  display: none;
+}
+
+@media (max-width: 575px) {
+  body .site-nav .cp-trigger {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* The palette takes the place of a site search: a Scribe palette in the bar (the palette searches
+   the same search-index.json), or the search of an Ember guide (it searches guides/<id>.json). It
+   searches the other tools too. */
+html.cp-replaces-search .site-nav li:has(> [data-scribe-palette]),
+html.cp-replaces-search .guide-header .guide-search {
+  display: none !important;
+}
+
+/* A part of the bar that boot.js hides to make room for the search button on a narrow bar. */
+.cp-made-room {
+  display: none !important;
+}
+
+/* The flash of a card ("Show the card") or of a heading ("On this page"). */
+.card.cp-flash {
+  animation: cp-flash 1.8s ease-out;
+}
+
+@keyframes cp-flash {
+  0%,
+  35% {
+    box-shadow:
+      0 0 0 3px var(--tint),
+      0 18px 40px -16px var(--tint);
+  }
+}
+
+.cp-flash-heading {
+  border-radius: 4px;
+  animation: cp-flash-heading 1.8s ease-out;
+}
+
+@keyframes cp-flash-heading {
+  0%,
+  40% {
+    background: rgb(251 146 60 / 0.22);
+    box-shadow: 0 0 0 6px rgb(251 146 60 / 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card.cp-flash,
+  .cp-flash-heading {
+    animation: none;
+  }
+}
