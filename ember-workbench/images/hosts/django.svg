@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Django</title>
+  <style>
+    .a { stop-color: #16a34a; }
+    .b { stop-color: #14532d; }
+    .d { color: #092514; }
+    @media (prefers-color-scheme: dark) {
+      .a { stop-color: #39b165; }
+      .b { stop-color: #306846; }
+      .d { color: #0b2e19; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop class="a" offset="0"/>
+      <stop class="b" offset="1"/>
+    </linearGradient>
+    <radialGradient id="h" cx="16" cy="4" r="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.65"/>
+      <stop offset="0.4" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="f" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#dcf1e4"/>
+    </linearGradient>
+    <linearGradient id="o" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.5" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect width="64" height="64" rx="14" fill="url(#h)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="url(#r)" stroke-width="1.5"/>
+  <g transform="translate(-1.5 -1.75)">
+    <g filter="url(#s)">
+      <g class="d" opacity="0.88"><g id="e0" transform="translate(0.21 0.25)">
+      <path d="M28.19 39.5C33.28 39.5 36.42 36.36 36.42 31.13C36.42 25.91 33.28 22.77 28.19 22.77H22.04V39.5ZM26 36.11V26.16H27.97C30.9 26.16 32.46 27.51 32.46 31.13C32.46 34.76 30.9 36.11 28.02 36.11ZM38.05 26.94V39.97C38.05 40.81 37.67 41.22 36.56 41.22H36.09V44.19H36.89C39.98 44.19 41.96 43.13 41.96 40.04V26.94ZM40.01 25.47C41.12 25.47 42.04 24.63 42.04 23.59C42.04 22.54 41.12 21.7 40.01 21.7C38.9 21.7 37.98 22.54 37.98 23.59C37.98 24.63 38.9 25.47 40.01 25.47Z" fill="currentColor"/></g><use href="#e0" transform="translate(0.43 0.5)"/><use href="#e0" transform="translate(0.64 0.75)"/><use href="#e0" transform="translate(0.86 1)"/><use href="#e0" transform="translate(1.07 1.25)"/><use href="#e0" transform="translate(1.29 1.5)"/><use href="#e0" transform="translate(1.5 1.75)"/><use href="#e0" transform="translate(1.71 2)"/><use href="#e0" transform="translate(1.93 2.25)"/><use href="#e0" transform="translate(2.14 2.5)"/><use href="#e0" transform="translate(2.36 2.75)"/><use href="#e0" transform="translate(2.57 3)"/><use href="#e0" transform="translate(2.79 3.25)"/><use href="#e0" transform="translate(3 3.5)"/><g id="e1" transform="translate(0.21 0.25)">
+      <rect x="21" y="46" width="22" height="4.6" rx="2.3" fill="currentColor"/></g><use href="#e1" transform="translate(0.43 0.5)"/><use href="#e1" transform="translate(0.64 0.75)"/><use href="#e1" transform="translate(0.86 1)"/><use href="#e1" transform="translate(1.07 1.25)"/><use href="#e1" transform="translate(1.29 1.5)"/><use href="#e1" transform="translate(1.5 1.75)"/><use href="#e1" transform="translate(1.71 2)"/><use href="#e1" transform="translate(1.93 2.25)"/><use href="#e1" transform="translate(2.14 2.5)"/><use href="#e1" transform="translate(2.36 2.75)"/><use href="#e1" transform="translate(2.57 3)"/><use href="#e1" transform="translate(2.79 3.25)"/><use href="#e1" transform="translate(3 3.5)"/></g>
+      <path d="M28.19 39.5C33.28 39.5 36.42 36.36 36.42 31.13C36.42 25.91 33.28 22.77 28.19 22.77H22.04V39.5ZM26 36.11V26.16H27.97C30.9 26.16 32.46 27.51 32.46 31.13C32.46 34.76 30.9 36.11 28.02 36.11ZM38.05 26.94V39.97C38.05 40.81 37.67 41.22 36.56 41.22H36.09V44.19H36.89C39.98 44.19 41.96 43.13 41.96 40.04V26.94ZM40.01 25.47C41.12 25.47 42.04 24.63 42.04 23.59C42.04 22.54 41.12 21.7 40.01 21.7C38.9 21.7 37.98 22.54 37.98 23.59C37.98 24.63 38.9 25.47 40.01 25.47Z" fill="url(#f)"/>
+      <rect x="21" y="46" width="22" height="4.6" rx="2.3" fill="url(#o)"/>
+    </g>
+    
+  </g>
+</svg>

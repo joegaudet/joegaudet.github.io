@@ -340,7 +340,8 @@ the headings.
    page, and `_tests/tools.mjs`. First choose the section (section 7): Libraries, Apps or
    Tooling. For a library, then choose its job group. Give the tool its `kind` in
    `_tests/tools.mjs` and in `footer/family.json`. Then update the footer copy in each repo.
-8. Check the site (section 9).
+8. If the tool has server packages, add the Works on rack (section 11).
+9. Check the site (section 9).
 
 ## 9. Check a site
 
@@ -406,3 +407,26 @@ h2:hover > .section-link,
   }
 }
 ```
+
+## 11. The Works on section
+
+A tool with server packages shows them in a Works on rack: one gem for each host that a package
+plugs into, such as Rails, Postgres or Vault. The kit in `works-on/` writes the rack from
+`workbench-works-on.json` at the root of the repo. Its README tells the steps.
+
+- Put the rack at the top of the server section, `<section id="servers">`. A site with no server
+  section gets one before Install, and the bar gets a Servers link. Keep each `id` that the page
+  has.
+- The eyebrow of the section is "Works on". The heading names the hosts, for example "Server
+  packages for Rails, Django, FastAPI, Laravel and Node". Do not write "Works on" as the heading.
+- Put the hosts in shelves by kind, for example "Command servers" and "Search engines". Put the
+  frameworks first.
+- List only packages that are in the repo. A package with no release on its registry shows
+  "Next release". Run `--registries` after each release, so the versions stay true.
+- Do not draw a host gem by hand, and do not use the logo of a host. Add the host to
+  `works-on/hosts.json`, and build the gems (`_src/gems/README.md`).
+- The text and the tables of the section stay under the rack. Move a code sample of one host into
+  the `snippet` of its entry, so the sample shows in its panel.
+- Each panel has the id `servers-<host>`. A link from another page or from the command palette
+  opens that panel.
+
