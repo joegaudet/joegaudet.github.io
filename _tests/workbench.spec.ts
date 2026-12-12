@@ -211,8 +211,10 @@ test.describe('Ember Workbench page', () => {
     await page.goto(PAGE);
     const block = page.locator('#install-copy');
     const libraries = tools.filter((tool) => tool.kind === 'library');
-    expect(libraries.filter((tool) => !tool.copy).map((tool) => tool.id)).toEqual([]);
-    for (const tool of libraries) {
+    // Each library has a `copy`. A library with no copy CLI (Ledger) has `copy: null`, so a missing
+    // command is never an accident.
+    expect(libraries.filter((tool) => tool.copy !== null && !tool.copy).map((tool) => tool.id)).toEqual([]);
+    for (const tool of libraries.filter((tool) => tool.copy !== null)) {
       if (tool.status === 'shipped') await expect(block, tool.id).toContainText(tool.copy);
       else await expect(block, tool.id).not.toContainText(tool.copy);
     }
