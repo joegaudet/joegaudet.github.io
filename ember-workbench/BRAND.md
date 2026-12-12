@@ -203,6 +203,7 @@ The colours of the tools now:
 | Truss      | `#fdba74`                        |
 | Inlay      | `#34d399`                        |
 | Biscuit    | `#c084fc`                        |
+| Ledger     | `#8fd6a6`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 

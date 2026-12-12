@@ -6,7 +6,7 @@
     <title>Ember Workbench: libraries for your Ember app, and the tools that work beside it</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Seventeen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests, the Foreman agent harness and Biscuit connectors for agents. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Three tools work on the code: the Jig workshop, Till typed config and Skillsaw skills for AI coding agents."
+      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Eighteen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Ledger event sourcing on the server, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests, the Foreman agent harness and Biscuit connectors for agents. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Three tools work on the code: the Jig workshop, Till typed config and Skillsaw skills for AI coding agents."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: libraries for your Ember app, and the tools that work beside it" />
     <meta
       property="og:description"
-      content="Seventeen open-source libraries that go in your Ember app, three apps that run beside it, and three tools for your code, your config and your agents. Each one works alone."
+      content="Eighteen open-source libraries that go in your Ember app, three apps that run beside it, and three tools for your code, your config and your agents. Each one works alone."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
@@ -72,7 +72,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Seventeen open-source libraries for Ember apps, three apps that run beside them, and three tools for the code, the config and the agents.",
+        "description": "Eighteen open-source libraries for Ember apps, three apps that run beside them, and three tools for the code, the config and the agents.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -278,6 +278,15 @@
             "codeRepository": "https://github.com/joegaudet/inlay",
             "programmingLanguage": "TypeScript",
             "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Ledger",
+            "url": "https://ember-workbench.dev/ledger/",
+            "description": "Event sourcing on the server, in classes: messages, entities, projections, a store, handlers, consumers, views and processes on Rails, Django, FastAPI or Node. The Ember app is the client: it runs commands and shows entities that stay current.",
+            "codeRepository": "https://github.com/joegaudet/ledger",
+            "programmingLanguage": ["TypeScript", "Ruby", "Python"],
+            "license": "https://opensource.org/licenses/MIT"
           }
         ]
       }
@@ -334,7 +343,7 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The libraries that go in your Ember app, <span class="gradient-text">and the tools that work beside&nbsp;it</span>.</h1>
           <p class="hero-sub">
-            Seventeen libraries go in your Ember app. Three apps and three tools work beside it. I made
+            Eighteen libraries go in your Ember app. Three apps and three tools work beside it. I made
             each one for client work, and each one works alone. The libraries share their types, tokens
             and harnesses. Install a library from npm, or copy its source into your app.
           </p>
@@ -346,7 +355,7 @@
 
         <ul class="rack" aria-label="The tools">
           <li class="shelf" data-kind="library">
-            <p class="shelf-label" id="shelf-library">Libraries <span class="shelf-count">17</span></p>
+            <p class="shelf-label" id="shelf-library">Libraries <span class="shelf-count">18</span></p>
             <ul aria-labelledby="shelf-library">
               <li><a href="#ember-joinery"><img src="images/logos/ember-joinery.svg" alt="" width="72" height="72" />Joinery</a></li>
               <li><a href="#ember-formwright"><img src="images/logos/ember-formwright.svg" alt="" width="72" height="72" />Formwright</a></li>
@@ -356,6 +365,7 @@
               <li><a href="#real-enums"><img src="images/logos/real-enums.svg" alt="" width="72" height="72" />Real Enums</a></li>
               <li><a href="#millwork"><img src="images/logos/millwork.svg" alt="" width="72" height="72" />Millwork</a></li>
               <li><a href="#dovetail"><img src="images/logos/dovetail.svg" alt="" width="72" height="72" />Dovetail</a></li>
+              <li><a href="#ledger"><img src="images/logos/ledger.svg" alt="" width="72" height="72" />Ledger</a></li>
               <li><a href="#inlay"><img src="images/logos/inlay.svg" alt="" width="72" height="72" />Inlay</a></li>
               <li><a href="#veneer"><img src="images/logos/veneer.svg" alt="" width="72" height="72" />Veneer</a></li>
               <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
@@ -383,7 +393,7 @@
               <li><a href="#skillsaw"><img src="images/logos/skillsaw.svg" alt="" width="72" height="72" />Skillsaw</a></li>
             </ul>
           </li>
-          <li class="bench-mark" aria-hidden="true">17 libraries, 3 apps, 3 tools<br />MIT licence</li>
+          <li class="bench-mark" aria-hidden="true">18 libraries, 3 apps, 3 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -447,6 +457,8 @@
               pipelines in the browser and on the server, and it tells you why each solve gave its answer.
               Inlay is on Dovetail: it gives co-edited boards, outlines, code, whiteboards, slides, polls,
               forms, maps and sheets, and each document is a set of records that Dovetail syncs.
+              Ledger also crosses the app and the backend: the server keeps the events of each entity,
+              and the Ember app runs commands and gets the results on Dovetail topics.
             </p>
             <p>
               Skillsaw is in Tooling: it does not ship in the app. It is a set of skills. An AI agent
@@ -466,7 +478,7 @@
             </p>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1562" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1646" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -484,7 +496,8 @@
                 browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
                 pipelines for the app and the backend, with an explanation of each solve. Under Truss is Inlay: co-edited
                 documents on records that Dovetail syncs. Under Inlay is Biscuit: connectors from the
-                app and its agents to the services of a team. Biscuit is on the bench.
+                app and its agents to the services of a team. Biscuit is on the bench. Under Biscuit is
+                Ledger: event sourcing on the server, with the Ember app as its client.
               </desc>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -650,10 +663,17 @@
                 <text class="note" x="364" y="1369">typed tools and a data mirror for the services of a team</text>
                 <image href="images/logos/biscuit.svg" x="198" y="1350" width="24" height="24" />
               </a>
+              <a class="layer" href="#ledger" aria-label="Ledger" style="--tint: var(--ledger)">
+                <rect x="0" y="1414" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1452">Event sourcing</text>
+                <text class="name" x="230" y="1454">Ledger</text>
+                <text class="note" x="364" y="1453">events on the server, live entities in the app</text>
+                <image href="images/logos/ledger.svg" x="198" y="1434" width="24" height="24" />
+              </a>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1618" role="group" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, Inlay for co-edited documents, and Biscuit for connectors, on the bench, at the bottom</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1686" role="group" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, Inlay for co-edited documents, Biscuit for connectors, on the bench, and Ledger for event sourcing, at the bottom</title>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -801,6 +821,12 @@
                 <text class="name" x="44" y="1463">Biscuit</text>
                 <image href="images/logos/biscuit.svg" x="18" y="1446" width="20" height="20" />
               </a>
+              <a class="layer" href="#ledger" aria-label="Ledger" style="--tint: var(--ledger)">
+                <rect x="0" y="1484" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1506">Event sourcing · app and backend</text>
+                <text class="name" x="44" y="1531">Ledger</text>
+                <image href="images/logos/ledger.svg" x="18" y="1514" width="20" height="20" />
+              </a>
               </g>
             </svg>
             <figcaption>
@@ -928,44 +954,10 @@
             </div>
           </div>
 
-          <div class="group" data-group="rules">
-            <div class="group-head">
-              <h3>Rules and constraints</h3>
-              <p>Find a valid answer to a hard choice, and see why the other answers are not valid.</p>
-            </div>
-            <div class="cards">
-              <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
-                <a class="hero-link" href="https://ember-workbench.dev/truss/" tabindex="-1" aria-hidden="true"
-                  ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
-                /></a>
-                <div class="card-body">
-                  <div class="card-title">
-                    <img src="images/logos/truss.svg" alt="" width="28" height="28" />
-                    <h4><a href="https://ember-workbench.dev/truss/">Truss</a></h4>
-                    <span class="tag-anywhere">Works anywhere</span>
-                  </div>
-                  <p>
-                    Constraints, reactive rules and step pipelines for Ember and Rails, on Google
-                    OR-Tools CP-SAT. The solver runs in the browser as WASM, in Node and in Ruby. A
-                    control plane explains each solve. Three examples show it: a configurator for step
-                    pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
-                    of Foreman agents.
-                  </p>
-                  <ul class="card-links">
-                    <li><a href="https://ember-workbench.dev/truss/">Docs</a></li>
-                    <li><a href="https://ember-workbench.dev/truss/guide/">Guide</a></li>
-                    <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
-                    <li><a href="https://www.npmjs.com/package/@truss-ts/spec">npm</a></li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
-
           <div class="group" data-group="sync">
             <div class="group-head">
               <h3>Sync</h3>
-              <p>The same data in each tab, online or offline.</p>
+              <p>The same data in each tab, online or offline, and the events that change it.</p>
             </div>
             <div class="cards">
               <article class="card" id="dovetail" data-tool="dovetail" style="--tint: var(--dovetail)">
@@ -989,6 +981,29 @@
                     <li><a href="https://ember-workbench.dev/dovetail/stories/">Stories</a></li>
                     <li><a href="https://github.com/joegaudet/dovetail">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@dovetail-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" id="ledger" data-tool="ledger" style="--tint: var(--ledger)">
+                <a class="hero-link" href="https://ember-workbench.dev/ledger/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/ledger.webp" alt="Ledger: event sourcing on the server, with an Ember client" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/ledger.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/ledger/">Ledger</a></h4>
+                  </div>
+                  <p>
+                    Event sourcing on the server, in classes: messages, entities, projections, a store,
+                    handlers, consumers, views and processes. Servers on Rails, Django, FastAPI and Node
+                    keep the events in one SQL table. The Ember app is the client: it runs commands and
+                    shows entities that stay current.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/ledger/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/ledger/guide/">Guide</a></li>
+                    <li><a href="https://github.com/joegaudet/ledger">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@ledger-ts/ember">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -1076,6 +1091,40 @@
                     <li><a href="https://ember-workbench.dev/millwork/codegen/">Codegen</a></li>
                     <li><a href="https://github.com/joegaudet/millwork">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@millwork-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="rules">
+            <div class="group-head">
+              <h3>Rules and constraints</h3>
+              <p>Find a valid answer to a hard choice, and see why the other answers are not valid.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
+                <a class="hero-link" href="https://ember-workbench.dev/truss/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/truss.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/truss/">Truss</a></h4>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Constraints, reactive rules and step pipelines for Ember and Rails, on Google
+                    OR-Tools CP-SAT. The solver runs in the browser as WASM, in Node and in Ruby. A
+                    control plane explains each solve. Three examples show it: a configurator for step
+                    pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
+                    of Foreman agents.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/truss/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/truss/guide/">Guide</a></li>
+                    <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@truss-ts/spec">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -1526,6 +1575,8 @@ npm i @spline-ts/core @spline-ts/ember
 npm i @ember-lattice/core @ember-lattice/ember
 <span class="c"># live and offline sync</span>
 npm i @dovetail-ts/core @dovetail-ts/ember
+<span class="c"># event sourcing: the Ember client of a Ledger server</span>
+npm i @ledger-ts/ember
 <span class="c"># the spec of a Truss model, for constraints and rules</span>
 npm i @truss-ts/spec
 <span class="c"># the agent harness: the chat in the app</span>
@@ -1638,11 +1689,12 @@ npx @skillsaw/cli install</code></pre>
 <li><a href="https://ember-workbench.dev/formwright/"><img src="https://ember-workbench.dev/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
 <li><a href="https://ember-workbench.dev/lattice/"><img src="https://ember-workbench.dev/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
 <li><a href="https://ember-workbench.dev/switchyard/"><img src="https://ember-workbench.dev/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
-<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/dovetail/"><img src="https://ember-workbench.dev/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
+<li><a href="https://ember-workbench.dev/ledger/"><img src="https://ember-workbench.dev/images/logos/ledger.svg" alt="" width="16" height="16">Ledger</a></li>
 <li><a href="https://ember-workbench.dev/inlay/"><img src="https://ember-workbench.dev/images/logos/inlay.svg" alt="" width="16" height="16">Inlay</a></li>
 <li><a href="https://ember-workbench.dev/real-enums/"><img src="https://ember-workbench.dev/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
 <li><a href="https://ember-workbench.dev/millwork/"><img src="https://ember-workbench.dev/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/veneer/"><img src="https://ember-workbench.dev/images/logos/veneer.svg" alt="" width="16" height="16">Veneer</a></li>
 <li><a href="https://ember-workbench.dev/marquetry/"><img src="https://ember-workbench.dev/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
 <li><a href="https://ember-workbench.dev/meridian/"><img src="https://ember-workbench.dev/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
