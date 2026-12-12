@@ -4,7 +4,10 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { TERMS } from '../ember-workbench/command-palette/terms.js';
+import { HOSTS, TOOLS } from '../ember-workbench/works-on/works-on.js';
 import {
+  hostResults,
+  hostsOf,
   matchField,
   prepare,
   prepareItem,
@@ -34,6 +37,7 @@ const index = tools.map((t) => {
     description,
     provides: terms.provides,
     packages: (terms.install ?? '').split(/\s+/).filter((w) => w.startsWith('@')),
+    hosts: hostsOf(t.id, HOSTS, TOOLS),
   };
   return prepareItem(tool, toolFields(tool));
 });
@@ -207,5 +211,54 @@ test('each guide index is for a tool, and its pages are in the folder of that to
         assert.ok(s.text.length <= 320);
       }
     }
+  }
+});
+
+// Works on: the hosts of the tools come from works-on.js (ember-workbench/works-on/collect.mjs).
+const toolsWith = (host) => Object.keys(TOOLS).filter((id) => TOOLS[id].entries.some((e) => e.host === host));
+const nameOf = (id) => tools.find((t) => t.id === id).name;
+
+test('a host finds the tools with a package for it first, above each text match', () => {
+  assert.ok(Object.keys(HOSTS).length > 0);
+  for (const [id, host] of Object.entries(HOSTS)) {
+    const want = toolsWith(id).map(nameOf).sort();
+    for (const q of [host.name, ...host.aliases.slice(0, 1)]) {
+      const got = search(index, q).slice(0, want.length).map((r) => r.item.name).sort();
+      assert.deepEqual(got, want, `${q} (${id})`);
+    }
+  }
+});
+
+test('a tool row says the package of the host first', () => {
+  for (const id of toolsWith('rails')) {
+    const r = search(index, 'rails').find((x) => x.item.id === id);
+    const entry = TOOLS[id].entries.find((e) => e.host === 'rails');
+    assert.equal(r.provides[0].label, `Rails · ${entry.package}`, id);
+  }
+});
+
+test('the host rows: "rails", "ror" and "ruby on rails" give Rails and the tools with a Rails package', () => {
+  for (const q of ['rails', 'Rails', 'ror', 'ruby on rails']) {
+    const [first] = hostResults(q, HOSTS, TOOLS);
+    assert.equal(first?.id, 'rails', q);
+    assert.equal(first.name, 'Rails');
+    assert.deepEqual(first.tools, toolsWith('rails'), q);
+  }
+  assert.deepEqual(hostResults('', HOSTS, TOOLS), []);
+  assert.deepEqual(hostResults('r', HOSTS, TOOLS), []);
+  assert.deepEqual(hostResults('xyzzy', HOSTS, TOOLS), []);
+  assert.ok(hostResults('post', HOSTS, TOOLS).length <= 3);
+});
+
+test('"guardrails" still finds Marquetry first, and no host', () => {
+  assert.equal(top('guardrails'), 'Marquetry');
+  assert.deepEqual(hostResults('guardrails', HOSTS, TOOLS), []);
+});
+
+test('terms.js names no host of a tool with a works-on file: the works-on file gives them', () => {
+  for (const [id, tool] of Object.entries(TOOLS)) {
+    const words = new Set(tool.entries.flatMap((e) => [e.host, HOSTS[e.host].name, ...HOSTS[e.host].aliases]).map((w) => w.toLowerCase()));
+    for (const [label, ...aliases] of TERMS[id].provides)
+      for (const alias of aliases) assert.ok(!words.has(alias.toLowerCase()), `${id}: "${alias}" in "${label}"`);
   }
 });

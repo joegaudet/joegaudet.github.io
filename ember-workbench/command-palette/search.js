@@ -12,7 +12,21 @@ const POINTS = [0, 25, 60, 80, 100];
 const FUZZY = 15;
 
 // The weight of each kind of field. A label that the reader sees beats an alias that is hidden.
-export const WEIGHT = { name: 10, label: 9, alias: 7, id: 5, group: 5, package: 4, kind: 3, keyword: 6, description: 2 };
+// A host of a tool (its works-on file) beats each text match: a tool with a Rails package is a
+// better answer to "rails" than a tool that only says "Rails" in its text.
+export const WEIGHT = {
+  host: 11,
+  hostAlias: 10,
+  name: 10,
+  label: 9,
+  alias: 7,
+  id: 5,
+  group: 5,
+  package: 4,
+  kind: 3,
+  keyword: 6,
+  description: 2,
+};
 
 /** The letters and digits of `text`, in lowercase, with the index of each one in `text`. */
 export function prepare(text) {
@@ -110,8 +124,26 @@ export function segments(text, ranges = []) {
 }
 
 /**
- * The fields of a tool. `tool` has `name`, `id`, `group`, `kind`, `description`, `packages` and
- * `provides` (from terms.js: each entry is [label, ...aliases]).
+ * The hosts of a tool, from works-on.js (ember-workbench/works-on/collect.mjs): one record for each
+ * entry of its works-on file, with the name and the aliases of the host.
+ */
+export function hostsOf(id, hosts, tools) {
+  const tool = tools[id];
+  if (!tool) return [];
+  return tool.entries.map((e) => ({
+    id: e.host,
+    name: hosts[e.host].name,
+    aliases: hosts[e.host].aliases,
+    package: e.package,
+    version: e.version,
+    site: tool.site,
+  }));
+}
+
+/**
+ * The fields of a tool. `tool` has `name`, `id`, `group`, `kind`, `description`, `packages`,
+ * `provides` (from terms.js: each entry is [label, ...aliases]) and `hosts` (from hostsOf). Each
+ * host is an entry after the entries of `provides`, with the label "Rails · scribe-rails".
  */
 export function toolFields(tool) {
   const fields = [{ key: 'name', text: tool.name }];
@@ -122,12 +154,24 @@ export function toolFields(tool) {
     fields.push({ key: 'label', text: label, entry, decay });
     for (const alias of aliases) fields.push({ key: 'alias', text: alias, entry, decay });
   });
+  (tool.hosts ?? []).forEach((host, i) => {
+    const entry = (tool.provides ?? []).length + i;
+    fields.push({ key: 'label', text: hostLabel(host), entry });
+    fields.push({ key: 'host', text: host.name, entry });
+    for (const alias of [host.id, ...host.aliases]) fields.push({ key: 'hostAlias', text: alias, entry });
+  });
   for (const pkg of tool.packages ?? []) fields.push({ key: 'package', text: pkg });
   if (tool.group) fields.push({ key: 'group', text: tool.group });
   if (tool.kindLabel) fields.push({ key: 'kind', text: tool.kindLabel });
   if (tool.description) fields.push({ key: 'description', text: tool.description });
   return fields;
 }
+
+/** The label of a host of a tool: "Rails · scribe-rails". */
+export const hostLabel = (host) => `${host.name} · ${host.package}`;
+
+// The fields that show as the label of an entry of `provides`.
+const LABEL_KEYS = new Set(['alias', 'host', 'hostAlias']);
 
 /**
  * An item to search: `fields` is a list of { key, text, entry?, decay? }. With `fuzzy: false`, a
@@ -209,7 +253,10 @@ export function search(index, query) {
       const e = entries.get(f.entry) ?? { entry: f.entry, label: null, ranges: [], alias: null, points: 0 };
       if (f.key === 'label') {
         e.label = f.text;
-        e.ranges = mergeRanges(marks.get(i));
+        e.ranges = mergeRanges([...e.ranges, ...marks.get(i)]);
+      } else if (f.key === 'host') {
+        // The label of a host starts with the name of the host, so the marks are the same.
+        e.ranges = mergeRanges([...e.ranges, ...marks.get(i)]);
       } else if (!e.alias) e.alias = f.text;
       e.points = Math.max(e.points, pts);
       entries.set(f.entry, e);
@@ -225,7 +272,7 @@ export function search(index, query) {
 
     let why = null;
     let top = -1;
-    for (const [i, pts] of fieldPoints) if (pts > top) [top, why] = [pts, p.fields[i].key === 'alias' ? 'label' : p.fields[i].key];
+    for (const [i, pts] of fieldPoints) if (pts > top) [top, why] = [pts, LABEL_KEYS.has(p.fields[i].key) ? 'label' : p.fields[i].key];
 
     for (const [i, ranges] of marks) marks.set(i, mergeRanges(ranges));
     results.push({ ...p, order, score, marks, provides, why });
@@ -263,4 +310,32 @@ export function snippet(text, ranges = [], width = 160) {
     text: pre + text.slice(start, end).trimEnd() + (end < text.length ? '…' : ''),
     ranges: merged.filter(([s, e]) => e > start && s < end).map(([s, e]) => [Math.max(s, start) + shift, Math.min(e, end) + shift]),
   };
+}
+
+/**
+ * The host rows of a query: each host of works-on.js whose name, id or alias matches each word of
+ * the query, with the tools that have a package for it, in the order of the page. At most `max`
+ * rows. A query of one letter gives none.
+ */
+export function hostResults(query, hosts, tools, { max = 3 } = {}) {
+  const tokens = tokenize(query);
+  if (tokens.join('').length < 2) return [];
+  const index = Object.entries(hosts).map(([id, h]) =>
+    prepareItem({ id, name: h.name }, [
+      { key: 'name', text: h.name },
+      { key: 'alias', text: id },
+      ...h.aliases.map((a) => ({ key: 'alias', text: a })),
+    ], { fuzzy: false }),
+  );
+  return search(index, query)
+    // Each word starts a word of the host, or better: "rails" is not a host of "guardrails".
+    .filter((r) => r.score / tokens.length >= POINTS[2] * WEIGHT.alias)
+    .map((r) => ({
+      ...r,
+      id: r.item.id,
+      name: r.item.name,
+      tools: Object.keys(tools).filter((t) => tools[t].entries.some((e) => e.host === r.item.id)),
+    }))
+    .filter((r) => r.tools.length)
+    .slice(0, max);
 }

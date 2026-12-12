@@ -31,16 +31,34 @@ function shown(h) {
   return h.getClientRects().length > 0;
 }
 
+// A panel that a script shows on demand, such as a panel of the Works on rack, is a section of the
+// page also while it is hidden. Its data-palette-section gives the title, and its id is the anchor.
+const PANEL = '[data-palette-section]';
+
+/** The panel that `h` is the first heading of, or null. */
+function panelOf(h) {
+  const panel = h.closest(PANEL);
+  return panel && panel.querySelector('h1, h2, h3, h4') === h ? panel : null;
+}
+
+function listed(h) {
+  const panel = panelOf(h);
+  if (panel) return !panel.parentElement?.closest(NOT_TEXT);
+  return !h.closest(NOT_TEXT) && shown(h);
+}
+
 /**
  * The sections of `root`, in the order of the page. Each is
- * `{ id, title, level, text, el }`: `id` is '' when the heading has no anchor.
+ * `{ id, title, level, text, el, panel }`: `id` is '' when the heading has no anchor, and `panel`
+ * is true for the heading of a panel (see PANEL).
  */
 export function readSections(root = document.body, { max = 600 } = {}) {
   const doc = root.ownerDocument;
-  const heads = [...root.querySelectorAll('h1, h2, h3, h4')].filter((h) => !h.closest(NOT_TEXT) && shown(h));
+  const heads = [...root.querySelectorAll('h1, h2, h3, h4')].filter(listed);
   const out = [];
   heads.forEach((h, i) => {
-    const title = clean(h.textContent);
+    const panel = panelOf(h);
+    const title = clean(panel?.dataset.paletteSection) || clean(h.textContent);
     if (!title) return;
     const range = doc.createRange();
     range.setStartAfter(h);
@@ -49,7 +67,14 @@ export function readSections(root = document.body, { max = 600 } = {}) {
     else range.setEnd(root, root.childNodes.length);
     const part = range.cloneContents();
     for (const node of part.querySelectorAll(NOT_IN_TEXT)) node.remove();
-    out.push({ id: anchorOf(h), title, level: Number(h.tagName[1]), text: clean(part.textContent).slice(0, max), el: h });
+    out.push({
+      id: panel?.id || anchorOf(h),
+      title,
+      level: Number(h.tagName[1]),
+      text: clean(part.textContent).slice(0, max),
+      el: h,
+      panel: Boolean(panel),
+    });
   });
   return out;
 }

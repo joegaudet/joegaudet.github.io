@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { injectPalette } from '../ember-workbench/middleware.js';
 import { tools } from './tools.mjs';
 
@@ -368,4 +369,91 @@ test.describe('command palette on a tool site', () => {
       if (width >= 1100) await expect(trigger).toContainText('Search');
     });
   }
+});
+
+// Works on: the hosts of the tools (ember-workbench/works-on/works-on.js), and the panels of a rack.
+test.describe('command palette: Works on', () => {
+  let TOOLS: Record<string, { site: string; entries: { host: string; package: string }[] }>;
+  test.beforeAll(async () => {
+    ({ TOOLS } = await import('../ember-workbench/works-on/works-on.js'));
+  });
+  const toolsWith = (host: string) => Object.keys(TOOLS).filter((id) => TOOLS[id].entries.some((e) => e.host === host));
+  const group = (page: Page, name: string) =>
+    page.locator('dialog.cp [role="group"]', { has: page.locator('.cp-group-head, .cp-shelf-label', { hasText: name }) });
+
+  for (const design of DESIGNS) {
+    test(`${design}: "rails" gives the Rails host row first, and the tools with a Rails package next`, async ({ page }) => {
+      await openWith(page, design, 'rails');
+      const n = toolsWith('rails').length;
+      const hosts = page.getByRole('group', { name: 'Works on' });
+      await expect(hosts.getByRole('option').first()).toContainText('Rails');
+      await expect(hosts.getByRole('option').first()).toContainText(`${n} ${n === 1 ? 'tool has' : 'tools have'} a package for it`);
+      await expect(selected(page)).toContainText('Rails');
+      if (design !== 'bench') {
+        const names = await group(page, 'Tool').getByRole('option').locator('.cp-name').allTextContents();
+        const want = toolsWith('rails').map((id) => tools.find((t) => t.id === id)!.name).sort();
+        expect(names.slice(0, n).sort()).toEqual(want);
+      }
+    });
+  }
+
+  test('Enter on a host row applies the filter of the Workbench page', async ({ page }) => {
+    await openWith(page, 'list', 'ror');
+    await expect(selected(page)).toContainText('Rails');
+    await page.keyboard.press('Enter');
+    await expect(palette(page)).toBeHidden();
+    await expect(page).toHaveURL(/\?(palette=list&)?on=rails#libraries$/);
+    const shown = await page.locator('article.card[data-tool]:visible').evaluateAll((cards) => cards.map((c) => c.getAttribute('data-tool')));
+    expect(shown.sort()).toEqual(toolsWith('rails').sort());
+  });
+
+  test('the actions of a tool open the panel of the host of the query', async ({ page }) => {
+    const id = toolsWith('rails')[0];
+    const name = tools.find((t) => t.id === id)!.name;
+    await openWith(page, 'list', 'rails');
+    await page.locator('dialog.cp [role="option"]', { hasText: name }).first().hover();
+    await page.keyboard.press('Tab');
+    const action = page.locator('.cp-action', { hasText: 'Open the Rails panel' });
+    await expect(action).toBeVisible();
+    await expect(action).toContainText(TOOLS[id].entries.find((e) => e.host === 'rails')!.package);
+  });
+
+  test('on a tool site, a hidden panel of the rack is a section of the page, and Enter opens it', async ({ page }) => {
+    const { renderRack } = await import('../ember-workbench/works-on/works-on.mjs');
+    const hostsFile = JSON.parse(readFileSync(new URL('../ember-workbench/works-on/hosts.json', import.meta.url), 'utf8'));
+    const entry = (host: string) => ({ host, package: `pkg-${host}`, registry: 'npm', version: '1.0.0', path: `packages/${host}`, install: `npm i pkg-${host}`, note: `The ${host} adapter.` });
+    const rack = renderRack(
+      { tool: 'dovetail', name: 'Dovetail', repo: 'https://github.com/joegaudet/dovetail', shelves: [{ label: 'Servers', entries: [entry('rails'), entry('node')] }, { label: 'Hosted', entries: [entry('hocuspocus')] }], targets: [] },
+      hostsFile,
+      { gems: '/ember-workbench/images/hosts/' },
+    );
+    await page.route(
+      (url) => url.pathname === '/dovetail/',
+      (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: injectPalette(
+            `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dovetail</title>
+            <link rel="stylesheet" href="/ember-workbench/works-on/rack.css"></head>
+            <body><nav class="site-nav"><a href="/dovetail/">Dovetail</a></nav><main><h1>Dovetail</h1>
+            <div style="height: 1600px"></div>
+            <section id="servers"><h2>Servers</h2>${rack}</section><div style="height: 1600px"></div></main>
+            <script src="/ember-workbench/works-on/rack.js" defer></script></body></html>`,
+            TAGS,
+          ),
+        }),
+    );
+    await page.goto('/dovetail/?palette=list');
+    await expect(page.locator('#servers-hocuspocus')).toBeHidden();
+    await page.keyboard.press('Control+k');
+    await toolInput(page).fill('hocuspocus');
+    const onPage = group(page, 'On this page');
+    await expect(onPage.getByRole('option').first()).toContainText('Works on › Hocuspocus');
+    await onPage.getByRole('option').first().click();
+    await expect(palette(page)).toBeHidden();
+    await expect(page).toHaveURL(/#servers-hocuspocus$/);
+    await expect(page.locator('#servers-hocuspocus')).toBeVisible();
+    await expect(page.locator('#servers-hocuspocus')).toBeInViewport();
+    await expect(page.locator('.wo-gem[data-host="hocuspocus"]')).toHaveAttribute('aria-current', 'true');
+  });
 });
