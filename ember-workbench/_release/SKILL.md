@@ -74,9 +74,44 @@ node ~/.claude/skills/release-workbench/trust-publishers.mjs
 - Add `--open` to open the PyPI and RubyGems.org forms in the browser.
 
 On the npm 2FA page, the user can skip 2FA for 5 minutes. A token that bypasses 2FA does not
-work with `npm trust`, so the user must log in with `npm login`. A new npm package must publish
-once through `bootstrap-publish.yml` of its repo before it can have a trusted publisher. Run the
-script again after each new package.
+work with `npm trust`, so the user must log in with `npm login`. npm cannot set trust on a name
+that is not on npm: claim the name first (`trust-bench.mjs`, or `claim.mjs` of the release kit).
+Run the script again after each new package.
+
+## Trusted publishing for each tool, then the release
+
+`trust-bench.mjs` (next to this file) does all of the setup of trusted publishing in one
+command, then releases. It audits each repo in `repos.txt` with the release kit, then:
+
+1. `npm-orgs`: the browser opens the npm form for each new scope. The user creates the org.
+2. `npm-claim`: it claims each npm name that is not on npm, as `claim.mjs` does (a 0.0.0 stub,
+   trust, deprecate, 2FA for publish).
+3. `npm-trust`: it sets `release.yml` as the trusted publisher of each npm package whose latest
+   version did not come through OIDC.
+4. `pypi` and `rubygems`: it fills in the forms in the browser (Playwright). A new name gets a
+   pending publisher. A name that is there gets a trusted publisher on its own page.
+5. `release`: it runs `release-workbench.sh`.
+6. `audit`: it runs the audit again, with the secrets that can publish with a token.
+
+- Each step skips the work that is done. After a failure, run the script again. A failure in
+  steps 1 to 4 stops the run before the release.
+- The script skips a PyPI project or a gem that `release-kit.json` does not list, because the
+  release does not publish it. It also skips a new gem when `release-kit.json` has no
+  `rubygemsOwner`. It names each one that it skips.
+- A new npm trust expires after 2 days if no publish uses it. A pending publisher expires after
+  12 hours on RubyGems.org. So the release step comes right after the setup.
+
+Give the user this command, for their own terminal tab (npm asks for 2FA):
+
+```
+node ~/.claude/skills/release-workbench/trust-bench.mjs
+```
+
+- Add `--check` to see the work of each step, with no changes.
+- Add `--tools <tool>,<tool>` to do only those repos, and `--only <step>` to do one step.
+- Add `--no-release` to stop after the setup and the audit.
+
+The script needs Playwright: run `npm ci` in `_tests/` of the site one time.
 
 ## Ship Foreman and Till (one time)
 
@@ -110,4 +145,4 @@ The script needs Playwright: run `npm ci` in `_tests/` of the site one time.
 
 Add `<owner/repo>:<local checkout>` to `repos.txt`. For a tool that is not released yet, also
 add its npm package and docs URL to the list in `site-prompt.md`.
-Then run `trust-publishers.mjs <tool>`.
+Then run `trust-bench.mjs --tools <tool>`.
