@@ -1,9 +1,110 @@
-/* The command palette of the Workbench page (palette.js). boot.js loads this file. The list and
-   the preview designs use the tokens of site.css, so they have the light and the dark theme of
-   the page. The bench design is dark in both themes, like the hero. */
+/* The command palette of Ember Workbench (palette.js). It is in a shadow root, so the CSS of a
+   page (Pico on most tool sites) does not change it, and this file does not change the page: the
+   rules for the page are in page.css. palette.js sets data-scheme on the dialog from the theme of
+   the page. The bench design is dark in both themes, like the hero. The sizes are in pixels,
+   because Pico makes rem larger on a wide screen. */
 
-html.cp-lock {
-  overflow: hidden;
+:host {
+  all: initial;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+code,
+pre,
+kbd {
+  font-family: var(--mono);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The tokens of the Workbench page (site.css), so the palette looks the same on each site. */
+.cp {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --accent: #c2410c;
+  --accent-soft: rgb(234 88 12 / 0.1);
+  --harnessed: #7c3aed;
+  --real-enums: #0d9488;
+  --millwork: #4d7c0f;
+  --ember-formwright: #4f46e5;
+  --ember-joinery: #b45309;
+  --ember-lattice: #a21caf;
+  --meridian: #be123c;
+  --scribe: #1e40af;
+  --switchyard: #2563eb;
+  --ember-marquetry: #0f766e;
+  --jig: #0369a1;
+  --benchdog: #15803d;
+  --skillsaw: #475569;
+  --dovetail: #0e7490;
+  --till: #a16207;
+  --kiln: #b45309;
+  --lumberyard: #8a5a2b;
+  --foreman: #1e40af;
+  --spline: #be185d;
+  --veneer: #b91c1c;
+  --truss: #9a3412;
+  --inlay: #047857;
+  --biscuit: #7e22ce;
+  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  color-scheme: light;
+}
+
+.cp[data-scheme='dark'] {
+  --bg: #0b0b14;
+  --surface: #12121f;
+  --ink: #f1f5f9;
+  --muted: #a3aec2;
+  --line: #262637;
+  --accent: #fb923c;
+  --accent-soft: rgb(251 146 60 / 0.12);
+  --harnessed: #a78bfa;
+  --real-enums: #2dd4bf;
+  --millwork: #a3e635;
+  --ember-formwright: #a5b4fc;
+  --ember-joinery: #fbbf24;
+  --ember-lattice: #e879f9;
+  --meridian: #fb7185;
+  --scribe: #93c5fd;
+  --switchyard: #60a5fa;
+  --ember-marquetry: #14b8a6;
+  --jig: #38bdf8;
+  --benchdog: #4ade80;
+  --skillsaw: #94a3b8;
+  --dovetail: #22d3ee;
+  --till: #facc15;
+  --kiln: #f59e0b;
+  --lumberyard: #d9a46c;
+  --foreman: #93c5fd;
+  --spline: #f472b6;
+  --veneer: #f87171;
+  --truss: #fdba74;
+  --inlay: #34d399;
+  --biscuit: #c084fc;
+  color-scheme: dark;
 }
 
 .cp {
@@ -24,7 +125,11 @@ html.cp-lock {
     0 2px 6px rgb(2 6 23 / 0.08);
   font-family: var(--font);
   font-size: 15px;
+  font-weight: 400;
   line-height: 1.45;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
 }
 
 .cp::backdrop {
@@ -55,8 +160,8 @@ html.cp-lock {
 .cp-bar {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0 0.75rem 0 1rem;
+  gap: 9.6px;
+  padding: 0 12px 0 16px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -92,7 +197,7 @@ html.cp-lock {
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 0.35rem;
+  gap: 5.6px;
   padding: 3px 8px 3px 4px;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -149,7 +254,7 @@ html.cp-lock {
 .cp-scroll {
   flex: 1;
   min-width: 0;
-  padding: 0.5rem 0.5rem 0.75rem;
+  padding: 8px 8px 12px;
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-padding: 36px 0 8px;
@@ -165,14 +270,14 @@ html.cp-lock {
 }
 
 .cp-group + .cp-group {
-  margin-top: 0.5rem;
+  margin-top: 8px;
 }
 
 .cp-group-head {
   position: sticky;
-  top: -0.5rem;
+  top: -8px;
   z-index: 1;
-  padding: 0.55rem 0.75rem 0.35rem;
+  padding: 8.8px 12px 5.6px;
   background: var(--surface);
   color: var(--muted);
   font: 600 11px/1.4 var(--mono);
@@ -185,8 +290,8 @@ html.cp-lock {
   --tint: var(--accent);
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.6rem 0.75rem;
+  gap: 12px;
+  padding: 9.6px 12px;
   border-radius: 10px;
   cursor: pointer;
   scroll-margin: 36px 0 8px;
@@ -211,14 +316,14 @@ html.cp-lock {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 3.2px;
   min-width: 0;
 }
 
 .cp-row-head {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -260,7 +365,7 @@ html.cp-lock {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0.4rem;
+  gap: 4.8px 6.4px;
   font-size: 13px;
 }
 
@@ -313,7 +418,7 @@ html.cp-lock {
   display: none;
   flex: none;
   align-items: center;
-  gap: 0.35rem;
+  gap: 5.6px;
   align-self: center;
   color: var(--muted);
   font-size: 12px;
@@ -341,6 +446,36 @@ html.cp-lock {
   align-items: center;
 }
 
+/* A section of the open page or of the guide: its heading, its page and a part of its text. */
+.cp-section .cp-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-section-page {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cp-snippet {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13.5px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.cp-section.is-compact .cp-snippet {
+  -webkit-line-clamp: 1;
+}
+
 .cp-action {
   align-items: center;
 }
@@ -363,7 +498,7 @@ html.cp-lock {
 
 .cp-empty {
   margin: 0;
-  padding: 2.5rem 1rem;
+  padding: 40px 16px;
   color: var(--muted);
   text-align: center;
 }
@@ -374,8 +509,8 @@ html.cp-lock {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.9rem;
-  padding: 0.5rem 0.75rem;
+  gap: 8px 14.4px;
+  padding: 8px 12px;
   border-top: 1px solid var(--line);
   background: var(--cp-raise);
   color: var(--muted);
@@ -392,7 +527,7 @@ html.cp-lock {
 }
 
 .cp-designs-label {
-  padding: 0 0.45rem 0 0.5rem;
+  padding: 0 7.2px 0 8px;
   font: 600 10.5px/1 var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -434,11 +569,11 @@ html.cp-lock {
 .cp-actions-key {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 4.8px;
 }
 
 .cp-keys span {
-  margin-right: 0.4rem;
+  margin-right: 6.4px;
 }
 
 .cp-actions-key {
@@ -479,19 +614,19 @@ html.cp-lock {
   display: block;
   flex: 1;
   min-width: 0;
-  padding: 1.25rem 1.5rem 1.5rem;
+  padding: 20px 24px 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 .cp-row.is-compact {
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.6rem;
+  gap: 9.6px;
+  padding: 7.2px 9.6px;
 }
 
 .cp-row.is-compact .cp-row-main {
-  gap: 0.1rem;
+  gap: 1.6px;
 }
 
 .cp-row.is-compact .cp-provides {
@@ -516,7 +651,7 @@ html.cp-lock {
 .cp-pv-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 216px;
-  gap: 1.25rem;
+  gap: 20px;
   align-items: start;
 }
 
@@ -548,10 +683,10 @@ html.cp-lock {
 .cp-pv-name {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 9.6px;
   margin: 0;
   color: var(--ink);
-  font-size: 1.5rem;
+  font-size: 24px;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -561,29 +696,29 @@ html.cp-lock {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.6rem;
-  margin: 0.4rem 0 0;
+  gap: 6.4px 9.6px;
+  margin: 6.4px 0 0;
   color: var(--muted);
   font-size: 13px;
 }
 
 .cp-pv-desc {
-  margin: 1rem 0 0;
+  margin: 16px 0 0;
   color: var(--muted);
   font-size: 14.5px;
   line-height: 1.55;
 }
 
 .cp-pv-provides {
-  margin-top: 1.25rem;
-  padding: 0.9rem 1rem 1rem;
+  margin-top: 20px;
+  padding: 14.4px 16px 16px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--cp-raise);
 }
 
 .cp-pv-label {
-  margin: 0 0 0.5rem;
+  margin: 0 0 8px;
   color: var(--muted);
   font: 600 10.5px/1 var(--mono);
   letter-spacing: 0.06em;
@@ -593,7 +728,7 @@ html.cp-lock {
 .cp-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 6.4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -610,9 +745,9 @@ html.cp-lock {
 .cp-pv-install {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin-top: 1.1rem;
-  padding: 0.45rem 0.45rem 0.45rem 0.9rem;
+  gap: 8px;
+  margin-top: 17.6px;
+  padding: 7.2px 7.2px 7.2px 14.4px;
   border: 1px solid rgb(255 255 255 / 0.08);
   border-radius: 10px;
   background: #0d1117;
@@ -633,7 +768,7 @@ html.cp-lock {
 
 .cp-copy {
   flex: none;
-  padding: 0.25rem 0.7rem;
+  padding: 4px 11.2px;
   border: 1px solid rgb(255 255 255 / 0.18);
   border-radius: 8px;
   background: #161b22;
@@ -647,7 +782,7 @@ html.cp-lock {
 }
 
 .cp-pv-note {
-  margin: 1rem 0 0;
+  margin: 16px 0 0;
   color: var(--muted);
   font-size: 13.5px;
 }
@@ -656,13 +791,13 @@ html.cp-lock {
 .cp-detail-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin: 0.9rem 0 0;
+  gap: 7.2px;
+  margin: 14.4px 0 0;
 }
 
 .cp-pv-links a,
 .cp-detail-links a {
-  padding: 0.3rem 0.75rem;
+  padding: 4.8px 12px;
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--ink);
@@ -687,7 +822,7 @@ html.cp-lock {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 0.5rem;
+  gap: 8px;
   height: 100%;
   text-align: center;
 }
@@ -708,13 +843,42 @@ html.cp-lock {
 }
 
 .cp-pv-title {
-  font-size: 1.15rem;
+  font-size: 18.4px;
   font-weight: 700;
 }
 
 .cp-pv-hint {
   color: var(--muted);
   font-size: 13.5px;
+}
+
+.cp-pv-section {
+  display: grid;
+  align-content: start;
+  gap: 9.6px;
+}
+
+.cp-pv-section p {
+  margin: 0;
+}
+
+.cp-pv-where {
+  color: var(--muted);
+  font: 600 11px/1.4 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cp-pv-section .cp-pv-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.cp-pv-excerpt {
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.6;
 }
 
 /* ---- the bench design: the gems of all the tools, on dark shelves ---- */
@@ -785,12 +949,12 @@ html.cp-lock {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(34rem 20rem at 50% 28%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 70%);
+  background: radial-gradient(544px 320px at 50% 28%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 70%);
 }
 
 .cp[data-design='bench'] .cp-bar {
-  margin: 1rem 1rem 0.5rem;
-  padding: 0 0.5rem 0 1rem;
+  margin: 16px 16px 8px;
+  padding: 0 8px 0 16px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 999px;
   background: rgb(255 255 255 / 0.05);
@@ -818,7 +982,7 @@ html.cp-lock {
 }
 
 .cp[data-design='bench'] .cp-scroll {
-  padding: 0.5rem 1rem 1rem;
+  padding: 8px 16px 16px;
 }
 
 .cp[data-design='bench'] .cp-foot {
@@ -832,7 +996,7 @@ html.cp-lock {
 .cp-list[data-view='shelves'] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.25rem;
+  gap: 16px 20px;
 }
 
 .cp-shelf {
@@ -840,8 +1004,14 @@ html.cp-lock {
 }
 
 .cp-shelf[data-kind='library'],
-.cp-shelf-commands {
+.cp-shelf-commands,
+.cp-shelf-sections {
   grid-column: 1 / -1;
+}
+
+.cp-section-rows {
+  display: grid;
+  gap: 2px;
 }
 
 .cp-shelf:not([data-kind='library']) .cp-tiles {
@@ -857,8 +1027,8 @@ html.cp-lock {
 .cp-shelf-label {
   display: flex;
   justify-content: space-between;
-  margin: 0 0.25rem 0.6rem;
-  padding-bottom: 0.35rem;
+  margin: 0 4px 9.6px;
+  padding-bottom: 5.6px;
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
   color: #fdba74;
   font: 600 11px/1.4 var(--mono);
@@ -873,7 +1043,7 @@ html.cp-lock {
 .cp-tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 0.5rem;
+  gap: 8px;
 }
 
 .cp-tile {
@@ -882,9 +1052,9 @@ html.cp-lock {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
+  gap: 4.8px;
   min-width: 0;
-  padding: 0.7rem 0.3rem 0.55rem;
+  padding: 11.2px 4.8px 8.8px;
   border: 1px solid transparent;
   border-radius: 14px;
   color: #cbd5e1;
@@ -919,6 +1089,16 @@ html.cp-lock {
   cursor: default;
   filter: grayscale(1);
   opacity: 0.2;
+}
+
+/* The tool of this site, on a tool site. */
+.cp-tile.is-here {
+  border: 1px dashed rgb(255 255 255 / 0.22);
+  cursor: default;
+}
+
+.cp-tile.is-here .cp-tile-why {
+  color: #cbd5e1;
 }
 
 .cp-tile.is-lit {
@@ -966,14 +1146,14 @@ html.cp-lock {
 .cp-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 6.4px;
 }
 
 .cp-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.3rem 0.8rem 0.3rem 0.35rem;
+  gap: 7.2px;
+  padding: 4.8px 12.8px 4.8px 5.6px;
   border: 1px solid rgb(255 255 255 / 0.14);
   border-radius: 999px;
   color: #e2e8f0;
@@ -997,9 +1177,9 @@ html.cp-lock {
   --tint: var(--accent-bench);
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  margin: 0 1rem 0.75rem;
-  padding: 0.7rem 0.8rem 0.7rem 0.9rem;
+  gap: 14.4px;
+  margin: 0 16px 12px;
+  padding: 11.2px 12.8px 11.2px 14.4px;
   border: 1px solid color-mix(in srgb, var(--tint) 40%, transparent);
   border-radius: 14px;
   background: rgb(255 255 255 / 0.04);
@@ -1013,7 +1193,7 @@ html.cp-lock {
 .cp-detail-name {
   display: flex;
   align-items: baseline;
-  gap: 0.6rem;
+  gap: 9.6px;
   margin: 0;
   color: #f8fafc;
   font-size: 16px;
@@ -1028,7 +1208,7 @@ html.cp-lock {
 
 .cp-detail-desc {
   display: -webkit-box;
-  margin: 0.15rem 0 0;
+  margin: 2.4px 0 0;
   overflow: hidden;
   color: #a3aec2;
   font-size: 13px;
@@ -1039,8 +1219,8 @@ html.cp-lock {
 .cp-detail-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0.3rem 0 0;
+  gap: 5.6px;
+  margin: 4.8px 0 0;
 }
 
 .cp-detail-links {
@@ -1049,7 +1229,7 @@ html.cp-lock {
 }
 
 .cp-detail-links a {
-  padding: 0.25rem 0.65rem;
+  padding: 4px 10.4px;
   font-size: 12.5px;
 }
 
@@ -1060,8 +1240,8 @@ html.cp-lock {
 .cp-bench-head {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  padding: 0.5rem 0.5rem 1rem;
+  gap: 16px;
+  padding: 8px 8px 16px;
 }
 
 .cp-bench-head p {
@@ -1076,27 +1256,12 @@ html.cp-lock {
 
 .cp-bench-head-desc {
   display: -webkit-box;
-  margin-top: 0.25rem !important;
+  margin-top: 4px !important;
   overflow: hidden;
   color: #a3aec2;
   font-size: 13.5px;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-}
-
-/* ---- "Show the card on this page" ---- */
-
-.card.cp-flash {
-  animation: cp-flash 1.8s ease-out;
-}
-
-@keyframes cp-flash {
-  0%,
-  35% {
-    box-shadow:
-      0 0 0 3px var(--tint),
-      0 18px 40px -16px var(--tint);
-  }
 }
 
 /* ---- a phone ---- */
@@ -1149,11 +1314,11 @@ html.cp-lock {
   .cp-tiles,
   .cp-shelf:not([data-kind='library']) .cp-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.35rem;
+    gap: 5.6px;
   }
 
   .cp-tile {
-    padding: 0.55rem 0.2rem 0.45rem;
+    padding: 8.8px 3.2px 7.2px;
     font-size: 12px;
   }
 
@@ -1167,7 +1332,7 @@ html.cp-lock {
   }
 
   .cp[data-design='bench'] .cp-scroll {
-    padding-inline: 0.75rem;
+    padding-inline: 12px;
   }
 
   .cp-group-name {
@@ -1176,8 +1341,7 @@ html.cp-lock {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cp[open],
-  .card.cp-flash {
+  .cp[open] {
     animation: none;
   }
 

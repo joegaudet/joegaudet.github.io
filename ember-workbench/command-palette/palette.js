@@ -1,13 +1,22 @@
-// The command palette of the Workbench page. boot.js loads this file on the first open, or when
-// the browser is idle. The palette finds a tool by its name or by a thing that it provides
-// (terms.js), and opens its site, its docs or its code. It also runs a few commands of the page.
+// The command palette of Ember Workbench. boot.js loads this file on the first open, or when the
+// browser is idle, on the Workbench page and on each tool site of ember-workbench.dev.
+//
+// The palette knows where it is:
+// - On the Workbench page, it finds a tool by its name or by a thing that it provides (terms.js),
+//   and opens its site, its docs or its code. It also runs a few commands of the page.
+// - On a tool site, it searches the open page first ("On this page"), then the guide of the tool
+//   (guides/<id>.json, or the search-index.json of a Scribe site), then the other tools. It reads
+//   the tools from the cards of the Workbench page.
 //
 // It has three designs. Each design shows the same results and uses the same keys:
 // - list: one column of rows. A row shows what the tool provides that matches the query.
-// - preview: the rows on the left, and the selected tool on the right, with all that it provides.
+// - preview: the rows on the left, and the selected row on the right, with more of its text.
 // - bench: the gems of all the tools, on dark shelves. The tools that match light up.
+//
+// The palette is in a shadow root, so the CSS of a site does not change it (palette.css).
 import { TERMS } from './terms.js';
-import { marksOf, prepareItem, search, segments, toolFields } from './search.js';
+import { marksOf, prepareItem, search, segments, snippet, toolFields } from './search.js';
+import { readSections } from './sections.js';
 
 export const DESIGNS = [
   { id: 'list', label: 'List' },
@@ -67,13 +76,20 @@ const kbd = (text) => el('kbd', null, text);
 
 // ---- the data: the cards of the page, and the terms ----
 
-/** One record for each tool card on the page, in the order of the page. */
-export function readTools(doc = document) {
+/**
+ * One record for each tool card of the Workbench page, in the order of the page. `doc` is the
+ * page, or a copy of it that a tool site fetched: then `base` is its address.
+ */
+export function readTools(doc = document, base = doc.baseURI) {
+  const abs = (url) => (url ? new URL(url, base).href : null);
   return [...doc.querySelectorAll('article.card[data-tool]')].map((card) => {
     const id = card.dataset.tool;
     const [kind, kindLabel] = SECTIONS[card.closest('section[id]')?.id] ?? SECTIONS.libraries;
     const h4 = card.querySelector('h4');
-    const links = [...card.querySelectorAll('.card-links a')].map((a) => ({ label: a.textContent.trim(), href: a.href }));
+    const links = [...card.querySelectorAll('.card-links a')].map((a) => ({
+      label: a.textContent.trim(),
+      href: abs(a.getAttribute('href')),
+    }));
     const terms = TERMS[id] ?? { install: null, provides: [] };
     const npm = links.find((l) => l.label === 'npm');
     const npmName = npm ? decodeURIComponent(new URL(npm.href).pathname.replace(/^\/package\//, '')) : null;
@@ -90,9 +106,9 @@ export function readTools(doc = document) {
         text: b.textContent.trim(),
         cls: b.className,
       })),
-      logo: card.querySelector('.card-title img')?.getAttribute('src'),
-      image: card.querySelector('img.hero-img')?.getAttribute('src'),
-      href: h4.querySelector('a')?.href ?? links[0]?.href ?? `#${id}`,
+      logo: abs(card.querySelector('.card-title img')?.getAttribute('src')),
+      image: abs(card.querySelector('img.hero-img')?.getAttribute('src')),
+      href: abs(h4.querySelector('a')?.getAttribute('href')) ?? links[0]?.href ?? abs(`#${id}`),
       links,
       install: terms.install,
       provides: terms.provides,
@@ -102,7 +118,7 @@ export function readTools(doc = document) {
 }
 
 /** The things that a reader can do with a tool, the main one first. */
-function toolActions(tool, ui) {
+function toolActions(tool, ui, ctx) {
   const actions = [{ id: 'open', label: `Open ${tool.name}`, hint: new URL(tool.href).pathname, href: tool.href }];
   for (const link of tool.links) {
     if (link.href === tool.href) continue;
@@ -115,22 +131,81 @@ function toolActions(tool, ui) {
   }
   if (tool.install)
     actions.push({ id: 'install', label: 'Copy the install command', hint: tool.install, run: () => ui.copy(tool.install) });
-  actions.push({ id: 'card', label: 'Show the card on this page', hint: `#${tool.id}`, run: () => ui.showCard(tool) });
+  if (ctx.onHub) actions.push({ id: 'card', label: 'Show the card on this page', hint: `#${tool.id}`, run: () => ui.showCard(tool) });
+  else actions.push({ id: 'card', label: 'Show the card on the Workbench page', hint: `#${tool.id}`, href: `${ctx.hubURL}#${tool.id}` });
   return actions;
 }
 
-/** The commands of the page. */
-function pageCommands(ui) {
+// The theme buttons of the Workbench sites: the Workbench page, skillsaw and the Ember sites.
+const THEME_TOGGLES = '.theme-toggle, [data-theme-toggle], [data-site-scheme-toggle], .mode-toggle';
+
+/** The colour of a CSS colour, as [r, g, b, a] from 0 to 255. */
+function rgba(color) {
+  const canvas = (rgba.canvas ??= document.createElement('canvas'));
+  canvas.width = canvas.height = 1;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  g.clearRect(0, 0, 1, 1);
+  g.fillStyle = '#000';
+  g.fillStyle = color;
+  g.fillRect(0, 0, 1, 1);
+  return [...g.getImageData(0, 0, 1, 1).data];
+}
+
+/** True when the page shows its dark theme. Each site marks its theme in its own way. */
+export function pageIsDark() {
   const root = document.documentElement;
-  const dark = root.dataset.themeActive === 'dark';
-  const sections = [
-    ['fit', 'How they fit'],
-    ['libraries', 'Libraries'],
-    ['apps', 'Apps'],
-    ['tooling', 'Tooling'],
-    ['install', 'Install'],
-  ].filter(([id]) => document.getElementById(id));
-  const libraries = document.querySelector('#install-libraries');
+  if (root.dataset.themeActive) return root.dataset.themeActive === 'dark';
+  for (const node of [document.body, root]) {
+    const [r, g, b, a] = rgba(getComputedStyle(node).backgroundColor);
+    if (a > 128) return 0.2126 * r + 0.7152 * g + 0.0722 * b < 128;
+  }
+  return matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+/** The tool of a tool site: the tool whose home is a folder of this address. */
+export function toolOfPage(tools, path = location.pathname) {
+  return (
+    tools.find((t) => {
+      const home = new URL(t.href).pathname;
+      return home.length > 1 && (path === home.replace(/\/$/, '') || path.startsWith(home));
+    }) ?? null
+  );
+}
+
+/** The address of a page with no hash, so that two links to one page are the same. */
+const pageKey = (href) => {
+  const url = new URL(href, location.href);
+  return url.origin + url.pathname.replace(/\/index\.html$/, '/');
+};
+
+/** The commands of the page. */
+function pageCommands(ui, ctx) {
+  const dark = pageIsDark();
+  const toggle = document.querySelector(THEME_TOGGLES);
+  const libraries = ctx.hubDoc.querySelector('#install-libraries');
+  const sections = ctx.onHub
+    ? [
+        ['fit', 'How they fit'],
+        ['libraries', 'Libraries'],
+        ['apps', 'Apps'],
+        ['tooling', 'Tooling'],
+        ['install', 'Install'],
+      ].filter(([id]) => document.getElementById(id))
+    : [];
+  // On a tool site, the actions of its tool are commands too: "npm", "github", "install".
+  const own = ctx.here
+    ? toolActions(ctx.here, ui, ctx)
+        .filter((a) => a.id !== 'card')
+        .map((a) => ({
+          id: `here-${a.id}`,
+          title: a.id === 'open' ? `Open the ${ctx.here.name} home page` : a.label,
+          keywords: [ctx.here.name, a.id, ...(a.id === 'install' ? ['npm'] : [])],
+          glyph: a.run ? '$' : '↗',
+          stay: Boolean(a.run),
+          href: a.href,
+          run: a.run,
+        }))
+    : [];
   return [
     ...sections.map(([id, label]) => ({
       id: `go-${id}`,
@@ -139,13 +214,21 @@ function pageCommands(ui) {
       glyph: '#',
       run: () => ui.goTo(id),
     })),
-    {
+    ...own,
+    !ctx.onHub && {
+      id: 'hub',
+      title: 'Open the Workbench page',
+      keywords: ['ember workbench', 'home', 'all', 'tools', 'libraries', 'apps'],
+      glyph: '◆',
+      href: ctx.hubURL,
+    },
+    toggle && {
       id: 'theme',
       title: dark ? 'Change to the light theme' : 'Change to the dark theme',
       keywords: ['theme', 'dark', 'light', 'mode', 'colour', 'color'],
       glyph: '◐',
       stay: true,
-      run: () => document.querySelector('.theme-toggle')?.click(),
+      run: () => toggle.click(),
     },
     libraries && {
       id: 'copy-libraries',
@@ -167,15 +250,47 @@ function pageCommands(ui) {
       title: 'Open the knowledge base',
       keywords: ['docs', 'pages', 'adr', 'prd', 'search'],
       glyph: '¶',
-      href: new URL('knowledge-base/', location.href).href,
+      href: new URL('knowledge-base/', ctx.hubURL).href,
     },
   ].filter(Boolean);
 }
 
+/**
+ * Loads the palette: on a tool site, it fetches the Workbench page for the cards of the tools.
+ * The palette is in a shadow root, with palette.css. The promise ends when the CSS is ready.
+ */
+export async function loadPalette({ trigger = null, hubURL = new URL('../', import.meta.url).href } = {}) {
+  const onHub = Boolean(document.querySelector('article.card[data-tool]'));
+  let hubDoc = document;
+  let base = document.baseURI;
+  if (!onHub) {
+    const res = await fetch(hubURL, { credentials: 'same-origin' });
+    if (!res.ok) throw new Error(`The Workbench page did not load: ${res.status}`);
+    hubDoc = new DOMParser().parseFromString(await res.text(), 'text/html');
+    base = hubURL;
+  }
+  const host = document.createElement('div');
+  host.className = 'cp-host';
+  const shadow = host.attachShadow({ mode: 'open' });
+  const css = document.createElement('link');
+  css.rel = 'stylesheet';
+  css.href = new URL('palette.css', import.meta.url).href;
+  const ready = new Promise((resolve) => {
+    css.onload = css.onerror = resolve;
+  });
+  shadow.append(css);
+  document.body.append(host);
+  await ready;
+  return createPalette({ trigger, shadow, ctx: { onHub, hubURL, hubDoc, base } });
+}
+
 // ---- the palette ----
 
-export function createPalette({ trigger } = {}) {
-  const tools = readTools();
+export function createPalette({ trigger = null, shadow = null, ctx: given = {} } = {}) {
+  const ctx = { onHub: true, hubURL: new URL('../', import.meta.url).href, hubDoc: document, base: document.baseURI, ...given };
+  const tools = readTools(ctx.hubDoc, ctx.base);
+  // On a tool site: its tool. The palette searches its page and its guide first.
+  ctx.here = ctx.onHub ? null : toolOfPage(tools);
   const index = tools.map((tool) => prepareItem(tool, toolFields(tool)));
   let dialog, input, list, preview, detail, stepChip, status, designButtons, actionsButton;
   let design = initialDesign();
@@ -183,7 +298,12 @@ export function createPalette({ trigger } = {}) {
   let active = -1;
   let step = null; // the tool whose actions show, or null
   let lastResults = [];
+  let lastFound = { page: 0, guide: 0 };
   let statusTimer = 0;
+  // The sections of the open page (read at each open) and of the guide (loaded at the first open).
+  let pageIndex = [];
+  let guideIndex = [];
+  let guide = { state: 'none', word: 'guide', label: '' };
 
   const ui = {
     copy: async (text, what) => {
@@ -208,7 +328,93 @@ export function createPalette({ trigger } = {}) {
       close();
       location.hash = id;
     },
+    goToSection: (section) => {
+      close();
+      const heading = section.el;
+      if (!heading?.isConnected) return;
+      if (section.id) history.pushState(history.state, '', `#${section.id}`);
+      heading.scrollIntoView({ block: 'start' });
+      heading.classList.remove('cp-flash-heading');
+      void heading.offsetWidth; // so the animation runs again
+      heading.classList.add('cp-flash-heading');
+      heading.addEventListener('animationend', () => heading.classList.remove('cp-flash-heading'), { once: true });
+    },
   };
+
+  // ---- the sections: the open page and the guide ----
+
+  const sectionItem = (section, where) =>
+    prepareItem(
+      { ...section, where },
+      [
+        { key: 'name', text: section.title },
+        ...(where === 'guide' && section.page && section.page !== section.title ? [{ key: 'group', text: section.page }] : []),
+        { key: 'description', text: section.text ?? '' },
+      ],
+      { fuzzy: false },
+    );
+
+  // The open page can change (an Ember guide changes its page with no load), so read it at each open.
+  function indexPage() {
+    pageIndex = ctx.onHub ? [] : readSections(document.body).map((x) => sectionItem(x, 'page'));
+  }
+
+  async function loadGuide() {
+    if (!ctx.here || guide.state !== 'none') return;
+    guide = { state: 'loading', word: 'guide', label: '' };
+    try {
+      // A Scribe site has the index of its own palette. Else the index that _src/palette-guides.mjs wrote.
+      const scribe = document.querySelector('[data-scribe-palette][data-index]');
+      const url = scribe ? new URL(scribe.dataset.index, location.href) : new URL(`guides/${ctx.here.id}.json`, import.meta.url);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${url}: ${res.status}`);
+      const data = await res.json();
+      const entries = scribe
+        ? data.map((e) => ({ url: new URL(e.url, url).href, page: e.page, title: e.title, text: e.text }))
+        : data.pages.flatMap((p) =>
+            p.sections.map((x) => ({
+              url: new URL(p.url + (x.id ? `#${x.id}` : ''), location.origin).href,
+              page: p.title,
+              title: x.title,
+              level: x.level,
+              text: x.text,
+            })),
+          );
+      const inGuide = entries.every((e) => /\/guide\//.test(new URL(e.url).pathname));
+      guideIndex = entries.filter((e) => e.title).map((e) => sectionItem({ ...e, key: pageKey(e.url) }, 'guide'));
+      const word = inGuide ? 'guide' : 'docs';
+      guide = { state: 'ready', word, label: `In the ${ctx.here.name} ${word}` };
+    } catch {
+      guideIndex = [];
+      guide = { state: 'missing', word: 'guide', label: '' };
+    }
+    if (dialog?.open && !step) render(options[active]?.tool ?? null);
+  }
+
+  // The open page is in "On this page", so the guide leaves it out.
+  const otherPages = (results) => {
+    const open = pageKey(location.href);
+    return results.filter((r) => r.item.key !== open);
+  };
+
+  // With no query: the outline of the open page, and the pages of the guide.
+  const unmarked = (p) => ({ ...p, score: 0, marks: new Map() });
+  function outline() {
+    const h2 = pageIndex.filter((p) => p.item.level === 2);
+    return (h2.length ? h2 : pageIndex).slice(0, 8).map(unmarked);
+  }
+  function guidePages() {
+    const seen = new Set([pageKey(location.href)]);
+    const out = [];
+    for (const p of guideIndex) {
+      const key = p.item.key;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(unmarked({ ...p, item: { ...p.item, title: p.item.page || p.item.title } }));
+      if (out.length === 8) break;
+    }
+    return out;
+  }
 
   function initialDesign() {
     const asked = new URLSearchParams(location.search).get('palette');
@@ -248,8 +454,17 @@ export function createPalette({ trigger } = {}) {
   function showCount() {
     if (!status || status.classList.contains('is-note')) return;
     if (step) status.textContent = `${options.length} ${options.length === 1 ? 'action' : 'actions'} for ${step.name}`;
-    else if (!input.value.trim()) status.textContent = `${tools.length} tools`;
-    else {
+    else if (!input.value.trim()) status.textContent = ctx.here ? `${tools.length - 1} other tools` : `${tools.length} tools`;
+    else if (ctx.here) {
+      const n = lastResults.length;
+      const parts = [
+        lastFound.page && `${lastFound.page} on this page`,
+        lastFound.guide && `${lastFound.guide} in the ${guide.word}`,
+        n && `${n} ${n === 1 ? 'tool' : 'tools'}`,
+        guide.state === 'loading' && 'loading the guide',
+      ].filter(Boolean);
+      status.textContent = parts.length ? parts.join(', ') : 'Nothing matches';
+    } else {
       const n = lastResults.length;
       status.textContent = n ? `${n} ${n === 1 ? 'tool matches' : 'tools match'}` : 'No tool matches';
     }
@@ -291,6 +506,16 @@ export function createPalette({ trigger } = {}) {
   function activate(i, newTab = false) {
     const opt = options[i];
     if (!opt) return;
+    if (opt.section) {
+      const s = opt.section;
+      if (s.where === 'page') ui.goToSection(s);
+      else if (newTab) window.open(s.url, '_blank', 'noopener');
+      else {
+        close();
+        location.href = s.url;
+      }
+      return;
+    }
     const target = opt.action ?? opt.command ?? (opt.tool && { href: opt.tool.href });
     if (target.href) {
       if (newTab) window.open(target.href, '_blank', 'noopener');
@@ -333,24 +558,36 @@ export function createPalette({ trigger } = {}) {
       stepChip.replaceChildren(gem(step, 18), el('span', null, step.name), el('span', 'cp-step-sep', '›'));
       stepChip.setAttribute('aria-label', `Back from the actions of ${step.name}`);
       input.placeholder = `Search the actions of ${step.name}`;
-    } else input.placeholder = 'Search the tools by name or by what they do';
+    } else if (ctx.here) input.placeholder = `Search ${ctx.here.name} and the other tools`;
+    else input.placeholder = 'Search the tools by name or by what they do';
 
     let first = 0;
     list.dataset.view = design === 'bench' && !step ? 'shelves' : 'rows';
     if (step) first = renderActions(q);
     else {
-      lastResults = search(index, q);
-      const commandIndex = pageCommands(ui).map((c) =>
+      const searching = q.trim() !== '';
+      // On a tool site, its own tool is not in the list: its page and its guide are.
+      lastResults = search(index, q).filter((r) => r.item !== ctx.here);
+      // The bench shows a few rows of each, so the shelves of the tools stay in view.
+      const [pages, guides] = design === 'bench' ? [3, 4] : [6, 8];
+      const found = {
+        page: (searching ? search(pageIndex, q) : outline()).slice(0, pages),
+        guide: (searching ? otherPages(search(guideIndex, q)) : guidePages()).slice(0, guides),
+      };
+      lastFound = { page: searching ? found.page.length : 0, guide: searching ? found.guide.length : 0 };
+      const commandIndex = pageCommands(ui, ctx).map((c) =>
         prepareItem(c, [{ key: 'name', text: c.title }, ...c.keywords.map((k) => ({ key: 'keyword', text: k }))]),
       );
-      const commands = q.trim() ? search(commandIndex, q) : commandIndex.map((p) => ({ ...p, marks: new Map() }));
-      first = DESIGN_RENDER[design](lastResults, commands, q.trim() !== '');
+      const commands = searching ? search(commandIndex, q) : commandIndex.map((p) => ({ ...p, marks: new Map() }));
+      first = DESIGN_RENDER[design](lastResults, commands, searching, found);
     }
 
     if (!options.length) {
       const empty = el('p', 'cp-empty');
       empty.append(
-        `No tool matches “${q.trim()}”. Try a job, such as `,
+        ctx.here
+          ? `Nothing on this page, in the guide or in the tools matches “${q.trim()}”. Try a job, such as `
+          : `No tool matches “${q.trim()}”. Try a job, such as `,
         el('q', null, 'forms'),
         ', ',
         el('q', null, 'maps'),
@@ -374,7 +611,7 @@ export function createPalette({ trigger } = {}) {
 
   // The actions of the tool in `step`: the same list in each design.
   function renderActions(q) {
-    const actions = toolActions(step, ui);
+    const actions = toolActions(step, ui, ctx);
     const p = actions.map((a) =>
       prepareItem(a, [
         { key: 'name', text: a.label },
@@ -470,36 +707,67 @@ export function createPalette({ trigger } = {}) {
     return addOption(row, { command: c });
   }
 
-  // A command goes first when it matches the query better than each tool ("dark", "install").
-  const commandsFirst = (results, commands, searching) =>
-    searching && commands.length > 0 && (!results.length || commands[0].score > results[0].score);
+  // A command goes first when it matches the query better than each other row ("dark", "install").
+  const commandsFirst = (results, commands, searching, found) =>
+    searching &&
+    commands.length > 0 &&
+    commands[0].score > Math.max(results[0]?.score ?? 0, found.page[0]?.score ?? 0, found.guide[0]?.score ?? 0);
 
-  function renderList(results, commands, searching, { compact = false } = {}) {
+  /** A section of the open page or of the guide: its heading, its page and a part of its text. */
+  function sectionRow(r, { compact = false } = {}) {
+    const s = r.item;
+    const row = el('div', compact ? 'cp-row cp-section is-compact' : 'cp-row cp-section');
+    const glyph = el('span', 'cp-glyph', s.where === 'page' ? '#' : '¶');
+    glyph.setAttribute('aria-hidden', 'true');
+    const main = el('span', 'cp-row-main');
+    const head = el('span', 'cp-row-head');
+    head.append(marked(el('span', 'cp-name'), s.title, marksOf(r, 'name')));
+    if (s.where === 'guide' && s.page && s.page !== s.title)
+      head.append(marked(el('span', 'cp-section-page'), s.page, marksOf(r, 'group')));
+    main.append(head);
+    const part = snippet(s.text ?? '', marksOf(r, 'description'), compact ? 96 : 150);
+    if (part.text) main.append(marked(el('span', 'cp-snippet'), part.text, part.ranges));
+    row.append(glyph, main);
+    return addOption(row, { section: s, result: r });
+  }
+
+  function renderList(results, commands, searching, found, { compact = false } = {}) {
     const addCommands = () => {
       if (!commands.length) return;
-      const g = groupBox('On this page');
+      const g = groupBox(ctx.onHub ? 'On this page' : 'Commands');
       for (const r of commands) g.append(commandRow(r));
     };
-    if (commandsFirst(results, commands, searching)) addCommands();
+    const cmdFirst = commandsFirst(results, commands, searching, found);
+    if (cmdFirst) addCommands();
+    if (found.page.length) {
+      const g = groupBox('On this page');
+      for (const r of found.page) g.append(sectionRow(r, { compact }));
+    }
+    if (found.guide.length) {
+      const g = groupBox(guide.label);
+      for (const r of found.guide) g.append(sectionRow(r, { compact }));
+    }
     if (searching) {
       if (results.length) {
-        const g = groupBox(results.length === 1 ? 'Tool' : 'Tools');
+        const g = groupBox(ctx.here ? 'Other tools' : results.length === 1 ? 'Tool' : 'Tools');
         for (const r of results) g.append(toolRow(r, { compact }));
       }
     } else {
       for (const [kind, label] of Object.values(SECTIONS)) {
-        const g = groupBox(label);
-        for (const r of results.filter((x) => x.item.kind === kind)) g.append(toolRow(r, { compact }));
+        const rows = results.filter((x) => x.item.kind === kind);
+        if (!rows.length) continue;
+        const g = groupBox(ctx.here ? `Other ${label.toLowerCase()}` : label);
+        for (const r of rows) g.append(toolRow(r, { compact }));
       }
     }
-    if (!commandsFirst(results, commands, searching)) addCommands();
+    if (!cmdFirst) addCommands();
     return 0;
   }
 
   // ---- the preview design ----
 
-  function renderPreview(results, commands, searching) {
-    return renderList(results, commands, searching, { compact: true });
+  function renderPreview(results, commands, searching, found) {
+    return renderList(results, commands, searching, found, { compact: true });
   }
 
   function fillPreview() {
@@ -507,6 +775,19 @@ export function createPalette({ trigger } = {}) {
     preview.replaceChildren();
     preview.style.removeProperty('--tint');
     if (!opt) return;
+    if (opt.section) {
+      const s = opt.section;
+      const box = el('div', 'cp-pv-section');
+      box.append(el('p', 'cp-pv-where', s.where === 'page' ? 'On this page' : s.page || guide.label));
+      box.append(marked(el('h2', 'cp-pv-title'), s.title, marksOf(opt.result, 'name')));
+      const part = snippet(s.text ?? '', marksOf(opt.result, 'description'), 520);
+      if (part.text) box.append(marked(el('p', 'cp-pv-excerpt'), part.text, part.ranges));
+      box.append(
+        el('p', 'cp-pv-hint', s.where === 'page' ? 'Press Enter to go to this part of the page.' : 'Press Enter to open this page.'),
+      );
+      preview.append(box);
+      return;
+    }
     if (opt.command) {
       const box = el('div', 'cp-pv-command');
       box.append(
@@ -599,9 +880,27 @@ export function createPalette({ trigger } = {}) {
     return head;
   }
 
-  function renderBench(results, commands, searching) {
+  function renderBench(results, commands, searching, found) {
     const byTool = new Map(results.map((r, rank) => [r.item, { r, rank }]));
     let best = 0;
+    // On a tool site: the sections of its page and of its guide, above the shelves of the tools.
+    for (const [label, rows] of [
+      ['On this page', found.page],
+      [guide.label, found.guide],
+    ]) {
+      if (!rows.length) continue;
+      const shelf = el('div', 'cp-shelf cp-shelf-sections');
+      shelf.setAttribute('role', 'group');
+      shelf.setAttribute('aria-label', label);
+      const head = el('p', 'cp-shelf-label');
+      head.setAttribute('aria-hidden', 'true');
+      head.append(el('span', null, label), el('span', 'cp-shelf-count', String(rows.length)));
+      const box = el('div', 'cp-section-rows');
+      for (const r of rows) box.append(sectionRow(r, { compact: true }));
+      shelf.append(head, box);
+      list.append(shelf);
+    }
+    const sectionCount = options.length;
     for (const [kind, label] of Object.values(SECTIONS)) {
       const shelfTools = tools.filter((t) => t.kind === kind);
       const lit = shelfTools.filter((t) => byTool.has(t)).length;
@@ -619,6 +918,15 @@ export function createPalette({ trigger } = {}) {
       for (const tool of shelfTools) {
         const hit = byTool.get(tool);
         const tile = el('div', 'cp-tile');
+        if (tool === ctx.here) {
+          // The tool of this site: on its shelf, but not a result.
+          tile.classList.add('is-here');
+          tile.setAttribute('aria-hidden', 'true');
+          tile.style.setProperty('--tint', `var(--${tool.id})`);
+          tile.append(gem(tool, 44), el('span', 'cp-tile-name', tool.name), el('span', 'cp-tile-why', 'This site'));
+          grid.append(tile);
+          continue;
+        }
         tile.style.setProperty('--tint', `var(--${tool.id})`);
         const name = el('span', 'cp-tile-name');
         if (hit) marked(name, tool.name, marksOf(hit.r, 'name'));
@@ -635,7 +943,7 @@ export function createPalette({ trigger } = {}) {
           if (why) tile.append(marked(el('span', 'cp-tile-why'), why.label, why.ranges));
         }
         if (hit) {
-          if (hit.rank === 0) best = options.length;
+          if (hit.rank === 0 && !sectionCount) best = options.length;
           grid.append(addOption(tile, { tool }));
         } else {
           tile.classList.add('is-dim');
@@ -649,12 +957,13 @@ export function createPalette({ trigger } = {}) {
     if (commands.length && searching) {
       const shelf = el('div', 'cp-shelf cp-shelf-commands');
       shelf.setAttribute('role', 'group');
-      shelf.setAttribute('aria-label', 'On this page');
+      const label = ctx.onHub ? 'On this page' : 'Commands';
+      shelf.setAttribute('aria-label', label);
       const head = el('p', 'cp-shelf-label');
       head.setAttribute('aria-hidden', 'true');
-      head.append(el('span', null, 'On this page'));
+      head.append(el('span', null, label));
       const row = el('div', 'cp-pills');
-      if (commandsFirst(results, commands, searching)) best = options.length;
+      if (commandsFirst(results, commands, searching, found)) best = options.length;
       for (const r of commands) {
         const pill = el('div', 'cp-pill');
         pill.append(el('span', 'cp-glyph', r.item.glyph ?? '›'), marked(el('span'), r.item.title, marksOf(r, 'name')));
@@ -676,6 +985,17 @@ export function createPalette({ trigger } = {}) {
       return;
     }
     detail.hidden = false;
+    if (opt.section) {
+      const s = opt.section;
+      panel.style.setProperty('--glow', ctx.here ? `var(--${ctx.here.id})` : 'var(--accent-bench)');
+      const text = el('div', 'cp-detail-text');
+      const name = el('p', 'cp-detail-name');
+      name.append(el('span', null, s.title), el('span', 'cp-detail-group', s.where === 'page' ? 'On this page' : s.page || guide.label));
+      const part = snippet(s.text ?? '', marksOf(opt.result, 'description'), 150);
+      text.append(name, marked(el('p', 'cp-detail-desc'), part.text, part.ranges));
+      detail.append(el('span', 'cp-glyph', s.where === 'page' ? '#' : '¶'), text);
+      return;
+    }
     if (opt.command) {
       panel.style.setProperty('--glow', 'var(--accent-bench)');
       detail.append(el('span', 'cp-glyph', opt.command.glyph ?? '›'), el('p', 'cp-detail-name', opt.command.title));
@@ -772,7 +1092,8 @@ export function createPalette({ trigger } = {}) {
   function build() {
     dialog = el('dialog', 'cp');
     dialog.dataset.design = design;
-    dialog.setAttribute('aria-label', 'Search the Workbench tools');
+    const label = ctx.here ? `Search ${ctx.here.name}, its guide and the Workbench tools` : 'Search the Workbench tools';
+    dialog.setAttribute('aria-label', label);
     const box = el('div', 'cp-box');
 
     const bar = el('div', 'cp-bar');
@@ -786,7 +1107,7 @@ export function createPalette({ trigger } = {}) {
     input = el('input', 'cp-input');
     Object.assign(input, { type: 'text', autocomplete: 'off', spellcheck: false });
     input.setAttribute('role', 'combobox');
-    input.setAttribute('aria-label', 'Search the Workbench tools');
+    input.setAttribute('aria-label', label);
     input.setAttribute('aria-expanded', 'true');
     input.setAttribute('aria-controls', 'cp-list');
     input.setAttribute('aria-autocomplete', 'list');
@@ -802,9 +1123,9 @@ export function createPalette({ trigger } = {}) {
     list = el('div', 'cp-list');
     list.id = 'cp-list';
     list.setAttribute('role', 'listbox');
-    list.setAttribute('aria-label', 'Tools and commands');
+    list.setAttribute('aria-label', ctx.here ? 'Results' : 'Tools and commands');
     preview = el('aside', 'cp-preview');
-    preview.setAttribute('aria-label', 'The selected tool');
+    preview.setAttribute('aria-label', 'The selected result');
     detail = el('div', 'cp-detail');
     detail.hidden = true;
     const scroller = el('div', 'cp-scroll');
@@ -846,7 +1167,7 @@ export function createPalette({ trigger } = {}) {
 
     box.append(bar, body, detail, foot);
     dialog.append(box);
-    document.body.append(dialog);
+    (shadow ?? document.body).append(dialog);
 
     input.addEventListener('input', () => render());
     dialog.addEventListener('keydown', onKey);
@@ -861,11 +1182,20 @@ export function createPalette({ trigger } = {}) {
     dialog.addEventListener('mousedown', (e) => {
       if (e.target === dialog) close();
     });
-    // The theme can change while the palette is open: the label of the command changes with it.
-    new MutationObserver(() => dialog.open && !step && render(options[active]?.tool ?? null, active)).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme-active'],
+    // The theme can change while the palette is open: its colours and the label of the command
+    // change with it. Each site marks its theme on <html> or <body>, in its own way.
+    const theme = new MutationObserver(() => {
+      if (!dialog.open) return;
+      const scheme = pageIsDark() ? 'dark' : 'light';
+      if (scheme === dialog.dataset.scheme) return;
+      dialog.dataset.scheme = scheme;
+      if (!step) render(options[active]?.tool ?? null, active);
     });
+    for (const node of [document.documentElement, document.body])
+      theme.observe(node, {
+        attributes: true,
+        attributeFilter: ['class', 'data-theme', 'data-theme-active', 'data-color-scheme', 'style'],
+      });
   }
 
   function open(text) {
@@ -873,6 +1203,9 @@ export function createPalette({ trigger } = {}) {
     if (dialog.open) return input.focus();
     step = null;
     if (typeof text === 'string') input.value = text;
+    dialog.dataset.scheme = pageIsDark() ? 'dark' : 'light';
+    indexPage();
+    loadGuide();
     document.documentElement.classList.add('cp-lock');
     dialog.showModal();
     input.focus();
@@ -899,5 +1232,12 @@ export function createPalette({ trigger } = {}) {
     },
     search: (q) => search(index, q).map((r) => ({ id: r.item.id, name: r.item.name, provides: r.provides.map((p) => p.label) })),
     tools,
+    get here() {
+      return ctx.here;
+    },
+    // The search button of an Ember guide comes after the palette: boot.js gives it here.
+    set trigger(button) {
+      trigger = button;
+    },
   };
 }

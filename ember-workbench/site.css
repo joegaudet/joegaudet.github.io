@@ -1068,69 +1068,15 @@ body .site-nav :focus-visible {
   }
 }
 
-/* The search button of the bar. It opens the command palette (command-palette/), and it shows
-   only when scripts run: the script in <head> adds the "js" class. */
+/* The search button of the bar opens the command palette. Its rules are in
+   command-palette/page.css, the same on each Workbench site. Here it shows only when scripts run:
+   the script in <head> adds the "js" class. */
 .cp-trigger-item {
   display: none;
 }
 
 .js .cp-trigger-item {
   display: block;
-}
-
-body .site-nav .cp-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 2.25rem;
-  padding: 0 0.35rem 0 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.06);
-  color: #cbd5e1;
-  font: 500 14px/1 var(--font);
-  cursor: pointer;
-}
-
-body .site-nav .cp-trigger:hover {
-  border-color: rgb(255 255 255 / 0.28);
-  color: #f8fafc;
-}
-
-.cp-trigger svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-  fill: currentColor;
-}
-
-/* The key is generated content, so the visible text of the button is "Search": its name,
-   "Search the tools", has that text (WCAG 2.5.3). */
-.cp-trigger-key::after {
-  content: attr(data-key);
-}
-
-.cp-trigger-key {
-  padding: 4px 6px;
-  border: 1px solid rgb(255 255 255 / 0.16);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.06);
-  color: #cbd5e1;
-  font: 500 11px/1 var(--mono);
-}
-
-/* A narrow window: only the glass. */
-@media (max-width: 1099px) {
-  body .site-nav .cp-trigger {
-    justify-content: center;
-    width: 2.25rem;
-    padding: 0;
-  }
-
-  .cp-trigger-label,
-  .cp-trigger-key {
-    display: none;
-  }
 }
 
 /* On a phone the bar has no room for one more item. When scripts run, the search button takes
@@ -1141,7 +1087,6 @@ body .site-nav .cp-trigger:hover {
     display: none;
   }
 
-  body .site-nav .cp-trigger,
   body .site-nav .theme-toggle {
     width: 2rem;
     height: 2rem;

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { injectPalette } from '../ember-workbench/middleware.js';
 import { tools } from './tools.mjs';
 
 // The command palette of the Workbench page (ember-workbench/command-palette/).
@@ -178,6 +179,193 @@ test.describe('command palette', () => {
       await expect(page.locator('.theme-toggle')).toBeVisible();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
+    });
+  }
+});
+
+// On a tool site, the middleware (ember-workbench/middleware.js) adds the palette to each page.
+// These pages copy a tool site: a bar from BRAND.md, the rules of a CSS framework that changes
+// dialogs, buttons and rem, and a late Ember guide header. The hub files come from the test server.
+const TAGS =
+  '<link rel="stylesheet" href="/ember-workbench/command-palette/page.css"><script type="module" src="/ember-workbench/command-palette/boot.js"></script>';
+const HOSTILE = `
+  :root { font-size: 25px; }
+  body { margin: 0; font: 16px/1.5 sans-serif; }
+  dialog { min-width: 100%; padding: 3rem; }
+  [role='group'] { display: inline-flex; }
+  button { padding: 0.75rem 1rem; font-size: 1rem; border-radius: 0; }
+  input { border: 9px solid red; font-size: 2rem; height: 4rem; }
+  .site-nav .container { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px; }
+  .site-nav ul { display: flex; align-items: center; gap: 12px; list-style: none; margin: 0; padding: 0; }
+  .site-nav button { padding: 4px 8px; font-size: 14px; }
+  .spacer { height: 2400px; }
+  .dark { background: #121212; color: #eee; }
+`;
+
+function toolPage({ ownKey = false, dark = false } = {}) {
+  // A site that binds Ctrl+K itself, with no search that the palette replaces.
+  const key = ownKey
+    ? `<script>document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); window.siteSearch = (window.siteSearch || 0) + 1; }
+      });</script>`
+    : '';
+  return injectPalette(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dovetail</title><style>${HOSTILE}</style></head>
+    <body class="${dark ? 'dark' : ''}">
+      <nav class="site-nav"><div class="container"><a class="brand" href="/dovetail/">Dovetail</a>
+        <ul><li><a href="/dovetail/guide/">Guide</a></li><li><a href="/dovetail/stories/">Stories</a></li>
+        <li><a href="https://github.com/joegaudet/dovetail">GitHub</a></li>
+        <li><button type="button" data-site-scheme-toggle>Dark mode</button></li></ul></div></nav>
+      <main>
+        <h1>Dovetail</h1><p>Real-time sync for Ember apps.</p>
+        <h2 id="presence">Presence</h2><p>See who else has the document open.</p>
+        <div class="spacer"></div>
+        <section id="offline"><h2>Offline writes</h2>
+          <p>Writes wait in a local queue while the tab is offline, and go to the server when the network comes back.</p></section>
+      </main>${key}
+    </body></html>`,
+    TAGS,
+  );
+}
+
+// An Ember guide (Kolay): the app draws its header after the load, with a search of its own.
+function guidePage() {
+  return injectPalette(
+    `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dovetail guide</title></head><body>
+      <div id="app"></div>
+      <script>
+        document.addEventListener('keydown', (e) => {
+          if ((e.ctrlKey || e.metaKey) && e.key === 'k') { e.preventDefault(); window.siteSearch = (window.siteSearch || 0) + 1; }
+        });
+        setTimeout(() => {
+          document.querySelector('#app').innerHTML = '<header class="guide-header"><a href="/dovetail/">Dovetail</a>'
+            + '<nav aria-label="Site"><a href="/dovetail/guide/">Guide</a>'
+            + '<button class="guide-search" type="button">Search the guide</button></nav></header>'
+            + '<main><h1 id="intro">Introduction <a href="#intro">#</a></h1><p>Start here.</p></main>';
+        }, 300);
+      </script></body></html>`,
+    TAGS,
+  );
+}
+
+async function serveTool(page: Page, opts: Parameters<typeof toolPage>[0] = {}) {
+  await page.route(
+    (url) => url.pathname.startsWith('/dovetail/'),
+    (route) => {
+      const { pathname } = new URL(route.request().url());
+      const body = pathname === '/dovetail/' ? toolPage(opts) : pathname === '/dovetail/guide/' ? guidePage() : '<h1>A guide page</h1>';
+      return route.fulfill({ contentType: 'text/html', body });
+    },
+  );
+}
+
+const toolInput = (page: Page) => page.getByRole('combobox', { name: 'Search Dovetail, its guide and the Workbench tools' });
+const groupHeads = (page: Page) => page.locator('dialog.cp .cp-group-head');
+
+test.describe('command palette on a tool site', () => {
+  test('"offline" finds this page, then the guide, then the other tools', async ({ page }) => {
+    await serveTool(page);
+    await page.goto('/dovetail/?palette=list');
+    const trigger = page.locator('.site-nav .cp-trigger');
+    await expect(trigger).toHaveAccessibleName('Search the Workbench');
+    await trigger.click();
+    await expect(palette(page)).toBeVisible();
+    await toolInput(page).fill('offline');
+    await expect(groupHeads(page).first()).toHaveText('On this page');
+    await expect(groupHeads(page)).toHaveText(['On this page', 'In the Dovetail guide', 'Other tools']);
+    await expect(selected(page)).toContainText('Offline writes');
+    // Dovetail is this site: it is not in the other tools.
+    const others = page.locator('dialog.cp .cp-group', { has: page.locator('.cp-group-head', { hasText: 'Other tools' }) });
+    await expect(others.getByRole('option', { name: /Dovetail/ })).toHaveCount(0);
+    await expect(others.getByRole('option').first()).toBeVisible();
+    await expect(page.locator('dialog.cp .cp-status')).toContainText('on this page');
+
+    // Enter goes to the section: its address, and the heading in view and lit.
+    await page.keyboard.press('Enter');
+    await expect(palette(page)).toBeHidden();
+    await expect(page).toHaveURL(/#offline$/);
+    const heading = page.getByRole('heading', { name: 'Offline writes' });
+    await expect(heading).toBeInViewport();
+    await expect(heading).toHaveClass(/cp-flash-heading/);
+  });
+
+  test('a guide result opens its page in the guide', async ({ page }) => {
+    await serveTool(page);
+    await page.goto('/dovetail/?palette=list');
+    await page.keyboard.press('Control+k');
+    await toolInput(page).fill('offline queue');
+    const guide = page.locator('dialog.cp .cp-group', { has: page.locator('.cp-group-head', { hasText: 'In the Dovetail guide' }) });
+    await guide.getByRole('option').first().click();
+    await expect(page).toHaveURL(/\/dovetail\/guide\/features\/offline-queue\.md#the-offline-queue-and-tabs$/);
+  });
+
+  for (const design of DESIGNS) {
+    test(`${design}: the rules of the site do not change the palette`, async ({ page }) => {
+      await serveTool(page);
+      await page.goto(`/dovetail/?palette=${design}`);
+      await page.locator('.site-nav .cp-trigger').click();
+      await toolInput(page).fill('presence');
+      await expect(selected(page)).toBeVisible();
+      const box = await palette(page).evaluate((el) => {
+        const input = el.querySelector('input')!;
+        return {
+          width: (el as HTMLElement).offsetWidth,
+          font: parseFloat(getComputedStyle(input).fontSize),
+          border: getComputedStyle(input).borderTopWidth,
+        };
+      });
+      expect(box.width).toBeLessThanOrEqual(design === 'list' ? 680 : 1100);
+      expect(box.font).toBeLessThanOrEqual(20);
+      expect(box.border).not.toBe('9px');
+    });
+  }
+
+  test('a dark site gets a dark palette', async ({ page }) => {
+    await serveTool(page, { dark: true });
+    await page.goto('/dovetail/');
+    await page.locator('.site-nav .cp-trigger').click();
+    await expect(palette(page)).toHaveAttribute('data-scheme', 'dark');
+  });
+
+  test('a site that binds Ctrl+K itself keeps it; the button still opens the palette', async ({ page }) => {
+    await serveTool(page, { ownKey: true });
+    await page.goto('/dovetail/');
+    await expect(page.locator('.site-nav .cp-trigger')).toBeVisible();
+    await page.keyboard.press('Control+k');
+    expect(await page.evaluate(() => (window as any).siteSearch)).toBe(1);
+    await expect(palette(page)).toBeHidden();
+    await page.locator('.site-nav .cp-trigger').click();
+    await expect(palette(page)).toBeVisible();
+  });
+
+  test('in an Ember guide, the button takes the place of its search, and Ctrl+K opens the palette', async ({ page }) => {
+    await serveTool(page);
+    await page.goto('/dovetail/guide/');
+    const trigger = page.locator('header.guide-header .cp-trigger');
+    await expect(trigger).toBeVisible();
+    await expect(page.locator('.guide-search')).toBeHidden();
+    await page.keyboard.press('Control+k');
+    await expect(palette(page)).toBeVisible();
+    expect(await page.evaluate(() => (window as any).siteSearch)).toBeUndefined();
+  });
+
+  for (const width of [320, 375, 1280]) {
+    test(`the bar of a tool site fits at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await serveTool(page);
+      await page.goto('/dovetail/');
+      const trigger = page.locator('.site-nav .cp-trigger');
+      await expect(trigger).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(() => {
+        const bar = document.querySelector('.site-nav .container')!;
+        const edge = bar.getBoundingClientRect().right;
+        const items = [...bar.querySelectorAll('li')].filter((li) => getComputedStyle(li).display !== 'none');
+        return Math.max(document.documentElement.scrollWidth - innerWidth, ...items.map((li) => li.getBoundingClientRect().right - edge));
+      });
+      expect(overflow).toBeLessThanOrEqual(1);
+      if (width >= 1100) await expect(trigger).toContainText('Search');
     });
   }
 });
