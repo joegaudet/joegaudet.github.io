@@ -187,3 +187,41 @@ test('a guide page counts only its code samples, not prose that names an element
   const checkout = tree({ 'docs-app/app/templates/x.md': md });
   assert.equal(dogfoodCounts(checkout).rawGuideSamples, 2);
 });
+
+// The copy CLI: each library copies its source into an app, as Joinery's `npx ember-joinery add` does.
+
+const copyTools = (kind) => tree({ '_tests/tools.mjs': `{ id: 'kiln', name: 'Kiln', kind: '${kind}', status: 'bench' },` });
+
+test('a library needs a copy CLI, and its site and guide show the copy command', () => {
+  const bare = status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: copyTools('library') }));
+  assert.equal(bare['repo.copy-cli'], false);
+  assert.equal(bare['repo.copy-docs'], false);
+  const checkout = tree({
+    'packages/cli/lib/build-registry.mjs': '',
+    'packages/cli/copy.config.json': '{}',
+    'docs/site/index.html': '<div class="install"><code>npx ember-kiln add button</code></div>',
+    'docs-app/app/templates/getting-started/copy.md': '```bash\nnpx ember-kiln add button\n```\n',
+  });
+  const s = status(localChecks({ slug: 'kiln', checkout, site: copyTools('library') }));
+  assert.equal(s['repo.copy-cli'], true);
+  assert.equal(s['repo.copy-docs'], true);
+});
+
+test('a scoped CLI counts, and a site with no guide page of the command fails', () => {
+  const checkout = tree({
+    'packages/cli/lib/build-registry.mjs': '',
+    'docs/site/index.html': '<pre><code>npx @kiln-ts/cli add spec</code></pre>',
+    'docs-app/app/templates/getting-started/introduction.md': 'npm install @kiln-ts/spec\n',
+  });
+  const s = status(localChecks({ slug: 'kiln', checkout, site: copyTools('library') }));
+  assert.equal(s['repo.copy-cli'], true);
+  assert.equal(s['repo.copy-docs'], false);
+});
+
+test('an app or a tooling project needs no copy CLI', () => {
+  for (const kind of ['app', 'tooling']) {
+    const s = status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: copyTools(kind) }));
+    assert.equal(s['repo.copy-cli'], true, kind);
+    assert.equal(s['repo.copy-docs'], true, kind);
+  }
+});

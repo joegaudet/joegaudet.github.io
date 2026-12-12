@@ -33,12 +33,17 @@ function inFamily(site, slug) {
 // The section of the Workbench page for each kind of tool in _tests/tools.mjs.
 const SECTIONS = { library: 'libraries', app: 'apps', tooling: 'tooling' };
 
-/** True when the card of the tool is in the section of its kind: the last <section id> before the card. */
-export function inSection(site, slug) {
+/** The kind of the tool in _tests/tools.mjs: library, app or tooling, or undefined. */
+function kindOf(site, slug) {
   const entry = read(site, '_tests/tools.mjs')
     .split('\n')
     .find((line) => line.includes(`id: '${slug}'`));
-  const kind = /kind: '([a-z]+)'/.exec(entry ?? '')?.[1];
+  return /kind: '([a-z]+)'/.exec(entry ?? '')?.[1];
+}
+
+/** True when the card of the tool is in the section of its kind: the last <section id> before the card. */
+export function inSection(site, slug) {
+  const kind = kindOf(site, slug);
   const html = read(site, 'ember-workbench/index.html');
   const card = html.indexOf(`data-tool="${slug}"`);
   if (!SECTIONS[kind] || card < 0) return false;
@@ -100,6 +105,20 @@ export function jigLinks(html, slug) {
   return new RegExp(`/(?:${slug}|${short})/stories/`).test(html);
 }
 
+// The copy CLI of a library: its registry builder (ember-workbench/copy-kit/, or the engine of
+// Joinery and Marquetry), and the copy command, `npx <cli> add <item>`.
+const COPY_ENGINE = /^packages\/[^/]+\/(?:[^/]+\/)*build-registry\.mjs$/;
+const COPY_COMMAND = /npx\s+(?:@[\w.-]+\/)?[\w.-]+\s+add\s+[a-z@]/;
+
+function copyCli(checkout, all) {
+  const guide = all.filter((f) => /^docs-app\/.*\.md$/.test(f));
+  return {
+    cli: all.some((f) => COPY_ENGINE.test(f)),
+    site: COPY_COMMAND.test(read(checkout, 'docs/site/index.html')),
+    guide: guide.some((f) => COPY_COMMAND.test(read(checkout, f))),
+  };
+}
+
 function dogfood(checkout) {
   const all = files(checkout);
   const components = all.some((f) => /^packages\/[^/]+\/src\/.*\.g[jt]s$/.test(f));
@@ -115,6 +134,7 @@ function dogfood(checkout) {
     skills: all.some((f) => /^(?:packages\/skills|skills)\/.*SKILL\.md$/.test(f)),
     counts: dogfoodCounts(checkout),
     baseline,
+    copy: copyCli(checkout, all),
   };
 }
 
@@ -136,6 +156,10 @@ export function localChecks({ slug, checkout, site }) {
     const note = d.baseline ? `${d.counts[key]}, baseline ${max}` : 'no workbench-dogfood.json: run check.mjs --baseline';
     return [ok, `${what} (${note})`];
   };
+  // Only a library goes in the app, so only a library needs a copy CLI. A tool with no kind yet
+  // needs one, until _tests/tools.mjs says what it is.
+  const kind = kindOf(site, slug);
+  const needsCopy = !kind || kind === 'library';
   return [
     repo('legal', 1, (has(checkout, 'LICENSE') || has(checkout, 'LICENSE.md')) && has(checkout, 'README.md'), 'LICENSE and README.md'),
     repo('claude-md', 1, has(checkout, 'CLAUDE.md'), 'CLAUDE.md with the gate commands'),
@@ -154,6 +178,8 @@ export function localChecks({ slug, checkout, site }) {
     repo('dogfood-guide', 4, ...under('rawGuideSamples', 'guide sample lines with raw DOM helpers, not over the baseline')),
     repo('knowledge-base', 4, has(checkout, '.skillsaw/config.json') && has(checkout, 'docs/tree.json'), 'Skillsaw knowledge base (.skillsaw/config.json, docs/tree.json)'),
     repo('skills', 4, d.skills, 'skills package with a SKILL.md (packages/skills/ or skills/)'),
+    repo('copy-cli', 4, !needsCopy || d.copy.cli, needsCopy ? 'copy CLI: npx <cli> add <item> copies the source into the app (ember-workbench/copy-kit/)' : `a ${kind} needs no copy CLI`),
+    repo('copy-docs', 4, !needsCopy || (d.copy.site && d.copy.guide), needsCopy ? 'the copy command on the marketing page (docs/site/index.html) and in the guide (docs-app/)' : `a ${kind} needs no copy command in its docs`),
     web('repos-txt', 5, inReposTxt(site, slug), 'line in ember-workbench/_release/repos.txt'),
     web('family', 5, inFamily(site, slug), 'entry in ember-workbench/footer/family.json'),
     web('gem', 5, has(site, `ember-workbench/images/logos/${slug}.svg`), `gem images/logos/${slug}.svg (from _src/gems/build.mjs)`),
