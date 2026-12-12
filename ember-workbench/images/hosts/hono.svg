@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">Hono</title>
+  <style>
+    .a { stop-color: #fb923c; }
+    .b { stop-color: #c2410c; }
+    .d { color: #571d05; }
+    @media (prefers-color-scheme: dark) {
+      .a { stop-color: #fca259; }
+      .b { stop-color: #c95829; }
+      .d { color: #6b2407; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop class="a" offset="0"/>
+      <stop class="b" offset="1"/>
+    </linearGradient>
+    <radialGradient id="h" cx="16" cy="4" r="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.26"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.65"/>
+      <stop offset="0.4" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.6" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.34"/>
+    </linearGradient>
+    <linearGradient id="f" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#feefe2"/>
+    </linearGradient>
+    <linearGradient id="o" x1="0" y1="12" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde68a"/>
+      <stop offset="1" stop-color="#f59e0b"/>
+    </linearGradient>
+    <filter id="s" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.8" stdDeviation="1.5" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#g)"/>
+  <rect width="64" height="64" rx="14" fill="url(#h)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="url(#r)" stroke-width="1.5"/>
+  <g transform="translate(-1.5 -1.75)">
+    <g filter="url(#s)">
+      <g class="d" opacity="0.88"><g id="e0" transform="translate(0.21 0.25)">
+      <path d="M17.87 39.5H21.84V32.57H28.52V39.5H32.47V22.77H28.52V29.34H21.84V22.77H17.87ZM40.31 39.74C44.23 39.74 46.61 37.13 46.61 33.27C46.61 29.39 44.23 26.79 40.31 26.79C36.38 26.79 34 29.39 34 33.27C34 37.13 36.38 39.74 40.31 39.74ZM40.31 36.74C38.8 36.74 37.99 35.33 37.99 33.24C37.99 31.14 38.8 29.79 40.31 29.79C41.81 29.79 42.62 31.14 42.62 33.24C42.62 35.33 41.81 36.74 40.31 36.74Z" fill="currentColor"/></g><use href="#e0" transform="translate(0.43 0.5)"/><use href="#e0" transform="translate(0.64 0.75)"/><use href="#e0" transform="translate(0.86 1)"/><use href="#e0" transform="translate(1.07 1.25)"/><use href="#e0" transform="translate(1.29 1.5)"/><use href="#e0" transform="translate(1.5 1.75)"/><use href="#e0" transform="translate(1.71 2)"/><use href="#e0" transform="translate(1.93 2.25)"/><use href="#e0" transform="translate(2.14 2.5)"/><use href="#e0" transform="translate(2.36 2.75)"/><use href="#e0" transform="translate(2.57 3)"/><use href="#e0" transform="translate(2.79 3.25)"/><use href="#e0" transform="translate(3 3.5)"/><g id="e1" transform="translate(0.21 0.25)">
+      <rect x="21" y="46" width="22" height="4.6" rx="2.3" fill="currentColor"/></g><use href="#e1" transform="translate(0.43 0.5)"/><use href="#e1" transform="translate(0.64 0.75)"/><use href="#e1" transform="translate(0.86 1)"/><use href="#e1" transform="translate(1.07 1.25)"/><use href="#e1" transform="translate(1.29 1.5)"/><use href="#e1" transform="translate(1.5 1.75)"/><use href="#e1" transform="translate(1.71 2)"/><use href="#e1" transform="translate(1.93 2.25)"/><use href="#e1" transform="translate(2.14 2.5)"/><use href="#e1" transform="translate(2.36 2.75)"/><use href="#e1" transform="translate(2.57 3)"/><use href="#e1" transform="translate(2.79 3.25)"/><use href="#e1" transform="translate(3 3.5)"/></g>
+      <path d="M17.87 39.5H21.84V32.57H28.52V39.5H32.47V22.77H28.52V29.34H21.84V22.77H17.87ZM40.31 39.74C44.23 39.74 46.61 37.13 46.61 33.27C46.61 29.39 44.23 26.79 40.31 26.79C36.38 26.79 34 29.39 34 33.27C34 37.13 36.38 39.74 40.31 39.74ZM40.31 36.74C38.8 36.74 37.99 35.33 37.99 33.24C37.99 31.14 38.8 29.79 40.31 29.79C41.81 29.79 42.62 31.14 42.62 33.24C42.62 35.33 41.81 36.74 40.31 36.74Z" fill="url(#f)"/>
+      <rect x="21" y="46" width="22" height="4.6" rx="2.3" fill="url(#o)"/>
+    </g>
+    
+  </g>
+</svg>

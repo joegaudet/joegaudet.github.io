@@ -1120,3 +1120,236 @@ body .site-nav :focus-visible {
   background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%20viewBox%3D'0%200%201600%20900'%20preserveAspectRatio%3D'none'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.0006%200.009'%20numOctaves%3D'2'%20seed%3D'11'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%201%20%200%200%200%200%200.83%20%200%200%200%200%200.64%20%201%200%200%200%200'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'table'%20tableValues%3D'0%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'1600'%20height%3D'900'%20filter%3D'url(%23g)'%20opacity%3D'1'%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
   opacity: 0.12;
 }
+
+/* ---- Works on: the filter of #libraries, the host row of each card and the stack gems ----
+   collect.mjs (works-on/) writes the filter and the rows; works-on/filter.js runs them. */
+.wo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wo-filter {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  text-align: left;
+}
+
+.wo-filter[hidden],
+.card[hidden],
+.group[hidden] {
+  display: none;
+}
+
+.wo-filter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.wo-filter-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.wo-filter-head .wo-filter-title {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.wo-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+}
+
+.wo-lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wo-lang-name {
+  margin-inline-end: 0.1rem;
+  color: var(--muted);
+  font: 700 0.65rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.82rem/1.3 var(--font);
+  cursor: pointer;
+}
+
+.wo-chip img {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.wo-chip-count {
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-chip:hover {
+  border-color: var(--accent);
+}
+
+.wo-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.wo-chip:focus-visible,
+.wo-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wo-result {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.wo-result:empty {
+  display: none;
+}
+
+.wo-clear {
+  margin-inline-start: 0.25rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.78rem/1.6 var(--font);
+  cursor: pointer;
+}
+
+.wo-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.wo-card-label {
+  margin: 0;
+  color: var(--muted);
+  font: 700 0.65rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wo-card-gems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wo-card-gems li {
+  border-radius: 6px;
+}
+
+.wo-card-gems li[hidden] {
+  display: none;
+}
+
+.wo-card-gems img {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.wo-card-gems li.is-next img {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+
+.wo-card-gems li.is-hit {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.wo-card-more {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wo-card-more:hover {
+  color: var(--tint);
+  text-decoration: underline;
+}
+
+.wo-pkg {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.wo-pkg[hidden] {
+  display: none;
+}
+
+.wo-pkg code {
+  font-size: 0.8rem;
+}
+
+.wo-pkg a {
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.fit a.host image {
+  transition: transform 0.15s;
+}
+
+.fit a.host:hover image {
+  transform: translateY(-1px);
+}
+
+.fit a.host:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit a.host image {
+    transition: none;
+  }
+}

@@ -1353,3 +1353,27 @@ kbd {
     transition: none;
   }
 }
+
+/* Works on: a host of works-on.js (a framework, a runtime or a service), with its gem. */
+.cp-host-gem {
+  display: block;
+  flex: none;
+  border-radius: 6px;
+}
+
+.cp-host-row {
+  align-items: center;
+}
+
+.cp-host-row .cp-row-main {
+  gap: 1px;
+}
+
+.cp-host-pill .cp-host-gem {
+  border-radius: 999px;
+}
+
+.cp-pill-hint {
+  color: #94a3b8;
+  font-size: 12px;
+}

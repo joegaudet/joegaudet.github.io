@@ -296,7 +296,7 @@ test.describe('Ember Workbench page', () => {
     await expect(card.getByRole('link', { name: 'Codegen' })).toHaveAttribute('href', 'https://ember-workbench.dev/millwork/codegen/');
     for (const fit of ['.fit-wide', '.fit-narrow']) {
       await expect(page.locator(`${fit} .contract text`).first(), fit).toContainText('contract');
-      await expect(page.locator(`${fit} title`), fit).toContainText('contract');
+      await expect(page.locator(`${fit} > title`), fit).toContainText('contract');
     }
     await expect(page.locator('#fit-svg-desc')).toContainText('contract');
   });
@@ -553,5 +553,109 @@ test.describe('homepage and sitemap', () => {
       expect(sitemap).not.toContain(`joegaudet.com/${tool.id}/`);
       expect(hrefs.filter((href) => href?.includes(`/${tool.id}/`))).toEqual([]);
     }
+  });
+});
+
+// The Works on rows, the filter and the stack gems (ember-workbench/works-on/). The data is
+// works-on.js, which collect.mjs writes from the works-on file of each tool.
+test.describe('Works on', () => {
+  const STACK = ['rails', 'django', 'fastapi', 'flask', 'laravel', 'node', 'nextjs', 'spring', 'aspnet', 'go'];
+  let HOSTS: Record<string, { name: string; kind: string; language: string | null; aliases: string[] }>;
+  let TOOLS: Record<string, { site: string; entries: { host: string; package: string; version: string | null; shelf: number }[] }>;
+  test.beforeAll(async () => {
+    ({ HOSTS, TOOLS } = await import('../ember-workbench/works-on/works-on.js'));
+  });
+  const toolsWith = (host: string) => Object.keys(TOOLS).filter((id) => TOOLS[id].entries.some((e) => e.host === host));
+  const shownCards = (page) => page.locator('article.card[data-tool]:visible');
+  const ids = async (page) => (await shownCards(page).evaluateAll((cards) => cards.map((c) => c.getAttribute('data-tool')))).sort();
+
+  test('gives each tool with a works-on file a row of host gems, with at most ten in view', async ({ page }) => {
+    await page.goto(PAGE);
+    expect(Object.keys(TOOLS).length).toBeGreaterThan(0);
+    for (const tool of tools) {
+      const row = page.locator(`#${tool.id} .wo-card`);
+      if (!TOOLS[tool.id]) {
+        await expect(row, tool.id).toHaveCount(0);
+        continue;
+      }
+      await expect(row.getByRole('list', { name: 'Works on' }), tool.id).toBeVisible();
+      const inView = await row.locator('li:visible').count();
+      expect(inView, tool.id).toBe(Math.min(10, TOOLS[tool.id].entries.filter((e) => e.shelf === 0).length));
+      await expect(row.locator('.wo-card-more'), tool.id).toHaveAttribute('href', `${TOOLS[tool.id].site}#servers`);
+      for (const img of await row.locator('li:visible img').all()) expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+    }
+  });
+
+  test('filters the cards by host, and keeps the host in the address', async ({ page }) => {
+    await page.goto(PAGE);
+    const all = await ids(page);
+    const filter = page.getByRole('group', { name: 'Works on your back end' });
+    await expect(filter).toBeVisible();
+    const rails = filter.getByRole('button', { name: /^Rails \d+ tools$/ });
+    await rails.click();
+    await expect(rails).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\?on=rails$/);
+    expect(await ids(page)).toEqual(toolsWith('rails').sort());
+    const n = toolsWith('rails').length;
+    await expect(filter.getByRole('status')).toContainText(`${n} ${n === 1 ? 'tool has' : 'tools have'} a package for Rails.`);
+    for (const id of toolsWith('rails')) {
+      const entry = TOOLS[id].entries.find((e) => e.host === 'rails')!;
+      const pkg = page.locator(`#${id} .wo-pkg`);
+      await expect(pkg, id).toContainText(entry.package);
+      await expect(pkg.getByRole('link', { name: 'the Rails panel' }), id).toHaveAttribute('href', `${TOOLS[id].site}#servers-rails`);
+    }
+    await filter.getByRole('button', { name: 'Clear the filter' }).click();
+    await expect(page).not.toHaveURL(/on=/);
+    expect(await ids(page)).toEqual(all);
+    await expect(page.locator('.wo-pkg:visible')).toHaveCount(0);
+  });
+
+  test('applies ?on= when the page loads, and says "Next release" for a package that is not out', async ({ page }) => {
+    await page.goto(`${PAGE}?on=laravel`);
+    expect(await ids(page)).toEqual(toolsWith('laravel').sort());
+    for (const id of toolsWith('laravel')) {
+      const entry = TOOLS[id].entries.find((e) => e.host === 'laravel')!;
+      const pkg = page.locator(`#${id} .wo-pkg`);
+      if (entry.version) await expect(pkg, id).toContainText(`v${entry.version.replace(/^v/, '')}`);
+      else await expect(pkg, id).toContainText('Next release');
+    }
+  });
+
+  test('shows a host from a hidden shelf in the row when the filter is on it', async ({ page }) => {
+    const [id, entry] = Object.entries(TOOLS)
+      .flatMap(([id, t]) => t.entries.filter((e) => e.shelf > 0).map((e) => [id, e] as const))
+      .find(([, e]) => toolsWith(e.host).length > 0)!;
+    await page.goto(`${PAGE}?on=${entry.host}`);
+    await expect(page.locator(`#${id} .wo-card li[data-host="${entry.host}"]`)).toBeVisible();
+    await expect(page.locator(`#${id} .wo-card li[data-host="${entry.host}"]`)).toHaveClass(/is-hit/);
+  });
+
+  test('leaves the filter off for an unknown host', async ({ page }) => {
+    const all = (await page.goto(PAGE), await ids(page));
+    await page.goto(`${PAGE}?on=nothing`);
+    expect(await ids(page)).toEqual(all);
+    await expect(page.locator('.wo-chip[aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('.wo-result')).toHaveText('');
+  });
+
+  test('puts the ten host gems in the backend row of both stack pictures, and a gem filters the page', async ({ page }) => {
+    await page.goto(PAGE);
+    for (const picture of await page.locator('#fit svg').all()) {
+      const hosts = await picture.locator('a.host').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
+      if (!hosts.length) continue;
+      expect(hosts).toEqual(STACK.map((h) => `?on=${h}#libraries`));
+    }
+    expect(await page.locator('#fit svg a.host').count()).toBe(20);
+    const rails = page.locator('#fit svg a.host[href="?on=rails#libraries"]').locator('visible=true').first();
+    await rails.click();
+    await expect(page).toHaveURL(/\?on=rails#libraries$/);
+    expect(await ids(page)).toEqual(toolsWith('rails').sort());
+  });
+
+  test('applies the filter that the command palette sends', async ({ page }) => {
+    await page.goto(PAGE);
+    await page.evaluate(() => document.dispatchEvent(new CustomEvent('workbench:works-on', { detail: { on: 'django' } })));
+    await expect(page).toHaveURL(/\?on=django#libraries$/);
+    expect(await ids(page)).toEqual(toolsWith('django').sort());
   });
 });

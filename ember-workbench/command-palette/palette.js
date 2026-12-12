@@ -13,9 +13,14 @@
 // - preview: the rows on the left, and the selected row on the right, with more of its text.
 // - bench: the gems of all the tools, on dark shelves. The tools that match light up.
 //
+// A host of works-on.js ("rails", "laravel") gives a "Works on" row: on the Workbench page it applies
+// the Works on filter, and on a tool site it opens the filter on the Workbench page. Then the actions
+// of a tool with a package for that host open the panel of the host on the site of the tool.
+//
 // The palette is in a shadow root, so the CSS of a site does not change it (palette.css).
+import { HOSTS, TOOLS } from '../works-on/works-on.js';
 import { TERMS } from './terms.js';
-import { marksOf, prepareItem, search, segments, snippet, toolFields } from './search.js';
+import { hostResults, hostsOf, marksOf, prepareItem, search, segments, snippet, toolFields } from './search.js';
 import { readSections } from './sections.js';
 
 export const DESIGNS = [
@@ -113,6 +118,7 @@ export function readTools(doc = document, base = doc.baseURI) {
       install: terms.install,
       provides: terms.provides,
       packages,
+      hosts: hostsOf(id, HOSTS, TOOLS),
     };
   });
 }
@@ -120,6 +126,15 @@ export function readTools(doc = document, base = doc.baseURI) {
 /** The things that a reader can do with a tool, the main one first. */
 function toolActions(tool, ui, ctx) {
   const actions = [{ id: 'open', label: `Open ${tool.name}`, hint: new URL(tool.href).pathname, href: tool.href }];
+  // The query names a host ("rails"): the panel of that host on the site of the tool.
+  const host = ctx.host && tool.hosts?.find((h) => h.id === ctx.host);
+  if (host)
+    actions.push({
+      id: 'host',
+      label: `Open the ${host.name} panel`,
+      hint: host.package,
+      href: new URL(`#servers-${host.id}`, new URL(host.site, tool.href)).href,
+    });
   for (const link of tool.links) {
     if (link.href === tool.href) continue;
     actions.push({
@@ -339,6 +354,12 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
       close();
       const heading = section.el;
       if (!heading?.isConnected) return;
+      // A hidden panel (a panel of the Works on rack): its script opens it on a change of the hash.
+      if (section.panel) {
+        if (location.hash === `#${section.id}`) dispatchEvent(new HashChangeEvent('hashchange'));
+        else location.hash = section.id;
+        return;
+      }
       if (section.id) history.pushState(history.state, '', `#${section.id}`);
       heading.scrollIntoView({ block: 'start' });
       heading.classList.remove('cp-flash-heading');
@@ -580,7 +601,9 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
       const found = {
         page: (searching ? search(pageIndex, q) : outline()).slice(0, pages),
         guide: (searching ? otherPages(search(guideIndex, q)) : guidePages()).slice(0, guides),
+        hosts: searching ? hostResults(q, HOSTS, TOOLS).map(hostCommand) : [],
       };
+      ctx.host = found.hosts[0]?.id ?? null;
       lastFound = { page: searching ? found.page.length : 0, guide: searching ? found.guide.length : 0 };
       const commandIndex = pageCommands(ui, ctx).map((c) =>
         prepareItem(c, [{ key: 'name', text: c.title }, ...c.keywords.map((k) => ({ key: 'keyword', text: k }))]),
@@ -714,6 +737,51 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
     return addOption(row, { command: c });
   }
 
+  /** A host of works-on.js as a command: it applies the Works on filter of the Workbench page. */
+  function hostCommand(r) {
+    const n = r.tools.length;
+    const command = {
+      id: `host-${r.id}`,
+      title: r.name,
+      hint: `${n} ${n === 1 ? 'tool has' : 'tools have'} a package for it`,
+      host: { id: r.id, name: r.name },
+    };
+    if (ctx.onHub) command.run = () => document.dispatchEvent(new CustomEvent('workbench:works-on', { detail: { on: r.id } }));
+    else command.href = new URL(`?on=${encodeURIComponent(r.id)}#libraries`, ctx.hubURL).href;
+    return { ...r, item: command };
+  }
+
+  function hostGem(host, size) {
+    const img = el('img', 'cp-host-gem');
+    img.src = new URL(`images/hosts/${host.id}.svg`, ctx.hubURL).href;
+    img.alt = '';
+    img.width = size;
+    img.height = size;
+    return img;
+  }
+
+  /** The row of a host: its gem, its name and the number of tools with a package for it. */
+  function hostRow(r, { compact = false } = {}) {
+    const c = r.item;
+    const row = el('div', compact ? 'cp-row cp-host-row is-compact' : 'cp-row cp-host-row');
+    const main = el('span', 'cp-row-main');
+    main.append(marked(el('span', 'cp-name'), c.title, marksOf(r, 'name')), el('span', 'cp-desc', c.hint));
+    row.append(hostGem(c.host, compact ? 22 : 28), main);
+    if (!compact) {
+      const keys = el('span', 'cp-row-keys');
+      keys.setAttribute('aria-hidden', 'true');
+      keys.append(el('span', null, ctx.onHub ? 'Filter' : 'Open'), kbd('↵'));
+      row.append(keys);
+    }
+    return addOption(row, { command: c });
+  }
+
+  function addHosts(found, compact) {
+    if (!found.hosts.length) return;
+    const g = groupBox('Works on');
+    for (const r of found.hosts) g.append(hostRow(r, { compact }));
+  }
+
   // A command goes first when it matches the query better than each other row ("dark", "install").
   const commandsFirst = (results, commands, searching, found) =>
     searching &&
@@ -745,6 +813,8 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
       for (const r of commands) g.append(commandRow(r));
     };
     const cmdFirst = commandsFirst(results, commands, searching, found);
+    // On the Workbench page a host goes first. On a tool site its page and its guide go first.
+    if (!ctx.here) addHosts(found, compact);
     if (cmdFirst) addCommands();
     if (found.page.length) {
       const g = groupBox('On this page');
@@ -754,6 +824,7 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
       const g = groupBox(guide.label);
       for (const r of found.guide) g.append(sectionRow(r, { compact }));
     }
+    if (ctx.here) addHosts(found, compact);
     if (searching) {
       if (results.length) {
         const g = groupBox(ctx.here ? 'Other tools' : results.length === 1 ? 'Tool' : 'Tools');
@@ -796,11 +867,21 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
       return;
     }
     if (opt.command) {
+      const c = opt.command;
       const box = el('div', 'cp-pv-command');
       box.append(
-        el('span', 'cp-pv-glyph', opt.command.glyph ?? '›'),
-        el('p', 'cp-pv-title', opt.command.title),
-        el('p', 'cp-pv-hint', opt.command.href ? 'Press Enter to open it.' : 'Press Enter to do it.'),
+        c.host ? hostGem(c.host, 44) : el('span', 'cp-pv-glyph', c.glyph ?? '›'),
+        el('p', 'cp-pv-title', c.title),
+        ...(c.hint ? [el('p', 'cp-pv-hint', c.hint)] : []),
+        el(
+          'p',
+          'cp-pv-hint',
+          c.host
+            ? `Press Enter to show only these tools${ctx.onHub ? '' : ' on the Workbench page'}.`
+            : c.href
+              ? 'Press Enter to open it.'
+              : 'Press Enter to do it.',
+        ),
       );
       preview.append(box);
       return;
@@ -907,6 +988,24 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
       shelf.append(head, box);
       list.append(shelf);
     }
+    // The hosts of the query: on the Workbench page above the tools, and the first choice.
+    if (found.hosts.length) {
+      const shelf = el('div', 'cp-shelf cp-shelf-hosts');
+      shelf.setAttribute('role', 'group');
+      shelf.setAttribute('aria-label', 'Works on');
+      const head = el('p', 'cp-shelf-label');
+      head.setAttribute('aria-hidden', 'true');
+      head.append(el('span', null, 'Works on'), el('span', 'cp-shelf-count', String(found.hosts.length)));
+      const row = el('div', 'cp-pills');
+      if (!options.length) best = options.length;
+      for (const r of found.hosts) {
+        const pill = el('div', 'cp-pill cp-host-pill');
+        pill.append(hostGem(r.item.host, 22), marked(el('span'), r.item.title, marksOf(r, 'name')), el('span', 'cp-pill-hint', r.item.hint));
+        row.append(addOption(pill, { command: r.item }));
+      }
+      shelf.append(head, row);
+      list.append(shelf);
+    }
     const sectionCount = options.length;
     for (const [kind, label] of Object.values(SECTIONS)) {
       const shelfTools = tools.filter((t) => t.kind === kind);
@@ -950,7 +1049,7 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
           if (why) tile.append(marked(el('span', 'cp-tile-why'), why.label, why.ranges));
         }
         if (hit) {
-          if (hit.rank === 0 && !sectionCount) best = options.length;
+          if (hit.rank === 0 && !sectionCount && !found.hosts.length) best = options.length;
           grid.append(addOption(tile, { tool }));
         } else {
           tile.classList.add('is-dim');
@@ -1005,7 +1104,12 @@ export function createPalette({ trigger = null, shadow = null, ctx: given = {} }
     }
     if (opt.command) {
       panel.style.setProperty('--glow', 'var(--accent-bench)');
-      detail.append(el('span', 'cp-glyph', opt.command.glyph ?? '›'), el('p', 'cp-detail-name', opt.command.title));
+      const c = opt.command;
+      if (c.host) {
+        const text = el('div', 'cp-detail-text');
+        text.append(el('p', 'cp-detail-name', c.title), el('p', 'cp-detail-desc', c.hint));
+        detail.append(hostGem(c.host, 36), text);
+      } else detail.append(el('span', 'cp-glyph', c.glyph ?? '›'), el('p', 'cp-detail-name', c.title));
       return;
     }
     const tool = opt.tool;

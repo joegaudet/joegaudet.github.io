@@ -10,6 +10,9 @@
 // - `install`: the command that installs the tool, from the install block of the page or the hero
 //   of the site of the tool. null when the tool has no package yet.
 //
+// - A tool with a works-on file (ember-workbench/works-on/works-on.js) gets its hosts from that file:
+//   "rails" finds each tool with a Rails package. So an alias here never names one of its hosts.
+//
 // _tests/command-palette.test.mjs checks that each tool of _tests/tools.mjs has an entry here.
 export const TERMS = {
   'ember-joinery': {
@@ -56,7 +59,7 @@ export const TERMS = {
       ['Virtual rows and columns', 'virtual scroll', 'virtualization', 'virtual', 'large lists'],
       ['Sort, filter, group and pivot', 'sorting', 'filtering', 'grouping', 'pivot'],
       ['A port of TanStack Table', 'tanstack'],
-      ['Server packages for Node, Rails and Python', 'server side', 'rails', 'python', 'node'],
+      ['Server packages for Node, Rails and Python', 'server side', 'python'],
       ['Live collaboration in sheets', 'collaboration', 'realtime', 'multiplayer'],
     ],
   },
@@ -92,12 +95,12 @@ export const TERMS = {
       ['Optimistic writes', 'optimistic', 'optimistic ui'],
       ['WarpDrive store sync', 'warpdrive', 'ember-data', 'store'],
       ['WebSocket and SSE transports', 'websocket', 'websockets', 'sse', 'server sent events', 'transport'],
-      ['Action Cable, with the Rails gem', 'actioncable', 'rails', 'ruby'],
+      ['Action Cable, with the Rails gem', 'actioncable'],
       ['CRDT co-editing: Yjs, Loro, Automerge', 'crdt', 'yjs', 'loro', 'automerge', 'collaboration', 'multiplayer', 'co-edit'],
       ['Co-editing in Tiptap', 'tiptap', 'rich text', 'editor'],
       ['Presence and live cursors', 'presence', 'cursors', 'who is online', 'avatars', 'typing indicator'],
       ['Notifications, toasts and an inbox', 'notifications', 'toasts', 'inbox', 'activity feed'],
-      ['Supabase Realtime and PartyKit adapters', 'supabase', 'partykit', 'neon'],
+      ['Supabase Realtime and PartyKit adapters'],
     ],
   },
   ledger: {
@@ -226,13 +229,13 @@ export const TERMS = {
     provides: [
       ['Search', 'search', 'full text search', 'find'],
       ['A command palette', 'command palette', 'cmd k', 'cmdk', 'commands', 'launcher', 'spotlight'],
-      ['Eight search providers', 'typesense', 'algolia', 'meilisearch', 'elasticsearch', 'opensearch', 'providers'],
-      ['Postgres search: full text, pgvector, hybrid', 'postgres', 'pgvector', 'vector search', 'hybrid search', 'bm25'],
+      ['Eight search providers', 'opensearch', 'providers'],
+      ['Postgres search: full text, pgvector, hybrid', 'pgvector', 'vector search', 'hybrid search', 'bm25'],
       ['An in-browser index', 'orama', 'minisearch', 'client side search', 'offline search'],
       ['Key bindings', 'keyboard shortcuts', 'hotkeys', 'shortcuts', 'keybindings'],
       ['Undo and history', 'undo', 'history', 'redo'],
       ['Steps and a preview pane', 'steps', 'wizard', 'preview'],
-      ['Command servers for Rails, Django, FastAPI, Next.js, Node, Laravel', 'rails', 'django', 'fastapi', 'nextjs', 'laravel', 'node'],
+      ['Command servers for Rails, Django, FastAPI, Next.js, Node, Laravel', 'backend'],
     ],
   },
   harnessed: {
@@ -262,7 +265,7 @@ export const TERMS = {
     provides: [
       ['An agent harness', 'agents', 'agent', 'ai', 'llm', 'agentic'],
       ['A turn-based chat on Joinery', 'chat', 'chatbot', 'assistant', 'copilot'],
-      ['Model providers and open-weight models', 'openai', 'anthropic', 'claude', 'gemini', 'ollama', 'models', 'llm providers'],
+      ['Model providers and open-weight models', 'gemini', 'models', 'llm providers'],
       ['Agent SDKs and CLI agents', 'sdk', 'cli agents', 'agent sdk'],
       ['Voice in and out', 'voice', 'speech', 'text to speech', 'speech to text', 'tts', 'stt', 'whisper'],
       ['Realtime voice', 'realtime', 'webrtc', 'duplex'],
@@ -286,16 +289,13 @@ export const TERMS = {
   benchdog: {
     install: 'npm i @benchdog-ts/ember',
     provides: [
-      ['Feature flags', 'feature flag', 'flags', 'toggles', 'feature toggles', 'launchdarkly', 'flipper'],
+      ['Feature flags', 'feature flag', 'flags', 'toggles', 'feature toggles', 'launchdarkly'],
       ['Rollouts and gates', 'rollout', 'gradual rollout', 'canary', 'gates', 'kill switch'],
       ['Experiments with always-valid statistics', 'experiment', 'experiments', 'a/b test', 'ab test', 'ab testing', 'split test', 'cuped'],
       [
         'APM: traces, errors and logs on OpenTelemetry',
         'apm',
-        'tracing',
         'traces',
-        'opentelemetry',
-        'otel',
         'errors',
         'error tracking',
         'logs',
@@ -350,9 +350,9 @@ export const TERMS = {
       ['Typed config', 'config', 'configuration', 'settings', 'env', 'dotenv'],
       ['Secrets management', 'secrets', 'secret', 'credentials', 'api keys'],
       ['Env vars from one manifest, till.yml', 'environment variables', 'env vars', 'manifest'],
-      ['Stores: 1Password, AWS, Vault, Google Cloud, Azure', '1password', 'aws', 'vault', 'hashicorp', 'gcp', 'azure', 'ssm', 'key vault'],
+      ['Stores: 1Password, AWS, Vault, Google Cloud, Azure', 'hashicorp', 'ssm'],
       ['A guard that keeps secrets out of browser code', 'leak', 'guard', 'security'],
-      ['Typed code for TypeScript, Ruby and Python', 'codegen', 'typescript', 'ruby', 'python'],
+      ['Typed code for TypeScript, Ruby and Python', 'codegen', 'typescript', 'python'],
       ['Sync to Vercel, Netlify, Heroku, Render, Fly and others', 'vercel', 'netlify', 'heroku', 'render', 'fly', 'cloudflare', 'deploy'],
     ],
   },
