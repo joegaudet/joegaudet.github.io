@@ -308,3 +308,27 @@ describe('registries', () => {
     assert.ok(!isPseudo('v1.2.1'))
   })
 })
+
+// A host page can style `nav`, `nav ul` and `nav li a` (Pico does). The rack is a nav, so the kit
+// CSS must set each property that those rules change, with a selector that wins.
+describe('rack.css', () => {
+  const css = readFileSync(join(kit, 'rack.css'), 'utf8')
+  const rule = selector => {
+    const at = css.indexOf(`\n${selector} {`)
+    assert.ok(at >= 0, `rack.css has no rule for ${selector}`)
+    return css.slice(at, css.indexOf('}', at))
+  }
+
+  it('resets the nav rules of a host stylesheet', () => {
+    assert.match(rule('.wo-rack'), /justify-content: normal;/)
+    assert.match(rule('.wo-rack'), /grid-template-columns: minmax\(0, 1fr\);/)
+    assert.match(rule('.wo-rack .wo-gems'), /margin: 0;/)
+    assert.match(rule('.wo-rack .wo-gems li'), /display: block;/)
+    assert.match(rule('.wo-rack .wo-gems li::before'), /content: none;/)
+    assert.match(rule('.wo-rack .wo-gem'), /margin: 0;/)
+  })
+
+  it('keeps a gap between a shelf label and its count', () => {
+    assert.match(rule('.wo-shelf-label'), /gap: \d+px;/)
+  })
+})

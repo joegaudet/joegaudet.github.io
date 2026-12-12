@@ -4,8 +4,10 @@
 // It shows one panel at a time. A gem selects its host, and the address gets #servers-<host>, so
 // a link (from the command palette, a chat or a page) opens that panel. Copy copies the install
 // command. With no script, the rack still works: the first panel shows, and a gem shows its panel
-// through :target.
+// through :target. On a phone the panels are under the rack, so the script scrolls to the panel
+// when its head is not in view.
 ;(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   for (const wo of document.querySelectorAll('[data-works-on]')) {
     const gems = [...wo.querySelectorAll('.wo-gem')]
     const panels = [...wo.querySelectorAll('.wo-panel')]
@@ -16,10 +18,17 @@
       for (const p of panels) p.classList.toggle('is-open', p.dataset.host === host)
       return true
     }
+    const reveal = (host, smooth) => {
+      const panel = panels.find(p => p.dataset.host === host)
+      const { top, bottom } = (panel.querySelector('.wo-panel-head') ?? panel).getBoundingClientRect()
+      if (top >= 0 && bottom <= innerHeight) return
+      panel.scrollIntoView({ block: 'start', behavior: smooth && !reduce.matches ? 'smooth' : 'auto' })
+    }
     const fromHash = () => {
       const match = /^#servers-(.+)$/.exec(decodeURIComponent(location.hash))
       if (!match || !open(match[1])) return false
       wo.scrollIntoView({ block: 'start' })
+      reveal(match[1], false)
       return true
     }
     if (!fromHash()) open(gems[0].dataset.host)
@@ -31,6 +40,7 @@
         event.preventDefault()
         open(gem.dataset.host)
         history.replaceState(null, '', `#servers-${gem.dataset.host}`)
+        reveal(gem.dataset.host, true)
         return
       }
       const copy = event.target.closest('.wo-copy')

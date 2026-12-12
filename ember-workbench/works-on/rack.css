@@ -17,6 +17,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin: 1.5rem 0;
+  scroll-margin-top: 5rem;
   color: var(--wo-text);
   font-size: 1rem;
   line-height: 1.5;
@@ -48,9 +49,14 @@
   min-width: 0;
 }
 
+/* The rack is a nav. A host stylesheet can style nav, nav ul and nav li a (Pico does), so the
+   rules of the rack set each property that those rules change, with a selector that wins. */
 .wo-rack {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: normal;
   gap: 18px;
+  overflow: visible;
   margin: 0;
   padding: 20px;
   border: 1px solid var(--wo-line);
@@ -61,6 +67,7 @@
 .wo-shelf-label {
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   margin: 0 0 10px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--wo-line);
@@ -72,36 +79,52 @@
   text-transform: uppercase;
 }
 
-.wo-gems {
+.wo-rack .wo-gems {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr));
+  align-items: stretch;
   gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.wo-gems li {
+.wo-rack .wo-gems li {
+  display: block;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.wo-gem {
+.wo-rack .wo-gems li::before {
+  content: none;
+  float: none;
+}
+
+.wo-rack .wo-gem {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  height: 100%;
+  margin: 0;
   padding: 10px 4px 8px;
   border: 1px solid transparent;
   border-radius: 14px;
   color: var(--wo-muted);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
+}
+
+/* A column has room for the longest host name ("OpenTelemetry"). It is in rem, as the name is, so
+   a site that scales its root font size (Pico does) scales both. A wider font breaks the word. */
+.wo-name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .wo-gem img {
@@ -163,6 +186,7 @@
    The script sets data-ready on .wo and is-open on the panel of the selected gem. */
 .wo-panel {
   display: none;
+  scroll-margin-top: 5rem;
   padding: 20px;
   border: 1px solid var(--wo-line);
   border-radius: 14px;
@@ -342,8 +366,13 @@
     padding: 14px;
   }
 
-  .wo-gems {
-    grid-template-columns: repeat(auto-fill, minmax(68px, 1fr));
+  .wo-rack .wo-gems {
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 4px;
+  }
+
+  .wo-rack .wo-gem {
+    padding-inline: 2px;
   }
 
   .wo-gem img {
