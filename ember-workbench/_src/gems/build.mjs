@@ -498,6 +498,26 @@ const gems = {
     ],
     marks: ink('M14 19.5h9M41 19.5h9M14 44.5h9M41 44.5h9M14 25h3.5M46.5 39h3.5') + shine('M26.6 24.6l3.6-3.6'),
   },
+  ledger: {
+    title: 'Ledger',
+    // sage, the green of ledger paper and the Ledger livery. Inlay emerald is darker and more
+    // blue, and Benchdog green is more yellow
+    light: ['#4fae74', '#1d6640', '#0c3520'],
+    dark: ['#8fd6a6', '#2b8152', '#14532d'],
+    tint: '#dcfce7',
+    // a ledger page, tall and narrow: three ruled lines of entries, then an amber double rule
+    // under the total. The total is the state that Ledger folds from the events, so the rule is
+    // in the accent
+    layers: [
+      (m, k, side) => `
+      <rect x="17" y="11" width="30" height="40" rx="3.5" fill="${m}"/>${
+        side ? '' : '<path class="d" d="M22 19H42M22 25.5H42M22 32H42" fill="none" stroke="currentColor" stroke-opacity="0.62" stroke-width="2.6" stroke-linecap="round"/>'
+      }`,
+      (m, k) => `
+      <path d="M28 40H42M28 45H42" fill="none" stroke="${k}" stroke-width="2.8" stroke-linecap="round"/>`,
+    ],
+    marks: ink('M34 15.5V35.5') + shine('M29 38.9h4'),
+  },
   biscuit: {
     title: 'Biscuit',
     // purple, the Biscuit livery. Harnessed violet is more blue, and Lattice fuchsia is more pink

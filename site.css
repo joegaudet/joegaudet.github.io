@@ -22,6 +22,7 @@
     --lattice: #a21caf;
     --dovetail: #0e7490;
     --inlay: #047857;
+    --ledger: #23704a;
     --truss: #9a3412;
     --till: #a16207;
     --kiln: #b45309;
@@ -56,6 +57,7 @@
         --lattice: #e879f9;
         --dovetail: #22d3ee;
         --inlay: #34d399;
+        --ledger: #8fd6a6;
     --truss: #fdba74;
         --truss: #fdba74;
         --till: #facc15;
@@ -91,6 +93,7 @@
     --lattice: #e879f9;
     --dovetail: #22d3ee;
     --inlay: #34d399;
+    --ledger: #8fd6a6;
     --spline: #f472b6;
     --photo-filter: brightness(0.45) contrast(1.15);
     --hero-ink: #f3f6f9;
@@ -423,6 +426,10 @@ code, pre {
 
 .project.inlay {
     --tint: var(--inlay);
+}
+
+.project.ledger {
+    --tint: var(--ledger);
 }
 
 .project.truss {

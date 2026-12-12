@@ -780,3 +780,26 @@ The gem name is not decided: `biscuit-rails` is taken on RubyGems.org.
 
 - [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
 - [ ] a pending trusted publisher for each name: `joegaudet/biscuit`, `release.yml`, environment `release`
+
+## ledger (released)
+
+Registries: npm (`@ledger-ts/server`, `@ledger-ts/ember`) and RubyGems.org (`ledger-rails`).
+The Python packages (`ledger-core`, `ledger-django`, `ledger-fastapi`) are not in
+`release-kit.json`, and they are not on PyPI.  
+npm scope: `@ledger-ts/*`. Public packages: 2. Version 0.1.0 is on npm and RubyGems.org (2026-12-12).
+
+### 1. Adopt the kit
+
+- [x] the kit is on `main` of https://github.com/joegaudet/ledger, with `"rubygemsOwner": "257293"`
+- [x] GitHub Pages has the source "GitHub Actions": https://joegaudet.com/ledger/ answers 200
+
+### 2. Check the trust
+
+- [ ] `node scripts/release-kit/audit.mjs --check`: 2 of 2 latest via OIDC
+- [ ] the trusted publisher of `ledger-rails` on RubyGems.org: `joegaudet/ledger`, `release.yml`,
+  environment `release`
+
+### 3. PyPI (later)
+
+- [ ] add `pypi` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] a pending trusted publisher for each name: `joegaudet/ledger`, `release.yml`, environment `release`

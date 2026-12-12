@@ -66,4 +66,8 @@ export const tools = [
   // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
   { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
+  // Ledger is event sourcing on the server (Rails, Django, FastAPI or Node). The Ember app is a
+  // client of it, and its results come back on Dovetail topics, so it is in the Sync group.
+  { id: 'ledger', name: 'Ledger', kind: 'library', group: 'sync', status: 'shipped',
+    links: { docs: 'https://ember-workbench.dev/ledger/', guide: 'https://ember-workbench.dev/ledger/guide/', github: 'https://github.com/joegaudet/ledger', npm: 'https://www.npmjs.com/package/@ledger-ts/ember' } },
 ];

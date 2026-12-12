@@ -21,6 +21,7 @@ joegaudet/scribe:~/dev/scribe
 joegaudet/till:~/dev/till
 joegaudet/foreman:~/dev/foreman
 joegaudet/biscuit:~/dev/biscuit
+joegaudet/ledger:~/dev/ledger
 joegaudet/spline:~/dev/spline
 joegaudet/veneer:~/dev/veneer
 joegaudet/truss:~/dev/truss
