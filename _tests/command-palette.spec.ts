@@ -351,6 +351,29 @@ test.describe('command palette on a tool site', () => {
     expect(await page.evaluate(() => (window as any).siteSearch)).toBeUndefined();
   });
 
+  test('a tool on the bench is found by the folder of its site, and its home command opens that site', async ({ page }) => {
+    // The card of Biscuit links only to GitHub, so the palette knows the site by its folder: /biscuit/.
+    await page.route(
+      (url) => url.pathname.startsWith('/biscuit/'),
+      (route) =>
+        route.fulfill({
+          contentType: 'text/html',
+          body: injectPalette(
+            '<!doctype html><html><head><title>Biscuit</title></head><body><nav class="site-nav"><div class="container"><a class="brand" href="/biscuit/">Biscuit</a><ul><li><a href="/biscuit/guide/">Guide</a></li></ul></div></nav><main><h1>Biscuit</h1><h2 id="connectors">Connectors</h2><p>Typed tools for agents.</p></main></body></html>',
+            TAGS,
+          ),
+        }),
+    );
+    await page.goto('/biscuit/?palette=list');
+    await page.keyboard.press('Control+k');
+    const box = page.getByRole('combobox', { name: 'Search Biscuit, its guide and the Workbench tools' });
+    await expect(box).toBeVisible();
+    await box.fill('home page');
+    await expect(selected(page)).toContainText('Open the Biscuit home page');
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/biscuit\/$/);
+  });
+
   for (const width of [320, 375, 1280]) {
     test(`the bar of a tool site fits at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });

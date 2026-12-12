@@ -59,6 +59,8 @@ This skill is only for us. It is not in the skillsaw repo, and the site does not
 | `out/index.html` | The Workbench page that `build` writes (git does not track `out/`). |
 | `out/workbench-tree.json` | The claude.ai link of the Workbench page, from `publish-record`. |
 | `../knowledge-base/index.html` | The public Workbench page that `build --public` writes. Git tracks it. |
+| `out/index.json` | The same tree as data, that `build` writes next to the page. The Lumberyard server reads this format (`server/src/index-source.ts`). |
+| `../knowledge-base/index.json` | The public tree as data, that `build --public` writes: URLs only. Git tracks it. |
 | `search-core.js` | The search engine: full text search (BM25), vector search (Model2Vec) and the hybrid of the two. The build and the page use the same file. |
 | `search-build.mjs` | Reads the sections of each page, and writes the search files and the model file. |
 | `palette.js`, `palette.css` | The search palette of the page. |
@@ -99,8 +101,8 @@ Run them as `node ~/.claude/skills/workbench-tree/workbench-tree.mjs <command>`.
 
 | Command | What it does |
 |---------|--------------|
-| `build` | Writes `out/index.html` and prints the count of pages in each project. It writes nothing into a project. |
-| `build --public` | Writes `../knowledge-base/index.html`, with a canonical link and a crumb to the Workbench. Each link of a project with `tracker.pagesUrl` goes to its site. A reader of the site cannot open a claude.ai link of the owner. A project with no `pagesUrl` uses its claude.ai links. The build stops when a project cannot be read, or when a page has no `http` URL, so the page has no local path. |
+| `build` | Writes `out/index.html` and `out/index.json`, and prints the count of pages in each project. It writes nothing into a project. It never writes over an `index.json` that it did not write. |
+| `build --public` | Writes `../knowledge-base/index.html` and `index.json`, with a canonical link and a crumb to the Workbench. Each link of a project with `tracker.pagesUrl` goes to its site. A reader of the site cannot open a claude.ai link of the owner. A project with no `pagesUrl` uses its claude.ai links. The build stops when a project cannot be read, or when a page has no `http` URL, so the page has no local path. |
 | `show [--links]` | Prints the tree. `--links` adds the claude.ai link, the `pagesUrl` link or the path of each page. |
 | `check [--strict]` | Runs `skillsaw tree check` in each project. A missing checkout is a problem too. |
 | `stale` | Builds, then prints `<project>  <key>  <path>` for each thing to publish. For each project: the pages with their own link that changed, then the bundle (`<project>  tree  <checkout>/.skillsaw/publish/tree`), which has each other page. Last: `workbench  tree` (the Workbench page). |
