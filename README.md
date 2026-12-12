@@ -74,6 +74,10 @@ site of a tool. The knowledge base of each tool links back up to it. The page ha
 (⌘K): full text and vector search of the text of each page, in the browser. `build` writes its
 files into `knowledge-base/search/`; `_tree/SKILL.md` tells how it works.
 
+Each build also writes `index.json` next to the page: the same tree as data, with the sections and
+the sha256 of each page. The public copy is at https://ember-workbench.dev/knowledge-base/index.json.
+The Lumberyard server and agents read it.
+
 The scripts in `_tree/` and `_release/` use skillsaw from its checkout (the `joegaudet/skillsaw`
 line of `_tree/projects.txt`, or `SKILLSAW_REPO`), not from npm. Build the checkout after each
 pull: `pnpm install && pnpm --filter @skillsaw/cli build`. `convert-md.mjs` changed the
@@ -83,8 +87,8 @@ Markdown plans and ADRs of the tools into skillsaw pages; `convert/` has the pla
 cd ember-workbench/_tree
 npm install
 npm test                                   # unit tests, and a test with real skillsaw projects (needs the skillsaw build)
-node workbench-tree.mjs build              # writes out/index.html (git does not track out/)
-node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html: URLs only (and search/)
+node workbench-tree.mjs build              # writes out/index.html and out/index.json (git does not track out/)
+node workbench-tree.mjs build --public     # writes ../knowledge-base/index.html and index.json: URLs only (and search/)
 node workbench-tree.mjs model              # only to change the search model: writes search/model.bin
 ./publish-kb.sh                            # fetches main of each project, builds --public, commits and pushes
 ```
