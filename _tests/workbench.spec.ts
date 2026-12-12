@@ -181,7 +181,7 @@ test.describe('Ember Workbench page', () => {
     await page.goto(PAGE);
     await expect(page.locator('#fit svg.fit:visible')).toHaveCount(1);
     await expect(page.locator('#install pre code').first()).toContainText('npm i');
-    await expect(page.locator('#install button.copy')).toHaveCount(2);
+    await expect(page.locator('#install button.copy')).toHaveCount(3);
     const about = page.locator('#about');
     await expect(about.locator('img')).toHaveAttribute('alt', 'Joe Gaudet');
     await expect(about.locator('a[href="https://joegaudet.com/"]').first()).toBeVisible();
@@ -204,6 +204,23 @@ test.describe('Ember Workbench page', () => {
       expect(text, id).not.toContain(hasNot);
       expect(text, id).not.toMatch(/^#/m);
     }
+  });
+
+  test('has a copy block with the copy command of each shipped library, and its Copy button copies the commands', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(PAGE);
+    const block = page.locator('#install-copy');
+    const libraries = tools.filter((tool) => tool.kind === 'library');
+    expect(libraries.filter((tool) => !tool.copy).map((tool) => tool.id)).toEqual([]);
+    for (const tool of libraries) {
+      if (tool.status === 'shipped') await expect(block, tool.id).toContainText(tool.copy);
+      else await expect(block, tool.id).not.toContainText(tool.copy);
+    }
+    await page.locator('#install button.copy[data-copy="#install-copy"]').click();
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).not.toMatch(/^#/m);
+    for (const line of text.split('\n')) expect(line).toMatch(/^npx (?:@[\w.-]+\/)?[\w.-]+ add [a-z@][\w@/.-]*$/);
+    await expect(page.locator('#install-copy-note a[href="https://ember-workbench.dev/joinery/"]')).toBeVisible();
   });
 
   test('toggles between light and dark and keeps the choice', async ({ page }) => {
