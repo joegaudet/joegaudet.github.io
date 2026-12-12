@@ -336,7 +336,7 @@
           <p class="hero-sub">
             Seventeen libraries go in your Ember app. Three apps and three tools work beside it. I made
             each one for client work, and each one works alone. The libraries share their types, tokens
-            and harnesses.
+            and harnesses. Install a library from npm, or copy its source into your app.
           </p>
           <div class="hero-actions">
             <a class="button" href="#libraries">See the libraries</a>
@@ -1542,6 +1542,44 @@ npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formw
             <a href="https://ember-workbench.dev/marquetry/guide/">Marquetry</a> guides for their CSS and
             their peer packages. See the <a href="https://ember-workbench.dev/lattice/guide/">Lattice</a>
             guide for its theme and its server packages.
+          </p>
+
+          <h3 class="install-head">Or copy the source in</h3>
+          <div class="terminal">
+            <button class="copy" type="button" data-copy="#install-copy" aria-live="polite">Copy</button>
+            <pre><code id="install-copy"><span class="c"># components and generative UI</span>
+npx ember-joinery add dialog
+npx ember-marquetry add input
+<span class="c"># forms, values and statecharts</span>
+npx ember-formwright add form
+npx @real-enums/cli add warp-drive
+npx @millwork-ts/cli add luxon
+npx @switchyard-ts/cli add announcer
+<span class="c"># maps and places</span>
+npx @meridian-ts/cli add marker
+<span class="c"># search and a command palette</span>
+npx @scribe-ts/cli add search
+<span class="c"># flowcharts, diagrams and charts</span>
+npx @spline-ts/cli add flow
+<span class="c"># grids, lists, boards and sheets (preview)</span>
+npx ember-lattice add grid
+<span class="c"># live and offline sync, and shared documents</span>
+npx @dovetail-ts/cli add editor
+npx @inlay-ts/cli add outline
+<span class="c"># the spec of a Truss model</span>
+npx @truss-ts/cli add spec
+<span class="c"># the agent harness: the chat in the app</span>
+npx @foreman-ts/cli add chat
+<span class="c"># Biscuit and Veneer: not released yet</span>
+<span class="c"># tests</span>
+npx @harnessed-ts/cli add ember</code></pre>
+          </div>
+          <p class="install-note" id="install-copy-note">
+            Each library can also copy its source into your app, as
+            <a href="https://ember-workbench.dev/joinery/">Joinery</a> does. One command copies an item and
+            the files that it imports. It also installs the npm packages that the copy needs. Then the code
+            is yours to change. <code>list</code> shows the items of a library, and <code>add --diff</code>
+            shows what changed in the library since your copy.
           </p>
 
           <h3 class="install-head">Apps and tooling</h3>

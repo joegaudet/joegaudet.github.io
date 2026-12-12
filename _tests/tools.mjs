@@ -10,43 +10,45 @@
 // that goes in the Ember app), 'app' (#apps, it runs on its own beside the app) or 'tooling'
 // (#tooling, it works on the code, its config or its agents, and does not ship in the app).
 // Only a library has a `group`: the `data-group` of its job group in #libraries.
+// Only a library has a `copy`: the command that copies an item of its source into an app (the copy
+// CLI of the library). #install-copy shows it when the library is shipped.
 // The order of this list is the order of the JSON-LD on the page, not the order of the cards.
 export const tools = [
-  { id: 'harnessed', name: 'Harnessed', kind: 'library', group: 'testing', status: 'shipped', anywhere: true,
+  { id: 'harnessed', name: 'Harnessed', kind: 'library', group: 'testing', copy: 'npx @harnessed-ts/cli add ember', status: 'shipped', anywhere: true,
     links: { docs: 'https://ember-workbench.dev/harnessed/', github: 'https://github.com/joegaudet/harnessed', npm: 'https://www.npmjs.com/package/@harnessed-ts/core' } },
-  { id: 'real-enums', name: 'Real Enums', kind: 'library', group: 'data', status: 'shipped', anywhere: true,
+  { id: 'real-enums', name: 'Real Enums', kind: 'library', group: 'data', copy: 'npx @real-enums/cli add warp-drive', status: 'shipped', anywhere: true,
     links: { docs: 'https://ember-workbench.dev/real-enums/', github: 'https://github.com/joegaudet/real-enums', npm: 'https://www.npmjs.com/package/@real-enums/core' } },
-  { id: 'millwork', name: 'Millwork', kind: 'library', group: 'data', status: 'shipped',
+  { id: 'millwork', name: 'Millwork', kind: 'library', group: 'data', copy: 'npx @millwork-ts/cli add luxon', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/millwork/', codegen: 'https://ember-workbench.dev/millwork/codegen/', github: 'https://github.com/joegaudet/millwork', npm: 'https://www.npmjs.com/package/@millwork-ts/core' } },
-  { id: 'ember-formwright', name: 'Formwright', kind: 'library', group: 'forms', status: 'shipped',
+  { id: 'ember-formwright', name: 'Formwright', kind: 'library', group: 'forms', copy: 'npx ember-formwright add form', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/formwright/', github: 'https://github.com/joegaudet/ember-formwright', npm: 'https://www.npmjs.com/package/@ember-formwright/ember' } },
-  { id: 'ember-joinery', name: 'Joinery', kind: 'library', group: 'forms', status: 'shipped',
+  { id: 'ember-joinery', name: 'Joinery', kind: 'library', group: 'forms', copy: 'npx ember-joinery add dialog', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/joinery/', github: 'https://github.com/joegaudet/ember-joinery', npm: 'https://www.npmjs.com/package/@ember-joinery/ember' } },
-  { id: 'ember-lattice', name: 'Lattice', kind: 'library', group: 'forms', status: 'shipped', preview: true,
+  { id: 'ember-lattice', name: 'Lattice', kind: 'library', group: 'forms', copy: 'npx ember-lattice add grid', status: 'shipped', preview: true,
     links: { docs: 'https://ember-workbench.dev/lattice/', github: 'https://github.com/joegaudet/ember-lattice', npm: 'https://www.npmjs.com/package/@ember-lattice/ember' } },
-  { id: 'meridian', name: 'Meridian', kind: 'library', group: 'maps', status: 'shipped',
+  { id: 'meridian', name: 'Meridian', kind: 'library', group: 'maps', copy: 'npx @meridian-ts/cli add marker', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/meridian/', github: 'https://github.com/joegaudet/meridian', npm: 'https://www.npmjs.com/package/@meridian-ts/ember' } },
-  { id: 'scribe', name: 'Scribe', kind: 'library', group: 'search', status: 'shipped',
+  { id: 'scribe', name: 'Scribe', kind: 'library', group: 'search', copy: 'npx @scribe-ts/cli add search', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/scribe/', guide: 'https://ember-workbench.dev/scribe/guide/', github: 'https://github.com/joegaudet/scribe', npm: 'https://www.npmjs.com/package/@scribe-ts/ember' } },
-  { id: 'switchyard', name: 'Switchyard', kind: 'library', group: 'state', status: 'shipped',
+  { id: 'switchyard', name: 'Switchyard', kind: 'library', group: 'state', copy: 'npx @switchyard-ts/cli add announcer', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/switchyard/', github: 'https://github.com/joegaudet/switchyard', npm: 'https://www.npmjs.com/package/@switchyard-ts/core' } },
   { id: 'benchdog', name: 'Benchdog', kind: 'app', status: 'shipped', anywhere: true,
     links: { docs: 'https://ember-workbench.dev/benchdog/guide/', demo: 'https://ember-workbench.dev/benchdog/#demo-title', github: 'https://github.com/joegaudet/benchdog', npm: 'https://www.npmjs.com/package/@benchdog-ts/core' } },
-  { id: 'ember-marquetry', name: 'Marquetry', kind: 'library', group: 'ui', status: 'shipped',
+  { id: 'ember-marquetry', name: 'Marquetry', kind: 'library', group: 'ui', copy: 'npx ember-marquetry add input', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/marquetry/', github: 'https://github.com/joegaudet/ember-marquetry', npm: 'https://www.npmjs.com/package/@ember-marquetry/ember' } },
   { id: 'jig', name: 'Jig', kind: 'tooling', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/jig/', github: 'https://github.com/joegaudet/jig', npm: 'https://www.npmjs.com/package/@jig-ts/ember' } },
   { id: 'skillsaw', name: 'Skillsaw', kind: 'tooling', status: 'shipped', anywhere: true,
     links: { docs: 'https://ember-workbench.dev/skillsaw/', guide: 'https://ember-workbench.dev/skillsaw/guide/', github: 'https://github.com/joegaudet/skillsaw', npm: 'https://www.npmjs.com/package/@skillsaw/cli' } },
-  { id: 'dovetail', name: 'Dovetail', kind: 'library', group: 'sync', status: 'shipped',
+  { id: 'dovetail', name: 'Dovetail', kind: 'library', group: 'sync', copy: 'npx @dovetail-ts/cli add editor', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/dovetail/', guide: 'https://ember-workbench.dev/dovetail/guide/', stories: 'https://ember-workbench.dev/dovetail/stories/', github: 'https://github.com/joegaudet/dovetail', npm: 'https://www.npmjs.com/package/@dovetail-ts/core' } },
   { id: 'till', name: 'Till', kind: 'tooling', status: 'shipped', anywhere: true,
     links: { docs: 'https://ember-workbench.dev/till/', guide: 'https://ember-workbench.dev/till/guide/', github: 'https://github.com/joegaudet/till', npm: 'https://www.npmjs.com/package/@till-ts/core' } },
-  { id: 'foreman', name: 'Foreman', kind: 'library', group: 'agents', status: 'shipped',
+  { id: 'foreman', name: 'Foreman', kind: 'library', group: 'agents', copy: 'npx @foreman-ts/cli add chat', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/foreman/', guide: 'https://ember-workbench.dev/foreman/guide/', github: 'https://github.com/joegaudet/foreman', npm: 'https://www.npmjs.com/package/@foreman-ts/core' } },
   // Biscuit has a public site before its first release, so family.json lists it. No connector has
   // run against a live service yet. The card links only to the code until the first release.
-  { id: 'biscuit', name: 'Biscuit', kind: 'library', group: 'agents', status: 'bench', site: 'https://ember-workbench.dev/biscuit/',
+  { id: 'biscuit', name: 'Biscuit', kind: 'library', group: 'agents', copy: 'npx @biscuit-ts/cli add notion', status: 'bench', site: 'https://ember-workbench.dev/biscuit/',
     links: { github: 'https://github.com/joegaudet/biscuit' } },
   // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA.
   { id: 'kiln', name: 'Kiln', kind: 'app', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
@@ -55,15 +57,15 @@ export const tools = [
   // and the Jig stories before the first release.
   { id: 'lumberyard', name: 'Lumberyard', kind: 'app', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/lumberyard/',
     links: { demo: 'https://ember-workbench.dev/lumberyard/demo/', guide: 'https://ember-workbench.dev/lumberyard/guide/', stories: 'https://ember-workbench.dev/lumberyard/stories/', github: 'https://github.com/joegaudet/lumberyard' } },
-  { id: 'spline', name: 'Spline', kind: 'library', group: 'diagrams', status: 'shipped',
+  { id: 'spline', name: 'Spline', kind: 'library', group: 'diagrams', copy: 'npx @spline-ts/cli add flow', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/spline/', guide: 'https://ember-workbench.dev/spline/guide/', github: 'https://github.com/joegaudet/spline', npm: 'https://www.npmjs.com/package/@spline-ts/ember' } },
   // Veneer has a public site and live demos before its first release.
-  { id: 'veneer', name: 'Veneer', kind: 'library', group: 'rendering', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
+  { id: 'veneer', name: 'Veneer', kind: 'library', group: 'rendering', copy: 'npx @veneer-ts/codemod add head', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
     links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
-  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/truss/',
+  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', copy: 'npx @truss-ts/cli add spec', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/truss/',
     links: { docs: 'https://ember-workbench.dev/truss/', guide: 'https://ember-workbench.dev/truss/guide/', github: 'https://github.com/joegaudet/truss', npm: 'https://www.npmjs.com/package/@truss-ts/spec' } },
   // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
-  { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', status: 'shipped',
+  { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', copy: 'npx @inlay-ts/cli add outline', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
 ];
