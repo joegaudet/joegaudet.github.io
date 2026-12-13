@@ -5,9 +5,17 @@ import { forwardHeaders, injectPalette, markTag, rewriteLinks, upstreamFor } fro
 import { SITES, site } from '../ember-workbench/workbench-sites.js';
 
 test('a tool path goes to the Pages site of its repo', () => {
-  assert.equal(upstreamFor('/benchdog'), 'https://joegaudet.com/benchdog');
-  assert.equal(upstreamFor('/benchdog/'), 'https://joegaudet.com/benchdog/');
-  assert.equal(upstreamFor('/benchdog/guide/a/b.md'), 'https://joegaudet.com/benchdog/guide/a/b.md');
+  assert.equal(upstreamFor('/benchdog'), 'https://ember-workbench.github.io/benchdog');
+  assert.equal(upstreamFor('/benchdog/'), 'https://ember-workbench.github.io/benchdog/');
+  assert.equal(upstreamFor('/benchdog/guide/a/b.md'), 'https://ember-workbench.github.io/benchdog/guide/a/b.md');
+});
+
+test('a repo that stays in the joegaudet account keeps joegaudet.com', () => {
+  assert.equal(upstreamFor('/msgid/'), 'https://joegaudet.com/msgid/');
+});
+
+test('links to a tool on ember-workbench.github.io go to ember-workbench.dev', () => {
+  assert.equal(rewriteLinks('https://ember-workbench.github.io/benchdog/guide/'), 'https://ember-workbench.dev/benchdog/guide/');
 });
 
 test('a hub path and a look-alike path are not proxied', () => {
@@ -44,9 +52,9 @@ test('a Pages redirect to joegaudet.com stays on ember-workbench.dev', () => {
 
 test('in the "both" stage, the short and the long path go to the same Pages site', () => {
   const sites = [site({ repo: 'ember-joinery', short: 'joinery', stage: 'both' })];
-  assert.equal(upstreamFor('/joinery/guide/', sites), 'https://joegaudet.com/ember-joinery/guide/');
-  assert.equal(upstreamFor('/ember-joinery/guide/', sites), 'https://joegaudet.com/ember-joinery/guide/');
-  assert.equal(upstreamFor('/joinery', sites), 'https://joegaudet.com/ember-joinery');
+  assert.equal(upstreamFor('/joinery/guide/', sites), 'https://ember-workbench.github.io/ember-joinery/guide/');
+  assert.equal(upstreamFor('/ember-joinery/guide/', sites), 'https://ember-workbench.github.io/ember-joinery/guide/');
+  assert.equal(upstreamFor('/joinery', sites), 'https://ember-workbench.github.io/ember-joinery');
 });
 
 test('the palette goes into each tool page, before </head>, one time', () => {
