@@ -321,6 +321,23 @@ test.describe('Ember Workbench page', () => {
     await expect(page.locator('#fit-svg-desc')).toContainText('contract');
   });
 
+  test('shows Skillsaw as skills for each phase of the work, from the plan to the rollout', async ({ page }) => {
+    await page.goto(PAGE);
+    const card = page.locator('[data-tool="skillsaw"]');
+    for (const step of ['plan the feature', 'tickets', 'test first', 'review', 'walkthroughs', 'roll it out']) {
+      await expect(card, step).toContainText(step);
+    }
+    await expect(card.getByRole('link', { name: 'the three workflows' })).toHaveAttribute(
+      'href',
+      'https://ember-workbench.dev/skillsaw/#workflows',
+    );
+    await expect(page.locator('.fit-wide a[href="#skillsaw"] .note')).toHaveText('each phase, from the plan to the rollout');
+    const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
+    const skillsaw = ld.hasPart.find((p: { name: string }) => p.name === 'Skillsaw');
+    expect(skillsaw.description).toContain('each phase of the work');
+    expect(await page.evaluate(readableText)).not.toContain('plans, decisions, reviews and walkthroughs');
+  });
+
   test('has share metadata and JSON-LD for every tool', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${SITE}images/og-image.png`);
