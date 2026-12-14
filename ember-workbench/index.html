@@ -189,7 +189,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Skillsaw",
-            "description": "Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR, walkthrough with a narrated video, polish, tickets, backlog triage and a knowledge base of the docs. Each skill has an adaptive interview and makes an HTML page in the livery of your repo.",
+            "description": "Skills for AI coding agents, for each phase of the work: the plan, the tickets, a test-first build, the review and polish, the proof with walkthroughs and tests, and the rollout with checklists. A knowledge base shows all the pages. Each skill has an adaptive interview and makes an HTML page in the livery of your repo.",
             "url": "https://ember-workbench.dev/skillsaw/",
             "codeRepository": "https://github.com/joegaudet/skillsaw",
             "programmingLanguage": "TypeScript",
@@ -510,7 +510,7 @@
             <div>
               <h3>Outside the app</h3>
               <ul>
-                <li><strong>Skillsaw</strong> is in Tooling and does not ship in the app. It is a set of skills that an AI agent uses for plans, decisions, reviews and walkthroughs on each tool. It ships the Switchyard skills, and its state machine and enum rules name Switchyard and Real Enums.</li>
+                <li><strong>Skillsaw</strong> is in Tooling and does not ship in the app. It is a set of skills that an AI agent uses for each phase of the work on each tool, from the plan to the rollout. It ships the Switchyard skills, and its state machine and enum rules name Switchyard and Real Enums.</li>
                 <li><strong>Kiln</strong> is one of the apps. It is a review app for stacks of GitHub pull requests. It opens the Skillsaw pages of each change in place.</li>
               </ul>
             </div>
@@ -549,7 +549,7 @@
                 <rect x="0" y="0" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent skills</text>
                 <text class="name" x="230" y="40">Skillsaw</text>
-                <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
+                <text class="note" x="364" y="39">each phase, from the plan to the rollout</text>
                 <image href="images/logos/skillsaw.svg" x="198" y="20" width="24" height="24" />
               </a>
               <a class="layer" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
@@ -1781,12 +1781,14 @@
                   <span class="tag-anywhere">Works anywhere</span>
                 </div>
                 <p>
-                  Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR
-                  and polish. Other skills cover walkthroughs with a narrated video, and tickets and
-                  backlog triage in Linear, Jira or GitHub Issues. A knowledge base shows all the pages,
-                  and each page links back to it. Each skill has an adaptive interview and makes an HTML
-                  page in the livery of your repo. Skillsaw works in any repo and with any agent. You can
-                  install it only for you, with no change for your team.
+                  Skills for AI coding agents, for each phase of the work: plan the feature, put the
+                  tickets in Linear, Jira or GitHub Issues, build each ticket with a test first, review
+                  and polish the change, prove it with walkthroughs and tests, then roll it out with
+                  checklists. A feature, a quick win and a bug report each take their own path: see
+                  <a href="https://ember-workbench.dev/skillsaw/#workflows">the three workflows</a>. A
+                  knowledge base shows all the pages. Each skill has an adaptive interview and makes an
+                  HTML page in the livery of your repo. Skillsaw works in any repo and with any agent.
+                  You can install it only for you, with no change for your team.
                 </p>
                 <ul class="card-links">
                   <li><a href="https://ember-workbench.dev/skillsaw/">Docs</a></li>
