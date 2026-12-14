@@ -7,21 +7,24 @@
 import { SITES } from './workbench-sites.js';
 
 const UPSTREAM = 'https://joegaudet.com';
+// The Pages host of the org repos. Their pages can link to it or to joegaudet.com.
+const ORG = 'https://ember-workbench.github.io';
 const HOME = 'https://ember-workbench.dev';
 const TEXT = /^(text\/|application\/(javascript|json|xml|ld\+json|manifest\+json)|image\/svg\+xml)/;
 const FORWARD = ['accept', 'range', 'if-none-match', 'if-modified-since'];
 
 export function upstreamFor(pathname, sites = SITES) {
-  for (const { repo, paths } of sites) {
+  for (const { repo, paths, upstream } of sites) {
     const path = paths.find((p) => pathname === `/${p}` || pathname.startsWith(`/${p}/`));
-    if (path) return `${UPSTREAM}/${repo}${pathname.slice(path.length + 1)}`;
+    if (path) return `${upstream}/${repo}${pathname.slice(path.length + 1)}`;
   }
   return null;
 }
 
 export function rewriteLinks(text) {
   let out = text.replaceAll(`${UPSTREAM}/ember-workbench/`, `${HOME}/`);
-  for (const { repo, slug } of SITES) out = out.replaceAll(`${UPSTREAM}/${repo}/`, `${HOME}/${slug}/`);
+  for (const { repo, slug } of SITES)
+    for (const host of [UPSTREAM, ORG]) out = out.replaceAll(`${host}/${repo}/`, `${HOME}/${slug}/`);
   return out;
 }
 
@@ -65,7 +68,7 @@ export default async function middleware(request) {
   if (!target) return; // a hub file
 
   const headers = forwardHeaders(request.headers);
-  // manual: a Pages redirect (for example to add the "/") must not go to joegaudet.com.
+  // manual: a Pages redirect (for example to add the "/") must not leave ember-workbench.dev.
   const upstream = await fetch(target + url.search, { method: request.method, headers, redirect: 'manual' });
 
   const out = new Headers(upstream.headers);

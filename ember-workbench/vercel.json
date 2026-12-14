@@ -169,99 +169,99 @@
   "rewrites": [
     {
       "source": "/joinery/:path(.*)",
-      "destination": "https://joegaudet.com/ember-joinery/:path"
+      "destination": "https://ember-workbench.github.io/ember-joinery/:path"
     },
     {
       "source": "/formwright/:path(.*)",
-      "destination": "https://joegaudet.com/ember-formwright/:path"
+      "destination": "https://ember-workbench.github.io/ember-formwright/:path"
     },
     {
       "source": "/lattice/:path(.*)",
-      "destination": "https://joegaudet.com/ember-lattice/:path"
+      "destination": "https://ember-workbench.github.io/ember-lattice/:path"
     },
     {
       "source": "/marquetry/:path(.*)",
-      "destination": "https://joegaudet.com/ember-marquetry/:path"
+      "destination": "https://ember-workbench.github.io/ember-marquetry/:path"
     },
     {
       "source": "/harnessed/:path(.*)",
-      "destination": "https://joegaudet.com/harnessed/:path"
+      "destination": "https://ember-workbench.github.io/harnessed/:path"
     },
     {
       "source": "/real-enums/:path(.*)",
-      "destination": "https://joegaudet.com/real-enums/:path"
+      "destination": "https://ember-workbench.github.io/real-enums/:path"
     },
     {
       "source": "/millwork/:path(.*)",
-      "destination": "https://joegaudet.com/millwork/:path"
+      "destination": "https://ember-workbench.github.io/millwork/:path"
     },
     {
       "source": "/meridian/:path(.*)",
-      "destination": "https://joegaudet.com/meridian/:path"
+      "destination": "https://ember-workbench.github.io/meridian/:path"
     },
     {
       "source": "/switchyard/:path(.*)",
-      "destination": "https://joegaudet.com/switchyard/:path"
+      "destination": "https://ember-workbench.github.io/switchyard/:path"
     },
     {
       "source": "/benchdog/:path(.*)",
-      "destination": "https://joegaudet.com/benchdog/:path"
+      "destination": "https://ember-workbench.github.io/benchdog/:path"
     },
     {
       "source": "/jig/:path(.*)",
-      "destination": "https://joegaudet.com/jig/:path"
+      "destination": "https://ember-workbench.github.io/jig/:path"
     },
     {
       "source": "/skillsaw/:path(.*)",
-      "destination": "https://joegaudet.com/skillsaw/:path"
+      "destination": "https://ember-workbench.github.io/skillsaw/:path"
     },
     {
       "source": "/dovetail/:path(.*)",
-      "destination": "https://joegaudet.com/dovetail/:path"
+      "destination": "https://ember-workbench.github.io/dovetail/:path"
     },
     {
       "source": "/scribe/:path(.*)",
-      "destination": "https://joegaudet.com/scribe/:path"
+      "destination": "https://ember-workbench.github.io/scribe/:path"
     },
     {
       "source": "/till/:path(.*)",
-      "destination": "https://joegaudet.com/till/:path"
+      "destination": "https://ember-workbench.github.io/till/:path"
     },
     {
       "source": "/kiln/:path(.*)",
-      "destination": "https://joegaudet.com/kiln/:path"
+      "destination": "https://ember-workbench.github.io/kiln/:path"
     },
     {
       "source": "/lumberyard/:path(.*)",
-      "destination": "https://joegaudet.com/lumberyard/:path"
+      "destination": "https://ember-workbench.github.io/lumberyard/:path"
     },
     {
       "source": "/spline/:path(.*)",
-      "destination": "https://joegaudet.com/spline/:path"
+      "destination": "https://ember-workbench.github.io/spline/:path"
     },
     {
       "source": "/foreman/:path(.*)",
-      "destination": "https://joegaudet.com/foreman/:path"
+      "destination": "https://ember-workbench.github.io/foreman/:path"
     },
     {
       "source": "/veneer/:path(.*)",
-      "destination": "https://joegaudet.com/veneer/:path"
+      "destination": "https://ember-workbench.github.io/veneer/:path"
     },
     {
       "source": "/truss/:path(.*)",
-      "destination": "https://joegaudet.com/truss/:path"
+      "destination": "https://ember-workbench.github.io/truss/:path"
     },
     {
       "source": "/inlay/:path(.*)",
-      "destination": "https://joegaudet.com/inlay/:path"
+      "destination": "https://ember-workbench.github.io/inlay/:path"
     },
     {
       "source": "/biscuit/:path(.*)",
-      "destination": "https://joegaudet.com/biscuit/:path"
+      "destination": "https://ember-workbench.github.io/biscuit/:path"
     },
     {
       "source": "/ledger/:path(.*)",
-      "destination": "https://joegaudet.com/ledger/:path"
+      "destination": "https://ember-workbench.github.io/ledger/:path"
     },
     {
       "source": "/msgid/:path(.*)",

@@ -1,5 +1,6 @@
 // The tool sites under ember-workbench.dev: the table that middleware.js and _src/sites.mjs use.
-// Each tool repo deploys its site to GitHub Pages at joegaudet.com/<repo>/.
+// Each tool repo deploys its site to GitHub Pages of its owner: the ember-workbench org
+// (ember-workbench.github.io/<repo>/), or `owner: 'joegaudet'` (joegaudet.com/<repo>/).
 // After a change, run `node ember-workbench/_src/sites.mjs` to write vercel.json.
 
 // `short` is the new slug of a repo with the ember- prefix. `stage` moves it in three steps, so no
@@ -10,7 +11,8 @@
 export function site(s) {
   const slug = s.stage === 'short' ? s.short : s.repo;
   const paths = s.stage === 'both' ? [s.repo, s.short] : [slug];
-  return { ...s, slug, paths };
+  const upstream = s.owner === 'joegaudet' ? 'https://joegaudet.com' : 'https://ember-workbench.github.io';
+  return { ...s, slug, paths, upstream };
 }
 
 export const SITES = [
@@ -38,5 +40,5 @@ export const SITES = [
   { repo: 'inlay' },
   { repo: 'biscuit' },
   { repo: 'ledger' },
-  { repo: 'msgid' },
+  { repo: 'msgid', owner: 'joegaudet' },
 ].map(site);

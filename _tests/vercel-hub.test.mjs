@@ -13,14 +13,14 @@ test('vercel.json is the output of sites.mjs (run node ember-workbench/_src/site
   assert.deepEqual(onDisk, vercelConfig());
 });
 
-const rebuilt = [site({ repo: 'ember-joinery', short: 'joinery', stage: 'short' }), site({ repo: 'msgid' }), site({ repo: 'harnessed' })];
+const rebuilt = [site({ repo: 'ember-joinery', short: 'joinery', stage: 'short' }), site({ repo: 'msgid', owner: 'joegaudet' }), site({ repo: 'harnessed' })];
 
-test('each slug gets a slash redirect and a rewrite to joegaudet.com/<repo>/', () => {
+test('each slug gets a slash redirect and a rewrite to the Pages site of its owner', () => {
   const { redirects, rewrites } = vercelConfig(rebuilt);
   assert.deepEqual(redirects.find((r) => r.source === '/joinery'), { source: '/joinery', destination: '/joinery/', permanent: true });
   // :path* fails for paths that end in "/" on Vercel; :path(.*) does not.
   assert.deepEqual(rewrites.find((r) => r.source === '/joinery/:path(.*)'),
-    { source: '/joinery/:path(.*)', destination: 'https://joegaudet.com/ember-joinery/:path' });
+    { source: '/joinery/:path(.*)', destination: 'https://ember-workbench.github.io/ember-joinery/:path' });
   assert.deepEqual(rewrites.find((r) => r.source === '/msgid/:path(.*)'),
     { source: '/msgid/:path(.*)', destination: 'https://joegaudet.com/msgid/:path' });
 });
@@ -34,7 +34,7 @@ test('the stages of a short slug: long, then both paths, then short with a 301',
   assert.deepEqual([both.slug, both.paths], ['ember-joinery', ['ember-joinery', 'joinery']]);
   assert.deepEqual([short.slug, short.paths], ['joinery', ['joinery']]);
   const config = vercelConfig([both]);
-  assert.ok(config.rewrites.some((r) => r.source === '/joinery/:path(.*)' && r.destination === 'https://joegaudet.com/ember-joinery/:path'));
+  assert.ok(config.rewrites.some((r) => r.source === '/joinery/:path(.*)' && r.destination === 'https://ember-workbench.github.io/ember-joinery/:path'));
   assert.ok(config.rewrites.some((r) => r.source === '/ember-joinery/:path(.*)'));
   assert.equal(config.redirects.some((r) => r.source.startsWith('/ember-joinery/')), false);
 });

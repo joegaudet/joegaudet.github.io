@@ -1,5 +1,5 @@
 // The tool sites under ember-workbench.dev. Each tool repo deploys its site to GitHub Pages at
-// joegaudet.com/<repo>/, and the Vercel project of ember-workbench.dev proxies /<slug>/ to it.
+// <owner Pages host>/<repo>/, and the Vercel project of ember-workbench.dev proxies /<slug>/ to it.
 // Run `node ember-workbench/_src/sites.mjs` after a change: it writes ember-workbench/vercel.json.
 // Plan: ~/dev/workbench-domain-move-plan.md.
 import { writeFileSync } from 'node:fs';
@@ -12,11 +12,11 @@ export { SITES };
 export function vercelConfig(sites = SITES) {
   const redirects = [];
   const rewrites = [];
-  for (const { repo, slug, paths } of sites) {
+  for (const { repo, slug, paths, upstream } of sites) {
     for (const path of paths) {
       redirects.push({ source: `/${path}`, destination: `/${path}/`, permanent: true });
       // :path* does not match a path that ends in "/" on Vercel; :path(.*) does.
-      rewrites.push({ source: `/${path}/:path(.*)`, destination: `https://joegaudet.com/${repo}/:path` });
+      rewrites.push({ source: `/${path}/:path(.*)`, destination: `${upstream}/${repo}/:path` });
     }
     if (!paths.includes(repo)) {
       redirects.push({ source: `/${repo}`, destination: `/${slug}/`, permanent: true });
