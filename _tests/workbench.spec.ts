@@ -57,6 +57,26 @@ test.describe('Ember Workbench page', () => {
     await expect(page.locator('#apps [data-group], #tooling [data-group]')).toHaveCount(0);
   });
 
+  test('shows the "How they fit" text as short groups, each with a sub-header and one item for each tool', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#fit .fit-notes h3')).toHaveText([
+      'Components',
+      'Domain values',
+      'All layers',
+      'App and backend',
+      'First request',
+      'Config',
+      'AI agents',
+      'Outside the app',
+      'One contract',
+    ]);
+    // The intro is one short paragraph: the text about each tool is in the groups.
+    await expect(page.locator('#fit .section-head p:not(.eyebrow)')).toHaveCount(1);
+    const names = await page.locator('#fit .fit-notes li > strong').allTextContents();
+    expect(names.length).toBeGreaterThan(15);
+    for (const name of names) expect(tools.map((tool) => tool.name), name).toContain(name);
+  });
+
   test('keeps an empty #tools anchor just before #libraries, so old links still land', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('#tools')).toHaveCount(1);

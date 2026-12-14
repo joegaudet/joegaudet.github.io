@@ -559,6 +559,39 @@ main > section ~ section {
 }
 
 /* How they fit */
+.section-head:has(+ .fit-notes) {
+  margin-bottom: 1.5rem;
+}
+
+.fit-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+}
+
+.fit-notes h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.fit-notes ul,
+.fit-notes p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-notes li + li {
+  margin-top: 0.4rem;
+}
+
+.fit-notes strong {
+  color: var(--ink);
+}
+
 .fit-figure {
   margin: 0;
   overflow-x: auto;

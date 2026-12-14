@@ -451,41 +451,77 @@
           <div class="section-head">
             <p class="eyebrow">How they fit</p>
             <h2 id="fit-title">Each tool owns one layer of the app<a class="section-link" href="#fit" aria-label="Link to “Each tool owns one layer of the app”">#</a></h2>
-            <p>
-              Each tool owns one job in one layer of an Ember app. The components layer holds five
-              tools: Joinery gives the parts, Lattice shows every collection, Meridian draws the map,
-              Scribe finds things and runs commands, and Spline draws flowcharts and diagrams. The domain values layer holds two: Real Enums names the words, and Millwork shapes the values. Two tools work across all the layers:
-              Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
-              the app and your backend: a flag and an access decision give the same answer on both sides,
-              and one trace follows a request from the browser to the server. Dovetail
-              crosses them too. It pushes server changes into the WarpDrive store, and it keeps
-              writes in a queue while the app is offline. Till is under all of them: one manifest
-              gives typed config from your secret stores to the app and to each server, and keeps the
-              secret values on the servers. Veneer connects the app and the backend at the first
-              request: Rails, Django, Laravel or Node renders the Ember app to HTML, and the islands
-              boot in the browser. Truss is under Veneer: it solves constraints and runs rules and step
-              pipelines in the browser and on the server, and it tells you why each solve gave its answer.
-              Inlay is on Dovetail: it gives co-edited boards, outlines, code, whiteboards, slides, polls,
-              forms, maps and sheets, and each document is a set of records that Dovetail syncs.
-              Ledger also crosses the app and the backend: the server keeps the events of each entity,
-              and the Ember app runs commands and gets the results on Dovetail topics.
-            </p>
-            <p>
-              Skillsaw is in Tooling: it does not ship in the app. It is a set of skills. An AI agent
-              uses them for plans, decisions, reviews and walkthroughs on each tool. Skillsaw ships the Switchyard
-              skills, and its state machine and enum rules name Switchyard and Real Enums. Foreman
-              puts AI agents in the app: a chat on Joinery that shows Marquetry generative UI, with
-              voice, skills and tools, and Switchyard holds its state. Biscuit is beside Foreman: it
-              connects the app and its agents to the services of your team, such as GitHub, Slack and
-              Linear, and a Postgres mirror keeps a linked copy of the data. Kiln is not in the app either.
-              It is one of the apps: a review app for stacks of GitHub pull requests, and it opens the
-              Skillsaw pages of each change in place.
-            </p>
-            <p>
-              One contract connects the tools. Millwork codegen reads your OpenAPI, JSON:API or
-              GraphQL contract. It then writes the WarpDrive schemas, Millwork shapes, Real Enums,
-              Formwright validators and Harnessed mocks.
-            </p>
+            <p>Each tool does one job in one layer of an Ember app.</p>
+          </div>
+          <div class="fit-notes">
+            <div>
+              <h3>Components</h3>
+              <ul>
+                <li><strong>Joinery</strong> gives the parts.</li>
+                <li><strong>Lattice</strong> shows every collection.</li>
+                <li><strong>Meridian</strong> draws the map.</li>
+                <li><strong>Scribe</strong> finds things and runs commands.</li>
+                <li><strong>Spline</strong> draws flowcharts and diagrams.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Domain values</h3>
+              <ul>
+                <li><strong>Real Enums</strong> names the words.</li>
+                <li><strong>Millwork</strong> shapes the values.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>All layers</h3>
+              <ul>
+                <li><strong>Harnessed</strong> drives every layer in tests.</li>
+                <li><strong>Jig</strong> shows each layer alone.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>App and backend</h3>
+              <ul>
+                <li><strong>Benchdog</strong> gives the same answer on both sides for a flag and for an access decision. One trace follows a request from the browser to the server.</li>
+                <li><strong>Dovetail</strong> pushes server changes into the WarpDrive store. It keeps writes in a queue while the app is offline.</li>
+                <li><strong>Ledger</strong> keeps the events of each entity on the server. The Ember app runs commands and gets the results on Dovetail topics.</li>
+                <li><strong>Inlay</strong> uses Dovetail. It gives co-edited boards, outlines, code, whiteboards, slides, polls, forms, maps and sheets. Each document is a set of records that Dovetail syncs.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>First request</h3>
+              <ul>
+                <li><strong>Veneer</strong> connects the app and the backend at the first request. Rails, Django, Laravel or Node renders the Ember app to HTML. Then the islands boot in the browser.</li>
+                <li><strong>Truss</strong> is under Veneer. It solves constraints and runs rules and step pipelines, in the browser and on the server. It tells you the reason for each answer.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Config</h3>
+              <ul>
+                <li><strong>Till</strong> is under all the other tools. One manifest gives typed config from your secret stores to the app and to each server. The secret values stay on the servers.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>AI agents</h3>
+              <ul>
+                <li><strong>Foreman</strong> puts AI agents in the app. It is a chat on Joinery that shows Marquetry generative UI, with voice, skills and tools. Switchyard holds its state.</li>
+                <li><strong>Biscuit</strong> connects the app and its agents to the services of your team, such as GitHub, Slack and Linear. A Postgres mirror keeps a linked copy of the data.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Outside the app</h3>
+              <ul>
+                <li><strong>Skillsaw</strong> is in Tooling and does not ship in the app. It is a set of skills that an AI agent uses for plans, decisions, reviews and walkthroughs on each tool. It ships the Switchyard skills, and its state machine and enum rules name Switchyard and Real Enums.</li>
+                <li><strong>Kiln</strong> is one of the apps. It is a review app for stacks of GitHub pull requests. It opens the Skillsaw pages of each change in place.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>One contract</h3>
+              <p>
+                One contract connects the tools. Millwork codegen reads your OpenAPI, JSON:API or
+                GraphQL contract. Then it writes the WarpDrive schemas, Millwork shapes, Real Enums,
+                Formwright validators and Harnessed mocks.
+              </p>
+            </div>
           </div>
           <figure class="fit-figure">
             <svg class="fit fit-wide" viewBox="0 0 760 1646" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
