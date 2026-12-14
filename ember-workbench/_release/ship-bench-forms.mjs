@@ -18,6 +18,20 @@
 //   project_name, owner, repository, workflow_filename and environment. The page asks for the
 //   password again (require_reauth).
 //
+// The publishers of a name that is there already:
+//
+// - RubyGems.org: OIDC::RubygemTrustedPublishersController and
+//   app/views/oidc/rubygem_trusted_publishers/{new,index}_view.rb. The form of
+//   /gems/<gem>/trusted_publishers/new posts oidc_rubygem_trusted_publisher[trusted_publisher_type]
+//   and [trusted_publisher_attributes][...]. It fills in the GitHub fields from the links of the
+//   gem, so the script writes each one. The list shows a dl for each publisher, with the rows
+//   "GitHub Repository", "Workflow Filename" and, when there is one, "Environment".
+// - PyPI: warehouse/templates/manage/project/publishing.html and the macro oidc_publisher_row of
+//   manage/manage_base.html. The form #github-publisher-form of
+//   /manage/project/<project>/settings/publishing/ has the fields owner, repository,
+//   workflow_filename and environment. The details cell of a row has "Repository:",
+//   "Workflow:" and "Environment name:" ("(Any)" when there is no environment).
+//
 // ship-bench-forms.test.mjs runs each function against local copies of these forms.
 import { mkdirSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -226,5 +240,99 @@ export async function pypiAddPending(page, { base = PYPI, project, owner, repo, 
   await Promise.all([page.waitForNavigation(), f.locator('[type=submit]').click()])
   if (!mine(await pypiRows(page))) throw await failure(page, 'PyPI', `the pending publisher of ${project}`)
   log(`  ${project}: pending publisher added (${owner}/${repo}, ${workflow}, environment ${environment})`)
+  return 'added'
+}
+
+const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase()
+
+/** True when a publisher of { repository, workflow, environment } lets this repo publish. */
+function covers(p, { owner, repo, workflow, environment }) {
+  // A publisher with no environment lets each environment publish.
+  return same(p.repository, `${owner}/${repo}`) && same(p.workflow, workflow) && (!p.environment || same(p.environment, environment))
+}
+
+/** The trusted publishers of a gem on its RubyGems.org list page. */
+async function rubygemsPublishers(page) {
+  return page.$$eval('dl', (lists) =>
+    lists.map((dl) => {
+      const value = (label) => {
+        const dt = [...dl.querySelectorAll('dt')].find((d) => d.textContent.trim() === label)
+        return dt?.nextElementSibling?.textContent.trim() ?? ''
+      }
+      return { repository: value('GitHub Repository'), workflow: value('Workflow Filename'), environment: value('Environment') }
+    }),
+  )
+}
+
+/**
+ * Adds a trusted publisher to a gem that is on RubyGems.org. You must be an owner of the gem.
+ * Returns 'exists' when a publisher of the gem lets this repo, workflow and environment publish,
+ * else 'added'.
+ */
+export async function rubygemsAddTrusted(page, { base = RUBYGEMS, gem, owner, repo, workflow, environment, log = console.log, ...wait }) {
+  const listPath = `/gems/${gem}/trusted_publishers`
+  const want = { owner, repo, workflow, environment }
+  await gotoSignedIn(page, `${base}${listPath}`, {
+    ready: `a[href$="${listPath}/new"], form[action$="${listPath}/new"]`, auth: RUBYGEMS_AUTH, site: 'RubyGems.org', log, ...wait,
+  })
+  if ((await rubygemsPublishers(page)).some((p) => covers(p, want))) {
+    log(`  ${gem}: the trusted publisher is there`)
+    return 'exists'
+  }
+  const key = 'oidc_rubygem_trusted_publisher'
+  const type = `[name="${key}[trusted_publisher_type]"]`
+  const nested = (name) => `[name="${key}[trusted_publisher_attributes][${name}]"]`
+  await gotoSignedIn(page, `${base}${listPath}/new`, { ready: type, auth: RUBYGEMS_AUTH, site: 'RubyGems.org', log, ...wait })
+  await page.selectOption(type, RUBYGEMS_GITHUB)
+  // fill() replaces the values that the form takes from the links of the gem.
+  await page.fill(nested('repository_owner'), owner)
+  await page.fill(nested('repository_name'), repo)
+  await page.fill(nested('workflow_filename'), workflow)
+  await page.fill(nested('environment'), environment)
+  await Promise.all([page.waitForNavigation(), page.locator('form', { has: page.locator(type) }).locator('[type=submit]').click()])
+  if (!(await rubygemsPublishers(page)).some((p) => covers(p, want))) throw await failure(page, 'RubyGems.org', `the trusted publisher of ${gem}`)
+  log(`  ${gem}: trusted publisher added (${owner}/${repo}, ${workflow}, environment ${environment})`)
+  return 'added'
+}
+
+/** The GitHub publishers in the table of a PyPI project page. */
+async function pypiPublishers(page) {
+  const rows = await page.$$eval('table tr', (trs) => trs.map((tr) => [...tr.querySelectorAll('td')].map((td) => td.innerText)))
+  const field = (text, label) => text.match(new RegExp(`${label}:\\s*(\\S+)`, 'i'))?.[1] ?? ''
+  return rows
+    .filter((cells) => cells[0]?.trim() === 'GitHub')
+    .map((cells) => {
+      const text = cells[1] ?? ''
+      const environment = field(text, 'Environment name')
+      return { repository: field(text, 'Repository'), workflow: field(text, 'Workflow'), environment: /^\(any\)$/i.test(environment) ? '' : environment }
+    })
+}
+
+/**
+ * Adds a trusted publisher to a project that is on PyPI. You must be an owner of the project.
+ * Returns 'exists' when a publisher of the project lets this repo, workflow and environment
+ * publish, else 'added'.
+ */
+export async function pypiAddTrusted(page, { base = PYPI, project, owner, repo, workflow, environment, log = console.log, ...wait }) {
+  const form = '#github-publisher-form'
+  const want = { owner, repo, workflow, environment }
+  await gotoSignedIn(page, `${base}/manage/project/${project}/settings/publishing/`, {
+    ready: `${form}, .horizontal-tabs`, auth: PYPI_AUTH, site: 'PyPI', log, ...wait,
+  })
+  if ((await pypiPublishers(page)).some((p) => covers(p, want))) {
+    log(`  ${project}: the trusted publisher is there`)
+    return 'exists'
+  }
+  const tab = page.locator('.horizontal-tabs__tabbar button', { hasText: /^\s*GitHub\s*$/ })
+  if (await tab.isVisible().catch(() => false)) await tab.click()
+  const f = page.locator(form)
+  await f.waitFor({ state: 'visible' })
+  await f.locator('[name=owner]').fill(owner)
+  await f.locator('[name=repository]').fill(repo)
+  await f.locator('[name=workflow_filename]').fill(workflow)
+  await f.locator('[name=environment]').fill(environment)
+  await Promise.all([page.waitForNavigation(), f.locator('[type=submit]').click()])
+  if (!(await pypiPublishers(page)).some((p) => covers(p, want))) throw await failure(page, 'PyPI', `the trusted publisher of ${project}`)
+  log(`  ${project}: trusted publisher added (${owner}/${repo}, ${workflow}, environment ${environment})`)
   return 'added'
 }

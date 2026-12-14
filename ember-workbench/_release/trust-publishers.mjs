@@ -146,7 +146,7 @@ async function trustNpm(tools, packages, check) {
             'then run this script again.')
         }
         bad(`${name}: \`npm trust list\` failed. ${/E404/.test(list.stderr) ? 'The package is not on npm: ' +
-          'publish it once with bootstrap-publish.yml.' : list.stderr.trim().split('\n').pop()}`)
+          'claim the name with trust-bench.mjs (or claim.mjs of the release kit).' : list.stderr.trim().split('\n').pop()}`)
         result.problems++
         continue
       }
