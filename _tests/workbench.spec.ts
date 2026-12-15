@@ -77,6 +77,42 @@ test.describe('Ember Workbench page', () => {
     for (const name of names) expect(tools.map((tool) => tool.name), name).toContain(name);
   });
 
+  test('links each tool name in the "How they fit" text to its card, in its colour, with its gem', async ({ page }) => {
+    await page.goto(PAGE);
+    const refs = page.locator('#fit .fit-notes a.tool-ref');
+    expect(await refs.count()).toBeGreaterThan(30);
+    for (const ref of await refs.all()) {
+      const name = (await ref.textContent())!.trim();
+      const tool = tools.find((candidate) => candidate.name === name);
+      expect(tool, name).toBeDefined();
+      await expect(ref, name).toHaveAttribute('href', `#${tool!.id}`);
+      await expect(page.locator(`[data-tool="${tool!.id}"]`), name).toHaveCount(1);
+      await expect(ref.locator('img'), name).toHaveAttribute('src', `images/logos/${tool!.id}.svg`);
+      await expect(ref.locator('img'), name).toHaveAttribute('alt', '');
+      // The text has the colour of the tool, with some ink for contrast, and a highlight in that colour.
+      const look = await ref.evaluate((el, id) => {
+        const probe = document.createElement('span');
+        probe.style.color = `color-mix(in srgb, var(--${id}) 70%, var(--ink))`;
+        el.after(probe);
+        const tint = getComputedStyle(probe).color;
+        probe.remove();
+        const style = getComputedStyle(el);
+        return { tint, color: style.color, background: style.backgroundColor };
+      }, tool!.id);
+      expect(look.color, name).toBe(look.tint);
+      expect(look.background, name).not.toBe('rgba(0, 0, 0, 0)');
+    }
+    // No tool name is left as plain text.
+    const plain = await page.locator('#fit .fit-notes').evaluate((el) => {
+      const copy = el.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('a.tool-ref').forEach((ref) => ref.remove());
+      return copy.textContent ?? '';
+    });
+    for (const tool of tools) expect(plain, tool.name).not.toMatch(new RegExp(`\\b${tool.name}\\b`));
+    await refs.filter({ hasText: 'Veneer' }).first().click();
+    await expect(page).toHaveURL(/#veneer$/);
+  });
+
   test('keeps an empty #tools anchor just before #libraries, so old links still land', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('#tools')).toHaveCount(1);

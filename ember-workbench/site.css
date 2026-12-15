@@ -592,6 +592,32 @@ main > section ~ section {
   color: var(--ink);
 }
 
+/* A tool name in the text: a link to its card, in the colour of the tool, with its gem. */
+.fit-notes .tool-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0 0.4em 0 0.3em;
+  border-radius: 0.4em;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  /* Some of the tool colours are too light for text on the highlight. The ink gives WCAG AA. */
+  color: color-mix(in srgb, var(--tint) 70%, var(--ink));
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fit-notes .tool-ref img {
+  width: 1em;
+  height: 1em;
+}
+
+.fit-notes .tool-ref:hover,
+.fit-notes .tool-ref:focus-visible {
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
+  text-decoration: underline;
+}
+
 .fit-figure {
   margin: 0;
   overflow-x: auto;
