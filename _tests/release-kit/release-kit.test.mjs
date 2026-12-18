@@ -119,6 +119,22 @@ describe('render', () => {
     assert.match(step, /run: node scripts\/release-kit\/publish\.mjs/)
   })
 
+  it('tags the version with the release App when the merged version PR left no changesets', () => {
+    for (const config of [full, app]) {
+      const version = job(render(TEMPLATE, config), 'version')
+      assert.match(version, /^ {8}id: changesets$/m)
+      const step = /- name: Tag the version\n((?: {8}.*\n)+)/.exec(version)?.[1]
+      assert.ok(step, 'the tag step')
+      assert.match(step, /if: steps\.changesets\.outputs\.has-changesets == 'false'/)
+      // A tag pushed with GITHUB_TOKEN starts no workflow, so the App token pushes it.
+      assert.match(step, /GH_TOKEN: \$\{\{ steps\.app-token\.outputs\.token \}\}/)
+      assert.match(step, /repos\/\$GITHUB_REPOSITORY\/git\/tags/)
+      assert.match(step, /refs\/tags\/\$tag/)
+    }
+    assert.match(job(render(TEMPLATE, full), 'version'), /readdirSync\('packages'\)/)
+    assert.match(job(render(TEMPLATE, app), 'version'), /app\/package\.json/)
+  })
+
   it('publishes only from a v* tag on main, after the tag check', () => {
     const text = render(TEMPLATE, full)
     assert.match(job(text, 'tag'), /^ {4}if: startsWith\(github\.ref, 'refs\/tags\/v'\)$/m)
