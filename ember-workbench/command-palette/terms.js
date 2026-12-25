@@ -75,7 +75,7 @@ export const TERMS = {
     ],
   },
   truss: {
-    install: 'npm i @truss-ts/spec',
+    install: null,
     provides: [
       ['Constraint solving', 'constraints', 'constraint solver', 'solver', 'optimization', 'cp-sat', 'or-tools'],
       ['Reactive rules', 'rules', 'rules engine', 'business rules'],
