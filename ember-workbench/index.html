@@ -267,11 +267,10 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Truss",
-            "url": "https://ember-workbench.dev/truss/",
             "description": "Constraints, reactive rules and step pipelines for Ember and Rails on Google OR-Tools CP-SAT, in the browser (WASM), Node and Ruby, with a control plane that explains each solve.",
-            "codeRepository": "https://github.com/joegaudet/truss",
+            "codeRepository": "https://github.com/ember-workbench/truss",
             "programmingLanguage": ["TypeScript", "Ruby"],
-            "license": "https://opensource.org/licenses/MIT"
+            "creativeWorkStatus": "In development"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -540,7 +539,7 @@
                 bottom is Till: typed config for the app and the backend. Under
                 Till is Veneer: your backend renders the Ember app to HTML, then the islands boot in the
                 browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
-                pipelines for the app and the backend, with an explanation of each solve. Under Truss is Inlay: co-edited
+                pipelines for the app and the backend, with an explanation of each solve. Truss is on the bench. Under Truss is Inlay: co-edited
                 documents on records that Dovetail syncs. Under Inlay is Biscuit: connectors from the
                 app and its agents to the services of a team. Biscuit is on the bench. Under Biscuit is
                 Ledger: event sourcing on the server, with the Ember app as its client.
@@ -698,7 +697,7 @@
                 <text class="note" x="364" y="1117">the backend renders the app, then the islands boot</text>
                 <image href="images/logos/veneer.svg" x="198" y="1098" width="24" height="24" />
               </a>
-              <a class="layer" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
+              <a class="layer planned" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1162" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1200">Rules</text>
                 <text class="name" x="230" y="1202">Truss</text>
@@ -729,7 +728,7 @@
               </g>
             </svg>
             <svg class="fit fit-narrow" viewBox="0 0 360 1686" role="group" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, Inlay for co-edited documents, Biscuit for connectors, on the bench, and Ledger for event sourcing, at the bottom</title>
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, on the bench, Inlay for co-edited documents, Biscuit for connectors, on the bench, and Ledger for event sourcing, at the bottom</title>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -869,7 +868,7 @@
                 <text class="name" x="44" y="1259">Veneer</text>
                 <image href="images/logos/veneer.svg" x="18" y="1242" width="20" height="20" />
               </a>
-              <a class="layer" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
+              <a class="layer planned" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1280" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1302">Rules · app and backend</text>
                 <text class="name" x="44" y="1327">Truss</text>
@@ -1252,13 +1251,14 @@
             </div>
             <div class="cards">
               <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
-                <a class="hero-link" href="https://ember-workbench.dev/truss/" tabindex="-1" aria-hidden="true"
+                <div class="hero-link"
                   ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
-                /></a>
+                /></div>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/truss.svg" alt="" width="28" height="28" />
-                    <h4><a href="https://ember-workbench.dev/truss/">Truss</a></h4>
+                    <h4>Truss</h4>
+                    <span class="status">On the bench</span>
                     <span class="tag-anywhere">Works anywhere</span>
                   </div>
                   <p>
@@ -1268,11 +1268,9 @@
                     pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
                     of Foreman agents.
                   </p>
+                  <p class="card-note">Not released yet. The package on npm is a placeholder.</p>
                   <ul class="card-links">
-                    <li><a href="https://ember-workbench.dev/truss/">Docs</a></li>
-                    <li><a href="https://ember-workbench.dev/truss/guide/">Guide</a></li>
-                    <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
-                    <li><a href="https://www.npmjs.com/package/@truss-ts/spec">npm</a></li>
+                    <li><a href="https://github.com/ember-workbench/truss">GitHub</a></li>
                   </ul>
                 </div>
               </article>
@@ -1828,8 +1826,6 @@ npm i @ember-lattice/core @ember-lattice/ember
 npm i @dovetail-ts/core @dovetail-ts/ember
 <span class="c"># event sourcing: the Ember client of a Ledger server</span>
 npm i @ledger-ts/ember
-<span class="c"># the spec of a Truss model, for constraints and rules</span>
-npm i @truss-ts/spec
 <span class="c"># the agent harness: the chat in the app</span>
 npm i @foreman-ts/ember
 <span class="c"># Biscuit: not released yet. Connectors for agents and Ember apps.</span>
@@ -1868,11 +1864,9 @@ npx ember-lattice add grid
 <span class="c"># live and offline sync, and shared documents</span>
 npx @dovetail-ts/cli add editor
 npx @inlay-ts/cli add outline
-<span class="c"># the spec of a Truss model</span>
-npx @truss-ts/cli add spec
 <span class="c"># the agent harness: the chat in the app</span>
 npx @foreman-ts/cli add chat
-<span class="c"># Biscuit and Veneer: not released yet</span>
+<span class="c"># Biscuit, Truss and Veneer: not released yet</span>
 <span class="c"># tests</span>
 npx @harnessed-ts/cli add ember</code></pre>
           </div>

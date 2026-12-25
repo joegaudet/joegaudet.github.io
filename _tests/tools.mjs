@@ -65,8 +65,9 @@ export const tools = [
   { id: 'veneer', name: 'Veneer', kind: 'library', group: 'rendering', copy: 'npx @veneer-ts/codemod add head', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
     links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
-  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', copy: 'npx @truss-ts/cli add spec', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/truss/',
-    links: { docs: 'https://ember-workbench.dev/truss/', guide: 'https://ember-workbench.dev/truss/guide/', github: 'https://github.com/joegaudet/truss', npm: 'https://www.npmjs.com/package/@truss-ts/spec' } },
+  // @truss-ts/spec 0.1.0 on npm is a placeholder, so Truss stays on the bench until its first real release.
+  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', copy: 'npx @truss-ts/cli add spec', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',
+    links: { github: 'https://github.com/ember-workbench/truss' } },
   // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
   { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', copy: 'npx @inlay-ts/cli add outline', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
