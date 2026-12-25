@@ -6,7 +6,7 @@
     <title>Ember Workbench: libraries for your Ember app, and the tools that work beside it</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Eighteen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Ledger event sourcing on the server, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests, the Foreman agent harness and Biscuit connectors for agents. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Three tools work on the code: the Jig workshop, Till typed config and Skillsaw skills for AI coding agents."
+      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Eighteen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Ledger event sourcing on the server, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests, the Foreman agent harness and Biscuit connectors for agents. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Four tools work on the code: the Jig workshop, Till typed config, Railyard deploys to Railway and Skillsaw skills for AI coding agents."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: libraries for your Ember app, and the tools that work beside it" />
     <meta
       property="og:description"
-      content="Eighteen open-source libraries that go in your Ember app, three apps that run beside it, and three tools for your code, your config and your agents. Each one works alone."
+      content="Eighteen open-source libraries that go in your Ember app, three apps that run beside it, and four tools for your code, your config, your deploys and your agents. Each one works alone."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
@@ -75,7 +75,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Eighteen open-source libraries for Ember apps, three apps that run beside them, and three tools for the code, the config and the agents.",
+        "description": "Eighteen open-source libraries for Ember apps, three apps that run beside them, and four tools for the code, the config, the deploys and the agents.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -289,6 +289,14 @@
             "codeRepository": "https://github.com/joegaudet/ledger",
             "programmingLanguage": ["TypeScript", "Ruby", "Python"],
             "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Railyard",
+            "description": "A typed client for the Railway API, with an idempotent deploy of the services of a project from a typed spec, and a small CLI.",
+            "codeRepository": "https://github.com/ember-workbench/railyard",
+            "programmingLanguage": "TypeScript",
+            "creativeWorkStatus": "In development"
           }
         ]
       }
@@ -352,7 +360,7 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The libraries that go in your Ember app, <span class="gradient-text">and the tools that work beside&nbsp;it</span>.</h1>
           <p class="hero-sub">
-            Eighteen libraries go in your Ember app. Three apps and three tools work beside it. I made
+            Eighteen libraries go in your Ember app. Three apps and four tools work beside it. I made
             each one for client work, and each one works alone. The libraries share their types, tokens
             and harnesses. Install a library from npm, or copy its source into your app.
           </p>
@@ -395,14 +403,15 @@
             </ul>
           </li>
           <li class="shelf" data-kind="tooling">
-            <p class="shelf-label" id="shelf-tooling">Tooling <span class="shelf-count">3</span></p>
+            <p class="shelf-label" id="shelf-tooling">Tooling <span class="shelf-count">4</span></p>
             <ul aria-labelledby="shelf-tooling">
               <li><a href="#jig"><img src="images/logos/jig.svg" alt="" width="72" height="72" />Jig</a></li>
               <li><a href="#till"><img src="images/logos/till.svg" alt="" width="72" height="72" />Till</a></li>
+              <li><a href="#railyard"><img src="images/logos/railyard.svg" alt="" width="72" height="72" />Railyard</a></li>
               <li><a href="#skillsaw"><img src="images/logos/skillsaw.svg" alt="" width="72" height="72" />Skillsaw</a></li>
             </ul>
           </li>
-          <li class="bench-mark" aria-hidden="true">18 libraries, 3 apps, 3 tools<br />MIT licence</li>
+          <li class="bench-mark" aria-hidden="true">18 libraries, 3 apps, 4 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -511,6 +520,7 @@
               <ul>
                 <li><strong><a class="tool-ref" href="#skillsaw" style="--tint: var(--skillsaw)"><img src="images/logos/skillsaw.svg" alt="" width="16" height="16" />Skillsaw</a></strong> is in Tooling and does not ship in the app. It is a set of skills that an AI agent uses for each phase of the work on each tool, from the plan to the rollout. It ships the <a class="tool-ref" href="#switchyard" style="--tint: var(--switchyard)"><img src="images/logos/switchyard.svg" alt="" width="16" height="16" />Switchyard</a> skills, and its state machine and enum rules name <a class="tool-ref" href="#switchyard" style="--tint: var(--switchyard)"><img src="images/logos/switchyard.svg" alt="" width="16" height="16" />Switchyard</a> and <a class="tool-ref" href="#real-enums" style="--tint: var(--real-enums)"><img src="images/logos/real-enums.svg" alt="" width="16" height="16" />Real Enums</a>.</li>
                 <li><strong><a class="tool-ref" href="#kiln" style="--tint: var(--kiln)"><img src="images/logos/kiln.svg" alt="" width="16" height="16" />Kiln</a></strong> is one of the apps. It is a review app for stacks of GitHub pull requests. It opens the <a class="tool-ref" href="#skillsaw" style="--tint: var(--skillsaw)"><img src="images/logos/skillsaw.svg" alt="" width="16" height="16" />Skillsaw</a> pages of each change in place.</li>
+                <li><strong><a class="tool-ref" href="#railyard" style="--tint: var(--railyard)"><img src="images/logos/railyard.svg" alt="" width="16" height="16" />Railyard</a></strong> is in Tooling. It deploys the services of your backend to Railway, and it gives each pull request its own environment.</li>
               </ul>
             </div>
             <div>
@@ -523,7 +533,7 @@
             </div>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1646" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1730" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
@@ -542,7 +552,9 @@
                 pipelines for the app and the backend, with an explanation of each solve. Truss is on the bench. Under Truss is Inlay: co-edited
                 documents on records that Dovetail syncs. Under Inlay is Biscuit: connectors from the
                 app and its agents to the services of a team. Biscuit is on the bench. Under Biscuit is
-                Ledger: event sourcing on the server, with the Ember app as its client.
+                Ledger: event sourcing on the server, with the Ember app as its client. Under Ledger is
+                Railyard: it deploys the backend services to Railway, with an environment for each pull
+                request. Railyard is on the bench.
               </desc>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
@@ -725,10 +737,17 @@
                 <text class="note" x="364" y="1453">events on the server, live entities in the app</text>
                 <image href="images/logos/ledger.svg" x="198" y="1434" width="24" height="24" />
               </a>
+              <a class="layer planned" href="#railyard" aria-label="Railyard" style="--tint: var(--railyard)">
+                <rect x="0" y="1498" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1536">Deploy</text>
+                <text class="name" x="230" y="1538">Railyard</text>
+                <text class="note" x="364" y="1537">deploys to Railway, an environment for each pull request</text>
+                <image href="images/logos/railyard.svg" x="198" y="1518" width="24" height="24" />
+              </a>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1686" role="group" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, on the bench, Inlay for co-edited documents, Biscuit for connectors, on the bench, and Ledger for event sourcing, at the bottom</title>
+            <svg class="fit fit-narrow" viewBox="0 0 360 1754" role="group" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, on the bench, Inlay for co-edited documents, Biscuit for connectors, on the bench, Ledger for event sourcing, and Railyard for deploys to Railway, at the bottom, on the bench</title>
               <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
@@ -891,6 +910,12 @@
                 <text class="job" x="18" y="1506">Event sourcing · app and backend</text>
                 <text class="name" x="44" y="1531">Ledger</text>
                 <image href="images/logos/ledger.svg" x="18" y="1514" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#railyard" aria-label="Railyard" style="--tint: var(--railyard)">
+                <rect x="0" y="1552" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1574">Deploy · backend</text>
+                <text class="name" x="44" y="1599">Railyard</text>
+                <image href="images/logos/railyard.svg" x="18" y="1582" width="20" height="20" />
               </a>
               </g>
             </svg>
@@ -1698,8 +1723,8 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Tooling</p>
-            <h2 id="tooling-title">Tooling for your code, your config and your agents<a class="section-link" href="#tooling" aria-label="Link to “Tooling for your code, your config and your agents”">#</a></h2>
-            <p>These tools work on your code and its config. They do not ship in the app.</p>
+            <h2 id="tooling-title">Tooling for your code, your config, your deploys and your agents<a class="section-link" href="#tooling" aria-label="Link to “Tooling for your code, your config, your deploys and your agents”">#</a></h2>
+            <p>These tools work on your code, its config and its deploys. They do not ship in the app.</p>
           </div>
           <div class="cards kind-cards">
             <article class="card" id="jig" data-tool="jig" style="--tint: var(--jig)">
@@ -1765,6 +1790,30 @@
                   <li><a href="https://ember-workbench.dev/till/guide/">Guide</a></li>
                   <li><a href="https://github.com/joegaudet/till">GitHub</a></li>
                   <li><a href="https://www.npmjs.com/package/@till-ts/core">npm</a></li>
+                </ul>
+              </div>
+            </article>
+            <article class="card" id="railyard" data-tool="railyard" style="--tint: var(--railyard)">
+              <div class="hero-link"
+                ><img class="hero-img" src="images/tools/railyard.webp" alt="Railyard: typed deploys to Railway" width="800" height="420" loading="lazy" decoding="async"
+              /></div>
+              <div class="card-body">
+                <div class="card-title">
+                  <img src="images/logos/railyard.svg" alt="" width="28" height="28" />
+                  <h4>Railyard</h4>
+                  <span class="status">On the bench</span>
+                  <span class="tag-anywhere">Works anywhere</span>
+                </div>
+                <p>
+                  A typed TypeScript client for the Railway API: projects, environments, services,
+                  variables, volumes, domains, deployments and buckets. <code>deployStack</code> reads a
+                  typed spec and creates or updates the services of a project. You can run it again
+                  with no change. An environment for each pull request and a small CLI come with it.
+                  Benchdog and Kiln use it for their deploys.
+                </p>
+                <p class="card-note">Not released yet. The docs and the package come with the first release.</p>
+                <ul class="card-links">
+                  <li><a href="https://github.com/ember-workbench/railyard">GitHub</a></li>
                 </ul>
               </div>
             </article>
@@ -1889,6 +1938,7 @@ npm i @benchdog-ts/ember
 npx @jig-ts/cli init
 <span class="c"># Till: typed config and secrets from one manifest</span>
 npm i -D @till-ts/cli
+<span class="c"># Railyard: not released yet. The code is on GitHub.</span>
 <span class="c"># Skillsaw: skills for your AI coding agent</span>
 npx @skillsaw/cli install</code></pre>
           </div>
@@ -1962,6 +2012,7 @@ npx @skillsaw/cli install</code></pre>
 <ul class="wb-tools" data-kind="tooling">
 <li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
 <li><a href="https://ember-workbench.dev/till/"><img src="https://ember-workbench.dev/images/logos/till.svg" alt="" width="16" height="16">Till</a></li>
+<li><a href="https://ember-workbench.dev/railyard/"><img src="https://ember-workbench.dev/images/logos/railyard.svg" alt="" width="16" height="16">Railyard</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>
 </div>

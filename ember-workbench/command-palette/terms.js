@@ -356,6 +356,17 @@ export const TERMS = {
       ['Sync to Vercel, Netlify, Heroku, Render, Fly and others', 'vercel', 'netlify', 'heroku', 'render', 'fly', 'cloudflare', 'deploy'],
     ],
   },
+  railyard: {
+    install: null,
+    provides: [
+      ['Typed deploys to Railway', 'railway', 'deploy', 'deploys', 'deployment', 'hosting'],
+      ['A typed client for the Railway API', 'railway api', 'graphql client'],
+      ['deployStack: the services of a project from a typed spec', 'infrastructure as code', 'iac', 'stack'],
+      ['An environment for each pull request', 'preview environments', 'pr environments', 'ephemeral'],
+      ['Services, variables, volumes, domains and buckets', 'env vars', 'volumes', 'buckets', 'domains'],
+      ['A small CLI', 'cli'],
+    ],
+  },
   skillsaw: {
     install: 'npx @skillsaw/cli install',
     provides: [

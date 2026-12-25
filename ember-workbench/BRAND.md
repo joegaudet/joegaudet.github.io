@@ -204,6 +204,7 @@ The colours of the tools now:
 | Inlay      | `#34d399`                        |
 | Biscuit    | `#c084fc`                        |
 | Ledger     | `#8fd6a6`                        |
+| Railyard   | `#d8b4fe`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 

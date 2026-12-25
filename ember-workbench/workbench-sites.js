@@ -40,5 +40,6 @@ export const SITES = [
   { repo: 'inlay' },
   { repo: 'biscuit' },
   { repo: 'ledger' },
+  { repo: 'railyard' },
   { repo: 'msgid', owner: 'joegaudet' },
 ].map(site);

@@ -47,8 +47,8 @@ describe('family.json', () => {
     }
   })
 
-  it('is version 10, and gives each tool the kind of tools.mjs', () => {
-    assert.equal(family.version, 10)
+  it('is version 11, and gives each tool the kind of tools.mjs', () => {
+    assert.equal(family.version, 11)
     for (const t of family.tools) assert.equal(t.kind, tools.find(x => x.id === t.slug).kind, t.slug)
   })
 

@@ -161,6 +161,11 @@
       "permanent": true
     },
     {
+      "source": "/railyard",
+      "destination": "/railyard/",
+      "permanent": true
+    },
+    {
       "source": "/msgid",
       "destination": "/msgid/",
       "permanent": true
@@ -262,6 +267,10 @@
     {
       "source": "/ledger/:path(.*)",
       "destination": "https://ember-workbench.github.io/ledger/:path"
+    },
+    {
+      "source": "/railyard/:path(.*)",
+      "destination": "https://ember-workbench.github.io/railyard/:path"
     },
     {
       "source": "/msgid/:path(.*)",

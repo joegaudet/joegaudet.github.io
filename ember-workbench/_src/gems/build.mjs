@@ -536,6 +536,25 @@ const gems = {
     ],
     marks: ink('M15 21v22M20.5 44.5v-6M43.5 19.5v6M49 21v22') + shine('M24.5 28.6c4.6-3.2 10.4-3.2 15 0'),
   },
+  railyard: {
+    title: 'Railyard',
+    // purple, the hue between Harnessed violet and Lattice fuchsia, which no other tool uses
+    light: ['#9333ea', '#581c87', '#2e0a4a'],
+    dark: ['#a855f7', '#6b21a8', '#3b0764'],
+    tint: '#f3e8ff',
+    // a shipping container on a flat wagon on a rail. The container is the image that Railyard
+    // deploys, so it is in the accent
+    layers: [
+      (m) => `
+      <path d="M11 49H53" fill="none" stroke="${m}" stroke-width="2.8" stroke-linecap="round"/>
+      <rect x="12" y="37" width="40" height="5" rx="1.6" fill="${m}"/>
+      <circle cx="20" cy="45" r="3.6" fill="${m}"/>
+      <circle cx="44" cy="45" r="3.6" fill="${m}"/>`,
+      (m, k) => `
+      <rect x="15" y="17" width="34" height="18" rx="2.6" fill="${k}"/>`,
+    ],
+    marks: ink('M22 21v10M28.5 21v10M35 21v10M41.5 21v10') + shine('M18.5 18.7h10'),
+  },
 };
 
 // The Workbench mark has two copies on the site. Each library gem has one.

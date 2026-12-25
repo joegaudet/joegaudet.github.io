@@ -19,7 +19,7 @@ const read = (root, path) => (has(root, path) ? readFileSync(join(root, path), '
 function inReposTxt(site, slug) {
   return read(site, 'ember-workbench/_release/repos.txt')
     .split('\n')
-    .some((line) => line.trim().startsWith(`joegaudet/${slug}:`));
+    .some((line) => ['joegaudet', 'ember-workbench'].some((owner) => line.trim().startsWith(`${owner}/${slug}:`)));
 }
 
 function inFamily(site, slug) {

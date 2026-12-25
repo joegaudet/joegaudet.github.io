@@ -25,3 +25,4 @@ joegaudet/inlay:~/dev/inlay
 joegaudet/foreman:~/dev/foreman
 joegaudet/biscuit:~/dev/biscuit
 joegaudet/ledger:~/dev/ledger
+ember-workbench/railyard:~/dev/railyard

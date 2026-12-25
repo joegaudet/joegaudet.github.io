@@ -77,4 +77,8 @@ export const tools = [
   // the @ledger-ts/ember package. Its CLIs (ledger-ts, ledger-ember-types) do not copy source.
   { id: 'ledger', name: 'Ledger', kind: 'library', group: 'sync', copy: null, status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/ledger/', guide: 'https://ember-workbench.dev/ledger/guide/', github: 'https://github.com/joegaudet/ledger', npm: 'https://www.npmjs.com/package/@ledger-ts/ember' } },
+  // Railyard is not in the Ember app: it deploys services to Railway. It has a `site` so that
+  // family.json lists it and its site can show the Workbench footer.
+  { id: 'railyard', name: 'Railyard', kind: 'tooling', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/railyard/',
+    links: { github: 'https://github.com/ember-workbench/railyard' } },
 ];

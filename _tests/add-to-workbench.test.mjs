@@ -60,6 +60,12 @@ test('a commented-out repos.txt line does not count', () => {
   assert.equal(status(results)['site.repos-txt'], false);
 });
 
+test('a repo in the ember-workbench org counts in repos.txt', () => {
+  const site = tree({ 'ember-workbench/_release/repos.txt': 'ember-workbench/kiln:~/dev/kiln\n' });
+  const results = localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site });
+  assert.equal(status(results)['site.repos-txt'], true);
+});
+
 test('a slug that only starts the same does not count', () => {
   const site = tree({ 'ember-workbench/footer/family.json': JSON.stringify({ tools: [{ slug: 'kiln-extra' }] }) });
   const results = localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site });
