@@ -740,13 +740,13 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/veneer --yes   # or:
 
 Registries: npm only.  
 npm scope: `@railyard-ts/*`. Public packages: 1 (`@railyard-ts/core`). `@railyard-ts/test-support`
-is private. The package is not on npm (2026-12-09), and its version is 0.1.0. `main` has only the
-first commit. The kit is on the branch `feat/joe/railyard-core`, not on `main` yet.
+is private. The package is not on npm (2026-12-09), and its version is 0.1.0. The kit is on `main`
+(2026-12-25).
 
 ### 1. Adopt the kit
 
-- [ ] `release-kit.json`: npm, with `LICENSE` in each package. `pages` is false.
-- [ ] `release.yml` written from the template, on `main`
+- [x] `release-kit.json`: npm, with `LICENSE` in each package. `pages` is false.
+- [x] `release.yml` written from the template, on `main`
 - [x] `ember-workbench/railyard` is in `repos.txt`, so that `release-workbench.sh` releases it
 
 ### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)

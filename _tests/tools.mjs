@@ -11,7 +11,9 @@
 // (#tooling, it works on the code, its config or its agents, and does not ship in the app).
 // Only a library has a `group`: the `data-group` of its job group in #libraries.
 // Only a library has a `copy`: the command that copies an item of its source into an app (the copy
-// CLI of the library). #install-copy shows it when the library is shipped.
+// CLI of the library). #install-copy shows it when the library is shipped. A library with no copy
+// CLI has `copy: null` and a comment that tells why. Do not leave out `copy`: a test finds a
+// library with no `copy`.
 // The order of this list is the order of the JSON-LD on the page, not the order of the cards.
 export const tools = [
   { id: 'harnessed', name: 'Harnessed', kind: 'library', group: 'testing', copy: 'npx @harnessed-ts/cli add ember', status: 'shipped', anywhere: true,
@@ -63,14 +65,17 @@ export const tools = [
   { id: 'veneer', name: 'Veneer', kind: 'library', group: 'rendering', copy: 'npx @veneer-ts/codemod add head', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
     links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
-  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', copy: 'npx @truss-ts/cli add spec', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/truss/',
-    links: { docs: 'https://ember-workbench.dev/truss/', guide: 'https://ember-workbench.dev/truss/guide/', github: 'https://github.com/joegaudet/truss', npm: 'https://www.npmjs.com/package/@truss-ts/spec' } },
+  // @truss-ts/spec 0.1.0 on npm is a placeholder, so Truss stays on the bench until its first real release.
+  { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', copy: 'npx @truss-ts/cli add spec', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',
+    links: { github: 'https://github.com/ember-workbench/truss' } },
   // Inlay has a `site` so that family.json lists it and its site can show the Workbench footer.
   { id: 'inlay', name: 'Inlay', kind: 'library', group: 'documents', copy: 'npx @inlay-ts/cli add outline', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
   // Ledger is event sourcing on the server (Rails, Django, FastAPI or Node). The Ember app is a
   // client of it, and its results come back on Dovetail topics, so it is in the Sync group.
-  { id: 'ledger', name: 'Ledger', kind: 'library', group: 'sync', status: 'shipped',
+  // It has no copy CLI, so `copy` is null: its code runs on the server, and the Ember app installs
+  // the @ledger-ts/ember package. Its CLIs (ledger-ts, ledger-ember-types) do not copy source.
+  { id: 'ledger', name: 'Ledger', kind: 'library', group: 'sync', copy: null, status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/ledger/', guide: 'https://ember-workbench.dev/ledger/guide/', github: 'https://github.com/joegaudet/ledger', npm: 'https://www.npmjs.com/package/@ledger-ts/ember' } },
   // Railyard is not in the Ember app: it deploys services to Railway. It has a `site` so that
   // family.json lists it and its site can show the Workbench footer.

@@ -224,6 +224,13 @@ test('a scoped CLI counts, and a site with no guide page of the command fails', 
   assert.equal(s['repo.copy-docs'], false);
 });
 
+test('a library with copy: null in tools.mjs needs no copy CLI', () => {
+  const site = tree({ '_tests/tools.mjs': `{ id: 'kiln', name: 'Kiln', kind: 'library', group: 'sync', copy: null, status: 'bench' },` });
+  const s = status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site }));
+  assert.equal(s['repo.copy-cli'], true);
+  assert.equal(s['repo.copy-docs'], true);
+});
+
 test('an app or a tooling project needs no copy CLI', () => {
   for (const kind of ['app', 'tooling']) {
     const s = status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: copyTools(kind) }));

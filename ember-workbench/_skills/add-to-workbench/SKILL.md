@@ -64,6 +64,8 @@ Do the steps in this order. A later step uses the result of an earlier step.
      `README.md`). Do not edit the copy in the repo. The marketing page (`docs/site/index.html`)
      and the guide show the copy command: a "Copy the source" page, and the command on each page
      of an item that has an install command. An app or a tooling project needs no copy CLI.
+     A library with no copy CLI on purpose has `copy: null` in `_tests/tools.mjs`, with a
+     comment that tells why. Ledger is an example: its code runs on the server.
    - `workbench-dogfood.json`: the baseline of three counts. `check.mjs` fails when a count goes
      over its baseline. Make it with `check.mjs <slug> --checkout <path> --baseline`. When you
      fix a count, run `--baseline` again to lower it. Never raise a baseline by hand.
