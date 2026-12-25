@@ -1,7 +1,7 @@
 // Builds the Workbench gems: one self-contained SVG for each library, and the Workbench mark.
 // Run `node build.mjs` in this folder. The design rules are in README.md, next to this file.
 import assert from 'node:assert/strict';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const AMBER = ['#fde68a', '#f59e0b'];
 const ROSE = ['#fecdd3', '#fb7185'];
@@ -481,6 +481,61 @@ const gems = {
     ],
     marks: ink('M14.5 42h7M42.5 42h7') + shine('M28.5 19.2h7'),
   },
+  inlay: {
+    title: 'Inlay',
+    // emerald: the Inlay livery. Benchdog green is lighter and more yellow
+    light: ['#10b981', '#065f46', '#022c22'],
+    dark: ['#34d399', '#047857', '#053b2c'],
+    tint: '#d1fae5',
+    // an inlay: a panel with a diamond of a different wood set into it, flush. A small gap shows
+    // that each piece keeps its own grain. The diamond is the document that Inlay holds, so it is
+    // in the accent
+    layers: [
+      (m) => `
+      <path d="M14 14H50a4 4 0 0 1 4 4V46a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4ZM32 17.6 17.6 32 32 46.4 46.4 32Z" fill="${m}" fill-rule="evenodd"/>`,
+      (m, k) => `
+      <rect x="-8.5" y="-8.5" width="17" height="17" rx="2.4" fill="${k}" transform="translate(32 32) rotate(45)"/>`,
+    ],
+    marks: ink('M14 19.5h9M41 19.5h9M14 44.5h9M41 44.5h9M14 25h3.5M46.5 39h3.5') + shine('M26.6 24.6l3.6-3.6'),
+  },
+  ledger: {
+    title: 'Ledger',
+    // sage, the green of ledger paper and the Ledger livery. Inlay emerald is darker and more
+    // blue, and Benchdog green is more yellow
+    light: ['#4fae74', '#1d6640', '#0c3520'],
+    dark: ['#8fd6a6', '#2b8152', '#14532d'],
+    tint: '#dcfce7',
+    // a ledger page, tall and narrow: three ruled lines of entries, then an amber double rule
+    // under the total. The total is the state that Ledger folds from the events, so the rule is
+    // in the accent
+    layers: [
+      (m, k, side) => `
+      <rect x="17" y="11" width="30" height="40" rx="3.5" fill="${m}"/>${
+        side ? '' : '<path class="d" d="M22 19H42M22 25.5H42M22 32H42" fill="none" stroke="currentColor" stroke-opacity="0.62" stroke-width="2.6" stroke-linecap="round"/>'
+      }`,
+      (m, k) => `
+      <path d="M28 40H42M28 45H42" fill="none" stroke="${k}" stroke-width="2.8" stroke-linecap="round"/>`,
+    ],
+    marks: ink('M34 15.5V35.5') + shine('M29 38.9h4'),
+  },
+  biscuit: {
+    title: 'Biscuit',
+    // purple, the Biscuit livery. Harnessed violet is more blue, and Lattice fuchsia is more pink
+    light: ['#9333ea', '#581c87', '#2e0f4d'],
+    dark: ['#c084fc', '#7e22ce', '#3b1466'],
+    tint: '#f3e8ff',
+    // a biscuit joint: two boards, edge to edge, and the oval wafer that sits across the seam.
+    // The boards are the app and a service. The wafer is the connector that Biscuit makes, so it
+    // is in the accent
+    layers: [
+      (m) => `
+      <rect x="10.5" y="15" width="19.5" height="34" rx="3" fill="${m}"/>
+      <rect x="34" y="15" width="19.5" height="34" rx="3" fill="${m}"/>`,
+      (m, k) => `
+      <path d="M18.5 32C22.5 24.6 27 22.5 32 22.5S41.5 24.6 45.5 32C41.5 39.4 37 41.5 32 41.5S22.5 39.4 18.5 32Z" fill="${k}"/>`,
+    ],
+    marks: ink('M15 21v22M20.5 44.5v-6M43.5 19.5v6M49 21v22') + shine('M24.5 28.6c4.6-3.2 10.4-3.2 15 0'),
+  },
   railyard: {
     title: 'Railyard',
     // purple, the hue between Harnessed violet and Lattice fuchsia, which no other tool uses
@@ -522,4 +577,112 @@ for (const [name, spec] of Object.entries(gems)) {
   for (const file of FAVICON[name] ?? [`./favicons/${name}.svg`]) {
     writeFileSync(new URL(file, import.meta.url), gem({ ...spec, marks: '' }, GROW));
   }
+}
+
+// ---------------------------------------------------------------------------------------------
+// The host gems: one for each host of ../../works-on/hosts.json, the frameworks, services and
+// stores that a Workbench package plugs into. They follow the motif, with three changes:
+// - The colours keep the hue of the host. They are not its brand colours, and no gem copies a logo.
+// - A framework or a runtime shows a monogram (monograms.json: Inter ExtraBold as paths, written
+//   by monograms.py). Any other host shows the object of its kind, so two search engines differ
+//   only in hue, and the rack names each gem under it.
+// - Each host gem has the amber socket at the bottom: the place where a Workbench package plugs in.
+const SOCKET = (m, k) => `
+      <rect x="21" y="46" width="22" height="4.6" rx="2.3" fill="${k}"/>`;
+const monograms = JSON.parse(readFileSync(new URL('./monograms.json', import.meta.url), 'utf8'));
+const stroke = (m, d, w) =>
+  `<path d="${d}" fill="none" stroke="${m}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const GLYPHS = {
+  // the two letters of a framework or a runtime
+  mono: (host) => {
+    const d = monograms[host.monogram];
+    assert(d, `${host.id}: run monograms.py for "${host.monogram}"`);
+    return { layers: [(m) => `
+      <path d="${d}" fill="${m}"/>`, SOCKET] };
+  },
+  // a database or a query layer: a cylinder with two rings
+  db: () => ({
+    layers: [(m) => `
+      <path d="M19.5 17.5c0-2.8 5.6-5 12.5-5s12.5 2.2 12.5 5v19.5c0 2.8-5.6 5-12.5 5s-12.5-2.2-12.5-5Z" fill="${m}"/>`, SOCKET],
+    marks: ink('M19.5 17.5c0 2.8 5.6 5 12.5 5s12.5-2.2 12.5-5M19.5 24.5c0 2.8 5.6 5 12.5 5s12.5-2.2 12.5-5M19.5 31.5c0 2.8 5.6 5 12.5 5s12.5-2.2 12.5-5'),
+  }),
+  // a search engine: a lens
+  lens: () => ({
+    layers: [(m) => `
+      <circle cx="28.5" cy="24" r="9.2" fill="none" stroke="${m}" stroke-width="5"/>${stroke(m, 'M35.3 30.8 41.5 37', 6)}`, SOCKET],
+  }),
+  // the browser: a window with its title bar
+  window: () => ({
+    layers: [(m) => `
+      <rect x="15" y="14" width="34" height="27" rx="4" fill="${m}"/>`, SOCKET],
+    marks: ink('M15.5 20.5h33M19 17.3h.1M22 17.3h.1M25 17.3h.1'),
+  }),
+  // an identity provider: a person
+  badge: () => ({
+    layers: [(m) => `
+      <circle cx="32" cy="21.5" r="7.6" fill="${m}"/>
+      <path d="M17.5 41.5c0-7.9 6.5-12.5 14.5-12.5s14.5 4.6 14.5 12.5Z" fill="${m}"/>`, SOCKET],
+  }),
+  // a platform or a cloud: a cloud
+  cloud: () => ({
+    layers: [(m) => `
+      <path d="M22.5 40h19.5a8 8 0 0 0 1-15.9 10.5 10.5 0 0 0-20.2-2.3A9.1 9.1 0 0 0 22.5 40Z" fill="${m}"/>`, SOCKET],
+  }),
+  // a secret store: a key
+  key: () => ({
+    layers: [(m) => `
+      <circle cx="23.5" cy="27" r="7.6" fill="none" stroke="${m}" stroke-width="5"/>${stroke(m, 'M31 27h14M40.5 27v7M45 27v5', 4.8)}`, SOCKET],
+  }),
+  // a policy engine: a shield
+  shield: () => ({
+    layers: [(m) => `
+      <path d="M32 12.5 45.5 17.8v9.8c0 8.4-5.7 14.2-13.5 17-7.8-2.8-13.5-8.6-13.5-17v-9.8Z" fill="${m}"/>`, SOCKET],
+    marks: ink('M26.5 28.5l3.9 3.9 7.4-7.4'),
+  }),
+  // telemetry: a pulse
+  pulse: () => ({ layers: [(m) => `
+      ${stroke(m, 'M13.5 30.5h8.5l4.2-9.5 6.3 18.5 4.8-12 2.7 3h10.5', 4.6)}`, SOCKET] }),
+  // feature flags: a flag on a pole
+  flag: () => ({
+    layers: [(m) => `
+      <rect x="19" y="12" width="4.4" height="31" rx="2.2" fill="${m}"/>
+      <path d="M22.5 14h21l-4.8 7.5 4.8 7.5h-21Z" fill="${m}"/>`, SOCKET],
+  }),
+  // a realtime service: a source and two waves
+  waves: () => ({ layers: [(m) => `
+      <circle cx="32" cy="36" r="4.6" fill="${m}"/>${stroke(m, 'M24.5 28.5a10.6 10.6 0 0 1 15 0M19 23a18.4 18.4 0 0 1 26 0', 4.4)}`, SOCKET] }),
+  // a job runner: a queue of three jobs
+  queue: () => ({
+    layers: [(m) => `
+      <rect x="17" y="13.5" width="30" height="7" rx="2.5" fill="${m}"/>
+      <rect x="17" y="23.5" width="30" height="7" rx="2.5" fill="${m}"/>
+      <rect x="17" y="33.5" width="30" height="7" rx="2.5" fill="${m}"/>`, SOCKET],
+  }),
+  // a model provider: a spark
+  spark: () => ({
+    layers: [(m) => `
+      <path d="M32 11.5c1.8 10.4 4.6 13.2 15 15-10.4 1.8-13.2 4.6-15 15-1.8-10.4-4.6-13.2-15-15 10.4-1.8 13.2-4.6 15-15Z" fill="${m}"/>`, SOCKET],
+  }),
+};
+// A colour, mixed with white (t > 0) or with black (t < 0).
+const mix = (hex, t) => {
+  const n = parseInt(hex.slice(1), 16);
+  const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(t > 0 ? v + (255 - v) * t : v * (1 + t)));
+  return `#${c.map((v) => v.toString(16).padStart(2, '0')).join('')}`;
+};
+const { hosts } = JSON.parse(readFileSync(new URL('../../works-on/hosts.json', import.meta.url), 'utf8'));
+mkdirSync(new URL('../../images/hosts/', import.meta.url), { recursive: true });
+for (const host of hosts) {
+  const glyph = GLYPHS[host.glyph];
+  assert(glyph, `${host.id}: no glyph "${host.glyph}"`);
+  const [a, b] = host.colors;
+  const svg = gem({
+    title: host.name,
+    light: [a, b, mix(b, -0.55)],
+    dark: [mix(a, 0.15), mix(b, 0.12), mix(b, -0.45)],
+    tint: mix(a, 0.85),
+    ...glyph(host),
+  });
+  assert(!svg.includes('undefined'), `${host.id}: a value is missing from the spec`);
+  writeFileSync(new URL(`../../images/hosts/${host.id}.svg`, import.meta.url), svg);
 }

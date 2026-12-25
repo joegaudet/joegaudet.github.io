@@ -32,6 +32,9 @@
   --spline: #be185d;
   --veneer: #b91c1c;
   --truss: #9a3412;
+  --inlay: #047857;
+  --biscuit: #7e22ce;
+  --ledger: #23704a;
   --railyard: #7e22ce;
   --space-gutter: clamp(1rem, 4vw, 2rem);
   --space-section: clamp(4rem, 9vw, 6.5rem);
@@ -71,6 +74,9 @@
     --spline: #f472b6;
   --veneer: #f87171;
   --truss: #fdba74;
+  --inlay: #34d399;
+  --biscuit: #c084fc;
+  --ledger: #8fd6a6;
   --railyard: #d8b4fe;
     color-scheme: dark;
   }
@@ -105,6 +111,9 @@
   --spline: #f472b6;
   --veneer: #f87171;
   --truss: #fdba74;
+  --inlay: #34d399;
+  --biscuit: #c084fc;
+  --ledger: #8fd6a6;
   --railyard: #d8b4fe;
   color-scheme: dark;
 }
@@ -553,6 +562,65 @@ main > section ~ section {
 }
 
 /* How they fit */
+.section-head:has(+ .fit-notes) {
+  margin-bottom: 1.5rem;
+}
+
+.fit-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 1.5rem 2rem;
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+}
+
+.fit-notes h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1rem;
+  color: var(--ink);
+}
+
+.fit-notes ul,
+.fit-notes p {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fit-notes li + li {
+  margin-top: 0.4rem;
+}
+
+.fit-notes strong {
+  color: var(--ink);
+}
+
+/* A tool name in the text: a link to its card, in the colour of the tool, with its gem. */
+.fit-notes .tool-ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0 0.4em 0 0.3em;
+  border-radius: 0.4em;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  /* Some of the tool colours are too light for text on the highlight. The ink gives WCAG AA. */
+  color: color-mix(in srgb, var(--tint) 70%, var(--ink));
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.fit-notes .tool-ref img {
+  width: 1em;
+  height: 1em;
+}
+
+.fit-notes .tool-ref:hover,
+.fit-notes .tool-ref:focus-visible {
+  background: color-mix(in srgb, var(--tint) 22%, transparent);
+  text-decoration: underline;
+}
+
 .fit-figure {
   margin: 0;
   overflow-x: auto;
@@ -587,6 +655,11 @@ main > section ~ section {
   font-size: 12px;
 }
 
+/* Lumberyard fits in its half-width box with its gem. */
+.fit.fit-narrow .name {
+  font-size: 20px;
+}
+
 .fit-figure figcaption {
   margin-top: 0.75rem;
   color: var(--muted);
@@ -601,6 +674,18 @@ main > section ~ section {
 
 .fit .layer.planned rect {
   stroke-dasharray: 6 5;
+}
+
+/* Each tool in the diagram links to its card. */
+.fit a.layer:hover rect,
+.fit a.layer:focus-visible rect {
+  fill: color-mix(in srgb, var(--tint) 22%, var(--surface));
+  stroke: var(--tint);
+  stroke-width: 2.5;
+}
+
+.fit a.layer:focus-visible {
+  outline: none;
 }
 
 .fit .job {
@@ -679,7 +764,9 @@ main > section ~ section {
     grid-column: 1 / -1;
   }
 
-  .group[data-group='data'] {
+  .group[data-group='sync'],
+  .group[data-group='data'],
+  .group[data-group='agents'] {
     grid-column: span 2;
   }
 }
@@ -714,7 +801,7 @@ main > section ~ section {
   gap: 1.5rem;
 }
 
-/* The cards of Apps and Tooling: the same three columns, and one height in a row. */
+/* The cards of Apps: the same three columns, and one height in a row. */
 .kind-cards {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -722,6 +809,19 @@ main > section ~ section {
 @media (min-width: 760px) {
   .kind-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tooling has four cards: two rows of two, then one row of four on a wide screen. */
+@media (min-width: 760px) {
+  #tooling .kind-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  #tooling .kind-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -963,6 +1063,27 @@ main > section ~ section {
   }
 }
 
+/* The "#" link of a section heading, to share it. It shows on hover or focus. */
+.section-link {
+  margin-inline-start: 0.4rem;
+  color: var(--muted);
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+h2:hover > .section-link,
+.section-link:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .section-link {
+    opacity: 0.6;
+  }
+}
+
 /* The bar is dark in both themes, so it is one piece with the hero. It is the bar of the
    skillsaw site: the same colour, line, height and type on each Workbench site. */
 body .site-nav {
@@ -1026,6 +1147,43 @@ body .site-nav :focus-visible {
   }
 }
 
+/* The search button of the bar opens the command palette. Its rules are in
+   command-palette/page.css, the same on each Workbench site. Here it shows only when scripts run:
+   the script in <head> adds the "js" class. */
+.cp-trigger-item {
+  display: none;
+}
+
+.js .cp-trigger-item {
+  display: block;
+}
+
+/* On a phone the bar has no room for one more item. When scripts run, the search button takes
+   the place of the "Apps" link, and below 360px the place of the "Libraries" link too. The
+   palette finds each tool, and the hero links to the libraries. */
+@media (max-width: 575px) {
+  .js .site-nav .roomy-only {
+    display: none;
+  }
+
+  body .site-nav .theme-toggle {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .js .site-nav ul {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .js .site-nav .js-roomy-only {
+    display: none;
+  }
+}
+
 
 /* A wood grain under the hero, the same on each Workbench site. It is drawn by an SVG filter:
    long, thin noise, cut into bands. */
@@ -1036,4 +1194,237 @@ body .site-nav :focus-visible {
   pointer-events: none;
   background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%20viewBox%3D'0%200%201600%20900'%20preserveAspectRatio%3D'none'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.0006%200.009'%20numOctaves%3D'2'%20seed%3D'11'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%201%20%200%200%200%200%200.83%20%200%200%200%200%200.64%20%201%200%200%200%200'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'table'%20tableValues%3D'0%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'1600'%20height%3D'900'%20filter%3D'url(%23g)'%20opacity%3D'1'%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
   opacity: 0.12;
+}
+
+/* ---- Works on: the filter of #libraries, the host row of each card and the stack gems ----
+   collect.mjs (works-on/) writes the filter and the rows; works-on/filter.js runs them. */
+.wo-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wo-filter {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  text-align: left;
+}
+
+.wo-filter[hidden],
+.card[hidden],
+.group[hidden] {
+  display: none;
+}
+
+.wo-filter-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.wo-filter-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.wo-filter-head .wo-filter-title {
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.wo-langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+}
+
+.wo-lang {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.wo-lang-name {
+  margin-inline-end: 0.1rem;
+  color: var(--muted);
+  font: 700 0.65rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 0.82rem/1.3 var(--font);
+  cursor: pointer;
+}
+
+.wo-chip img {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.wo-chip-count {
+  color: var(--muted);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.wo-chip:hover {
+  border-color: var(--accent);
+}
+
+.wo-chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.wo-chip:focus-visible,
+.wo-clear:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wo-result {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.wo-result:empty {
+  display: none;
+}
+
+.wo-clear {
+  margin-inline-start: 0.25rem;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 0.78rem/1.6 var(--font);
+  cursor: pointer;
+}
+
+.wo-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line);
+}
+
+.wo-card-label {
+  margin: 0;
+  color: var(--muted);
+  font: 700 0.65rem/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wo-card-gems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wo-card-gems li {
+  border-radius: 6px;
+}
+
+.wo-card-gems li[hidden] {
+  display: none;
+}
+
+.wo-card-gems img {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.wo-card-gems li.is-next img {
+  opacity: 0.5;
+  filter: saturate(0.55);
+}
+
+.wo-card-gems li.is-hit {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.wo-card-more {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.wo-card-more:hover {
+  color: var(--tint);
+  text-decoration: underline;
+}
+
+.wo-pkg {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--tint) 12%, transparent);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.wo-pkg[hidden] {
+  display: none;
+}
+
+.wo-pkg code {
+  font-size: 0.8rem;
+}
+
+.wo-pkg a {
+  color: var(--tint);
+  font-weight: 600;
+}
+
+.fit a.host image {
+  transition: transform 0.15s;
+}
+
+.fit a.host:hover image {
+  transform: translateY(-1px);
+}
+
+.fit a.host:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fit a.host image {
+    transition: none;
+  }
 }

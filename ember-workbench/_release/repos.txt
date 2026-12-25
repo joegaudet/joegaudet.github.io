@@ -21,6 +21,8 @@ joegaudet/spline:~/dev/spline
 joegaudet/lumberyard:~/dev/lumberyard
 joegaudet/veneer:~/dev/veneer
 joegaudet/truss:/Users/joegaudet/dev/truss
-joegaudet/railyard:/Users/joegaudet/dev/railyard
-# Foreman ships first with its own script (scripts/ship-foreman.sh). Add it here after that:
-# joegaudet/foreman:~/dev/foreman
+joegaudet/inlay:~/dev/inlay
+joegaudet/foreman:~/dev/foreman
+joegaudet/biscuit:~/dev/biscuit
+joegaudet/ledger:~/dev/ledger
+ember-workbench/railyard:~/dev/railyard

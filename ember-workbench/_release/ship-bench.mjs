@@ -33,8 +33,9 @@
 //   till-npm             scripts/release-kit/claim.mjs for each npm name of Till
 //   till-pages           GitHub Pages from GitHub Actions for joegaudet/till
 //   till-release         release.sh of the oss-release skill releases Till
-//   till-footer          "slug": "till" in workbench-footer.json of Till (a PR, merged)
 //   site-update          release-workbench.sh --no-release, when the docs of both tools answer
+//   till-footer          "slug": "till" in workbench-footer.json of Till, and the family.json
+//                        of the site (a PR, merged)
 //   site-repos           joegaudet/foreman in repos.txt (a site PR, merged)
 //
 // A pending publisher on RubyGems.org expires after 12 hours, and a new npm trust expires after
@@ -174,6 +175,17 @@ export function setFooterSlug(text, slug) {
     .replace(/^\s*"logo"\s*:\s*"[^"]*",?\n/m, '')
 }
 
+/**
+ * The change of the Till footer PR. The footer of Till looks up its slug in its own copy of the
+ * footer kit (family.json), so sync that copy from the site (kit), then build the pages again.
+ */
+export function tillFooter(dir, kit, run = live) {
+  const file = join(dir, 'workbench-footer.json')
+  writeFileSync(file, setFooterSlug(readFileSync(file, 'utf8'), 'till'))
+  run('node', ['scripts/workbench-footer/footer.mjs', '--from', kit], { cwd: dir })
+  run('node', ['scripts/build-site.mjs'], { cwd: dir })
+}
+
 /** The status of a tool in _tests/tools.mjs of the site ('shipped' or 'bench'), or null. */
 export function toolStatus(text, id) {
   return text.match(new RegExp(`\\{\\s*id:\\s*'${id}'[^}]*?status:\\s*'(\\w+)'`))?.[1] ?? null
@@ -271,8 +283,12 @@ async function notOnNpm(repo, ref) {
   return { names, missing: await missing(names, async (n) => (await npmLatest(n)) !== null) }
 }
 
-function npmOrgExists(org) {
-  return call('npm', ['org', 'ls', org]).status === 0
+/** Asks the public registry, so it needs no npm login. */
+export async function npmOrgExists(org, get = fetch) {
+  const res = await get(`https://registry.npmjs.org/-/org/${org}/package`)
+  if (res.status === 404) return false
+  if (!res.ok) throw new Error(`the npm registry answered ${res.status} for the org ${org}`)
+  return true
 }
 
 // ---- git ----
@@ -385,7 +401,7 @@ async function shipBranch(repo, base, branch, { title, body, change }) {
   if (!pr) {
     const wt = worktree(repo, base, { branch })
     try {
-      const message = change(wt.dir)
+      const message = await change(wt.dir)
       wt.git('add', '-A')
       wt.git('commit', '-q', '-m', message)
       sha = wt.git('rev-parse', 'HEAD')
@@ -449,7 +465,7 @@ async function gemPublishers(ctx, repo, gems) {
   if (!todoGems.length) return
   const page = await ctx.browser.page()
   for (const gem of todoGems) {
-    await rubygemsAddPending(page, { gem, owner: GH_USER, repo: repoName(repo), workflow: WORKFLOW, environment: GEM_ENV })
+    await rubygemsAddPending(page, { gem, owner: GH_USER, repo: repoName(repo), workflow: WORKFLOW, environment: GEM_ENV, askPassword })
   }
 }
 
@@ -457,6 +473,7 @@ function mergeStep(name, repo, n, what) {
   return {
     name,
     title: `merge ${repo}#${n} (${what})`,
+    npm: false,
     async check() {
       const pr = await prView(repo, n)
       return { done: pr.state === 'MERGED', note: pr.state.toLowerCase() }
@@ -481,6 +498,11 @@ function pagesStep(name, repo) {
       if (runs?.[0]?.conclusion === 'failure') live('gh', ['run', 'rerun', String(runs[0].databaseId), '--repo', repo, '--failed'])
     },
   }
+}
+
+/** True when one of the steps uses npm. A step with `npm: false` needs no npm login. */
+export function needsNpm(list) {
+  return list.some((s) => s.npm !== false)
 }
 
 export function steps(opts) {
@@ -586,13 +608,15 @@ export function steps(opts) {
     },
     {
       name: 'npm-orgs',
+      // The org check uses the registry, and you create an org in the browser.
+      npm: false,
       title: 'the npm orgs foreman-ts and till-ts',
       async check() {
-        const left = ['foreman-ts', 'till-ts'].filter((org) => !npmOrgExists(org))
-        return { done: !left.length, note: left.length ? `missing (or no npm login): ${left.join(', ')}` : '' }
+        const left = await missing(['foreman-ts', 'till-ts'], npmOrgExists)
+        return { done: !left.length, note: left.length ? `missing: ${left.join(', ')}` : '' }
       },
       async run(ctx) {
-        for (const org of ['foreman-ts', 'till-ts'].filter((o) => !npmOrgExists(o))) {
+        for (const org of await missing(['foreman-ts', 'till-ts'], npmOrgExists)) {
           const page = await ctx.browser.page()
           await page.goto('https://www.npmjs.com/org/create')
           console.log(`  In the browser window, create the npm org "${org}" (the free plan: public packages). The script waits.`)
@@ -626,7 +650,7 @@ export function steps(opts) {
         await gemPublishers(ctx, FOREMAN, FOREMAN_GEMS)
         if (!(await pypiExists('foreman-fastapi'))) {
           await pypiAddPending(await ctx.browser.page(), {
-            project: 'foreman-fastapi', owner: GH_USER, repo: repoName(FOREMAN), workflow: WORKFLOW, environment: PYPI_ENV,
+            project: 'foreman-fastapi', owner: GH_USER, repo: repoName(FOREMAN), workflow: WORKFLOW, environment: PYPI_ENV, askPassword,
           })
         }
       },
@@ -687,24 +711,8 @@ export function steps(opts) {
       },
     },
     {
-      name: 'till-footer',
-      title: '"slug": "till" in workbench-footer.json of Till',
-      async check() {
-        const slug = JSON.parse((await ghFile(TILL, 'main', 'workbench-footer.json')) ?? '{}').slug
-        return { done: slug === 'till', note: `slug ${JSON.stringify(slug ?? null)}` }
-      },
-      run: () => shipBranch(TILL, 'main', 'chore/workbench-footer-slug', {
-        title: 'Show Till as a tool of the Ember Workbench in the footer',
-        body: 'Till is released and is in `family.json` of the Workbench. The footer now gets its name and its gem from there.',
-        change(dir) {
-          const file = join(dir, 'workbench-footer.json')
-          writeFileSync(file, setFooterSlug(readFileSync(file, 'utf8'), 'till'))
-          return 'Show Till as a tool of the Ember Workbench in the footer'
-        },
-      }),
-    },
-    {
       name: 'site-update',
+      npm: false,
       title: 'release-workbench.sh --no-release: Foreman and Till become shipped tools on the site',
       async check() {
         const tools = (await ghFile(SITE_REPO, 'master', '_tests/tools.mjs')) ?? ''
@@ -727,7 +735,36 @@ export function steps(opts) {
       },
     },
     {
+      name: 'till-footer',
+      npm: false,
+      title: '"slug": "till" in workbench-footer.json of Till',
+      async check() {
+        const slug = JSON.parse((await ghFile(TILL, 'main', 'workbench-footer.json')) ?? '{}').slug
+        return { done: slug === 'till', note: `slug ${JSON.stringify(slug ?? null)}` }
+      },
+      run: () => shipBranch(TILL, 'main', 'chore/workbench-footer-slug', {
+        title: 'Show Till as a tool of the Ember Workbench in the footer',
+        body: 'Till is released and is in `family.json` of the Workbench. The footer now gets its name and its gem from there.',
+        async change(dir) {
+          // site-update put till in family.json of the site (master), so copy it from there.
+          // The footer kit of the site on master: site-update put till in its family.json.
+          const kit = mkdtempSync(join(tmpdir(), 'workbench-footer-'))
+          for (const name of ['README.md', 'family.json', 'footer.css', 'footer.mjs']) {
+            const text = await ghFile(SITE_REPO, 'master', `ember-workbench/footer/${name}`)
+            if (text === null || text === undefined) throw new Error(`no ember-workbench/footer/${name} on master of ${SITE_REPO}`)
+            writeFileSync(join(kit, name), text)
+          }
+          if (!readFileSync(join(kit, 'family.json'), 'utf8').includes('"slug": "till"')) {
+            throw new Error('family.json of the site has no till. Run the site-update step first.')
+          }
+          tillFooter(dir, kit)
+          return 'Show Till as a tool of the Ember Workbench in the footer'
+        },
+      }),
+    },
+    {
       name: 'site-repos',
+      npm: false,
       title: 'joegaudet/foreman in repos.txt, so release-workbench.sh releases it',
       async check() {
         const text = (await ghFile(SITE_REPO, 'master', 'ember-workbench/_release/repos.txt')) ?? ''
@@ -753,12 +790,12 @@ function preflight() {
   }
 }
 
-function tools() {
+function tools(left) {
   const problems = []
   if (call('gh', ['api', 'user', '--jq', '.login']).stdout !== GH_USER) problems.push(`gh is not logged in as ${GH_USER} (gh auth login)`)
   const npm = call('npm', ['--version'])
   if (npm.status !== 0 || !atLeast(npm.stdout)) problems.push('npm must be 11.15.0 or later (npm install -g npm@latest)')
-  else if (call('npm', ['whoami']).status !== 0) problems.push('npm has no login (npm login)')
+  else if (needsNpm(left) && call('npm', ['whoami']).status !== 0) problems.push('npm has no login (npm login)')
   if (call('bundle', ['--version']).status !== 0) problems.push('no Bundler (gem install bundler)')
   if (!existsSync(join(OSS, 'release.sh'))) problems.push(`no oss-release skill at ${OSS}`)
   for (const [repo, dir] of Object.entries(checkouts())) {
@@ -771,6 +808,23 @@ async function ask(question) {
   if (!process.stdin.isTTY) return false
   const rl = createInterface({ input: process.stdin, output: process.stdout })
   try { return /^y(es)?$/i.test((await rl.question(question)).trim()) } finally { rl.close() }
+}
+
+/**
+ * Asks in the terminal for the password of a site that checks it again, with no echo. The browser
+ * step types it in the page. The script does not store it.
+ */
+async function askPassword(site) {
+  process.stdout.write(`\n${site} asks for your password again. Type it here (it does not show, and the script does not store it): `)
+  spawnSync('stty', ['-echo'], { stdio: 'inherit' })
+  const rl = createInterface({ input: process.stdin })
+  try {
+    return await new Promise((resolve) => rl.once('line', resolve))
+  } finally {
+    rl.close()
+    spawnSync('stty', ['echo'], { stdio: 'inherit' })
+    process.stdout.write('\n')
+  }
 }
 
 async function main(argv) {
@@ -799,7 +853,7 @@ async function main(argv) {
   if (!left.length) { console.log('\nEach step is done.'); return 0 }
   if (opts.check) { console.log(`\n${left.length} steps to do. Run the script without --check to do them.`); return 0 }
 
-  const problems = tools()
+  const problems = tools(left)
   if (problems.length) throw new Error(`fix these first:\n${problems.map((p) => `  - ${p}`).join('\n')}`)
   if (!opts.yes && !(await ask(`\nDo the ${left.length} steps in order? Some merge PRs and publish packages. [y/N] `))) {
     console.log('Nothing done.')

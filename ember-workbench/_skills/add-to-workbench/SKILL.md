@@ -1,6 +1,6 @@
 ---
 name: add-to-workbench
-description: Plan and do the work to add a new repo to the Ember Workbench, or find what an existing Workbench repo still needs. Covers the GitHub repo, the monorepo template, the release kit and trusted publishing, the docs site and guide, the footer and gem, the Workbench page, repos.txt, and the first release. Use when the user starts a new Workbench tool, asks what a tool is missing, or asks to set up publishing or the site for a new repo.
+description: Plan and do the work to add a new repo to the Ember Workbench, or find what an existing Workbench repo still needs. Covers the GitHub repo, the monorepo template, the release kit and trusted publishing, the docs site and guide, the copy CLI of a library, the footer and gem, the Workbench page, repos.txt, and the first release. Use when the user starts a new Workbench tool, asks what a tool is missing, or asks to set up publishing or the site for a new repo.
 ---
 
 # Add a repo to the Workbench
@@ -58,6 +58,12 @@ Do the steps in this order. A later step uses the result of an earlier step.
      or `.gjs` file.
    - A Skillsaw knowledge base (`.skillsaw/config.json`, `docs/tree.json`) and a skills package
      (`packages/skills/` with one `SKILL.md` or more).
+   - A library (kind `library`) has a copy CLI, as Joinery has: `npx <cli> add <item>` copies
+     the source of an item, and each file that it imports, into the app, and installs the npm
+     packages that the copies need. Use the copy kit (`ember-workbench/copy-kit/`, see its
+     `README.md`). Do not edit the copy in the repo. The marketing page (`docs/site/index.html`)
+     and the guide show the copy command: a "Copy the source" page, and the command on each page
+     of an item that has an install command. An app or a tooling project needs no copy CLI.
    - `workbench-dogfood.json`: the baseline of three counts. `check.mjs` fails when a count goes
      over its baseline. Make it with `check.mjs <slug> --checkout <path> --baseline`. When you
      fix a count, run `--baseline` again to lower it. Never raise a baseline by hand.

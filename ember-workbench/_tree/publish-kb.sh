@@ -21,9 +21,9 @@
 #    it for the build. Thus the page and the knowledge base of skillsaw come from the same commit.
 #    It runs `npm install` in this folder when node_modules has no `marked`.
 # 3. Build. It runs `workbench-tree.mjs build --public` on the worktrees. The build writes
-#    ember-workbench/knowledge-base/index.html and its search/ files. It stops when a project has a
-#    page with no URL.
-# 4. Publish. When the page or its search files changed, the script commits only
+#    ember-workbench/knowledge-base/index.html, index.json (the same tree as data) and its search/
+#    files. It stops when a project has a page with no URL.
+# 4. Publish. When the page, index.json or the search files changed, the script commits only
 #    ember-workbench/knowledge-base/ on the current branch, and pushes the branch. The commit
 #    message names the commit of each project.
 #

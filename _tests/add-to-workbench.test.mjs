@@ -60,6 +60,12 @@ test('a commented-out repos.txt line does not count', () => {
   assert.equal(status(results)['site.repos-txt'], false);
 });
 
+test('a repo in the ember-workbench org counts in repos.txt', () => {
+  const site = tree({ 'ember-workbench/_release/repos.txt': 'ember-workbench/kiln:~/dev/kiln\n' });
+  const results = localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site });
+  assert.equal(status(results)['site.repos-txt'], true);
+});
+
 test('a slug that only starts the same does not count', () => {
   const site = tree({ 'ember-workbench/footer/family.json': JSON.stringify({ tools: [{ slug: 'kiln-extra' }] }) });
   const results = localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site });
@@ -186,4 +192,42 @@ test('a guide page counts only its code samples, not prose that names an element
   const md = 'Use the `<input>` of Joinery, not `querySelector()`.\n\n| Part | Element |\n| --- | --- |\n| Field | `<input>` |\n\n```gts\n<button>Save</button>\nawait click(\'button\');\n```\n';
   const checkout = tree({ 'docs-app/app/templates/x.md': md });
   assert.equal(dogfoodCounts(checkout).rawGuideSamples, 2);
+});
+
+// The copy CLI: each library copies its source into an app, as Joinery's `npx ember-joinery add` does.
+
+const copyTools = (kind) => tree({ '_tests/tools.mjs': `{ id: 'kiln', name: 'Kiln', kind: '${kind}', status: 'bench' },` });
+
+test('a library needs a copy CLI, and its site and guide show the copy command', () => {
+  const bare = status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: copyTools('library') }));
+  assert.equal(bare['repo.copy-cli'], false);
+  assert.equal(bare['repo.copy-docs'], false);
+  const checkout = tree({
+    'packages/cli/lib/build-registry.mjs': '',
+    'packages/cli/copy.config.json': '{}',
+    'docs/site/index.html': '<div class="install"><code>npx ember-kiln add button</code></div>',
+    'docs-app/app/templates/getting-started/copy.md': '```bash\nnpx ember-kiln add button\n```\n',
+  });
+  const s = status(localChecks({ slug: 'kiln', checkout, site: copyTools('library') }));
+  assert.equal(s['repo.copy-cli'], true);
+  assert.equal(s['repo.copy-docs'], true);
+});
+
+test('a scoped CLI counts, and a site with no guide page of the command fails', () => {
+  const checkout = tree({
+    'packages/cli/lib/build-registry.mjs': '',
+    'docs/site/index.html': '<pre><code>npx @kiln-ts/cli add spec</code></pre>',
+    'docs-app/app/templates/getting-started/introduction.md': 'npm install @kiln-ts/spec\n',
+  });
+  const s = status(localChecks({ slug: 'kiln', checkout, site: copyTools('library') }));
+  assert.equal(s['repo.copy-cli'], true);
+  assert.equal(s['repo.copy-docs'], false);
+});
+
+test('an app or a tooling project needs no copy CLI', () => {
+  for (const kind of ['app', 'tooling']) {
+    const s = status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: copyTools(kind) }));
+    assert.equal(s['repo.copy-cli'], true, kind);
+    assert.equal(s['repo.copy-docs'], true, kind);
+  }
 });

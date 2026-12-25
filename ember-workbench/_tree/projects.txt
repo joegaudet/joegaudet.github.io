@@ -20,10 +20,13 @@ joegaudet/dovetail:~/dev/dovetail
 joegaudet/scribe:~/dev/scribe
 joegaudet/till:~/dev/till
 joegaudet/foreman:~/dev/foreman
+joegaudet/biscuit:~/dev/biscuit
+joegaudet/ledger:~/dev/ledger
 joegaudet/spline:~/dev/spline
 joegaudet/veneer:~/dev/veneer
 joegaudet/truss:~/dev/truss
-joegaudet/railyard:~/dev/railyard
+joegaudet/inlay:~/dev/inlay
+ember-workbench/railyard:~/dev/railyard
 joegaudet/kiln:~/dev/kiln
 # Lumberyard is the live knowledge base of the Workbench.
 joegaudet/lumberyard:~/dev/lumberyard

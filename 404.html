@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset=utf-8>
+<meta name=robots content=noindex>
+<title>Not found</title>
+<script>
+  // The Ember Workbench docs moved to the ember-workbench org.
+  const moved = ["harnessed","real-enums","millwork","ember-formwright","ember-joinery","meridian","switchyard","benchdog","ember-marquetry","jig","foreman","ember-lattice","skillsaw","biscuit","dovetail","inlay","kiln","ledger","lumberyard","scribe","spline","till","truss","veneer"]
+  const [, first] = location.pathname.split('/')
+  if (moved.includes(first)) location.replace('https://ember-workbench.github.io' + location.pathname + location.search + location.hash)
+</script>
+<p>This page is not here. See the <a href="/">home page</a>.</p>

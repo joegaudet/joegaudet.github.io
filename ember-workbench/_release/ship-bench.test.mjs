@@ -1,6 +1,8 @@
 // node --test ember-workbench/_release/ship-bench.test.mjs
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { describe, it } from 'node:test'
 import {
   checksState,
@@ -9,6 +11,8 @@ import {
   gemVersion,
   hasOwnerInput,
   latestVersionTag,
+  npmOrgExists,
+  needsNpm,
   parseArgs,
   pyprojectVersion,
   released,
@@ -16,6 +20,7 @@ import {
   setGemVersion,
   setPyprojectVersion,
   steps,
+  tillFooter,
   toolStatus,
 } from './ship-bench.mjs'
 
@@ -144,6 +149,20 @@ describe('toolStatus', () => {
   })
 })
 
+describe('tillFooter', () => {
+  it('sets the slug, syncs the footer kit from the site, then builds the pages', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'till-'))
+    writeFileSync(join(dir, 'workbench-footer.json'), '{\n  "slug": null,\n  "name": "Till",\n  "logo": "logo.svg",\n  "links": []\n}\n')
+    const calls = []
+    tillFooter(dir, '/kit', (cmd, args, opts) => calls.push([cmd, ...args, opts.cwd]))
+    assert.equal(JSON.parse(readFileSync(join(dir, 'workbench-footer.json'), 'utf8')).slug, 'till')
+    assert.deepEqual(calls, [
+      ['node', 'scripts/workbench-footer/footer.mjs', '--from', '/kit', dir],
+      ['node', 'scripts/build-site.mjs', dir],
+    ])
+  })
+})
+
 describe('steps', () => {
   const names = steps(parseArgs([])).map((s) => s.name)
 
@@ -166,6 +185,28 @@ describe('steps', () => {
     assert.ok(names.indexOf('till-npm') < names.indexOf('till-release'))
     assert.ok(names.indexOf('till-pages') < names.indexOf('till-release'))
     assert.ok(names.indexOf('foreman-pages') < names.indexOf('foreman-ship'))
+  })
+
+  it('sets the footer slug of Till only after the site update puts till in family.json', () => {
+    assert.ok(names.indexOf('site-update') < names.indexOf('till-footer'))
+  })
+
+  it('finds an npm org in the public registry, with no npm login', async () => {
+    const seen = []
+    const fake = (code) => async (url) => { seen.push(url); return { status: code, ok: code === 200 } }
+    assert.equal(await npmOrgExists('foreman-ts', fake(200)), true)
+    assert.equal(await npmOrgExists('no-org', fake(404)), false)
+    assert.equal(seen[0], 'https://registry.npmjs.org/-/org/foreman-ts/package')
+    await assert.rejects(npmOrgExists('foreman-ts', fake(500)), /500/)
+    assert.equal(steps(parseArgs([])).find((s) => s.name === 'npm-orgs').npm, false)
+  })
+
+  it('needs an npm login only for a step that uses npm', () => {
+    const all = steps(parseArgs([]))
+    const pick = (...n) => all.filter((s) => n.includes(s.name))
+    assert.equal(needsNpm(pick('site-update', 'till-footer', 'site-repos', 'site-kit')), false)
+    assert.equal(needsNpm(pick('till-footer', 'till-release')), true)
+    assert.equal(needsNpm(pick('foreman-ship')), true)
   })
 
   it('checks the result of each step after its run, except the publisher steps', () => {

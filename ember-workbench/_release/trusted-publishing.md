@@ -747,14 +747,14 @@ first commit. The kit is on the branch `feat/joe/railyard-core`, not on `main` y
 
 - [ ] `release-kit.json`: npm, with `LICENSE` in each package. `pages` is false.
 - [ ] `release.yml` written from the template, on `main`
-- [x] `joegaudet/railyard` is in `repos.txt`, so that `release-workbench.sh` releases it
+- [x] `ember-workbench/railyard` is in `repos.txt`, so that `release-workbench.sh` releases it
 
 ### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
 
 ```bash
 cd ~/dev/railyard && git switch main && git pull
 node scripts/release-kit/claim.mjs @railyard-ts/core        # dry run; add --yes
-node ember-workbench/release-kit/token.mjs --repo joegaudet/railyard --yes   # or: the token (run in joegaudet.github.io)
+node ember-workbench/release-kit/token.mjs --repo ember-workbench/railyard --yes   # or: the token (run in joegaudet.github.io)
 ```
 
 - [ ] 1 package: `@railyard-ts/core`
@@ -784,3 +784,50 @@ node ember-workbench/release-kit/token.mjs --repo joegaudet/railyard --yes   # o
 - Open questions of the plan: a `release` environment for the npm job; a patch release now, or at the next release
   of each repo (to wait, delete `.changeset/publish-through-oidc.md` before the merge); the secrets that still
   exist (`audit.mjs --github --secrets` lists them).
+
+## biscuit (on the bench)
+
+Registries: npm only, for now. The gem and the Python package are not in `release-kit.json`.  
+npm scope: `@biscuit-ts/*`. Public packages: 19. None is on npm (2026-12-11). The npm org
+`biscuit-ts` does not exist yet.  
+The gem name is not decided: `biscuit-rails` is taken on RubyGems.org.
+
+### 1. Adopt the kit
+
+- [x] the kit is on `main` of https://github.com/joegaudet/biscuit
+- [x] GitHub Pages has the source "GitHub Actions", and the `release` environment exists
+
+### 2. Claim the names, then set trust (laptop, npm >= 11.15.0, 2FA)
+
+- [ ] the release command of the `oss-release` skill: it makes the npm org `biscuit-ts`,
+  publishes the 19 packages, and sets the trusted publisher of each:
+  `joegaudet/biscuit`, `release.yml`, environment `release`
+- [ ] `node scripts/release-kit/audit.mjs --check`: 19 of 19 latest via OIDC
+
+### 3. PyPI and RubyGems (after the gem name is decided)
+
+- [ ] add `pypi` and `rubygems` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] a pending trusted publisher for each name: `joegaudet/biscuit`, `release.yml`, environment `release`
+
+## ledger (released)
+
+Registries: npm (`@ledger-ts/server`, `@ledger-ts/ember`) and RubyGems.org (`ledger-rails`).
+The Python packages (`ledger-core`, `ledger-django`, `ledger-fastapi`) are not in
+`release-kit.json`, and they are not on PyPI.  
+npm scope: `@ledger-ts/*`. Public packages: 2. Version 0.1.0 is on npm and RubyGems.org (2026-12-12).
+
+### 1. Adopt the kit
+
+- [x] the kit is on `main` of https://github.com/joegaudet/ledger, with `"rubygemsOwner": "257293"`
+- [x] GitHub Pages has the source "GitHub Actions": https://joegaudet.com/ledger/ answers 200
+
+### 2. Check the trust
+
+- [ ] `node scripts/release-kit/audit.mjs --check`: 2 of 2 latest via OIDC
+- [ ] the trusted publisher of `ledger-rails` on RubyGems.org: `joegaudet/ledger`, `release.yml`,
+  environment `release`
+
+### 3. PyPI (later)
+
+- [ ] add `pypi` to `release-kit.json`, and run `release-kit.mjs`
+- [ ] a pending trusted publisher for each name: `joegaudet/ledger`, `release.yml`, environment `release`

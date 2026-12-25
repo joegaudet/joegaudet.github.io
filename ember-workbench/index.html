@@ -6,7 +6,7 @@
     <title>Ember Workbench: libraries for your Ember app, and the tools that work beside it</title>
     <meta
       name="description"
-      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Fifteen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests and the Foreman agent harness. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Four tools work on the code: the Jig workshop, Till typed config, Railyard deploys to Railway and Skillsaw skills for AI coding agents."
+      content="Ember Workbench is a set of open-source libraries for Ember apps, and of apps and tools that work beside them. Eighteen libraries go in the app: Joinery components, Formwright forms, Lattice grids, Switchyard statecharts, Truss constraints and rules, Real Enums values, Millwork shapes and codegen, Dovetail live and offline sync, Ledger event sourcing on the server, Inlay co-edited documents, Veneer server rendering and typed templates, Marquetry generative UI, Meridian maps, Spline flowcharts and diagrams, Scribe search and commands, Harnessed tests, the Foreman agent harness and Biscuit connectors for agents. Three apps run beside the app: Benchdog for flags, experiments, APM and access control, the Kiln review app for pull request stacks, and the Lumberyard live knowledge base. Four tools work on the code: the Jig workshop, Till typed config, Railyard deploys to Railway and Skillsaw skills for AI coding agents."
     />
     <link rel="canonical" href="https://ember-workbench.dev/" />
     <meta property="og:type" content="website" />
@@ -14,7 +14,7 @@
     <meta property="og:title" content="Ember Workbench: libraries for your Ember app, and the tools that work beside it" />
     <meta
       property="og:description"
-      content="Fifteen open-source libraries that go in your Ember app, three apps that run beside it, and four tools for your code, your config, your deploys and your agents. Each one works alone."
+      content="Eighteen open-source libraries that go in your Ember app, three apps that run beside it, and four tools for your code, your config, your deploys and your agents. Each one works alone."
     />
     <meta property="og:url" content="https://ember-workbench.dev/" />
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
@@ -39,10 +39,13 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
     /></noscript>
     <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="command-palette/page.css" />
     <script>
       // Loaded in <head> so the saved theme applies before first paint.
       (function () {
           var root = document.documentElement;
+          // The search button of the bar shows only when scripts run (command-palette/boot.js).
+          root.classList.add("js");
           var dark = window.matchMedia("(prefers-color-scheme: dark)");
           var saved = null;
           try { saved = localStorage.getItem("theme"); } catch (e) {}
@@ -72,7 +75,7 @@
         "@type": "WebPage",
         "name": "Ember Workbench",
         "url": "https://ember-workbench.dev/",
-        "description": "Fifteen open-source libraries for Ember apps, three apps that run beside them, and four tools for the code, the config, the deploys and the agents.",
+        "description": "Eighteen open-source libraries for Ember apps, three apps that run beside them, and four tools for the code, the config, the deploys and the agents.",
         "author": { "@type": "Person", "name": "Joe Gaudet", "url": "https://joegaudet.com/" },
         "hasPart": [
           {
@@ -186,7 +189,7 @@
           {
             "@type": "SoftwareSourceCode",
             "name": "Skillsaw",
-            "description": "Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR, walkthrough with a narrated video, polish, tickets, backlog triage and a knowledge base of the docs. Each skill has an adaptive interview and makes an HTML page in the livery of your repo.",
+            "description": "Skills for AI coding agents, for each phase of the work: the plan, the tickets, a test-first build, the review and polish, the proof with walkthroughs and tests, and the rollout with checklists. A knowledge base shows all the pages. Each skill has an adaptive interview and makes an HTML page in the livery of your repo.",
             "url": "https://ember-workbench.dev/skillsaw/",
             "codeRepository": "https://github.com/joegaudet/skillsaw",
             "programmingLanguage": "TypeScript",
@@ -205,15 +208,25 @@
             "@type": "SoftwareSourceCode",
             "name": "Till",
             "description": "Typed config and secrets for Ember, Rails, Django and Node, from one manifest that names each env var, its type and the secret store that holds its value.",
+            "url": "https://ember-workbench.dev/till/",
             "codeRepository": "https://github.com/joegaudet/till",
             "programmingLanguage": ["TypeScript", "Ruby", "Python"],
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "Foreman",
             "description": "An agent harness for Ember: it connects model providers, open-weight models, agent SDKs and CLI agents to your app, with a chat, voice, a skill store and a registry.",
+            "url": "https://ember-workbench.dev/foreman/",
             "codeRepository": "https://github.com/joegaudet/foreman",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Biscuit",
+            "description": "Connectors for agents and Ember apps: typed tools for GitHub, Slack, Linear, Notion, Benchdog, Kiln and Lumberyard, a Postgres mirror that keeps a linked copy of the data, and typed records, live updates and UI for an Ember app. A 0.x preview: no connector has run against a live service yet.",
+            "codeRepository": "https://github.com/joegaudet/biscuit",
             "programmingLanguage": "TypeScript",
             "creativeWorkStatus": "In development"
           },
@@ -221,9 +234,10 @@
             "@type": "SoftwareSourceCode",
             "name": "Kiln",
             "description": "A review app for stacks of GitHub pull requests: the review state, the checks and the merge line of each pull request, the full GitHub review, and the Skillsaw pages of each change in place. A desktop app and a PWA.",
+            "url": "https://ember-workbench.dev/kiln/",
             "codeRepository": "https://github.com/joegaudet/kiln",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -257,13 +271,31 @@
             "description": "Constraints, reactive rules and step pipelines for Ember and Rails on Google OR-Tools CP-SAT, in the browser (WASM), Node and Ruby, with a control plane that explains each solve.",
             "codeRepository": "https://github.com/joegaudet/truss",
             "programmingLanguage": ["TypeScript", "Ruby"],
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Inlay",
+            "url": "https://ember-workbench.dev/inlay/",
+            "description": "Co-edited documents for Ember: boards, outlines, code, whiteboards, slides, polls, forms, maps and sheets. Each document is a set of records with a string rank, and the records sync through a Dovetail CRDT engine.",
+            "codeRepository": "https://github.com/joegaudet/inlay",
+            "programmingLanguage": "TypeScript",
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "Ledger",
+            "url": "https://ember-workbench.dev/ledger/",
+            "description": "Event sourcing on the server, in classes: messages, entities, projections, a store, handlers, consumers, views and processes on Rails, Django, FastAPI or Node. The Ember app is the client: it runs commands and shows entities that stay current.",
+            "codeRepository": "https://github.com/joegaudet/ledger",
+            "programmingLanguage": ["TypeScript", "Ruby", "Python"],
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
             "name": "Railyard",
             "description": "A typed client for the Railway API, with an idempotent deploy of the services of a project from a typed spec, and a small CLI.",
-            "codeRepository": "https://github.com/joegaudet/railyard",
+            "codeRepository": "https://github.com/ember-workbench/railyard",
             "programmingLanguage": "TypeScript",
             "creativeWorkStatus": "In development"
           }
@@ -290,11 +322,18 @@
         >
         <ul>
           <li class="wider-only"><a href="#fit">How they fit</a></li>
-          <li><a href="#libraries">Libraries</a></li>
+          <li class="js-roomy-only"><a href="#libraries">Libraries</a></li>
           <li class="roomy-only"><a href="#apps">Apps</a></li>
           <li class="wide-only"><a href="#tooling">Tooling</a></li>
           <li class="wide-only"><a href="#install">Install</a></li>
           <li class="wider-only"><a href="knowledge-base/">Knowledge base</a></li>
+          <li class="cp-trigger-item">
+            <button class="cp-trigger" type="button" aria-label="Search the tools" aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 0 1 5.96 12.06l4.24 4.23-1.42 1.42-4.23-4.24A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+              <span class="cp-trigger-label">Search</span>
+              <span class="cp-trigger-key" data-key="Ctrl K" aria-hidden="true"></span>
+            </button>
+          </li>
           <li>
             <button class="theme-toggle" type="button" aria-label="Toggle theme">
               <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -322,9 +361,9 @@
           <p class="eyebrow">Open source for Ember</p>
           <h1>The libraries that go in your Ember app, <span class="gradient-text">and the tools that work beside&nbsp;it</span>.</h1>
           <p class="hero-sub">
-            Fifteen libraries go in your Ember app. Three apps and four tools work beside it. I made
+            Eighteen libraries go in your Ember app. Three apps and four tools work beside it. I made
             each one for client work, and each one works alone. The libraries share their types, tokens
-            and harnesses.
+            and harnesses. Install a library from npm, or copy its source into your app.
           </p>
           <div class="hero-actions">
             <a class="button" href="#libraries">See the libraries</a>
@@ -334,7 +373,7 @@
 
         <ul class="rack" aria-label="The tools">
           <li class="shelf" data-kind="library">
-            <p class="shelf-label" id="shelf-library">Libraries <span class="shelf-count">15</span></p>
+            <p class="shelf-label" id="shelf-library">Libraries <span class="shelf-count">18</span></p>
             <ul aria-labelledby="shelf-library">
               <li><a href="#ember-joinery"><img src="images/logos/ember-joinery.svg" alt="" width="72" height="72" />Joinery</a></li>
               <li><a href="#ember-formwright"><img src="images/logos/ember-formwright.svg" alt="" width="72" height="72" />Formwright</a></li>
@@ -344,6 +383,8 @@
               <li><a href="#real-enums"><img src="images/logos/real-enums.svg" alt="" width="72" height="72" />Real Enums</a></li>
               <li><a href="#millwork"><img src="images/logos/millwork.svg" alt="" width="72" height="72" />Millwork</a></li>
               <li><a href="#dovetail"><img src="images/logos/dovetail.svg" alt="" width="72" height="72" />Dovetail</a></li>
+              <li><a href="#ledger"><img src="images/logos/ledger.svg" alt="" width="72" height="72" />Ledger</a></li>
+              <li><a href="#inlay"><img src="images/logos/inlay.svg" alt="" width="72" height="72" />Inlay</a></li>
               <li><a href="#veneer"><img src="images/logos/veneer.svg" alt="" width="72" height="72" />Veneer</a></li>
               <li><a href="#ember-marquetry"><img src="images/logos/ember-marquetry.svg" alt="" width="72" height="72" />Marquetry</a></li>
               <li><a href="#meridian"><img src="images/logos/meridian.svg" alt="" width="72" height="72" />Meridian</a></li>
@@ -351,6 +392,7 @@
               <li><a href="#scribe"><img src="images/logos/scribe.svg" alt="" width="72" height="72" />Scribe</a></li>
               <li><a href="#harnessed"><img src="images/logos/harnessed.svg" alt="" width="72" height="72" />Harnessed</a></li>
               <li><a href="#foreman"><img src="images/logos/foreman.svg" alt="" width="72" height="72" />Foreman</a></li>
+              <li><a href="#biscuit"><img src="images/logos/biscuit.svg" alt="" width="72" height="72" />Biscuit</a></li>
             </ul>
           </li>
           <li class="shelf" data-kind="app">
@@ -370,7 +412,7 @@
               <li><a href="#skillsaw"><img src="images/logos/skillsaw.svg" alt="" width="72" height="72" />Skillsaw</a></li>
             </ul>
           </li>
-          <li class="bench-mark" aria-hidden="true">15 libraries, 3 apps, 4 tools<br />MIT licence</li>
+          <li class="bench-mark" aria-hidden="true">18 libraries, 3 apps, 4 tools<br />MIT licence</li>
         </ul>
       </div>
     </header>
@@ -380,7 +422,7 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Why a workbench</p>
-            <h2 id="pitch-title">Three rules that each tool follows</h2>
+            <h2 id="pitch-title">Three rules that each tool follows<a class="section-link" href="#pitch" aria-label="Link to “Three rules that each tool follows”">#</a></h2>
             <p>
               A workbench is not one big machine. It is a set of tools that each do one job well and
               fit together without conflict. These tools follow the same three rules.
@@ -417,46 +459,87 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">How they fit</p>
-            <h2 id="fit-title">Each tool owns one layer of the app</h2>
-            <p>
-              Each tool owns one job in one layer of an Ember app. The components layer holds five
-              tools: Joinery gives the parts, Lattice shows every collection, Meridian draws the map,
-              Scribe finds things and runs commands, and Spline draws flowcharts and diagrams. The domain values layer holds two: Real Enums names the words, and Millwork shapes the values. Two tools work across all the layers:
-              Harnessed drives every layer in tests, and Jig shows every layer alone. Benchdog crosses
-              the app and your backend: a flag and an access decision give the same answer on both sides,
-              and one trace follows a request from the browser to the server. Dovetail
-              crosses them too. It pushes server changes into the WarpDrive store, and it keeps
-              writes in a queue while the app is offline. Till is under all of them: one manifest
-              gives typed config from your secret stores to the app and to each server, and keeps the
-              secret values on the servers. Veneer connects the app and the backend at the first
-              request: Rails, Django, Laravel or Node renders the Ember app to HTML, and the islands
-              boot in the browser. Truss is under Veneer: it solves constraints and runs rules and step
-              pipelines in the browser and on the server, and it tells you why each solve gave its answer.
-              Railyard is under Truss: it deploys the services of your backend to Railway, and it gives
-              each pull request its own environment.
-            </p>
-            <p>
-              Skillsaw is in Tooling: it does not ship in the app. It is a set of skills. An AI agent
-              uses them for plans, decisions, reviews and walkthroughs on each tool. Skillsaw ships the Switchyard
-              skills, and its state machine and enum rules name Switchyard and Real Enums. Foreman
-              puts AI agents in the app: a chat on Joinery that shows Marquetry generative UI, with
-              voice, skills and tools, and Switchyard holds its state. Kiln is not in the app either.
-              It is one of the apps: a review app for stacks of GitHub pull requests, and it opens the
-              Skillsaw pages of each change in place.
-            </p>
-            <p>
-              One contract connects the tools. Millwork codegen reads your OpenAPI, JSON:API or
-              GraphQL contract. It then writes the WarpDrive schemas, Millwork shapes, Real Enums,
-              Formwright validators and Harnessed mocks.
-            </p>
+            <h2 id="fit-title">Each tool owns one layer of the app<a class="section-link" href="#fit" aria-label="Link to “Each tool owns one layer of the app”">#</a></h2>
+            <p>Each tool does one job in one layer of an Ember app.</p>
+          </div>
+          <div class="fit-notes">
+            <div>
+              <h3>Components</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#ember-joinery" style="--tint: var(--ember-joinery)"><img src="images/logos/ember-joinery.svg" alt="" width="16" height="16" />Joinery</a></strong> gives the parts.</li>
+                <li><strong><a class="tool-ref" href="#ember-lattice" style="--tint: var(--ember-lattice)"><img src="images/logos/ember-lattice.svg" alt="" width="16" height="16" />Lattice</a></strong> shows every collection.</li>
+                <li><strong><a class="tool-ref" href="#meridian" style="--tint: var(--meridian)"><img src="images/logos/meridian.svg" alt="" width="16" height="16" />Meridian</a></strong> draws the map.</li>
+                <li><strong><a class="tool-ref" href="#scribe" style="--tint: var(--scribe)"><img src="images/logos/scribe.svg" alt="" width="16" height="16" />Scribe</a></strong> finds things and runs commands.</li>
+                <li><strong><a class="tool-ref" href="#spline" style="--tint: var(--spline)"><img src="images/logos/spline.svg" alt="" width="16" height="16" />Spline</a></strong> draws flowcharts and diagrams.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Domain values</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#real-enums" style="--tint: var(--real-enums)"><img src="images/logos/real-enums.svg" alt="" width="16" height="16" />Real Enums</a></strong> names the words.</li>
+                <li><strong><a class="tool-ref" href="#millwork" style="--tint: var(--millwork)"><img src="images/logos/millwork.svg" alt="" width="16" height="16" />Millwork</a></strong> shapes the values.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>All layers</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#harnessed" style="--tint: var(--harnessed)"><img src="images/logos/harnessed.svg" alt="" width="16" height="16" />Harnessed</a></strong> drives every layer in tests.</li>
+                <li><strong><a class="tool-ref" href="#jig" style="--tint: var(--jig)"><img src="images/logos/jig.svg" alt="" width="16" height="16" />Jig</a></strong> shows each layer alone.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>App and backend</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#benchdog" style="--tint: var(--benchdog)"><img src="images/logos/benchdog.svg" alt="" width="16" height="16" />Benchdog</a></strong> gives the same answer on both sides for a flag and for an access decision. One trace follows a request from the browser to the server.</li>
+                <li><strong><a class="tool-ref" href="#dovetail" style="--tint: var(--dovetail)"><img src="images/logos/dovetail.svg" alt="" width="16" height="16" />Dovetail</a></strong> pushes server changes into the WarpDrive store. It keeps writes in a queue while the app is offline.</li>
+                <li><strong><a class="tool-ref" href="#ledger" style="--tint: var(--ledger)"><img src="images/logos/ledger.svg" alt="" width="16" height="16" />Ledger</a></strong> keeps the events of each entity on the server. The Ember app runs commands and gets the results on <a class="tool-ref" href="#dovetail" style="--tint: var(--dovetail)"><img src="images/logos/dovetail.svg" alt="" width="16" height="16" />Dovetail</a> topics.</li>
+                <li><strong><a class="tool-ref" href="#inlay" style="--tint: var(--inlay)"><img src="images/logos/inlay.svg" alt="" width="16" height="16" />Inlay</a></strong> uses <a class="tool-ref" href="#dovetail" style="--tint: var(--dovetail)"><img src="images/logos/dovetail.svg" alt="" width="16" height="16" />Dovetail</a>. It gives co-edited boards, outlines, code, whiteboards, slides, polls, forms, maps and sheets. Each document is a set of records that <a class="tool-ref" href="#dovetail" style="--tint: var(--dovetail)"><img src="images/logos/dovetail.svg" alt="" width="16" height="16" />Dovetail</a> syncs.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>First request</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#veneer" style="--tint: var(--veneer)"><img src="images/logos/veneer.svg" alt="" width="16" height="16" />Veneer</a></strong> connects the app and the backend at the first request. Rails, Django, Laravel or Node renders the Ember app to HTML. Then the islands boot in the browser.</li>
+                <li><strong><a class="tool-ref" href="#truss" style="--tint: var(--truss)"><img src="images/logos/truss.svg" alt="" width="16" height="16" />Truss</a></strong> is under <a class="tool-ref" href="#veneer" style="--tint: var(--veneer)"><img src="images/logos/veneer.svg" alt="" width="16" height="16" />Veneer</a>. It solves constraints and runs rules and step pipelines, in the browser and on the server. It tells you the reason for each answer.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Config</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#till" style="--tint: var(--till)"><img src="images/logos/till.svg" alt="" width="16" height="16" />Till</a></strong> is under all the other tools. One manifest gives typed config from your secret stores to the app and to each server. The secret values stay on the servers.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>AI agents</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#foreman" style="--tint: var(--foreman)"><img src="images/logos/foreman.svg" alt="" width="16" height="16" />Foreman</a></strong> puts AI agents in the app. It is a chat on <a class="tool-ref" href="#ember-joinery" style="--tint: var(--ember-joinery)"><img src="images/logos/ember-joinery.svg" alt="" width="16" height="16" />Joinery</a> that shows <a class="tool-ref" href="#ember-marquetry" style="--tint: var(--ember-marquetry)"><img src="images/logos/ember-marquetry.svg" alt="" width="16" height="16" />Marquetry</a> generative UI, with voice, skills and tools. <a class="tool-ref" href="#switchyard" style="--tint: var(--switchyard)"><img src="images/logos/switchyard.svg" alt="" width="16" height="16" />Switchyard</a> holds its state.</li>
+                <li><strong><a class="tool-ref" href="#biscuit" style="--tint: var(--biscuit)"><img src="images/logos/biscuit.svg" alt="" width="16" height="16" />Biscuit</a></strong> connects the app and its agents to the services of your team, such as GitHub, Slack and Linear. A Postgres mirror keeps a linked copy of the data.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Outside the app</h3>
+              <ul>
+                <li><strong><a class="tool-ref" href="#skillsaw" style="--tint: var(--skillsaw)"><img src="images/logos/skillsaw.svg" alt="" width="16" height="16" />Skillsaw</a></strong> is in Tooling and does not ship in the app. It is a set of skills that an AI agent uses for each phase of the work on each tool, from the plan to the rollout. It ships the <a class="tool-ref" href="#switchyard" style="--tint: var(--switchyard)"><img src="images/logos/switchyard.svg" alt="" width="16" height="16" />Switchyard</a> skills, and its state machine and enum rules name <a class="tool-ref" href="#switchyard" style="--tint: var(--switchyard)"><img src="images/logos/switchyard.svg" alt="" width="16" height="16" />Switchyard</a> and <a class="tool-ref" href="#real-enums" style="--tint: var(--real-enums)"><img src="images/logos/real-enums.svg" alt="" width="16" height="16" />Real Enums</a>.</li>
+                <li><strong><a class="tool-ref" href="#kiln" style="--tint: var(--kiln)"><img src="images/logos/kiln.svg" alt="" width="16" height="16" />Kiln</a></strong> is one of the apps. It is a review app for stacks of GitHub pull requests. It opens the <a class="tool-ref" href="#skillsaw" style="--tint: var(--skillsaw)"><img src="images/logos/skillsaw.svg" alt="" width="16" height="16" />Skillsaw</a> pages of each change in place.</li>
+                <li><strong><a class="tool-ref" href="#railyard" style="--tint: var(--railyard)"><img src="images/logos/railyard.svg" alt="" width="16" height="16" />Railyard</a></strong> is in Tooling. It deploys the services of your backend to Railway, and it gives each pull request its own environment.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>One contract</h3>
+              <p>
+                One contract connects the tools. <a class="tool-ref" href="#millwork" style="--tint: var(--millwork)"><img src="images/logos/millwork.svg" alt="" width="16" height="16" />Millwork</a> codegen reads your OpenAPI, JSON:API or
+                GraphQL contract. Then it writes the WarpDrive schemas, <a class="tool-ref" href="#millwork" style="--tint: var(--millwork)"><img src="images/logos/millwork.svg" alt="" width="16" height="16" />Millwork</a> shapes, <a class="tool-ref" href="#real-enums" style="--tint: var(--real-enums)"><img src="images/logos/real-enums.svg" alt="" width="16" height="16" />Real Enums</a>,
+                <a class="tool-ref" href="#ember-formwright" style="--tint: var(--ember-formwright)"><img src="images/logos/ember-formwright.svg" alt="" width="16" height="16" />Formwright</a> validators and <a class="tool-ref" href="#harnessed" style="--tint: var(--harnessed)"><img src="images/logos/harnessed.svg" alt="" width="16" height="16" />Harnessed</a> mocks.
+              </p>
+            </div>
           </div>
           <figure class="fit-figure">
-            <svg class="fit fit-wide" viewBox="0 0 760 1478" role="img" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
+            <svg class="fit fit-wide" viewBox="0 0 760 1730" role="group" aria-labelledby="fit-svg-title" aria-describedby="fit-svg-desc">
               <title id="fit-svg-title">How the Ember Workbench tools fit together, fed by one contract</title>
               <desc id="fit-svg-desc">
                 A band across the top is Skillsaw: the skills that an AI agent uses for work on each
                 tool. Under it is a second band in two parts: Kiln, the review app for stacks of pull requests,
-                and Lumberyard, the live knowledge base with comments and notes on the Skillsaw pages. Both are on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, which is on the bench, generative UI is Marquetry,
+                and Lumberyard, the live knowledge base with comments and notes on the Skillsaw pages. Lumberyard is on the bench. These two bands are not layers of the app. Under them are six stacked layers on top of your Ember app. From the top: the agent harness is Foreman, generative UI is Marquetry,
                 components are Joinery, data views are Lattice, maps are Meridian, search and commands are Scribe, diagrams are Spline, forms are Formwright, behaviour is Switchyard, and domain values
                 are Real Enums and Millwork. Two tall columns cross all six layers: Harnessed for tests and Jig for
                 the component workshop. Under the app is your backend, and Benchdog, for flags, experiments, APM and access control,
@@ -464,101 +547,120 @@
                 both. Between the app and the backend is your contract:
                 OpenAPI, JSON:API or GraphQL. Millwork codegen reads it and feeds the WarpDrive, Millwork,
                 Real Enums, Formwright and Harnessed layers from that one source. A band across the
-                bottom is Till: typed config for the app and the backend. Till is on the bench. Under
+                bottom is Till: typed config for the app and the backend. Under
                 Till is Veneer: your backend renders the Ember app to HTML, then the islands boot in the
                 browser. Veneer is on the bench. Under Veneer is Truss: constraints, rules and step
-                pipelines for the app and the backend, with an explanation of each solve. Truss is on
-                the bench. Under Truss is Railyard: it deploys the backend services to Railway, with an
-                environment for each pull request. Railyard is on the bench.
+                pipelines for the app and the backend, with an explanation of each solve. Under Truss is Inlay: co-edited
+                documents on records that Dovetail syncs. Under Inlay is Biscuit: connectors from the
+                app and its agents to the services of a team. Biscuit is on the bench. Under Biscuit is
+                Ledger: event sourcing on the server, with the Ember app as its client. Under Ledger is
+                Railyard: it deploys the backend services to Railway, with an environment for each pull
+                request. Railyard is on the bench.
               </desc>
-              <g class="layer" style="--tint: var(--skillsaw)">
+              <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent skills</text>
                 <text class="name" x="230" y="40">Skillsaw</text>
-                <text class="note" x="364" y="39">plans, decisions, reviews and walkthroughs for each tool</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--kiln)">
+                <text class="note" x="364" y="39">each phase, from the plan to the rollout</text>
+                <image href="images/logos/skillsaw.svg" x="198" y="20" width="24" height="24" />
+              </a>
+              <a class="layer" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
                 <rect x="0" y="84" width="370" height="64" rx="12" />
                 <text class="job" x="24" y="122">Review</text>
                 <text class="name" x="230" y="124">Kiln</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--lumberyard)">
+                <image href="images/logos/kiln.svg" x="198" y="104" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#lumberyard" aria-label="Lumberyard" style="--tint: var(--lumberyard)">
                 <rect x="390" y="84" width="370" height="64" rx="12" />
                 <text class="job" x="414" y="122">Live docs</text>
                 <text class="name" x="560" y="124">Lumberyard</text>
-              </g>
+                <image href="images/logos/lumberyard.svg" x="528" y="104" width="24" height="24" />
+              </a>
               <g transform="translate(0 168)">
-              <g class="layer planned" style="--tint: var(--foreman)">
+              <a class="layer" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="38">Agent harness</text>
                 <text class="name" x="230" y="40">Foreman</text>
                 <text class="note" x="364" y="39">chat, voice and tools</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-marquetry)">
+                <image href="images/logos/foreman.svg" x="198" y="20" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ember-marquetry" aria-label="Marquetry" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="76" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="114">Generative UI</text>
                 <text class="name" x="230" y="116">Marquetry</text>
                 <text class="note" x="364" y="115">a model lays out the parts</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-joinery)">
+                <image href="images/logos/ember-marquetry.svg" x="198" y="96" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ember-joinery" aria-label="Joinery" style="--tint: var(--ember-joinery)">
                 <rect x="0" y="152" width="540" height="290" rx="12" />
                 <text class="job" x="24" y="302">Components</text>
                 <text class="name" x="230" y="190">Joinery</text>
                 <text class="note" x="364" y="189">shadcn/ui, accessible</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-lattice)">
+                <image href="images/logos/ember-joinery.svg" x="198" y="170" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ember-lattice" aria-label="Lattice" style="--tint: var(--ember-lattice)">
                 <rect x="212" y="208" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="241">Lattice</text>
+                <text class="name" x="246" y="241">Lattice</text>
                 <text class="note" x="364" y="240">lists, tables, boards</text>
-              </g>
-              <g class="layer" style="--tint: var(--meridian)">
+                <image href="images/logos/ember-lattice.svg" x="220" y="224" width="20" height="20" />
+              </a>
+              <a class="layer" href="#meridian" aria-label="Meridian" style="--tint: var(--meridian)">
                 <rect x="212" y="266" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="299">Meridian</text>
+                <text class="name" x="246" y="299">Meridian</text>
                 <text class="note" x="364" y="298">maps, places, routes</text>
-              </g>
-              <g class="layer" style="--tint: var(--scribe)">
+                <image href="images/logos/meridian.svg" x="220" y="282" width="20" height="20" />
+              </a>
+              <a class="layer" href="#scribe" aria-label="Scribe" style="--tint: var(--scribe)">
                 <rect x="212" y="324" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="357">Scribe</text>
+                <text class="name" x="246" y="357">Scribe</text>
                 <text class="note" x="364" y="356">search, commands</text>
-              </g>
-              <g class="layer" style="--tint: var(--spline)">
+                <image href="images/logos/scribe.svg" x="220" y="340" width="20" height="20" />
+              </a>
+              <a class="layer" href="#spline" aria-label="Spline" style="--tint: var(--spline)">
                 <rect x="212" y="382" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="415">Spline</text>
+                <text class="name" x="246" y="415">Spline</text>
                 <text class="note" x="364" y="414">flowcharts, diagrams</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-formwright)">
+                <image href="images/logos/spline.svg" x="220" y="398" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-formwright" aria-label="Formwright" style="--tint: var(--ember-formwright)">
                 <rect x="0" y="454" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="492">Forms</text>
                 <text class="name" x="230" y="494">Formwright</text>
                 <text class="note" x="364" y="493">fields, errors, saves</text>
-              </g>
-              <g class="layer" style="--tint: var(--switchyard)">
+                <image href="images/logos/ember-formwright.svg" x="198" y="474" width="24" height="24" />
+              </a>
+              <a class="layer" href="#switchyard" aria-label="Switchyard" style="--tint: var(--switchyard)">
                 <rect x="0" y="530" width="540" height="64" rx="12" />
                 <text class="job" x="24" y="568">Behaviour</text>
                 <text class="name" x="230" y="570">Switchyard</text>
                 <text class="note" x="364" y="569">statecharts as classes</text>
-              </g>
-              <g class="layer" style="--tint: var(--real-enums)">
+                <image href="images/logos/switchyard.svg" x="198" y="550" width="24" height="24" />
+              </a>
+              <a class="layer" href="#real-enums" aria-label="Real Enums" style="--tint: var(--real-enums)">
                 <rect x="0" y="606" width="540" height="116" rx="12" />
                 <text class="job" x="24" y="669">Domain values</text>
                 <text class="name" x="230" y="644">Real Enums</text>
                 <text class="note" x="364" y="643">enums as classes</text>
-              </g>
-              <g class="layer" style="--tint: var(--millwork)">
+                <image href="images/logos/real-enums.svg" x="198" y="624" width="24" height="24" />
+              </a>
+              <a class="layer" href="#millwork" aria-label="Millwork" style="--tint: var(--millwork)">
                 <rect x="212" y="662" width="320" height="50" rx="9" />
-                <text class="name" x="230" y="695">Millwork</text>
+                <text class="name" x="246" y="695">Millwork</text>
                 <text class="note" x="364" y="694">money, dates, shapes</text>
-              </g>
-              <g class="layer" style="--tint: var(--harnessed)">
+                <image href="images/logos/millwork.svg" x="220" y="678" width="20" height="20" />
+              </a>
+              <a class="layer" href="#harnessed" aria-label="Harnessed" style="--tint: var(--harnessed)">
                 <rect x="560" y="0" width="90" height="722" rx="12" />
                 <text class="name" transform="translate(612 361) rotate(-90)" text-anchor="middle">Harnessed</text>
                 <text class="job" transform="translate(636 361) rotate(-90)" text-anchor="middle">tests</text>
-              </g>
-              <g class="layer" style="--tint: var(--jig)">
+                <image href="images/logos/harnessed.svg" x="591" y="14" width="28" height="28" />
+              </a>
+              <a class="layer" href="#jig" aria-label="Jig" style="--tint: var(--jig)">
                 <rect x="670" y="0" width="90" height="722" rx="12" />
                 <text class="name" transform="translate(722 361) rotate(-90)" text-anchor="middle">Jig</text>
                 <text class="job" transform="translate(746 361) rotate(-90)" text-anchor="middle">workshop</text>
-              </g>
+                <image href="images/logos/jig.svg" x="701" y="14" width="28" height="28" />
+              </a>
               <g class="base">
                 <rect x="0" y="742" width="540" height="64" rx="12" />
                 <text x="270" y="780" text-anchor="middle">Your Ember app · WarpDrive or any data layer</text>
@@ -570,122 +672,175 @@
               </g>
               <g class="base">
                 <rect x="0" y="910" width="540" height="64" rx="12" />
-                <text x="270" y="948" text-anchor="middle">Your backend · Rails, Django or Node</text>
+                <text x="270" y="933" text-anchor="middle">Your backend</text>
+                <a class="host" href="?on=rails#libraries" aria-label="Rails: the tools that work on it"><image href="images/hosts/rails.svg" x="106" y="943" width="22" height="22" /><title>Rails</title></a>
+                <a class="host" href="?on=django#libraries" aria-label="Django: the tools that work on it"><image href="images/hosts/django.svg" x="140" y="943" width="22" height="22" /><title>Django</title></a>
+                <a class="host" href="?on=fastapi#libraries" aria-label="FastAPI: the tools that work on it"><image href="images/hosts/fastapi.svg" x="174" y="943" width="22" height="22" /><title>FastAPI</title></a>
+                <a class="host" href="?on=flask#libraries" aria-label="Flask: the tools that work on it"><image href="images/hosts/flask.svg" x="208" y="943" width="22" height="22" /><title>Flask</title></a>
+                <a class="host" href="?on=laravel#libraries" aria-label="Laravel: the tools that work on it"><image href="images/hosts/laravel.svg" x="242" y="943" width="22" height="22" /><title>Laravel</title></a>
+                <a class="host" href="?on=node#libraries" aria-label="Node: the tools that work on it"><image href="images/hosts/node.svg" x="276" y="943" width="22" height="22" /><title>Node</title></a>
+                <a class="host" href="?on=nextjs#libraries" aria-label="Next.js: the tools that work on it"><image href="images/hosts/nextjs.svg" x="310" y="943" width="22" height="22" /><title>Next.js</title></a>
+                <a class="host" href="?on=spring#libraries" aria-label="Spring Boot: the tools that work on it"><image href="images/hosts/spring.svg" x="344" y="943" width="22" height="22" /><title>Spring Boot</title></a>
+                <a class="host" href="?on=aspnet#libraries" aria-label="ASP.NET Core: the tools that work on it"><image href="images/hosts/aspnet.svg" x="378" y="943" width="22" height="22" /><title>ASP.NET Core</title></a>
+                <a class="host" href="?on=go#libraries" aria-label="Go: the tools that work on it"><image href="images/hosts/go.svg" x="412" y="943" width="22" height="22" /><title>Go</title></a>
               </g>
-              <g class="layer" style="--tint: var(--dovetail)">
+              <a class="layer" href="#dovetail" aria-label="Dovetail" style="--tint: var(--dovetail)">
                 <rect x="560" y="742" width="90" height="232" rx="12" />
                 <text class="name" transform="translate(612 858) rotate(-90)" text-anchor="middle">Dovetail</text>
                 <text class="job" transform="translate(636 858) rotate(-90)" text-anchor="middle">sync</text>
-              </g>
-              <g class="layer" style="--tint: var(--benchdog)">
+                <image href="images/logos/dovetail.svg" x="591" y="756" width="28" height="28" />
+              </a>
+              <a class="layer" href="#benchdog" aria-label="Benchdog" style="--tint: var(--benchdog)">
                 <rect x="670" y="742" width="90" height="232" rx="12" />
                 <text class="name" transform="translate(722 858) rotate(-90)" text-anchor="middle">Benchdog</text>
                 <text class="job" transform="translate(746 858) rotate(-90)" text-anchor="middle">flags · APM · access</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--till)">
+                <image href="images/logos/benchdog.svg" x="701" y="756" width="28" height="28" />
+              </a>
+              <a class="layer" href="#till" aria-label="Till" style="--tint: var(--till)">
                 <rect x="0" y="994" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1032">Config</text>
                 <text class="name" x="230" y="1034">Till</text>
                 <text class="note" x="364" y="1033">typed config for the app and the backend</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--veneer)">
+                <image href="images/logos/till.svg" x="198" y="1014" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#veneer" aria-label="Veneer" style="--tint: var(--veneer)">
                 <rect x="0" y="1078" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1116">Server rendering</text>
                 <text class="name" x="230" y="1118">Veneer</text>
                 <text class="note" x="364" y="1117">the backend renders the app, then the islands boot</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--truss)">
+                <image href="images/logos/veneer.svg" x="198" y="1098" width="24" height="24" />
+              </a>
+              <a class="layer" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1162" width="760" height="64" rx="12" />
                 <text class="job" x="24" y="1200">Rules</text>
                 <text class="name" x="230" y="1202">Truss</text>
                 <text class="note" x="364" y="1201">constraints, rules and pipelines that explain each solve</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--railyard)">
+                <image href="images/logos/truss.svg" x="198" y="1182" width="24" height="24" />
+              </a>
+              <a class="layer" href="#inlay" aria-label="Inlay" style="--tint: var(--inlay)">
                 <rect x="0" y="1246" width="760" height="64" rx="12" />
-                <text class="job" x="24" y="1284">Deploy</text>
-                <text class="name" x="230" y="1286">Railyard</text>
-                <text class="note" x="364" y="1285">deploys the backend to Railway, with an environment for each pull request</text>
-              </g>
+                <text class="job" x="24" y="1284">Documents</text>
+                <text class="name" x="230" y="1286">Inlay</text>
+                <text class="note" x="364" y="1285">co-edited documents on records that Dovetail syncs</text>
+                <image href="images/logos/inlay.svg" x="198" y="1266" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#biscuit" aria-label="Biscuit" style="--tint: var(--biscuit)">
+                <rect x="0" y="1330" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1368">Connectors</text>
+                <text class="name" x="230" y="1370">Biscuit</text>
+                <text class="note" x="364" y="1369">typed tools and a data mirror for the services of a team</text>
+                <image href="images/logos/biscuit.svg" x="198" y="1350" width="24" height="24" />
+              </a>
+              <a class="layer" href="#ledger" aria-label="Ledger" style="--tint: var(--ledger)">
+                <rect x="0" y="1414" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1452">Event sourcing</text>
+                <text class="name" x="230" y="1454">Ledger</text>
+                <text class="note" x="364" y="1453">events on the server, live entities in the app</text>
+                <image href="images/logos/ledger.svg" x="198" y="1434" width="24" height="24" />
+              </a>
+              <a class="layer planned" href="#railyard" aria-label="Railyard" style="--tint: var(--railyard)">
+                <rect x="0" y="1498" width="760" height="64" rx="12" />
+                <text class="job" x="24" y="1536">Deploy</text>
+                <text class="name" x="230" y="1538">Railyard</text>
+                <text class="note" x="364" y="1537">deploys to Railway, an environment for each pull request</text>
+                <image href="images/logos/railyard.svg" x="198" y="1518" width="24" height="24" />
+              </a>
               </g>
             </svg>
-            <svg class="fit fit-narrow" viewBox="0 0 360 1550" role="img" aria-labelledby="fit-svg-title-n">
-              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base, both on the bench, then six layers from Foreman, the agent harness on the bench, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, on the bench, Veneer for server rendering, on the bench, Truss for constraints and rules, on the bench, and Railyard for deploys to Railway at the bottom, on the bench</title>
-              <g class="layer" style="--tint: var(--skillsaw)">
+            <svg class="fit fit-narrow" viewBox="0 0 360 1754" role="group" aria-labelledby="fit-svg-title-n">
+              <title id="fit-svg-title-n">How the Ember Workbench tools fit together: Skillsaw, the agent skills for work on each tool, Kiln, the review app for stacks of pull requests, and Lumberyard, the live knowledge base on the bench, then six layers from Foreman, the agent harness, and Marquetry and Joinery with Lattice, Meridian, Scribe and Spline, through Formwright and Switchyard, down to Real Enums and Millwork, then Harnessed and Jig across every layer, on top of your Ember app, with your contract under it, which Millwork codegen turns into the WarpDrive, Millwork, Real Enums, Formwright and Harnessed layers, then your backend, Benchdog across the app and the backend, Dovetail for live and offline sync across the app and the backend, and Till for typed config under them, Veneer for server rendering, on the bench, Truss for constraints and rules, Inlay for co-edited documents, Biscuit for connectors, on the bench, Ledger for event sourcing, and Railyard for deploys to Railway, at the bottom, on the bench</title>
+              <a class="layer" href="#skillsaw" aria-label="Skillsaw" style="--tint: var(--skillsaw)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent skills · every tool</text>
-                <text class="name" x="18" y="47">Skillsaw</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--kiln)">
+                <text class="name" x="44" y="47">Skillsaw</text>
+                <image href="images/logos/skillsaw.svg" x="18" y="30" width="20" height="20" />
+              </a>
+              <a class="layer" href="#kiln" aria-label="Kiln" style="--tint: var(--kiln)">
                 <rect x="0" y="68" width="175" height="58" rx="12" />
                 <text class="job" x="18" y="90">Review</text>
-                <text class="name" x="18" y="115">Kiln</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--lumberyard)">
+                <text class="name" x="44" y="115">Kiln</text>
+                <image href="images/logos/kiln.svg" x="18" y="98" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#lumberyard" aria-label="Lumberyard" style="--tint: var(--lumberyard)">
                 <rect x="185" y="68" width="175" height="58" rx="12" />
                 <text class="job" x="203" y="90">Live docs</text>
-                <text class="name" x="203" y="115">Lumberyard</text>
-              </g>
+                <text class="name" x="229" y="115">Lumberyard</text>
+                <image href="images/logos/lumberyard.svg" x="203" y="98" width="20" height="20" />
+              </a>
               <g transform="translate(0 144)">
-              <g class="layer planned" style="--tint: var(--foreman)">
+              <a class="layer" href="#foreman" aria-label="Foreman" style="--tint: var(--foreman)">
                 <rect x="0" y="0" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="22">Agent harness · in the app</text>
-                <text class="name" x="18" y="47">Foreman</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-marquetry)">
+                <text class="name" x="44" y="47">Foreman</text>
+                <image href="images/logos/foreman.svg" x="18" y="30" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-marquetry" aria-label="Marquetry" style="--tint: var(--ember-marquetry)">
                 <rect x="0" y="68" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="90">Generative UI</text>
-                <text class="name" x="18" y="115">Marquetry</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-joinery)">
+                <text class="name" x="44" y="115">Marquetry</text>
+                <image href="images/logos/ember-marquetry.svg" x="18" y="98" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-joinery" aria-label="Joinery" style="--tint: var(--ember-joinery)">
                 <rect x="0" y="136" width="360" height="252" rx="12" />
                 <text class="job" x="18" y="158">Components</text>
-                <text class="name" x="18" y="183">Joinery</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-lattice)">
+                <text class="name" x="44" y="183">Joinery</text>
+                <image href="images/logos/ember-joinery.svg" x="18" y="166" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-lattice" aria-label="Lattice" style="--tint: var(--ember-lattice)">
                 <rect x="8" y="196" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="224">Lattice</text>
-              </g>
-              <g class="layer" style="--tint: var(--meridian)">
+                <text class="name" x="44" y="224">Lattice</text>
+                <image href="images/logos/ember-lattice.svg" x="18" y="207" width="20" height="20" />
+              </a>
+              <a class="layer" href="#meridian" aria-label="Meridian" style="--tint: var(--meridian)">
                 <rect x="8" y="244" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="272">Meridian</text>
-              </g>
-              <g class="layer" style="--tint: var(--scribe)">
+                <text class="name" x="44" y="272">Meridian</text>
+                <image href="images/logos/meridian.svg" x="18" y="255" width="20" height="20" />
+              </a>
+              <a class="layer" href="#scribe" aria-label="Scribe" style="--tint: var(--scribe)">
                 <rect x="8" y="292" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="320">Scribe</text>
-              </g>
-              <g class="layer" style="--tint: var(--spline)">
+                <text class="name" x="44" y="320">Scribe</text>
+                <image href="images/logos/scribe.svg" x="18" y="303" width="20" height="20" />
+              </a>
+              <a class="layer" href="#spline" aria-label="Spline" style="--tint: var(--spline)">
                 <rect x="8" y="340" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="368">Spline</text>
-              </g>
-              <g class="layer" style="--tint: var(--ember-formwright)">
+                <text class="name" x="44" y="368">Spline</text>
+                <image href="images/logos/spline.svg" x="18" y="351" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ember-formwright" aria-label="Formwright" style="--tint: var(--ember-formwright)">
                 <rect x="0" y="398" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="420">Forms</text>
-                <text class="name" x="18" y="445">Formwright</text>
-              </g>
-              <g class="layer" style="--tint: var(--switchyard)">
+                <text class="name" x="44" y="445">Formwright</text>
+                <image href="images/logos/ember-formwright.svg" x="18" y="428" width="20" height="20" />
+              </a>
+              <a class="layer" href="#switchyard" aria-label="Switchyard" style="--tint: var(--switchyard)">
                 <rect x="0" y="466" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="488">Behaviour</text>
-                <text class="name" x="18" y="513">Switchyard</text>
-              </g>
-              <g class="layer" style="--tint: var(--real-enums)">
+                <text class="name" x="44" y="513">Switchyard</text>
+                <image href="images/logos/switchyard.svg" x="18" y="496" width="20" height="20" />
+              </a>
+              <a class="layer" href="#real-enums" aria-label="Real Enums" style="--tint: var(--real-enums)">
                 <rect x="0" y="534" width="360" height="108" rx="12" />
                 <text class="job" x="18" y="556">Domain values</text>
-                <text class="name" x="18" y="581">Real Enums</text>
-              </g>
-              <g class="layer" style="--tint: var(--millwork)">
+                <text class="name" x="44" y="581">Real Enums</text>
+                <image href="images/logos/real-enums.svg" x="18" y="564" width="20" height="20" />
+              </a>
+              <a class="layer" href="#millwork" aria-label="Millwork" style="--tint: var(--millwork)">
                 <rect x="8" y="594" width="344" height="40" rx="9" />
-                <text class="name" x="18" y="622">Millwork</text>
-              </g>
-              <g class="layer" style="--tint: var(--harnessed)">
+                <text class="name" x="44" y="622">Millwork</text>
+                <image href="images/logos/millwork.svg" x="18" y="605" width="20" height="20" />
+              </a>
+              <a class="layer" href="#harnessed" aria-label="Harnessed" style="--tint: var(--harnessed)">
                 <rect x="0" y="660" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="682">Tests · every layer</text>
-                <text class="name" x="18" y="707">Harnessed</text>
-              </g>
-              <g class="layer" style="--tint: var(--jig)">
+                <text class="name" x="44" y="707">Harnessed</text>
+                <image href="images/logos/harnessed.svg" x="18" y="690" width="20" height="20" />
+              </a>
+              <a class="layer" href="#jig" aria-label="Jig" style="--tint: var(--jig)">
                 <rect x="0" y="728" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="750">Workshop · every layer</text>
-                <text class="name" x="18" y="775">Jig</text>
-              </g>
+                <text class="name" x="44" y="775">Jig</text>
+                <image href="images/logos/jig.svg" x="18" y="758" width="20" height="20" />
+              </a>
               <g class="base">
                 <rect x="0" y="804" width="360" height="58" rx="12" />
                 <text x="180" y="838" text-anchor="middle">Your Ember app</text>
@@ -697,38 +852,72 @@
               </g>
               <g class="base">
                 <rect x="0" y="940" width="360" height="58" rx="12" />
-                <text x="180" y="974" text-anchor="middle">Your backend</text>
+                <text x="180" y="961" text-anchor="middle">Your backend</text>
+                <a class="host" href="?on=rails#libraries" aria-label="Rails: the tools that work on it"><image href="images/hosts/rails.svg" x="45" y="970" width="18" height="18" /><title>Rails</title></a>
+                <a class="host" href="?on=django#libraries" aria-label="Django: the tools that work on it"><image href="images/hosts/django.svg" x="73" y="970" width="18" height="18" /><title>Django</title></a>
+                <a class="host" href="?on=fastapi#libraries" aria-label="FastAPI: the tools that work on it"><image href="images/hosts/fastapi.svg" x="101" y="970" width="18" height="18" /><title>FastAPI</title></a>
+                <a class="host" href="?on=flask#libraries" aria-label="Flask: the tools that work on it"><image href="images/hosts/flask.svg" x="129" y="970" width="18" height="18" /><title>Flask</title></a>
+                <a class="host" href="?on=laravel#libraries" aria-label="Laravel: the tools that work on it"><image href="images/hosts/laravel.svg" x="157" y="970" width="18" height="18" /><title>Laravel</title></a>
+                <a class="host" href="?on=node#libraries" aria-label="Node: the tools that work on it"><image href="images/hosts/node.svg" x="185" y="970" width="18" height="18" /><title>Node</title></a>
+                <a class="host" href="?on=nextjs#libraries" aria-label="Next.js: the tools that work on it"><image href="images/hosts/nextjs.svg" x="213" y="970" width="18" height="18" /><title>Next.js</title></a>
+                <a class="host" href="?on=spring#libraries" aria-label="Spring Boot: the tools that work on it"><image href="images/hosts/spring.svg" x="241" y="970" width="18" height="18" /><title>Spring Boot</title></a>
+                <a class="host" href="?on=aspnet#libraries" aria-label="ASP.NET Core: the tools that work on it"><image href="images/hosts/aspnet.svg" x="269" y="970" width="18" height="18" /><title>ASP.NET Core</title></a>
+                <a class="host" href="?on=go#libraries" aria-label="Go: the tools that work on it"><image href="images/hosts/go.svg" x="297" y="970" width="18" height="18" /><title>Go</title></a>
               </g>
-              <g class="layer" style="--tint: var(--benchdog)">
+              <a class="layer" href="#benchdog" aria-label="Benchdog" style="--tint: var(--benchdog)">
                 <rect x="0" y="1008" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1030">Flags · APM · access · app and backend</text>
-                <text class="name" x="18" y="1055">Benchdog</text>
-              </g>
-              <g class="layer" style="--tint: var(--dovetail)">
+                <text class="name" x="44" y="1055">Benchdog</text>
+                <image href="images/logos/benchdog.svg" x="18" y="1038" width="20" height="20" />
+              </a>
+              <a class="layer" href="#dovetail" aria-label="Dovetail" style="--tint: var(--dovetail)">
                 <rect x="0" y="1076" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1098">Sync · app and backend</text>
-                <text class="name" x="18" y="1123">Dovetail</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--till)">
+                <text class="name" x="44" y="1123">Dovetail</text>
+                <image href="images/logos/dovetail.svg" x="18" y="1106" width="20" height="20" />
+              </a>
+              <a class="layer" href="#till" aria-label="Till" style="--tint: var(--till)">
                 <rect x="0" y="1144" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1166">Config · app and backend</text>
-                <text class="name" x="18" y="1191">Till</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--veneer)">
+                <text class="name" x="44" y="1191">Till</text>
+                <image href="images/logos/till.svg" x="18" y="1174" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#veneer" aria-label="Veneer" style="--tint: var(--veneer)">
                 <rect x="0" y="1212" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1234">Server rendering · app and backend</text>
-                <text class="name" x="18" y="1259">Veneer</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--truss)">
+                <text class="name" x="44" y="1259">Veneer</text>
+                <image href="images/logos/veneer.svg" x="18" y="1242" width="20" height="20" />
+              </a>
+              <a class="layer" href="#truss" aria-label="Truss" style="--tint: var(--truss)">
                 <rect x="0" y="1280" width="360" height="58" rx="12" />
                 <text class="job" x="18" y="1302">Rules · app and backend</text>
-                <text class="name" x="18" y="1327">Truss</text>
-              </g>
-              <g class="layer planned" style="--tint: var(--railyard)">
+                <text class="name" x="44" y="1327">Truss</text>
+                <image href="images/logos/truss.svg" x="18" y="1310" width="20" height="20" />
+              </a>
+              <a class="layer" href="#inlay" aria-label="Inlay" style="--tint: var(--inlay)">
                 <rect x="0" y="1348" width="360" height="58" rx="12" />
-                <text class="job" x="18" y="1370">Deploy · backend</text>
-                <text class="name" x="18" y="1395">Railyard</text>
-              </g>
+                <text class="job" x="18" y="1370">Documents · on Dovetail</text>
+                <text class="name" x="44" y="1395">Inlay</text>
+                <image href="images/logos/inlay.svg" x="18" y="1378" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#biscuit" aria-label="Biscuit" style="--tint: var(--biscuit)">
+                <rect x="0" y="1416" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1438">Connectors · app and agents</text>
+                <text class="name" x="44" y="1463">Biscuit</text>
+                <image href="images/logos/biscuit.svg" x="18" y="1446" width="20" height="20" />
+              </a>
+              <a class="layer" href="#ledger" aria-label="Ledger" style="--tint: var(--ledger)">
+                <rect x="0" y="1484" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1506">Event sourcing · app and backend</text>
+                <text class="name" x="44" y="1531">Ledger</text>
+                <image href="images/logos/ledger.svg" x="18" y="1514" width="20" height="20" />
+              </a>
+              <a class="layer planned" href="#railyard" aria-label="Railyard" style="--tint: var(--railyard)">
+                <rect x="0" y="1552" width="360" height="58" rx="12" />
+                <text class="job" x="18" y="1574">Deploy · backend</text>
+                <text class="name" x="44" y="1599">Railyard</text>
+                <image href="images/logos/railyard.svg" x="18" y="1582" width="20" height="20" />
+              </a>
               </g>
             </svg>
             <figcaption>
@@ -745,8 +934,26 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Libraries</p>
-            <h2 id="libraries-title">Libraries for your Ember app</h2>
+            <h2 id="libraries-title">Libraries for your Ember app<a class="section-link" href="#libraries" aria-label="Link to “Libraries for your Ember app”">#</a></h2>
             <p>Add each one with npm. Each one works alone, and they share their types, tokens and harnesses. Each card links to the docs, the code and the package of its library. The plans and the design decisions of all the tools are in one <a href="knowledge-base/">knowledge base</a>.</p>
+            <!-- works-on-filter: written by works-on/collect.mjs; do not edit -->
+            <div class="wo-filter" role="group" aria-labelledby="wo-filter-title" hidden>
+              <div class="wo-filter-head">
+                <p class="wo-filter-title" id="wo-filter-title">Works on your back end</p>
+                <p>Choose a host to see the tools with a package for it.</p>
+              </div>
+              <div class="wo-langs">
+                <div class="wo-lang"><span class="wo-lang-name">Ruby</span><button type="button" class="wo-chip" data-on="rails" aria-pressed="false"><img src="images/hosts/rails.svg" alt="" width="22" height="22" />Rails <span class="wo-chip-count">7<span class="wo-sr"> tools</span></span></button></div>
+                <div class="wo-lang"><span class="wo-lang-name">Python</span><button type="button" class="wo-chip" data-on="django" aria-pressed="false"><img src="images/hosts/django.svg" alt="" width="22" height="22" />Django <span class="wo-chip-count">4<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="fastapi" aria-pressed="false"><img src="images/hosts/fastapi.svg" alt="" width="22" height="22" />FastAPI <span class="wo-chip-count">4<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="flask" aria-pressed="false"><img src="images/hosts/flask.svg" alt="" width="22" height="22" />Flask <span class="wo-chip-count">2<span class="wo-sr"> tools</span></span></button></div>
+                <div class="wo-lang"><span class="wo-lang-name">PHP</span><button type="button" class="wo-chip" data-on="laravel" aria-pressed="false"><img src="images/hosts/laravel.svg" alt="" width="22" height="22" />Laravel <span class="wo-chip-count">2<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="symfony" aria-pressed="false"><img src="images/hosts/symfony.svg" alt="" width="22" height="22" />Symfony <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button></div>
+                <div class="wo-lang"><span class="wo-lang-name">Node</span><button type="button" class="wo-chip" data-on="node" aria-pressed="false"><img src="images/hosts/node.svg" alt="" width="22" height="22" />Node <span class="wo-chip-count">4<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="express" aria-pressed="false"><img src="images/hosts/express.svg" alt="" width="22" height="22" />Express <span class="wo-chip-count">3<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="fastify" aria-pressed="false"><img src="images/hosts/fastify.svg" alt="" width="22" height="22" />Fastify <span class="wo-chip-count">3<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="hono" aria-pressed="false"><img src="images/hosts/hono.svg" alt="" width="22" height="22" />Hono <span class="wo-chip-count">3<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="koa" aria-pressed="false"><img src="images/hosts/koa.svg" alt="" width="22" height="22" />Koa <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="nestjs" aria-pressed="false"><img src="images/hosts/nestjs.svg" alt="" width="22" height="22" />NestJS <span class="wo-chip-count">2<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="nextjs" aria-pressed="false"><img src="images/hosts/nextjs.svg" alt="" width="22" height="22" />Next.js <span class="wo-chip-count">4<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="remix" aria-pressed="false"><img src="images/hosts/remix.svg" alt="" width="22" height="22" />Remix <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="vite" aria-pressed="false"><img src="images/hosts/vite.svg" alt="" width="22" height="22" />Vite <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button><button type="button" class="wo-chip" data-on="edge" aria-pressed="false"><img src="images/hosts/edge.svg" alt="" width="22" height="22" />Edge runtimes <span class="wo-chip-count">2<span class="wo-sr"> tools</span></span></button></div>
+                <div class="wo-lang"><span class="wo-lang-name">Java</span><button type="button" class="wo-chip" data-on="spring" aria-pressed="false"><img src="images/hosts/spring.svg" alt="" width="22" height="22" />Spring Boot <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button></div>
+                <div class="wo-lang"><span class="wo-lang-name">.NET</span><button type="button" class="wo-chip" data-on="aspnet" aria-pressed="false"><img src="images/hosts/aspnet.svg" alt="" width="22" height="22" />ASP.NET Core <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button></div>
+                <div class="wo-lang"><span class="wo-lang-name">Go</span><button type="button" class="wo-chip" data-on="go" aria-pressed="false"><img src="images/hosts/go.svg" alt="" width="22" height="22" />Go <span class="wo-chip-count">1<span class="wo-sr"> tools</span></span></button></div>
+              </div>
+              <p class="wo-result" role="status"></p>
+            </div>
+            <!-- /works-on-filter -->
           </div>
           <div class="groups">
           <div class="group" data-group="forms">
@@ -793,6 +1000,37 @@
                     aria-invalid, dirty state and nested saves. You can use any Standard Schema validator
                     and any data layer.
                   </p>
+                  <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="express fastify koa nestjs nextjs hono edge rails django fastapi flask laravel symfony spring aspnet go redis postgres mysql activerecord sqlalchemy efcore" data-site="https://ember-workbench.dev/formwright/">
+                    <p class="wo-card-label" id="wo-ember-formwright">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-ember-formwright">
+                      <li data-host="express" data-package="@ember-formwright/idempotency-express"><img src="images/hosts/express.svg" alt="Express" title="Express" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastify" data-package="@ember-formwright/idempotency-fastify"><img src="images/hosts/fastify.svg" alt="Fastify" title="Fastify" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="koa" data-package="@ember-formwright/idempotency-koa"><img src="images/hosts/koa.svg" alt="Koa" title="Koa" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="nestjs" data-package="@ember-formwright/idempotency-nest"><img src="images/hosts/nestjs.svg" alt="NestJS" title="NestJS" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="nextjs" data-package="@ember-formwright/idempotency-next"><img src="images/hosts/nextjs.svg" alt="Next.js" title="Next.js" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="hono" data-package="@ember-formwright/idempotency"><img src="images/hosts/hono.svg" alt="Hono" title="Hono" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="edge" data-package="@ember-formwright/idempotency"><img src="images/hosts/edge.svg" alt="Edge runtimes" title="Edge runtimes" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="rails" data-package="formwright-idempotency" hidden><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="django" data-package="formwright-idempotency" hidden><img src="images/hosts/django.svg" alt="Django" title="Django" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastapi" data-package="formwright-idempotency" hidden><img src="images/hosts/fastapi.svg" alt="FastAPI" title="FastAPI" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="flask" data-package="formwright-idempotency" hidden><img src="images/hosts/flask.svg" alt="Flask" title="Flask" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="laravel" data-package="formwright/idempotency-laravel" class="is-next" hidden><img src="images/hosts/laravel.svg" alt="Laravel, next release" title="Laravel · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="symfony" data-package="formwright/idempotency-symfony" class="is-next" hidden><img src="images/hosts/symfony.svg" alt="Symfony, next release" title="Symfony · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="spring" data-package="com.joegaudet.formwright:formwright-idempotency-spring-boot-starter" class="is-next" hidden><img src="images/hosts/spring.svg" alt="Spring Boot, next release" title="Spring Boot · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="aspnet" data-package="Formwright.Idempotency" class="is-next" hidden><img src="images/hosts/aspnet.svg" alt="ASP.NET Core, next release" title="ASP.NET Core · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="go" data-package="github.com/joegaudet/ember-formwright/go/idempotency" class="is-next" hidden><img src="images/hosts/go.svg" alt="Go, next release" title="Go · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="redis" data-package="@ember-formwright/idempotency" hidden><img src="images/hosts/redis.svg" alt="Redis" title="Redis" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="postgres" data-package="@ember-formwright/idempotency" hidden><img src="images/hosts/postgres.svg" alt="Postgres" title="Postgres" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="mysql" data-package="@ember-formwright/idempotency" hidden><img src="images/hosts/mysql.svg" alt="MySQL" title="MySQL" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="activerecord" data-package="formwright-idempotency" hidden><img src="images/hosts/activerecord.svg" alt="Active Record" title="Active Record" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="sqlalchemy" data-package="formwright-idempotency" hidden><img src="images/hosts/sqlalchemy.svg" alt="SQLAlchemy" title="SQLAlchemy" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="efcore" data-package="Formwright.Idempotency.EntityFrameworkCore" class="is-next" hidden><img src="images/hosts/efcore.svg" alt="Entity Framework Core, next release" title="Entity Framework Core · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/formwright/#servers">+15 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                   <ul class="card-links">
                     <li><a href="https://ember-workbench.dev/formwright/">Docs</a></li>
                     <li><a href="https://github.com/joegaudet/ember-formwright">GitHub</a></li>
@@ -816,6 +1054,23 @@
                     features in its parity matrix. A server protocol comes with Node, Rails and Python
                     servers. Sheets run on IronCalc, with live collaboration.
                   </p>
+                  <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="node rails kysely activerecord sqlalchemy postgres mysql sqlite" data-site="https://ember-workbench.dev/lattice/">
+                    <p class="wo-card-label" id="wo-ember-lattice">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-ember-lattice">
+                      <li data-host="node" data-package="@ember-lattice/server"><img src="images/hosts/node.svg" alt="Node" title="Node" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="rails" data-package="lattice-grid"><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="kysely" data-package="@ember-lattice/server" hidden><img src="images/hosts/kysely.svg" alt="Kysely" title="Kysely" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="activerecord" data-package="lattice-grid" hidden><img src="images/hosts/activerecord.svg" alt="Active Record" title="Active Record" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="sqlalchemy" data-package="lattice-grid" hidden><img src="images/hosts/sqlalchemy.svg" alt="SQLAlchemy" title="SQLAlchemy" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="postgres" data-package="@ember-lattice/server" hidden><img src="images/hosts/postgres.svg" alt="Postgres" title="Postgres" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="mysql" data-package="@ember-lattice/server" hidden><img src="images/hosts/mysql.svg" alt="MySQL" title="MySQL" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="sqlite" data-package="@ember-lattice/server" hidden><img src="images/hosts/sqlite.svg" alt="SQLite" title="SQLite" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/lattice/#servers">+6 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                   <ul class="card-links">
                     <li><a href="https://ember-workbench.dev/lattice/">Docs</a></li>
                     <li><a href="https://github.com/joegaudet/ember-lattice">GitHub</a></li>
@@ -856,43 +1111,10 @@
             </div>
           </div>
 
-          <div class="group" data-group="rules">
-            <div class="group-head">
-              <h3>Rules and constraints</h3>
-              <p>Find a valid answer to a hard choice, and see why the other answers are not valid.</p>
-            </div>
-            <div class="cards">
-              <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
-                <div class="hero-link"
-                  ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
-                <div class="card-body">
-                  <div class="card-title">
-                    <img src="images/logos/truss.svg" alt="" width="28" height="28" />
-                    <h4>Truss</h4>
-                    <span class="status">On the bench</span>
-                    <span class="tag-anywhere">Works anywhere</span>
-                  </div>
-                  <p>
-                    Constraints, reactive rules and step pipelines for Ember and Rails, on Google
-                    OR-Tools CP-SAT. The solver runs in the browser as WASM, in Node and in Ruby. A
-                    control plane explains each solve. Three examples show it: a configurator for step
-                    pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
-                    of Foreman agents.
-                  </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
-                  <ul class="card-links">
-                    <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
-                  </ul>
-                </div>
-              </article>
-            </div>
-          </div>
-
           <div class="group" data-group="sync">
             <div class="group-head">
               <h3>Sync</h3>
-              <p>The same data in each tab, online or offline.</p>
+              <p>The same data in each tab, online or offline, and the events that change it.</p>
             </div>
             <div class="cards">
               <article class="card" id="dovetail" data-tool="dovetail" style="--tint: var(--dovetail)">
@@ -910,12 +1132,83 @@
                     Loro or Automerge, with presence, status components and notifications. A Node server and a
                     Rails gem come with it.
                   </p>
+                  <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="rails node hocuspocus liveblocks partykit supabase neon" data-site="https://ember-workbench.dev/dovetail/">
+                    <p class="wo-card-label" id="wo-dovetail">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-dovetail">
+                      <li data-host="rails" data-package="dovetail-rails"><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="node" data-package="@dovetail-ts/server"><img src="images/hosts/node.svg" alt="Node" title="Node" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="hocuspocus" data-package="@dovetail-ts/hocuspocus" hidden><img src="images/hosts/hocuspocus.svg" alt="Hocuspocus" title="Hocuspocus" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="liveblocks" data-package="@dovetail-ts/liveblocks" hidden><img src="images/hosts/liveblocks.svg" alt="Liveblocks" title="Liveblocks" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="partykit" data-package="@dovetail-ts/partykit" hidden><img src="images/hosts/partykit.svg" alt="PartyKit" title="PartyKit" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="supabase" data-package="@dovetail-ts/supabase" hidden><img src="images/hosts/supabase.svg" alt="Supabase" title="Supabase" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="neon" data-package="@dovetail-ts/neon" class="is-next" hidden><img src="images/hosts/neon.svg" alt="Neon, next release" title="Neon · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/dovetail/#servers">+5 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                   <ul class="card-links">
                     <li><a href="https://ember-workbench.dev/dovetail/">Docs</a></li>
                     <li><a href="https://ember-workbench.dev/dovetail/guide/">Guide</a></li>
                     <li><a href="https://ember-workbench.dev/dovetail/stories/">Stories</a></li>
                     <li><a href="https://github.com/joegaudet/dovetail">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@dovetail-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" id="ledger" data-tool="ledger" style="--tint: var(--ledger)">
+                <a class="hero-link" href="https://ember-workbench.dev/ledger/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/ledger.webp" alt="Ledger: event sourcing on the server, with an Ember client" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/ledger.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/ledger/">Ledger</a></h4>
+                  </div>
+                  <p>
+                    Event sourcing on the server, in classes: messages, entities, projections, a store,
+                    handlers, consumers, views and processes. Servers on Rails, Django, FastAPI and Node
+                    keep the events in one SQL table. The Ember app is the client: it runs commands and
+                    shows entities that stay current.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/ledger/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/ledger/guide/">Guide</a></li>
+                    <li><a href="https://github.com/joegaudet/ledger">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@ledger-ts/ember">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="documents">
+            <div class="group-head">
+              <h3>Documents</h3>
+              <p>Boards, outlines, slides and more, which many people edit at the same time.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="inlay" data-tool="inlay" style="--tint: var(--inlay)">
+                <a class="hero-link" href="https://ember-workbench.dev/inlay/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/inlay.webp" alt="Inlay: co-edited documents for Ember" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/inlay.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/inlay/">Inlay</a></h4>
+                  </div>
+                  <p>
+                    Co-edited documents for Ember: boards, outlines, code, whiteboards, slides, polls,
+                    forms, maps and sheets. Each document is a set of records with a string rank. The
+                    records sync through a Dovetail CRDT engine: Yjs, Loro or Automerge.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/inlay/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/inlay/guide/">Guide</a></li>
+                    <li><a href="https://ember-workbench.dev/inlay/stories/">Stories</a></li>
+                    <li><a href="https://github.com/joegaudet/inlay">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@inlay-ts/core">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -971,6 +1264,40 @@
                     <li><a href="https://ember-workbench.dev/millwork/codegen/">Codegen</a></li>
                     <li><a href="https://github.com/joegaudet/millwork">GitHub</a></li>
                     <li><a href="https://www.npmjs.com/package/@millwork-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="group" data-group="rules">
+            <div class="group-head">
+              <h3>Rules and constraints</h3>
+              <p>Find a valid answer to a hard choice, and see why the other answers are not valid.</p>
+            </div>
+            <div class="cards">
+              <article class="card" id="truss" data-tool="truss" style="--tint: var(--truss)">
+                <a class="hero-link" href="https://ember-workbench.dev/truss/" tabindex="-1" aria-hidden="true"
+                  ><img class="hero-img" src="images/tools/truss.webp" alt="Truss: constraints and rules that explain each solve" width="800" height="420" loading="lazy" decoding="async"
+                /></a>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/truss.svg" alt="" width="28" height="28" />
+                    <h4><a href="https://ember-workbench.dev/truss/">Truss</a></h4>
+                    <span class="tag-anywhere">Works anywhere</span>
+                  </div>
+                  <p>
+                    Constraints, reactive rules and step pipelines for Ember and Rails, on Google
+                    OR-Tools CP-SAT. The solver runs in the browser as WASM, in Node and in Ruby. A
+                    control plane explains each solve. Three examples show it: a configurator for step
+                    pipelines, a rules configurator that answers "why not?", and a scheduler for a fleet
+                    of Foreman agents.
+                  </p>
+                  <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/truss/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/truss/guide/">Guide</a></li>
+                    <li><a href="https://github.com/joegaudet/truss">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@truss-ts/spec">npm</a></li>
                   </ul>
                 </div>
               </article>
@@ -1123,6 +1450,31 @@
                   <p>
                     Search and a command palette for Ember. One Search component works with eight providers, from Typesense and Algolia to Postgres and an in-browser index. The palette has steps, a preview pane, key bindings, undo and history. A command is a class in a registry, so it can use Ember services. Command servers for Rails, Django, FastAPI, Next.js, Node and Laravel use one JSON:API protocol.
                   </p>
+                  <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="rails django fastapi laravel express fastify hono nextjs postgres postgrest meilisearch typesense elasticsearch algolia pinecone browser" data-site="https://ember-workbench.dev/scribe/">
+                    <p class="wo-card-label" id="wo-scribe">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-scribe">
+                      <li data-host="rails" data-package="scribe-rails"><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="django" data-package="scribe-django"><img src="images/hosts/django.svg" alt="Django" title="Django" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastapi" data-package="scribe-fastapi"><img src="images/hosts/fastapi.svg" alt="FastAPI" title="FastAPI" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="laravel" data-package="joegaudet/scribe-laravel"><img src="images/hosts/laravel.svg" alt="Laravel" title="Laravel" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="express" data-package="@scribe-ts/express"><img src="images/hosts/express.svg" alt="Express" title="Express" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastify" data-package="@scribe-ts/fastify"><img src="images/hosts/fastify.svg" alt="Fastify" title="Fastify" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="hono" data-package="@scribe-ts/hono"><img src="images/hosts/hono.svg" alt="Hono" title="Hono" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="nextjs" data-package="@scribe-ts/next"><img src="images/hosts/nextjs.svg" alt="Next.js" title="Next.js" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="postgres" data-package="@scribe-ts/postgres" hidden><img src="images/hosts/postgres.svg" alt="Postgres" title="Postgres" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="postgrest" data-package="@scribe-ts/postgrest" hidden><img src="images/hosts/postgrest.svg" alt="PostgREST" title="PostgREST" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="meilisearch" data-package="@scribe-ts/meilisearch" hidden><img src="images/hosts/meilisearch.svg" alt="Meilisearch" title="Meilisearch" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="typesense" data-package="@scribe-ts/typesense" hidden><img src="images/hosts/typesense.svg" alt="Typesense" title="Typesense" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="elasticsearch" data-package="@scribe-ts/elasticsearch" hidden><img src="images/hosts/elasticsearch.svg" alt="Elasticsearch" title="Elasticsearch" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="algolia" data-package="@scribe-ts/algolia" hidden><img src="images/hosts/algolia.svg" alt="Algolia" title="Algolia" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="pinecone" data-package="@scribe-ts/pinecone" hidden><img src="images/hosts/pinecone.svg" alt="Pinecone" title="Pinecone" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="browser" data-package="@scribe-ts/local" hidden><img src="images/hosts/browser.svg" alt="In the browser" title="In the browser" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/scribe/#servers">+8 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                   <ul class="card-links">
                     <li><a href="https://ember-workbench.dev/scribe/">Docs</a></li>
                     <li><a href="https://ember-workbench.dev/scribe/guide/">Guide</a></li>
@@ -1168,18 +1520,17 @@
           <div class="group" data-group="agents">
             <div class="group-head">
               <h3>AI agents</h3>
-              <p>A harness for the AI agents in your app.</p>
+              <p>A harness for the AI agents in your app, and connectors to the services that they use.</p>
             </div>
             <div class="cards">
               <article class="card" id="foreman" data-tool="foreman" style="--tint: var(--foreman)">
-                <div class="hero-link"
+                <a class="hero-link" href="https://ember-workbench.dev/foreman/" tabindex="-1" aria-hidden="true"
                   ><img class="hero-img" src="images/tools/foreman.webp" alt="Foreman: an agent harness for Ember" width="800" height="420" loading="lazy" decoding="async"
-                /></div>
+                /></a>
                 <div class="card-body">
                   <div class="card-title">
                     <img src="images/logos/foreman.svg" alt="" width="28" height="28" />
-                    <h4>Foreman</h4>
-                    <span class="status">On the bench</span>
+                    <h4><a href="https://ember-workbench.dev/foreman/">Foreman</a></h4>
                   </div>
                   <p>
                     An agent harness for Ember. It connects model providers, open-weight models, agent SDKs
@@ -1187,9 +1538,52 @@
                     generative UI, voice in and out, a skill store, and a registry for tools, rules, skills,
                     agents and MCP servers. Switchyard machines hold all the state.
                   </p>
-                  <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                  <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="rails fastapi node anthropic openai ollama browser postgres sqlite" data-site="https://ember-workbench.dev/foreman/">
+                    <p class="wo-card-label" id="wo-foreman">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-foreman">
+                      <li data-host="rails" data-package="foreman-rails"><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastapi" data-package="foreman-fastapi"><img src="images/hosts/fastapi.svg" alt="FastAPI" title="FastAPI" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="node" data-package="@foreman-ts/server"><img src="images/hosts/node.svg" alt="Node" title="Node" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="anthropic" data-package="@foreman-ts/provider-anthropic" hidden><img src="images/hosts/anthropic.svg" alt="Anthropic" title="Anthropic" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="openai" data-package="@foreman-ts/provider-openai" hidden><img src="images/hosts/openai.svg" alt="OpenAI" title="OpenAI" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="ollama" data-package="@foreman-ts/provider-ollama" hidden><img src="images/hosts/ollama.svg" alt="Ollama" title="Ollama" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="browser" data-package="@foreman-ts/provider-webllm" hidden><img src="images/hosts/browser.svg" alt="In the browser" title="In the browser" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="postgres" data-package="@foreman-ts/store-sql" hidden><img src="images/hosts/postgres.svg" alt="Postgres" title="Postgres" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="sqlite" data-package="@foreman-ts/store-sql" hidden><img src="images/hosts/sqlite.svg" alt="SQLite" title="SQLite" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/foreman/#servers">+6 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                   <ul class="card-links">
+                    <li><a href="https://ember-workbench.dev/foreman/">Docs</a></li>
+                    <li><a href="https://ember-workbench.dev/foreman/guide/">Guide</a></li>
                     <li><a href="https://github.com/joegaudet/foreman">GitHub</a></li>
+                    <li><a href="https://www.npmjs.com/package/@foreman-ts/core">npm</a></li>
+                  </ul>
+                </div>
+              </article>
+              <article class="card" id="biscuit" data-tool="biscuit" style="--tint: var(--biscuit)">
+                <div class="hero-link"
+                  ><img class="hero-img" src="images/tools/biscuit.webp" alt="Biscuit: connectors for agents and Ember apps" width="800" height="420" loading="lazy" decoding="async"
+                /></div>
+                <div class="card-body">
+                  <div class="card-title">
+                    <img src="images/logos/biscuit.svg" alt="" width="28" height="28" />
+                    <h4>Biscuit</h4>
+                    <span class="status">On the bench</span>
+                  </div>
+                  <p>
+                    Connectors for agents and Ember apps. An agent reads and writes GitHub, Slack, Linear,
+                    Notion, Benchdog, Kiln and Lumberyard through typed tools. A Postgres mirror keeps a
+                    linked copy of the data, and you can search it. An Ember app gets typed records, live
+                    updates and UI. Biscuit is a library and a server runtime in the stack of your app,
+                    and your app owns the policy.
+                  </p>
+                  <p class="card-note">Not released yet. Biscuit is a 0.x preview: no connector has run against a live service yet.</p>
+                  <ul class="card-links">
+                    <li><a href="https://github.com/joegaudet/biscuit">GitHub</a></li>
                   </ul>
                 </div>
               </article>
@@ -1203,7 +1597,7 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Apps</p>
-            <h2 id="apps-title">Apps that run beside your app</h2>
+            <h2 id="apps-title">Apps that run beside your app<a class="section-link" href="#apps" aria-label="Link to “Apps that run beside your app”">#</a></h2>
             <p>Each one runs on its own, beside your app. Some also add a package to your app; the guide of each app says which.</p>
           </div>
           <div class="cards kind-cards">
@@ -1224,6 +1618,44 @@
                   OpenTelemetry. Control who can do what with RBAC, ABAC and user management. One
                   dashboard runs all four, on your own servers.
                 </p>
+                <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="rails django fastapi flask express fastify hono nestjs nextjs remix sidekiq celery prisma kysely drizzle redis oidc auth0 clerk workos supabase firebase casbin opa cerbos openfga otel openfeature flipper" data-site="https://ember-workbench.dev/benchdog/">
+                    <p class="wo-card-label" id="wo-benchdog">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-benchdog">
+                      <li data-host="rails" data-package="benchdog-rails"><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="django" data-package="benchdog-django"><img src="images/hosts/django.svg" alt="Django" title="Django" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastapi" data-package="benchdog-fastapi" class="is-next"><img src="images/hosts/fastapi.svg" alt="FastAPI, next release" title="FastAPI · Next release" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="flask" data-package="benchdog-flask"><img src="images/hosts/flask.svg" alt="Flask" title="Flask" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="express" data-package="@benchdog-ts/express"><img src="images/hosts/express.svg" alt="Express" title="Express" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="fastify" data-package="@benchdog-ts/fastify"><img src="images/hosts/fastify.svg" alt="Fastify" title="Fastify" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="hono" data-package="@benchdog-ts/hono"><img src="images/hosts/hono.svg" alt="Hono" title="Hono" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="nestjs" data-package="@benchdog-ts/nestjs"><img src="images/hosts/nestjs.svg" alt="NestJS" title="NestJS" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="nextjs" data-package="@benchdog-ts/next"><img src="images/hosts/nextjs.svg" alt="Next.js" title="Next.js" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="remix" data-package="@benchdog-ts/remix"><img src="images/hosts/remix.svg" alt="Remix" title="Remix" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="sidekiq" data-package="benchdog-sidekiq" hidden><img src="images/hosts/sidekiq.svg" alt="Sidekiq" title="Sidekiq" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="celery" data-package="benchdog-celery" hidden><img src="images/hosts/celery.svg" alt="Celery" title="Celery" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="prisma" data-package="@benchdog-ts/prisma" hidden><img src="images/hosts/prisma.svg" alt="Prisma" title="Prisma" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="kysely" data-package="@benchdog-ts/kysely" hidden><img src="images/hosts/kysely.svg" alt="Kysely" title="Kysely" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="drizzle" data-package="@benchdog-ts/authz-drizzle" hidden><img src="images/hosts/drizzle.svg" alt="Drizzle" title="Drizzle" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="redis" data-package="@benchdog-ts/redis" hidden><img src="images/hosts/redis.svg" alt="Redis" title="Redis" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="oidc" data-package="@benchdog-ts/identity-oidc" hidden><img src="images/hosts/oidc.svg" alt="OpenID Connect" title="OpenID Connect" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="auth0" data-package="@benchdog-ts/identity-auth0" hidden><img src="images/hosts/auth0.svg" alt="Auth0" title="Auth0" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="clerk" data-package="@benchdog-ts/identity-clerk" hidden><img src="images/hosts/clerk.svg" alt="Clerk" title="Clerk" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="workos" data-package="@benchdog-ts/identity-workos" hidden><img src="images/hosts/workos.svg" alt="WorkOS" title="WorkOS" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="supabase" data-package="@benchdog-ts/identity-supabase" hidden><img src="images/hosts/supabase.svg" alt="Supabase" title="Supabase" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="firebase" data-package="@benchdog-ts/identity-firebase" hidden><img src="images/hosts/firebase.svg" alt="Firebase" title="Firebase" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="casbin" data-package="@benchdog-ts/authz-casbin" hidden><img src="images/hosts/casbin.svg" alt="Casbin" title="Casbin" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="opa" data-package="@benchdog-ts/authz-opa" hidden><img src="images/hosts/opa.svg" alt="Open Policy Agent" title="Open Policy Agent" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="cerbos" data-package="@benchdog-ts/authz-cerbos" hidden><img src="images/hosts/cerbos.svg" alt="Cerbos" title="Cerbos" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="openfga" data-package="@benchdog-ts/authz-openfga" hidden><img src="images/hosts/openfga.svg" alt="OpenFGA" title="OpenFGA" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="otel" data-package="@benchdog-ts/otel" hidden><img src="images/hosts/otel.svg" alt="OpenTelemetry" title="OpenTelemetry" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="openfeature" data-package="@benchdog-ts/openfeature" hidden><img src="images/hosts/openfeature.svg" alt="OpenFeature" title="OpenFeature" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="flipper" data-package="benchdog-flipper" hidden><img src="images/hosts/flipper.svg" alt="Flipper" title="Flipper" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/benchdog/#servers">+19 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                 <ul class="card-links">
                   <li><a href="https://ember-workbench.dev/benchdog/guide/">Docs</a></li>
                   <li><a href="https://ember-workbench.dev/benchdog/#demo-title">Demo</a></li>
@@ -1240,7 +1672,6 @@
                 <div class="card-title">
                   <img src="images/logos/kiln.svg" alt="" width="28" height="28" />
                   <h4><a href="https://ember-workbench.dev/kiln/">Kiln</a></h4>
-                  <span class="status">On the bench</span>
                   <span class="tag-anywhere">Works anywhere</span>
                 </div>
                 <p>
@@ -1251,9 +1682,9 @@
                   each item and forecasts in weeks. Kiln is one Ember app, with a desktop app on
                   Electron and a PWA for the web and the phone.
                 </p>
-                <p class="card-note">Not released yet. The guide and the live demo are online. The desktop app comes with the first release.</p>
                 <ul class="card-links">
-                  <li><a href="https://ember-workbench.dev/kiln/guide/">Guide</a></li>
+                  <li><a href="https://ember-workbench.dev/kiln/guide/">Docs</a></li>
+                  <li><a href="https://ember-workbench.dev/kiln/app/">App</a></li>
                   <li><a href="https://ember-workbench.dev/kiln/demo/">Demo</a></li>
                   <li><a href="https://github.com/joegaudet/kiln">GitHub</a></li>
                 </ul>
@@ -1294,7 +1725,7 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Tooling</p>
-            <h2 id="tooling-title">Tooling for your code, your config, your deploys and your agents</h2>
+            <h2 id="tooling-title">Tooling for your code, your config, your deploys and your agents<a class="section-link" href="#tooling" aria-label="Link to “Tooling for your code, your config, your deploys and your agents”">#</a></h2>
             <p>These tools work on your code, its config and its deploys. They do not ship in the app.</p>
           </div>
           <div class="cards kind-cards">
@@ -1320,14 +1751,13 @@
               </div>
             </article>
             <article class="card" id="till" data-tool="till" style="--tint: var(--till)">
-              <div class="hero-link"
+              <a class="hero-link" href="https://ember-workbench.dev/till/" tabindex="-1" aria-hidden="true"
                 ><img class="hero-img" src="images/tools/till.webp" alt="Till: typed config and secrets for each environment" width="800" height="420" loading="lazy" decoding="async"
-              /></div>
+              /></a>
               <div class="card-body">
                 <div class="card-title">
                   <img src="images/logos/till.svg" alt="" width="28" height="28" />
-                  <h4>Till</h4>
-                  <span class="status">On the bench</span>
+                  <h4><a href="https://ember-workbench.dev/till/">Till</a></h4>
                   <span class="tag-anywhere">Works anywhere</span>
                 </div>
                 <p>
@@ -1337,9 +1767,31 @@
                   writes typed code for TypeScript, Ruby and Python, and stops a secret value before
                   it gets into browser code.
                 </p>
-                <p class="card-note">Not released yet. The docs and the packages come with the first release.</p>
+                <!-- works-on-row: written by works-on/collect.mjs; do not edit -->
+                  <div class="wo-card" data-hosts="rails django node nextjs edge vite 1password aws vault gcp azure" data-site="https://ember-workbench.dev/till/">
+                    <p class="wo-card-label" id="wo-till">Works on</p>
+                    <ul class="wo-card-gems" aria-labelledby="wo-till">
+                      <li data-host="rails" data-package="till-rails"><img src="images/hosts/rails.svg" alt="Rails" title="Rails" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="django" data-package="till-django"><img src="images/hosts/django.svg" alt="Django" title="Django" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="node" data-package="@till-ts/node"><img src="images/hosts/node.svg" alt="Node" title="Node" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="nextjs" data-package="@till-ts/next"><img src="images/hosts/nextjs.svg" alt="Next.js" title="Next.js" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="edge" data-package="@till-ts/edge"><img src="images/hosts/edge.svg" alt="Edge runtimes" title="Edge runtimes" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="vite" data-package="@till-ts/vite"><img src="images/hosts/vite.svg" alt="Vite" title="Vite" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="1password" data-package="@till-ts/1password" hidden><img src="images/hosts/1password.svg" alt="1Password" title="1Password" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="aws" data-package="@till-ts/aws" hidden><img src="images/hosts/aws.svg" alt="AWS" title="AWS" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="vault" data-package="@till-ts/vault" hidden><img src="images/hosts/vault.svg" alt="Vault" title="Vault" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="gcp" data-package="@till-ts/gcp" hidden><img src="images/hosts/gcp.svg" alt="Google Cloud" title="Google Cloud" width="20" height="20" loading="lazy" decoding="async" /></li>
+                      <li data-host="azure" data-package="@till-ts/azure" hidden><img src="images/hosts/azure.svg" alt="Azure" title="Azure" width="20" height="20" loading="lazy" decoding="async" /></li>
+                    </ul>
+                    <a class="wo-card-more" href="https://ember-workbench.dev/till/#servers">+5 more<span class="wo-sr"> hosts</span></a>
+                    <p class="wo-pkg" hidden></p>
+                  </div>
+                  <!-- /works-on-row -->
                 <ul class="card-links">
+                  <li><a href="https://ember-workbench.dev/till/">Docs</a></li>
+                  <li><a href="https://ember-workbench.dev/till/guide/">Guide</a></li>
                   <li><a href="https://github.com/joegaudet/till">GitHub</a></li>
+                  <li><a href="https://www.npmjs.com/package/@till-ts/core">npm</a></li>
                 </ul>
               </div>
             </article>
@@ -1363,7 +1815,7 @@
                 </p>
                 <p class="card-note">Not released yet. The docs and the package come with the first release.</p>
                 <ul class="card-links">
-                  <li><a href="https://github.com/joegaudet/railyard">GitHub</a></li>
+                  <li><a href="https://github.com/ember-workbench/railyard">GitHub</a></li>
                 </ul>
               </div>
             </article>
@@ -1378,12 +1830,14 @@
                   <span class="tag-anywhere">Works anywhere</span>
                 </div>
                 <p>
-                  Skills for AI coding agents: code quality, feature one-pager, design review, PRD, ADR
-                  and polish. Other skills cover walkthroughs with a narrated video, and tickets and
-                  backlog triage in Linear, Jira or GitHub Issues. A knowledge base shows all the pages,
-                  and each page links back to it. Each skill has an adaptive interview and makes an HTML
-                  page in the livery of your repo. Skillsaw works in any repo and with any agent. You can
-                  install it only for you, with no change for your team.
+                  Skills for AI coding agents, for each phase of the work: plan the feature, put the
+                  tickets in Linear, Jira or GitHub Issues, build each ticket with a test first, review
+                  and polish the change, prove it with walkthroughs and tests, then roll it out with
+                  checklists. A feature, a quick win and a bug report each take their own path: see
+                  <a href="https://ember-workbench.dev/skillsaw/#workflows">the three workflows</a>. A
+                  knowledge base shows all the pages. Each skill has an adaptive interview and makes an
+                  HTML page in the livery of your repo. Skillsaw works in any repo and with any agent.
+                  You can install it only for you, with no change for your team.
                 </p>
                 <ul class="card-links">
                   <li><a href="https://ember-workbench.dev/skillsaw/">Docs</a></li>
@@ -1401,7 +1855,7 @@
         <div class="container">
           <div class="section-head">
             <p class="eyebrow">Install</p>
-            <h2 id="install-title">Install</h2>
+            <h2 id="install-title">Install<a class="section-link" href="#install" aria-label="Link to “Install”">#</a></h2>
             <p>Add the released libraries to an Ember app, and add the apps and tools that you need. Each one works alone.</p>
           </div>
           <h3 class="install-head">Libraries</h3>
@@ -1421,6 +1875,13 @@ npm i @spline-ts/core @spline-ts/ember
 npm i @ember-lattice/core @ember-lattice/ember
 <span class="c"># live and offline sync</span>
 npm i @dovetail-ts/core @dovetail-ts/ember
+<span class="c"># event sourcing: the Ember client of a Ledger server</span>
+npm i @ledger-ts/ember
+<span class="c"># the spec of a Truss model, for constraints and rules</span>
+npm i @truss-ts/spec
+<span class="c"># the agent harness: the chat in the app</span>
+npm i @foreman-ts/ember
+<span class="c"># Biscuit: not released yet. Connectors for agents and Ember apps.</span>
 <span class="c"># tests</span>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
           </div>
@@ -1434,16 +1895,54 @@ npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formw
             guide for its theme and its server packages.
           </p>
 
+          <h3 class="install-head">Or copy the source in</h3>
+          <div class="terminal">
+            <button class="copy" type="button" data-copy="#install-copy" aria-live="polite">Copy</button>
+            <pre><code id="install-copy"><span class="c"># components and generative UI</span>
+npx ember-joinery add dialog
+npx ember-marquetry add input
+<span class="c"># forms, values and statecharts</span>
+npx ember-formwright add form
+npx @real-enums/cli add warp-drive
+npx @millwork-ts/cli add luxon
+npx @switchyard-ts/cli add announcer
+<span class="c"># maps and places</span>
+npx @meridian-ts/cli add marker
+<span class="c"># search and a command palette</span>
+npx @scribe-ts/cli add search
+<span class="c"># flowcharts, diagrams and charts</span>
+npx @spline-ts/cli add flow
+<span class="c"># grids, lists, boards and sheets (preview)</span>
+npx ember-lattice add grid
+<span class="c"># live and offline sync, and shared documents</span>
+npx @dovetail-ts/cli add editor
+npx @inlay-ts/cli add outline
+<span class="c"># the spec of a Truss model</span>
+npx @truss-ts/cli add spec
+<span class="c"># the agent harness: the chat in the app</span>
+npx @foreman-ts/cli add chat
+<span class="c"># Biscuit and Veneer: not released yet</span>
+<span class="c"># tests</span>
+npx @harnessed-ts/cli add ember</code></pre>
+          </div>
+          <p class="install-note" id="install-copy-note">
+            Each library can also copy its source into your app, as
+            <a href="https://ember-workbench.dev/joinery/">Joinery</a> does. One command copies an item and
+            the files that it imports. It also installs the npm packages that the copy needs. Then the code
+            is yours to change. <code>list</code> shows the items of a library, and <code>add --diff</code>
+            shows what changed in the library since your copy.
+          </p>
+
           <h3 class="install-head">Apps and tooling</h3>
           <div class="terminal">
             <button class="copy" type="button" data-copy="#install-apps" aria-live="polite">Copy</button>
             <pre><code id="install-apps"><span class="c"># Benchdog: feature flags, experiments, APM and access control (also a package on your server)</span>
 npm i @benchdog-ts/ember
-<span class="c"># Kiln: not released yet. The guide and the live demo are online.</span>
 <span class="c"># Lumberyard: not released yet. The demo, the guide and the stories are online.</span>
 <span class="c"># Jig: the workshop, with stories, controls and docs pages</span>
 npx @jig-ts/cli init
-<span class="c"># Till: not released yet. The code is on GitHub.</span>
+<span class="c"># Till: typed config and secrets from one manifest</span>
+npm i -D @till-ts/cli
 <span class="c"># Railyard: not released yet. The code is on GitHub.</span>
 <span class="c"># Skillsaw: skills for your AI coding agent</span>
 npx @skillsaw/cli install</code></pre>
@@ -1461,7 +1960,7 @@ npx @skillsaw/cli install</code></pre>
         <div class="container about">
           <img src="images/joe.webp" alt="Joe Gaudet" width="96" height="96" loading="lazy" />
           <div>
-            <h2 id="about-title">Made by Joe Gaudet</h2>
+            <h2 id="about-title">Made by Joe Gaudet<a class="section-link" href="#about" aria-label="Link to “Made by Joe Gaudet”">#</a></h2>
             <p>
               I am a consulting Staff engineer in Vancouver, BC, and I have shipped software for twenty
               years. I made these tools for my client work.
@@ -1491,16 +1990,20 @@ npx @skillsaw/cli install</code></pre>
 <li><a href="https://ember-workbench.dev/formwright/"><img src="https://ember-workbench.dev/images/logos/ember-formwright.svg" alt="" width="16" height="16">Formwright</a></li>
 <li><a href="https://ember-workbench.dev/lattice/"><img src="https://ember-workbench.dev/images/logos/ember-lattice.svg" alt="" width="16" height="16">Lattice</a></li>
 <li><a href="https://ember-workbench.dev/switchyard/"><img src="https://ember-workbench.dev/images/logos/switchyard.svg" alt="" width="16" height="16">Switchyard</a></li>
-<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/dovetail/"><img src="https://ember-workbench.dev/images/logos/dovetail.svg" alt="" width="16" height="16">Dovetail</a></li>
+<li><a href="https://ember-workbench.dev/ledger/"><img src="https://ember-workbench.dev/images/logos/ledger.svg" alt="" width="16" height="16">Ledger</a></li>
+<li><a href="https://ember-workbench.dev/inlay/"><img src="https://ember-workbench.dev/images/logos/inlay.svg" alt="" width="16" height="16">Inlay</a></li>
 <li><a href="https://ember-workbench.dev/real-enums/"><img src="https://ember-workbench.dev/images/logos/real-enums.svg" alt="" width="16" height="16">Real Enums</a></li>
 <li><a href="https://ember-workbench.dev/millwork/"><img src="https://ember-workbench.dev/images/logos/millwork.svg" alt="" width="16" height="16">Millwork</a></li>
+<li><a href="https://ember-workbench.dev/truss/"><img src="https://ember-workbench.dev/images/logos/truss.svg" alt="" width="16" height="16">Truss</a></li>
 <li><a href="https://ember-workbench.dev/veneer/"><img src="https://ember-workbench.dev/images/logos/veneer.svg" alt="" width="16" height="16">Veneer</a></li>
 <li><a href="https://ember-workbench.dev/marquetry/"><img src="https://ember-workbench.dev/images/logos/ember-marquetry.svg" alt="" width="16" height="16">Marquetry</a></li>
 <li><a href="https://ember-workbench.dev/meridian/"><img src="https://ember-workbench.dev/images/logos/meridian.svg" alt="" width="16" height="16">Meridian</a></li>
 <li><a href="https://ember-workbench.dev/spline/"><img src="https://ember-workbench.dev/images/logos/spline.svg" alt="" width="16" height="16">Spline</a></li>
 <li><a href="https://ember-workbench.dev/scribe/"><img src="https://ember-workbench.dev/images/logos/scribe.svg" alt="" width="16" height="16">Scribe</a></li>
 <li><a href="https://ember-workbench.dev/harnessed/"><img src="https://ember-workbench.dev/images/logos/harnessed.svg" alt="" width="16" height="16">Harnessed</a></li>
+<li><a href="https://ember-workbench.dev/foreman/"><img src="https://ember-workbench.dev/images/logos/foreman.svg" alt="" width="16" height="16">Foreman</a></li>
+<li><a href="https://ember-workbench.dev/biscuit/"><img src="https://ember-workbench.dev/images/logos/biscuit.svg" alt="" width="16" height="16">Biscuit</a></li>
 </ul>
 </div>
 <div class="wb-kind"><span>Apps</span>
@@ -1513,6 +2016,7 @@ npx @skillsaw/cli install</code></pre>
 <div class="wb-kind"><span>Tooling</span>
 <ul class="wb-tools" data-kind="tooling">
 <li><a href="https://ember-workbench.dev/jig/"><img src="https://ember-workbench.dev/images/logos/jig.svg" alt="" width="16" height="16">Jig</a></li>
+<li><a href="https://ember-workbench.dev/till/"><img src="https://ember-workbench.dev/images/logos/till.svg" alt="" width="16" height="16">Till</a></li>
 <li><a href="https://ember-workbench.dev/railyard/"><img src="https://ember-workbench.dev/images/logos/railyard.svg" alt="" width="16" height="16">Railyard</a></li>
 <li><a href="https://ember-workbench.dev/skillsaw/"><img src="https://ember-workbench.dev/images/logos/skillsaw.svg" alt="" width="16" height="16">Skillsaw</a></li>
 </ul>
@@ -1542,5 +2046,9 @@ npx @skillsaw/cli install</code></pre>
         setTimeout(() => (button.textContent = 'Copy'), 2000);
       });
     </script>
+    <!-- The command palette: the search button of the bar, Cmd+K and "/". See command-palette/. -->
+    <script type="module" src="command-palette/boot.js"></script>
+    <!-- The Works on filter: ?on=<host>, the chips of #libraries and the gems of the stack. See works-on/. -->
+    <script type="module" src="works-on/filter.js"></script>
   </body>
 </html>

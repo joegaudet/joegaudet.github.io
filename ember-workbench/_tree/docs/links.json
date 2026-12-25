@@ -6,10 +6,15 @@
       "decisions": [],
       "depends": [],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-1",
         "NFR-3"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The bundle command"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-2": {
@@ -19,9 +24,14 @@
         "WI-1"
       ],
       "issue": null,
+      "max": null,
+      "median": 2,
+      "min": null,
       "reqs": [
         "FR-2"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The bundle record and the publish of changed files"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-3": {
@@ -35,10 +45,15 @@
         "WI-1"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-3",
         "FR-10"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The app script: install button, icon, window and Go menu"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-4": {
@@ -52,11 +67,16 @@
         "WI-3"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-4",
         "FR-5",
         "NFR-1"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The menu bar item, the shortcut, App settings and the signed-in name"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-5": {
@@ -68,10 +88,15 @@
       ],
       "depends": [],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-6",
         "NFR-4"
       ],
+      "state": null,
+      "team": "Skillsaw",
       "title": "Comment mode, part boxes and the Comment button in a page"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-6": {
@@ -85,12 +110,17 @@
         "WI-5"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-6",
         "FR-7",
         "FR-8",
         "NFR-2"
       ],
+      "state": null,
+      "team": "Skillsaw",
       "title": "Custom anchors in the viewer"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-7": {
@@ -105,10 +135,15 @@
         "WI-2"
       ],
       "issue": null,
+      "max": null,
+      "median": 1,
+      "min": null,
       "reqs": [
         "FR-6",
         "FR-10"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "skillsaw 0.6.0 and the comments declaration"
     },
     "prd/2026-12-05-kb-desktop-comments#WI-8": {
@@ -120,10 +155,15 @@
         "WI-7"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-9",
         "NFR-5"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The kb-comments skill"
     },
     "prd/2026-12-05-kb-electron-app#WI-1": {
@@ -134,10 +174,15 @@
       ],
       "depends": [],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-1",
         "FR-2"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Move the core into @ember-workbench/kb"
     },
     "prd/2026-12-05-kb-electron-app#WI-10": {
@@ -147,9 +192,14 @@
         "WI-9"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-13"
       ],
+      "state": null,
+      "team": "skillsaw",
       "title": "figure.code-sample in skillsaw and in the app"
     },
     "prd/2026-12-05-kb-electron-app#WI-11": {
@@ -160,9 +210,14 @@
         "WI-4"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-14"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Planning: plan items, the grids, kb_list, kb_trace and kb_item"
     },
     "prd/2026-12-05-kb-electron-app#WI-12": {
@@ -172,9 +227,14 @@
         "WI-6"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-15"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Parity tests, the import bridge and the artifact link fix"
     },
     "prd/2026-12-05-kb-electron-app#WI-13": {
@@ -184,10 +244,15 @@
         "WI-7"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-16",
         "FR-17"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Desktop features: tray, shortcut, notifications, workbench://"
     },
     "prd/2026-12-05-kb-electron-app#WI-14": {
@@ -203,11 +268,16 @@
         "WI-12"
       ],
       "issue": null,
+      "max": null,
+      "median": 8,
+      "min": null,
       "reqs": [
         "NFR-3",
         "NFR-7",
         "NFR-8"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Packaging, signing, updates, the speed script and the allowlist check"
     },
     "prd/2026-12-05-kb-electron-app#WI-2": {
@@ -220,10 +290,15 @@
         "WI-1"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-1",
         "NFR-2"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The Electron shell: main, preload and the kb:// protocol"
     },
     "prd/2026-12-05-kb-electron-app#WI-3": {
@@ -236,6 +311,9 @@
         "WI-2"
       ],
       "issue": null,
+      "max": null,
+      "median": 8,
+      "min": null,
       "reqs": [
         "FR-1",
         "FR-2",
@@ -243,6 +321,8 @@
         "FR-4",
         "NFR-5"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Reader screens: shell, sidebar, search, Markdown view, watcher"
     },
     "prd/2026-12-05-kb-electron-app#WI-4": {
@@ -259,12 +339,17 @@
         "WI-1"
       ],
       "issue": null,
+      "max": null,
+      "median": 8,
+      "min": null,
       "reqs": [
         "FR-8",
         "FR-10",
         "NFR-1",
         "NFR-6"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The MCP server: read tools, resources, prompts and workbench mcp"
     },
     "prd/2026-12-05-kb-electron-app#WI-5": {
@@ -279,10 +364,15 @@
         "WI-4"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-10",
         "NFR-2"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The .mcpb extension and the loopback HTTP server"
     },
     "prd/2026-12-05-kb-electron-app#WI-6": {
@@ -296,11 +386,16 @@
         "WI-4"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-9",
         "NFR-4",
         "NFR-6"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Comment store, sync and the MCP comment tools"
     },
     "prd/2026-12-05-kb-electron-app#WI-7": {
@@ -317,11 +412,16 @@
         "WI-6"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-5",
         "FR-7",
         "FR-17"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "Comment mode, the composer, the Inbox and Send to Claude"
     },
     "prd/2026-12-05-kb-electron-app#WI-8": {
@@ -335,9 +435,14 @@
         "WI-2"
       ],
       "issue": null,
+      "max": null,
+      "median": 3,
+      "min": null,
       "reqs": [
         "FR-11"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "GitHub device flow and GitHubClient"
     },
     "prd/2026-12-05-kb-electron-app#WI-9": {
@@ -352,11 +457,230 @@
         "WI-8"
       ],
       "issue": null,
+      "max": null,
+      "median": 5,
+      "min": null,
       "reqs": [
         "FR-6",
         "FR-12"
       ],
+      "state": null,
+      "team": "Workbench",
       "title": "The code panel, the stale mark and comments on lines"
+    },
+    "prd/2026-12-12-works-on#WI-1": {
+      "adrs": [],
+      "decisions": [
+        "DEC-1"
+      ],
+      "depends": [],
+      "issue": null,
+      "max": 8,
+      "median": 5,
+      "min": 3,
+      "reqs": [
+        "FR-4"
+      ],
+      "state": null,
+      "team": "Hub",
+      "title": "Draw the host gems in the gem build"
+    },
+    "prd/2026-12-12-works-on#WI-10": {
+      "adrs": [],
+      "decisions": [],
+      "depends": [
+        "WI-2"
+      ],
+      "issue": null,
+      "max": 2,
+      "median": 1,
+      "min": 1,
+      "reqs": [
+        "FR-11"
+      ],
+      "state": null,
+      "team": "Hub",
+      "title": "Write the rule of the rack into BRAND.md"
+    },
+    "prd/2026-12-12-works-on#WI-2": {
+      "adrs": [],
+      "decisions": [
+        "DEC-2",
+        "DEC-3",
+        "DEC-5"
+      ],
+      "depends": [
+        "WI-1"
+      ],
+      "issue": null,
+      "max": 13,
+      "median": 8,
+      "min": 5,
+      "reqs": [
+        "FR-1",
+        "FR-2",
+        "FR-5",
+        "NFR-1",
+        "NFR-2",
+        "NFR-4"
+      ],
+      "state": null,
+      "team": "Hub",
+      "title": "Build the Works on kit with its lock"
+    },
+    "prd/2026-12-12-works-on#WI-3": {
+      "adrs": [],
+      "decisions": [
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-2"
+      ],
+      "issue": null,
+      "max": 5,
+      "median": 3,
+      "min": 2,
+      "reqs": [
+        "FR-3",
+        "NFR-3"
+      ],
+      "state": null,
+      "team": "Hub",
+      "title": "Read the package versions from the registries"
+    },
+    "prd/2026-12-12-works-on#WI-4": {
+      "adrs": [],
+      "decisions": [
+        "DEC-2",
+        "DEC-3",
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-2",
+        "WI-3"
+      ],
+      "issue": null,
+      "max": 5,
+      "median": 3,
+      "min": 2,
+      "reqs": [
+        "FR-1",
+        "FR-2",
+        "FR-3"
+      ],
+      "state": null,
+      "team": "Scribe",
+      "title": "Add the Works on rack to the Scribe site"
+    },
+    "prd/2026-12-12-works-on#WI-5": {
+      "adrs": [],
+      "decisions": [
+        "DEC-2",
+        "DEC-3",
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-4"
+      ],
+      "issue": null,
+      "max": 8,
+      "median": 5,
+      "min": 3,
+      "reqs": [
+        "FR-1",
+        "FR-2",
+        "FR-3"
+      ],
+      "state": null,
+      "team": "Benchdog",
+      "title": "Add the Works on rack to the Benchdog site"
+    },
+    "prd/2026-12-12-works-on#WI-6": {
+      "adrs": [],
+      "decisions": [
+        "DEC-2",
+        "DEC-3",
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-4"
+      ],
+      "issue": null,
+      "max": 8,
+      "median": 5,
+      "min": 3,
+      "reqs": [
+        "FR-1",
+        "FR-2",
+        "FR-3"
+      ],
+      "state": null,
+      "team": "Dovetail, Lattice, Foreman",
+      "title": "Add the Works on rack to the Dovetail, Lattice and Foreman sites"
+    },
+    "prd/2026-12-12-works-on#WI-7": {
+      "adrs": [],
+      "decisions": [
+        "DEC-2",
+        "DEC-3",
+        "DEC-4"
+      ],
+      "depends": [
+        "WI-4"
+      ],
+      "issue": null,
+      "max": 5,
+      "median": 3,
+      "min": 2,
+      "reqs": [
+        "FR-1",
+        "FR-2",
+        "FR-3"
+      ],
+      "state": null,
+      "team": "Formwright, Till",
+      "title": "Add the Works on rack to the Formwright and Till sites"
+    },
+    "prd/2026-12-12-works-on#WI-8": {
+      "adrs": [],
+      "decisions": [
+        "DEC-2"
+      ],
+      "depends": [
+        "WI-4"
+      ],
+      "issue": null,
+      "max": 8,
+      "median": 5,
+      "min": 3,
+      "reqs": [
+        "FR-6",
+        "FR-7",
+        "FR-8"
+      ],
+      "state": null,
+      "team": "Hub",
+      "title": "Show the host gems and the filter on the Workbench page"
+    },
+    "prd/2026-12-12-works-on#WI-9": {
+      "adrs": [],
+      "decisions": [
+        "DEC-6"
+      ],
+      "depends": [
+        "WI-8"
+      ],
+      "issue": null,
+      "max": 8,
+      "median": 5,
+      "min": 3,
+      "reqs": [
+        "FR-9",
+        "FR-10"
+      ],
+      "state": null,
+      "team": "Hub",
+      "title": "Find tools by host in the command palette"
     }
   },
   "pages": {
@@ -436,8 +760,15 @@
       "path": "ember-workbench/_tree/docs/prd/2026-12-05-kb-electron-app/index.html",
       "title": "Workbench Desktop: The Knowledge Base as an Electron App",
       "tracker": null
+    },
+    "prd/2026-12-12-works-on": {
+      "kind": "prd",
+      "onePager": null,
+      "path": "ember-workbench/_tree/docs/prd/2026-12-12-works-on/index.html",
+      "title": "Works On",
+      "tracker": null
     }
   },
   "tracker": null,
-  "version": 1
+  "version": 2
 }
