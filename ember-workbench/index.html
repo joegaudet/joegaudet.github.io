@@ -1877,11 +1877,12 @@ npx @foreman-ts/cli add chat
 npx @harnessed-ts/cli add ember</code></pre>
           </div>
           <p class="install-note" id="install-copy-note">
-            Each library can also copy its source into your app, as
+            Each library except Ledger can also copy its source into your app, as
             <a href="https://ember-workbench.dev/joinery/">Joinery</a> does. One command copies an item and
             the files that it imports. It also installs the npm packages that the copy needs. Then the code
             is yours to change. <code>list</code> shows the items of a library, and <code>add --diff</code>
-            shows what changed in the library since your copy.
+            shows what changed in the library since your copy. Ledger has no copy command, because it runs
+            on your server. Install its Ember client with npm, as above.
           </p>
 
           <h3 class="install-head">Apps and tooling</h3>

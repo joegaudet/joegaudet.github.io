@@ -11,7 +11,9 @@
 // (#tooling, it works on the code, its config or its agents, and does not ship in the app).
 // Only a library has a `group`: the `data-group` of its job group in #libraries.
 // Only a library has a `copy`: the command that copies an item of its source into an app (the copy
-// CLI of the library). #install-copy shows it when the library is shipped.
+// CLI of the library). #install-copy shows it when the library is shipped. A library with no copy
+// CLI has `copy: null` and a comment that tells why. Do not leave out `copy`: a test finds a
+// library with no `copy`.
 // The order of this list is the order of the JSON-LD on the page, not the order of the cards.
 export const tools = [
   { id: 'harnessed', name: 'Harnessed', kind: 'library', group: 'testing', copy: 'npx @harnessed-ts/cli add ember', status: 'shipped', anywhere: true,
@@ -70,6 +72,8 @@ export const tools = [
     links: { docs: 'https://ember-workbench.dev/inlay/', guide: 'https://ember-workbench.dev/inlay/guide/', stories: 'https://ember-workbench.dev/inlay/stories/', github: 'https://github.com/joegaudet/inlay', npm: 'https://www.npmjs.com/package/@inlay-ts/core' } },
   // Ledger is event sourcing on the server (Rails, Django, FastAPI or Node). The Ember app is a
   // client of it, and its results come back on Dovetail topics, so it is in the Sync group.
-  { id: 'ledger', name: 'Ledger', kind: 'library', group: 'sync', status: 'shipped',
+  // It has no copy CLI, so `copy` is null: its code runs on the server, and the Ember app installs
+  // the @ledger-ts/ember package. Its CLIs (ledger-ts, ledger-ember-types) do not copy source.
+  { id: 'ledger', name: 'Ledger', kind: 'library', group: 'sync', copy: null, status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/ledger/', guide: 'https://ember-workbench.dev/ledger/guide/', github: 'https://github.com/joegaudet/ledger', npm: 'https://www.npmjs.com/package/@ledger-ts/ember' } },
 ];
