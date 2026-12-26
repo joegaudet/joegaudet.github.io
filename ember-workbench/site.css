@@ -339,11 +339,13 @@ th {
 }
 
 .hero .eyebrow {
-  color: #fdba74;
+  color: #cbd5e1;
 }
 
+/* The headline has the colour of the site, flat (BRAND.md, section 3). */
 .hero h1 {
   margin: 0 0 1.25rem;
+  color: #fb923c;
   font-size: clamp(2.5rem, 6vw, 4.5rem);
   font-weight: 600;
   line-height: 1.05;

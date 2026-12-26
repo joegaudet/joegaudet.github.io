@@ -140,37 +140,49 @@ The parts of the copy column, in this order:
 | Part     | Markup                                       | Rule                                                                                                                |
 | -------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | Eyebrow  | `p.eyebrow`                                  | What the tool is for, and for which versions. Not the name of the tool: the bar has it. Sentence case (section 12). |
-| Headline | `h1`, in one colour                          | One sentence. Section 6 gives the rules.                                                                            |
+| Headline | `h1`, in the colour of the tool              | One sentence. Section 6 gives the rules.                                                                            |
 | Lead     | `p.hero-sub`                                 | Two to four sentences. Name the real things.                                                                        |
 | Actions  | `.hero-actions`: one button and one `.ghost` | For example "Read the guide" and "GitHub", or "Try the demo".                                                       |
 | Install  | `.install`: a pill with `$` and one command  | The command that installs the tool.                                                                                 |
 
-The headline is `#f8fafc`, all of it. Do not put a gradient or the colour of the tool on a part of
-it. The colour of the tool shows in four places only: the eyebrow, the first button, the active
-parts of the hero picture and the links.
+The headline is in the light colour of the tool, all of it. The colour is flat: do not use a
+gradient, and do not colour only a part of the headline. The eyebrow and the lead are `#cbd5e1`, so
+the headline is the one coloured text. The colour of the tool also shows in the first button, the
+active parts of the hero picture and the links.
+
+```css
+.hero .eyebrow {
+  color: #cbd5e1;
+}
+
+.hero h1 {
+  /* The light colour of the tool, from the table. */
+  color: #38bdf8;
+}
+```
 
 The colours of the tools now:
 
-| Tool       | Light colour (eyebrow, picture) |
-| ---------- | ------------------------------- |
-| Workbench  | `#fb923c`                       |
-| skillsaw   | `#fb7185`                       |
-| Benchdog   | `#4ade80`                       |
-| Formwright | `#a5b4fc`                       |
-| Switchyard | `#818cf8`                       |
-| Real Enums | `#2dd4bf`                       |
-| Millwork   | `#a3e635`                       |
-| Meridian   | `#fb7185`                       |
-| Harnessed  | `#a78bfa`                       |
-| Jig        | `#38bdf8`                       |
-| Till       | `#facc15`                       |
-| Spline     | `#f472b6`                       |
-| Veneer     | `#f87171`                       |
-| Truss      | `#fdba74`                       |
-| Inlay      | `#34d399`                       |
-| Biscuit    | `#c084fc`                       |
-| Ledger     | `#8fd6a6`                       |
-| Railyard   | `#d8b4fe`                       |
+| Tool       | Light colour (headline, picture) |
+| ---------- | -------------------------------- |
+| Workbench  | `#fb923c`                        |
+| skillsaw   | `#a9bdd8`                        |
+| Benchdog   | `#4ade80`                        |
+| Formwright | `#a5b4fc`                        |
+| Switchyard | `#818cf8`                        |
+| Real Enums | `#2dd4bf`                        |
+| Millwork   | `#a3e635`                        |
+| Meridian   | `#fb7185`                        |
+| Harnessed  | `#a78bfa`                        |
+| Jig        | `#38bdf8`                        |
+| Till       | `#facc15`                        |
+| Spline     | `#f472b6`                        |
+| Veneer     | `#f87171`                        |
+| Truss      | `#fdba74`                        |
+| Inlay      | `#34d399`                        |
+| Biscuit    | `#c084fc`                        |
+| Ledger     | `#8fd6a6`                        |
+| Railyard   | `#d8b4fe`                        |
 
 A new tool gets a colour that is not in this table, if possible.
 
@@ -281,7 +293,7 @@ the headings.
 - The footer comes from the footer kit (`ember-workbench/footer/`). Do not write a footer by hand.
   See `footer/README.md`.
 - The share image (`og:image`) is 1200 × 630: the gem and the name at the top, the headline of
-  the site, on a flat dark ground. The headline is one colour, and there is no glow. Its source is
+  the site, on a flat dark ground. The headline has the light colour of the tool, and there is no glow. Its source is
   `docs/social-card.html`. When the headline changes, render the image again.
 - The Workbench page has a card for each tool. Its image comes from `_src/<tool>-card.html` (or
   the social card of the tool) and `_src/render-cards.sh`.
@@ -319,7 +331,7 @@ dark, and look at each one.
 - The bar is the skillsaw bar: dark, 56px, the same type. The brand is on one line.
 - The gem shows one time above the fold.
 - The hero has the grain and a picture that is not empty. It has no grid and no glow.
-- The headline is one colour.
+- The headline has the light colour of the tool, with no gradient.
 - No label is in capitals, and no text is heavier than 600 (section 12).
 - The signature detail shows (section 13).
 - No part of the page scrolls sideways on a phone (`document.documentElement.scrollWidth` is not

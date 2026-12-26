@@ -42,9 +42,11 @@ test.describe('Ember Workbench page', () => {
   });
 
   // BRAND.md, sections 3 and 12.
-  test('has a headline in one colour, and a hero with no grid and no glow', async ({ page }) => {
+  test('has a headline in the flat colour of the site, and a hero with no grid and no glow', async ({ page }) => {
     await page.goto(PAGE);
     expect(await page.locator('h1').evaluate((h1) => h1.children.length)).toBe(0);
+    await expect(page.locator('h1')).toHaveCSS('color', 'rgb(251, 146, 60)');
+    await expect(page.locator('h1')).toHaveCSS('background-image', 'none');
     const layers = await page
       .locator('.hero-band')
       .evaluate((band) => ['::before', '::after'].map((part) => getComputedStyle(band, part).content));
