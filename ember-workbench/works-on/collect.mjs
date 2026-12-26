@@ -5,8 +5,8 @@
 // - works-on/works-on.js: HOSTS (each host that a tool uses) and TOOLS (the entries of each tool),
 //   for the command palette and the filter of the page;
 // - the "Works on" row of each card of index.html, between ROW_START and ROW_END;
-// - the filter of the page (the frameworks and runtimes, by language), between FILTER_START and
-//   FILTER_END.
+// - the "Has a package for" filter of the page (the frameworks and runtimes, by language, then the
+//   stores of FILTER_ALSO), between FILTER_START and FILTER_END. filter.js makes it work.
 //
 // A tool with no works-on file has no row. Run it in the hub after a repo changes its works-on file:
 //
@@ -26,9 +26,11 @@ export const ROW_END = '<!-- /works-on-row -->'
 export const FILTER_START = '<!-- works-on-filter: written by works-on/collect.mjs; do not edit -->'
 export const FILTER_END = '<!-- /works-on-filter -->'
 /** The most gems that a card row shows. The other hosts are in the row, hidden, for the filter. */
-export const ROW_MAX = 10
+export const ROW_MAX = 6
 /** The kinds of host that the filter shows. */
 const FILTER_KINDS = new Set(['framework', 'runtime'])
+/** The other hosts that the filter shows, after them. */
+const FILTER_ALSO = ['postgres']
 
 const esc = s =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
@@ -106,15 +108,15 @@ export function cardRow(id, { HOSTS, TOOLS }) {
                       ${items.join('\n                      ')}
                     </ul>${
                       more
-                        ? `\n                    <a class="wo-card-more" href="${esc(tool.site)}#servers">+${more} more<span class="wo-sr"> host${more === 1 ? '' : 's'}</span></a>`
-                        : `\n                    <a class="wo-card-more" href="${esc(tool.site)}#servers">Details<span class="wo-sr"> of the hosts</span></a>`
+                        ? `\n                    <a class="wo-card-more" href="${esc(tool.site)}#servers">+${more}<span class="wo-sr"> more host${more === 1 ? '' : 's'}</span></a>`
+                        : `\n                    <a class="wo-card-more" href="${esc(tool.site)}#servers"><span class="wo-sr">Details of the hosts</span></a>`
                     }
                     <p class="wo-pkg" hidden></p>
                   </div>
                   ${ROW_END}`
 }
 
-/** The filter: a chip for each framework and runtime that a tool uses, by language. */
+/** The filter: a button for each framework and runtime that a tool uses, by language. */
 export function filterBlock({ HOSTS, TOOLS }) {
   const count = id => Object.values(TOOLS).filter(t => t.entries.some(e => e.host === id)).length
   const langs = new Map()
@@ -123,22 +125,17 @@ export function filterBlock({ HOSTS, TOOLS }) {
     if (!langs.has(host.language)) langs.set(host.language, [])
     langs.get(host.language).push(id)
   }
-  const chip = id =>
-    `<button type="button" class="wo-chip" data-on="${id}" aria-pressed="false"><img src="images/hosts/${id}.svg" alt="" width="22" height="22" />${esc(HOSTS[id].name)} <span class="wo-chip-count">${count(id)}<span class="wo-sr"> tools</span></span></button>`
+  const ids = [...[...langs.values()].flat(), ...FILTER_ALSO.filter(id => HOSTS[id])]
+  const chip = id => {
+    const n = count(id)
+    return `<button type="button" class="cat-opt" data-on="${id}" aria-pressed="false"><img src="images/hosts/${id}.svg" alt="" width="19" height="19" />${esc(HOSTS[id].name)} <b>${n}<span class="wo-sr"> tool${n === 1 ? '' : 's'}</span></b></button>`
+  }
   return `${FILTER_START}
-            <div class="wo-filter" role="group" aria-labelledby="wo-filter-title" hidden>
-              <div class="wo-filter-head">
-                <p class="wo-filter-title" id="wo-filter-title">Works on your back end</p>
-                <p>Choose a host to see the tools with a package for it.</p>
-              </div>
-              <div class="wo-langs">
-                ${[...langs]
-                  .map(([lang, ids]) => `<div class="wo-lang"><span class="wo-lang-name">${esc(lang)}</span>${ids.map(chip).join('')}</div>`)
-                  .join('\n                ')}
-              </div>
-              <p class="wo-result" role="status"></p>
-            </div>
-            ${FILTER_END}`
+<p class="cat-head" id="wo-filter-title">Has a package for</p>
+<div class="cat-opts cat-hosts" role="group" aria-labelledby="wo-filter-title">
+${ids.map(chip).join('\n')}
+</div>
+${FILTER_END}`
 }
 
 /** index.html with the filter and the row of each card written from `data`. */

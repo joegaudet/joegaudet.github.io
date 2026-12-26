@@ -1,17 +1,26 @@
 /* The status page: one lane for each tool, five columns in the order that work closes. The colours
-   come from site.css, so the page follows the theme of the Workbench page. */
+   come from site.css. The page is wide, so the shared header and footer have its width too. */
+:root {
+  --wb-max: 1360px;
+}
+
 .st {
-  max-width: 1500px;
+  width: min(var(--wb-max), 100% - 2 * var(--wb-gutter, 40px));
   margin: 0 auto;
-  padding: 2rem var(--space-gutter) 4rem;
+  padding: 76px 0 104px;
+  line-height: 1.5;
   color: var(--ink);
   font-family: var(--font);
 }
 
 .st-head h1 {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  line-height: 1.15;
-  margin: 0 0 0.6rem;
+  max-width: 13em;
+  margin: 0 0 18px;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 500;
+  letter-spacing: -0.034em;
+  line-height: 1.05;
+  text-wrap: balance;
 }
 
 .st-head p {
@@ -35,7 +44,7 @@
 
 .heads {
   position: sticky;
-  top: 56px;
+  top: 61px;
   z-index: 1;
   background: var(--bg);
   margin-top: 1.5rem;
@@ -47,15 +56,13 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 0.8rem;
+  font-size: 13px;
   color: var(--muted);
 }
 
 .heads strong {
   color: var(--ink);
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 14px;
 }
 
 .lane {
@@ -63,7 +70,6 @@
   padding: 0.9rem 1rem 1rem;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 4px solid var(--tool);
   border-radius: var(--radius);
 }
 
@@ -76,32 +82,37 @@
   margin-bottom: 0.6rem;
 }
 
+.lane-head h2,
+.cell h3,
+.heads strong {
+  font-weight: 600;
+}
+
 .lane-head h2 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   margin: 0;
-  font-size: 1.1rem;
+  font-size: 18px;
 }
 
 .lane-head p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
 .lane a {
   color: inherit;
-  text-underline-offset: 2px;
+  text-decoration-color: rgb(255 255 255 / 0.35);
+  text-underline-offset: 3px;
 }
 
 .cell h3 {
   display: none;
   margin: 0.6rem 0 0.3rem;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -119,7 +130,7 @@
   padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  font-size: 0.82rem;
+  font-size: 14px;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -131,18 +142,25 @@
 .st-n {
   color: var(--muted);
   font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 13px;
 }
 
 .st-none,
 .st-more {
   margin: 0;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 13px;
 }
 
 .st-more {
   margin-top: 6px;
+}
+
+@media (max-width: 859px) {
+  .st {
+    width: calc(100% - 2 * var(--wb-gutter, 20px));
+    padding: 36px 0 64px;
+  }
 }
 
 @media (max-width: 900px) {

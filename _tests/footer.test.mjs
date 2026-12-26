@@ -10,8 +10,11 @@ import {
   check,
   copyKit,
   gtsComponent,
+  gtsHeader,
   renderFooter,
+  renderHeader,
   squash,
+  stampHeader,
   stampPage,
   write,
 } from '../ember-workbench/footer/footer.mjs'
@@ -47,8 +50,8 @@ describe('family.json', () => {
     }
   })
 
-  it('is version 11, and gives each tool the kind of tools.mjs', () => {
-    assert.equal(family.version, 11)
+  it('is version 12, and gives each tool the kind of tools.mjs', () => {
+    assert.equal(family.version, 12)
     for (const t of family.tools) assert.equal(t.kind, tools.find(x => x.id === t.slug).kind, t.slug)
   })
 
@@ -67,6 +70,47 @@ describe('family.json', () => {
   it('has a gem for each tool', () => {
     for (const t of family.tools)
       assert.ok(existsSync(new URL(`../ember-workbench/images/logos/${t.slug}.svg`, import.meta.url)), t.slug)
+  })
+})
+
+describe('renderHeader', () => {
+  const labels = html =>
+    [.../<nav class="wb-nav"[\s\S]*?<\/nav>/.exec(html)[0].matchAll(/>([^<>]+)<\/a>/g)].map(m => m[1])
+
+  it('names the Workbench, then the tool, and puts Tools first and GitHub last', () => {
+    const html = renderHeader(config, family)
+    assert.ok(html.indexOf('Ember Workbench') < html.indexOf('Switchyard'))
+    assert.deepEqual(labels(html), ['Tools', 'Guide', 'GitHub'])
+  })
+
+  it('has the search after the links, as a link that works with no script', () => {
+    const html = renderHeader(config, family)
+    assert.ok(html.indexOf('</nav>') < html.indexOf('data-workbench-search="header"'))
+    assert.match(html, /class="wb-search"[^>]*href="https:\/\/ember-workbench\.dev\/\?q="/)
+  })
+
+  it('marks the page that the reader is on, and prefixes the links of a page below the root', () => {
+    const html = renderHeader(config, family, { up: '../', page: 'guide/index.html' })
+    assert.match(html, /href="\.\.\/guide\/" aria-current="page">Guide/)
+    assert.match(html, /class="wb-tool" href="\.\.\/"/)
+  })
+
+  it('takes the place of the old bar, also with a nav in it, and then of its own markers', () => {
+    const old = '<body><nav class="site-nav"><nav>x</nav></nav><main>m</main></body>'
+    const once = stampHeader(old, '<header>1</header>')
+    assert.doesNotMatch(once, /site-nav/)
+    assert.match(once, /<main>m<\/main>/)
+    const twice = stampHeader(once, '<header>2</header>')
+    assert.doesNotMatch(twice, /<header>1/)
+    assert.equal(twice.match(/<header>/g).length, 1)
+  })
+
+  it('names the Workbench link also on a phone, where only its gem shows', () => {
+    assert.match(renderHeader(config, family), /class="wb-home"[^>]*aria-label="Ember Workbench"/)
+  })
+
+  it('is a component for an Ember guide', () => {
+    assert.match(gtsHeader('<header></header>'), /export default WorkbenchHeader;/)
   })
 })
 
@@ -143,9 +187,9 @@ describe('renderFooter', () => {
     assert.match(sub, /<a href="\.\.\/guide\/index\.html">Guide<\/a>/)
   })
 
-  it('on the Workbench page: names the tools, with no badge', () => {
+  it('on the Workbench page: has no badge', () => {
     const hub = renderFooter({ slug: null, hub: true, name: 'Ember Workbench', logo: 'images/logo.svg', links: [] }, family)
-    assert.match(hub, /<strong>The Ember Workbench tools<\/strong>/)
+    assert.match(hub, /class="wb-tools"/)
     assert.doesNotMatch(hub, /Part of Ember Workbench/)
   })
 })
@@ -173,16 +217,18 @@ describe('stampPage and squash', () => {
 
 describe('footer.css', () => {
   it('removes the bullets of a site style for list items (Pico)', () => {
-    assert.match(readFileSync(join(kit, 'footer.css'), 'utf8'), /\.wb-links li,\s*\.wb-tools li \{[^}]*list-style: none/)
+    assert.match(readFileSync(join(kit, 'footer.css'), 'utf8'), /:is\(\.wb-header, \.wb-footer\) :is\(ul, li, p, nav\) \{[^}]*list-style: none/)
   })
 })
 
 describe('footer.css on a phone', () => {
-  it('fills the width with as many tool columns as fit, not a fixed two', () => {
+  it('gives the libraries the full width, and hides the labels of the bar that do not fit', () => {
     const css = readFileSync(join(kit, 'footer.css'), 'utf8')
-    const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}/.exec(css)[1]
-    assert.match(phone, /grid-template-columns: repeat\(auto-fill, minmax\(/)
-    assert.doesNotMatch(phone, /repeat\(2,/)
+    const phone = /@media \(max-width: 859px\) \{([\s\S]*?)\n\}/.exec(css)[1]
+    assert.match(phone, /\[data-kind='library'\]\) \{\s*grid-column: 1 \/ -1/)
+    assert.match(phone, /\.wb-menu \{\s*display: block/)
+    // The search stays in the bar, with a target of 44px.
+    assert.match(phone, /a\.wb-search \{[^}]*width: 44px;\s*height: 44px/)
   })
 })
 

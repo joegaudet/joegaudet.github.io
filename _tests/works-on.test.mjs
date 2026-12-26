@@ -496,11 +496,11 @@ ${card('ember-joinery', 'https://ember-workbench.dev/joinery/')}
     assert.match(scribe, /<li data-host="laravel" data-package="joegaudet\/scribe-laravel" class="is-next"><img src="images\/hosts\/laravel\.svg" alt="Laravel, next release"/)
     // The search engine is on the second shelf: it is in the row, hidden, until the filter needs it.
     assert.match(scribe, /<li data-host="meilisearch" data-package="@scribe-ts\/meilisearch" hidden>/)
-    assert.match(scribe, /<a class="wo-card-more" href="https:\/\/ember-workbench\.dev\/scribe\/#servers">\+1 more<span class="wo-sr"> host<\/span><\/a>/)
-    // At most ten gems are in view.
+    assert.match(scribe, /<a class="wo-card-more" href="https:\/\/ember-workbench\.dev\/scribe\/#servers">\+1<span class="wo-sr"> more host<\/span><\/a>/)
+    // At most six gems are in view.
     const bench = row('benchdog')
-    assert.equal((bench.match(/<li data-host="[^"]+" data-package="[^"]+"( class="is-next")?>/g) ?? []).length, 10)
-    assert.match(bench, />\+2 more<span class="wo-sr"> hosts<\/span>/)
+    assert.equal((bench.match(/<li data-host="[^"]+" data-package="[^"]+"( class="is-next")?>/g) ?? []).length, 6)
+    assert.match(bench, />\+6<span class="wo-sr"> more hosts<\/span>/)
   })
 
   it('writes the filter: the frameworks and runtimes by language, with the number of tools', () => {
@@ -508,8 +508,8 @@ ${card('ember-joinery', 'https://ember-workbench.dev/joinery/')}
     const filter = out.slice(out.indexOf(FILTER_START), out.indexOf(FILTER_END))
     const chips = [...filter.matchAll(/data-on="([^"]+)"/g)].map(m => m[1])
     assert.deepEqual(chips, ['rails', 'django', 'fastapi', 'flask', 'laravel', 'express', 'fastify', 'hono', 'koa', 'nestjs', 'nextjs', 'remix'])
-    assert.match(filter, /data-on="rails" aria-pressed="false"><img src="images\/hosts\/rails\.svg" alt="" width="22" height="22" \/>Rails <span class="wo-chip-count">2<span class="wo-sr"> tools<\/span><\/span><\/button>/)
-    assert.match(filter, /<span class="wo-lang-name">PHP<\/span>/)
+    assert.match(filter, /data-on="rails" aria-pressed="false"><img src="images\/hosts\/rails\.svg" alt="" width="19" height="19" \/>Rails <b>2<span class="wo-sr"> tools<\/span><\/b><\/button>/)
+    assert.match(filter, />Flask <b>1<span class="wo-sr"> tool<\/span><\/b>/)
     assert.doesNotMatch(filter, /data-on="redis"/)
   })
 

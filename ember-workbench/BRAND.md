@@ -1,268 +1,164 @@
 # Ember Workbench brand rules
 
-Each Workbench tool has a marketing site. The sites look like one family: the same bar, the same
-dark hero, the same footer and the same kind of copy. Each tool has its own colour and its own
-picture. Use these rules for a new tool, and when you change a site.
+Each Workbench tool has a site: a landing page and a guide. All of them, and the Workbench page,
+have one design: "one real app". A page is dark and quiet. Its one bright part is a drawing of a
+real app, with a tag for each part that the tool makes. Each site has the same header, the same
+search and the same footer. Each tool has its own colour and its own gem. Use these rules for a new
+tool, and when you change a site.
 
-This file is the source of the rules. It is published at https://ember-workbench.dev/BRAND.md.
-A repo can tell its agent to read that URL before it changes the site.
+This file is the source of the rules. A repo can tell its agent to read it, at
+https://github.com/joegaudet/joegaudet.github.io/blob/master/ember-workbench/BRAND.md, before it
+changes the site.
 
-The reference site is skillsaw (https://joegaudet.com/skillsaw/). When a rule here is not clear,
-do what that site does.
+The reference page is the Workbench page (https://ember-workbench.dev/). The kit in `footer/` has
+the shared parts, and `footer/README.md` tells how to use it:
+
+| File          | What it has                                                |
+| ------------- | ---------------------------------------------------------- |
+| `footer.mjs`  | Writes the header and the footer into each page of a site. |
+| `footer.css`  | The look of the header and the footer.                     |
+| `landing.css` | The classes of a landing page, all below `.wb-page`.       |
+| `guide.css`   | The colours, the type and the columns of a guide.          |
+| `family.json` | The tools: the name, the address and the kind of each one. |
+
+Do not copy a rule of the kit into the `site.css` of a repo. When a rule is not right, change the kit.
 
 ## 1. The gem
 
 - Each tool has one gem: a square icon in its colour. The file is `logo.svg` in the site and
   `ember-workbench/images/logos/<slug>.svg` in this repo.
-- The gem shows **one time** in the top of the page: in the bar, next to the name. Do not put a
-  second gem in the hero, next to the eyebrow or the headline.
-- The footer also shows the gem. That is correct: the footer kit adds it.
+- The header shows the gem next to the name of the tool, and the footer shows it again. Do not put
+  it next to the headline.
+- In the text of a page, a gem goes with the name of its tool: in a list of tools, or on a tag.
+- Do not use the gem as a decoration, and do not draw it larger than 44px.
 
-## 2. The bar
+## 2. The header
 
-The bar is the skillsaw bar on each site. It is dark in both themes and it is one piece with the
-hero. Do not make a white bar, a grey bar or a bar with a different height.
+The kit writes the header. It is the same on a landing page and on a guide, in this order:
 
-- `nav.site-nav`, sticky at the top.
-- Background `#0b0b14`, a 1px line `rgb(255 255 255 / 0.12)` at the bottom, height 56px.
-- The brand: the gem (28px) and the name, 17px, weight 800, `#f8fafc`, on one line.
-- The links: 15px, weight 500, `#cbd5e1`; `#f8fafc` on hover. 14px on a phone.
-- On a phone, show at most three or four links. Give the other links the class `wide-only`.
-- A theme toggle is optional. It uses the same colours as the links.
+1. "Ember Workbench", a link to the Workbench page. On a phone it is only the gem.
+2. The gem and the name of the tool. The Workbench page does not have this part.
+3. The links: Tools, then Guide (or Docs), Stories, the demo and GitHub, if the site has them.
+4. The search.
 
-Put this block at the end of `site.css`. It uses pixels because Pico makes `rem` larger on a wide
-screen.
+It is sticky, 60px high, `#1b1c1e`, with a 1px line below it. Below 860px the links go into a Menu
+button. Do not add a link, a theme button or a second search to it.
 
-```css
-/* The bar is dark in both themes, so it is one piece with the hero. It is the bar of the
-   skillsaw site: the same colour, line, height and type on each Workbench site. */
-body .site-nav {
-  background: #0b0b14;
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: none;
-  color-scheme: dark;
-}
+**The search.** One search is on all the sites: the command palette (`command-palette/`). The
+header and the footer each have a control for it, `[data-workbench-search]`. Cmd+K, Ctrl+K and "/"
+open it too. On a tool site it finds the open page first, then the guide, then the other tools.
+With no script the control is a link to the Workbench page. A site that has its own search (Scribe,
+or the search of a guide) does not show it: the palette takes its place.
 
-body .site-nav > .container {
-  min-height: 56px;
-  padding-block: 0;
-}
+## 3. The page
 
-body .site-nav ul,
-body .site-nav li {
-  margin-block: 0;
-  padding-block: 0;
-}
-
-body .site-nav a,
-body .site-nav a:visited {
-  color: #cbd5e1 !important;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-body .site-nav a:hover,
-body .site-nav .brand a,
-body .site-nav a.brand,
-body .site-nav .brand-link,
-body .site-nav .brand-link strong {
-  color: #f8fafc !important;
-}
-
-body .site-nav a.brand,
-body .site-nav .brand a,
-body .site-nav .brand-link {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-body .site-nav button,
-body .site-nav [role="button"] {
-  color: #f8fafc;
-  background: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.12);
-}
-
-body .site-nav :focus-visible {
-  outline-color: #f8fafc;
-}
-
-@media (max-width: 575px) {
-  body .site-nav a,
-  body .site-nav a:visited {
-    font-size: 14px;
-  }
-}
-```
-
-## 3. The hero
-
-The hero is a dark band, `header.hero-band`, right after the bar. It is dark in both themes.
-
-The band has four layers, from the bottom up:
-
-1. The ground: `background-color: #0b0b14`.
-2. The wood grain: a `div.wood` that is the first child of the band (see section 4).
-3. The grid: `::before`, lines of `rgb(255 255 255 / 0.04)` every 48px, with a radial mask so that
-   the grid fades to the edges.
-4. The glow: `::after`, a radial gradient in the colour of the tool, at about 0.28 opacity, behind
-   the picture.
-
-The content is a grid: one column on a phone, and `1.05fr 1fr` from 992px. The copy is on the
-left and the picture is on the right.
-
-```css
-.hero-band {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-color: #0b0b14;
-  color: #f8fafc;
-}
-
-.hero-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-repeat: repeat; /* Pico sets no-repeat on pseudo-elements. */
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-}
-
-.hero-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* The colour of the tool. */
-  background: radial-gradient(
-    40rem 28rem at 75% 45%,
-    rgb(3 105 161 / 0.28),
-    transparent 70%
-  );
-}
-
-.hero {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  align-items: center;
-}
-
-@media (min-width: 992px) {
-  .hero {
-    grid-template-columns: 1.05fr 1fr;
-  }
-}
-```
-
-The parts of the copy column, in this order:
-
-| Part     | Markup                                       | Rule                                                                                    |
-| -------- | -------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Eyebrow  | `p.eyebrow`                                  | What the tool is for, and for which versions. Not the name of the tool: the bar has it. |
-| Headline | `h1` with one `span.gradient-text`           | One sentence. Section 6 gives the rules. The full stop is outside the span.             |
-| Lead     | `p.hero-sub`                                 | Two to four sentences. Name the real things.                                            |
-| Actions  | `.hero-actions`: one button and one `.ghost` | For example "Read the guide" and "GitHub", or "Try the demo".                           |
-| Install  | `.install`: a pill with `$` and one command  | The command that installs the tool.                                                     |
-
-The gradient of the accent goes from the light colour of the tool to amber `#fbbf24`:
-
-```css
-.gradient-text {
-  background: linear-gradient(90deg, #38bdf8, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-```
-
-The colours of the tools now:
-
-| Tool       | Light colour (gradient, eyebrow) |
-| ---------- | -------------------------------- |
-| Workbench  | `#fb923c`                        |
-| skillsaw   | `#fb7185`                        |
-| Benchdog   | `#4ade80`                        |
-| Formwright | `#a5b4fc`                        |
-| Switchyard | `#818cf8`                        |
-| Real Enums | `#2dd4bf`                        |
-| Millwork   | `#a3e635`                        |
-| Meridian   | `#fb7185`                        |
-| Harnessed  | `#a78bfa`                        |
-| Jig        | `#38bdf8`                        |
-| Till       | `#facc15`                        |
-| Spline     | `#f472b6`                        |
-| Veneer     | `#f87171`                        |
-| Truss      | `#fdba74`                        |
-| Inlay      | `#34d399`                        |
-| Biscuit    | `#c084fc`                        |
-| Ledger     | `#8fd6a6`                        |
-| Railyard   | `#d8b4fe`                        |
-
-A new tool gets a colour that is not in this table, if possible.
-
-## 4. The wood grain
-
-Each hero has a faint wood grain under the grid. The grain is different on each load.
-
-Put this markup as the first child of `header.hero-band`:
+Put `class="wb-page"` on the element that holds the page, and set the two colours of the tool on it.
 
 ```html
-<div class="wood" aria-hidden="true"></div>
-<script>
-  // A new wood grain on each load: a random seed and grain size.
-  (() => {
-    const wood = document.currentScript.previousElementSibling;
-    const s = Math.floor(Math.random() * 10000);
-    const f = `${(0.0004 + Math.random() * 0.0004).toFixed(5)} ${(0.007 + Math.random() * 0.005).toFixed(4)}`;
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900' preserveAspectRatio='none'><filter id='g' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='${f}' numOctaves='2' seed='${s}'/><feColorMatrix type='matrix' values='0 0 0 0 1  0 0 0 0 0.83  0 0 0 0 0.64  1 0 0 0 0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0 0 0.35 1 0.35 0 0'/></feComponentTransfer></filter><rect width='1600' height='900' filter='url(#g)'/></svg>`;
-    wood.style.backgroundImage = `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-  })();
-</script>
+<main class="wb-page" style="--a: #db2f80; --at: #eb8db9"></main>
 ```
 
-And this rule in `site.css`. Copy the `url(...)` of the fallback grain (for a page with no script)
-from the same rule in a sibling site; it is long.
+**The grid.** The content is 1040px wide and in the middle (`.px`), with 40px at the sides, and 20px
+on a phone. The header, the drawing and the footer have the same two edges. A section is
+`<section class="px scn" id="…">`, with 112px above it. A heading is at the left. Do not put text in
+the middle of the page.
 
-```css
-.hero-band > .wood {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("…the fallback grain…") center / cover no-repeat;
-  opacity: 0.12;
-}
-```
+**The top** is `header.px.top`: the headline at the left, and at the right a lead of one or two
+sentences and two buttons, `.b1` (light) and `.b2` (dark). There is no small label on top of the
+headline. The drawing comes next (section 4).
 
-- Keep the opacity at 0.12. At 0.2 the grain competes with the headline.
-- Do not put the grain in the `background` of the band. Some bands have a gradient there, and the
-  grain would replace it.
+**The colours.** The page is dark in each theme, so it has no theme button.
 
-## 5. The hero picture
+| Part                             | Colour                          |
+| -------------------------------- | ------------------------------- |
+| The ground                       | `#1b1c1e`                       |
+| A panel (`.win`), a raised part  | `#232427`, `#2a2b2f`            |
+| Text, soft text, muted text      | `#ededee`, `#b5b7bc`, `#a0a3a9` |
+| A line                           | white at 8% to 11%              |
+| The first button, the focus ring | `#ededee`, `#ffffff`            |
 
-Each hero has a picture on the right: `figure.hero-art`, and a `figcaption` under it.
+The headline, the links and the buttons do not have the colour of the tool. That colour is only in
+the drawing (the active parts and the pins) and on the dots of the steps. A page has no gradient, no
+glow, no texture and no colour wash. The colours of each tool:
 
-- The picture shows the tool at work: a drawing of its UI or of its output, made in HTML and CSS
-  (or inline SVG). Examples: the Benchdog flag with its rollout and log, the Jig workshop with a
-  story open, the Meridian map with a search and a route, the Switchyard class and its chart.
-- The picture is dark, with a 1px border `rgb(255 255 255 / 0.14)`, a radius of 14px and a soft
-  shadow. It uses the colour of the tool for the active parts.
-- The text in the picture is real: real names from the API, real commands, plausible data. The
-  parts of the picture agree (the search result is the place that the pin marks).
-- The caption says what it is: "A drawing of … The live demo is …", with a link to the real thing.
-- Do not use an iframe, a live demo or a component that a build must make. Before the deploy it
-  is empty, and in a screenshot it is empty. Put the live demo lower on the page.
+| Tool       | `--a`     | `--at`    | Tool       | `--a`     | `--at`    |
+| ---------- | --------- | --------- | ---------- | --------- | --------- |
+| Benchdog   | `#23994c` | `#86c79d` | Marquetry  | `#178277` | `#7fbab4` |
+| Biscuit    | `#8f3fd4` | `#c195e7` | Meridian   | `#e0375a` | `#ee91a4` |
+| Dovetail   | `#0fa3bd` | `#7bccdb` | Millwork   | `#76a518` | `#b4ce80` |
+| Foreman    | `#3f74d8` | `#95b3ea` | Railyard   | `#8a3fcc` | `#bf95e3` |
+| Formwright | `#6366f1` | `#a9abf7` | Real Enums | `#14a294` | `#7eccc4` |
+| Harnessed  | `#8558ea` | `#bca3f3` | Scribe     | `#3b6fe0` | `#93b0ee` |
+| Inlay      | `#12a877` | `#7dcfb4` | Skillsaw   | `#64748b` | `#aab3bf` |
+| Jig        | `#1590cf` | `#7ec2e5` | Spline     | `#db2f80` | `#eb8db9` |
+| Joinery    | `#d97a16` | `#eab67f` | Switchyard | `#4f6fe8` | `#9eb0f2` |
+| Kiln       | `#c96a14` | `#e1ad7e` | Till       | `#bd8514` | `#dbbc7e` |
+| Lattice    | `#c13bd6` | `#dd93e8` | Truss      | `#b04a20` | `#d49b84` |
+| Ledger     | `#3f9a66` | `#95c7ab` | Veneer     | `#d23b32` | `#e6938e` |
+| Lumberyard | `#a26f3c` | `#ccb094` |            |           |           |
+
+`--a` is the colour of the gem, and `--at` is the same colour with 45% white, for text. A new tool
+gets a colour that is not in this table, if possible.
+
+**The parts.** Choose the form that fits the content, and do not use one form for each section:
+
+| Class                | Use it for                                                                 |
+| -------------------- | -------------------------------------------------------------------------- |
+| `.win` with `.pn`    | Two to four things side by side in one panel (`.p2`, `.p3`, `.p4`).        |
+| `.win.dl`, `.ls`     | A list of names, each with a sentence.                                     |
+| `.side`, `.lft`      | A heading and its text at the left, and the code or the list at the right. |
+| `.st5`, `.stv`       | Steps in an order: up to five, and more than five.                         |
+| `.g4`, `.words`      | Many short items.                                                          |
+| `.tbl`               | A table. It scrolls in its own box.                                        |
+| `.hst`               | Hosts, with their gems.                                                    |
+| `.pics`              | Real pictures of the product, in dark colours.                             |
+| `.win` with `pre.cb` | Code.                                                                      |
+| `.rel`               | "Works well with": other tools.                                            |
+
+One panel holds a group of things. Do not make a card for each thing.
+
+## 4. The drawn app and its tags
+
+The first thing below the headline is a drawing of an app that uses the tool, at work.
+
+- It is HTML, CSS and inline SVG, 1040px wide: `.stage > .in14 > .fg`. It is not an iframe, a live
+  demo or a component that a build must make. Before the deploy those are empty.
+- The app is a plain, believable one: an order desk, a delivery map, a review of a pull request. The
+  text in it is real: names from the API, real commands, plausible data. The parts agree: the
+  order that the table selects is the order that the panel shows.
+- A tag (`.tg`) names a part, in the space at the side: a plain name, or the name of the component in
+  `code`. A thin line (`.wire`) goes from the tag to a pin (`.pin`) on the part. Use three to nine tags,
+  at the left and at the right. A line must not cross text.
+- The drawing has `role="img"` and an `aria-label` that says what it shows. It has no headings and no
+  controls: a heading in it is a `p`, and a button in it is a `span`.
+- Live demos go lower on the page, each with a heading that says "live".
 - Do not use a stock photo, a mascot or an illustration with no relation to the tool.
-- On a phone the picture is under the copy, and it fits the width. Hide the parts that do not fit
-  (for example a sidebar), not the whole picture.
+
+On the Workbench page a tag is the gem and the name of a tool, and it is a button. It puts a light on
+the part that the tool makes, and the line below the drawing names the tool and links to it. The rest
+of the drawing goes dark. The tags are not in the drawing, so the keyboard and a screen reader find
+them. A change of the drawing also needs a change of the `data-box` of its tag.
+
+**On a phone** the tags, the lines and the pins go away. A tool site shows the drawing at 66%, cut at the
+right edge. The Workbench page shows four parts of the app, one below the other, each with the name of
+its tool.
+
+## 5. Type, labels and motion
+
+- **Fonts.** Mona Sans for text and Geist Mono for code. Load the weights 400 to 600 of Mona Sans, and
+  400 to 500 of Geist Mono.
+- **Sizes.** The headline is 38px to 66px, a section heading 42px (30px on a phone), a heading in a
+  panel 16.5px, text 16px, and small text 13px to 15px. Only a drawing has smaller text.
+- **Weight.** 400 for text, 500 for the headline, the section headings and the controls, 600 for names and
+  small headings. Do not use 700 or more. Size shows what is important, not weight.
+- **Labels.** Write each label in sentence case: "Server rendering", not "SERVER RENDERING". Do not
+  use `text-transform: uppercase`, and do not add letter spacing.
+- **Letter spacing.** Only large headings have negative letter spacing. Small text has none.
+- **Numbers.** Use `font-variant-numeric: tabular-nums` for numbers in a column.
+- **Motion.** Do not loop a motion that shows nothing, such as a pulse or a slow turn. A motion that
+  shows how the tool works can loop, such as the data that moves on an edge of Spline.
+  `prefers-reduced-motion: reduce` stops all of it.
+- **Focus.** Each control has a white focus ring, and each control works from the keyboard.
 
 ## 6. The copy
 
@@ -272,11 +168,11 @@ All text is in ASD-STE100 Simplified Technical English, as the rest of the Workb
 **Say what it does.** The headline is one sentence that a new reader understands. It has no pun
 and no two-part saying.
 
-| Do not write                                | Write                                       |
-| ------------------------------------------- | ------------------------------------------- |
-| Hold one part still.                        | A component workshop inside your Ember app. |
-| Your API sends strings. Your UI gets enums. | Turn API strings into enums with behaviour. |
-| The tools on my bench for ambitious apps.   | The libraries that go in your Ember app.    |
+| Do not write                                | Write                                          |
+| ------------------------------------------- | ---------------------------------------------- |
+| Hold one part still.                        | A component workshop inside your Ember app.    |
+| Your API sends strings. Your UI gets enums. | Turn API strings into enums with behaviour.    |
+| The tools on my bench for ambitious apps.   | The parts of an Ember app, already made to fit |
 
 **Make only true claims.** Do not say "every", "any" or "all" when it is not true. Count, or name
 the things.
@@ -304,60 +200,100 @@ the things.
 - Two short sentences that make a saying: "Read first. Ask only the gaps."
 - Puns on the bench, the shop or the wood: "Stock the bench", "Built on the bench".
 - Vague praise: "Audit you can trust", "Fast reads", "UI included".
+- A small label on top of a heading. The heading is enough: a page has no eyebrow.
 - An em dash (—). Use a colon, a comma or a new sentence.
 
-The theme of the family (a bench, joinery, wood) is in the names and in the look. Keep it out of
+The theme of the family (a bench, joinery, wood) is in the names and in the gems. Keep it out of
 the headings.
 
 ## 7. The footer, the share image and the Workbench page
 
-- The footer comes from the footer kit (`ember-workbench/footer/`). Do not write a footer by hand.
-  See `footer/README.md`.
-- The share image (`og:image`) is 1200 × 630: the gem and the name at the top, the headline of
-  the site, on the dark ground. Its source is `docs/social-card.html`. When the headline changes,
-  render the image again.
-- The Workbench page has a card for each tool. Its image comes from `_src/<tool>-card.html` (or
-  the social card of the tool) and `_src/render-cards.sh`.
-- The Workbench page has three sections: Libraries (`#libraries`), Apps (`#apps`) and Tooling
-  (`#tooling`). The `kind` of a tool (in `_tests/tools.mjs` and `footer/family.json`) gives its
-  section. Choose the kind with these rules:
-  - **Library** (`library`): a package that goes in the Ember app. Its card also goes in a job
-    group of Libraries.
+- The footer comes from the kit (`ember-workbench/footer/`). Do not write a footer by hand. It has the
+  links of the site, the search, all the tools with their gems, the licence and the status page.
+- The share image (`og:image`) is 1200 × 630: the gem and the name at the top, and the headline of the
+  site, on a flat dark ground. Its source is `docs/social-card.html`. When the headline changes, render
+  the image again.
+- The Workbench page has one row for each tool, in the order of `footer/family.json`. The command
+  palette, the works-on kit and the tests read the row, so keep its parts:
+
+```html
+<article
+  class="card"
+  id="jig"
+  data-tool="jig"
+  data-kind="tooling"
+  data-image="images/tools/jig.webp"
+  style="--tint: var(--jig)"
+>
+  <div class="card-body">
+    <div class="card-title">
+      <img src="images/logos/jig.svg" alt="" width="36" height="36" />
+      <h4><a href="https://ember-workbench.dev/jig/">Jig</a></h4>
+      <span class="version">0.3.0</span>
+    </div>
+    <p class="card-line">A component workshop inside your app</p>
+    <p>The full text of the tool.</p>
+    <ul class="card-links">
+      <li><a href="https://ember-workbench.dev/jig/">Docs</a></li>
+      <li><a href="https://github.com/joegaudet/jig">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/@jig-ts/ember">npm</a></li>
+    </ul>
+  </div>
+</article>
+```
+
+- The row shows the line, of seven words or fewer. The full text is only for the filter and the palette.
+  The links show on hover and on focus. All links are absolute.
+- The status takes the place of the version: `<span class="preview">Preview</span>`, or
+  `<span class="status">Not released yet</span>` with a `p.card-note`. A tool that works without Ember
+  also has `<span class="tag-anywhere">Works anywhere</span>`.
+- After a release, run `node ember-workbench/_src/versions.mjs`. It writes the versions from npm.
+- All the rows are in the HTML. The filters only hide rows, so the page works with no script.
+- `data-kind` is the `kind` of the tool in `_tests/tools.mjs` and `footer/family.json`:
+  - **Library** (`library`): a package that goes in the Ember app. Its row is in a job group
+    (`.cat-group[data-group]`).
   - **App** (`app`): it runs on its own, beside the app. It can also add a package to the app.
   - **Tooling** (`tooling`): it works on the code, its config or its agents. It does not ship in
     the app.
-- A tool on the bench stays in the section of its kind, with the "On the bench" badge.
 
 ## 8. A new tool: the checklist
 
 1. Choose a slug, a name and a colour (section 3). Make the gem: `logo.svg` (and a favicon).
-2. Build the site with Pico and `site.css`, from a sibling site: copy the bar (section 2), the hero
-   band (section 3), the grain (section 4) and the section links (section 10).
-3. Write the copy with the rules of section 6. Read each heading again and remove each formula.
-4. Draw the hero picture (section 5).
-5. Add the footer kit and `workbench-footer.json` (section 7).
-6. Make the share image.
-7. Add the tool to the Workbench: `footer/family.json`, `images/logos/<slug>.svg`, a card on the
-   page, and `_tests/tools.mjs`. First choose the section (section 7): Libraries, Apps or
-   Tooling. For a library, then choose its job group. Give the tool its `kind` in
-   `_tests/tools.mjs` and in `footer/family.json`. Then update the footer copy in each repo.
-8. If the tool has server packages, add the Works on rack (section 11).
-9. Check the site (section 9).
+2. Copy the kit into the repo, and write `workbench-footer.json` with `"header": true`
+   (`footer/README.md`).
+3. Make the landing page from the classes of `landing.css` (section 3), with the section links
+   (section 10).
+4. Write the copy with the rules of section 6. Read each heading again and remove each formula.
+5. Draw the app, and tag its parts (section 4).
+6. Load `guide.css` in the guide (section 12).
+7. Make the share image.
+8. Add the tool to the Workbench: `footer/family.json`, `images/logos/<slug>.svg`, a row on the page and
+   its layer (section 7), the JSON-LD, and `_tests/tools.mjs`. Change the counts in the text and in the
+   filters. Give the tool its `kind` in `_tests/tools.mjs` and in `footer/family.json`. Then update the
+   copy of the kit in each repo.
+9. If the tool has server packages, add the Works on rack (section 11).
+10. Check the site (section 9).
 
 ## 9. Check a site
 
-Before a PR, take a screenshot of the landing page at 1280 × 800 and at 390 × 844, in light and in
-dark, and look at each one.
+Before a PR, take a screenshot of the landing page and of a guide page at 1440 × 900 and at 390 × 844,
+and look at each one. Look at 1024px too.
 
-- The bar is the skillsaw bar: dark, 56px, the same type. The brand is on one line.
-- The gem shows one time above the fold.
-- The hero has the grid, the glow, the grain and a picture that is not empty.
-- No part of the page scrolls sideways on a phone (`document.documentElement.scrollWidth` is not
-  more than `innerWidth`). A wide table or code block scrolls in its own box.
+- The header has the Workbench, the tool, the links and the search, on one line. On a phone it has the
+  two gems, the name of the tool, the search and Menu.
+- The edges of the header, the text, the drawing and the footer are on one line at 1440px.
+- The drawing is not empty, each line ends on its part, and no tag is cut.
+- The page is dark in the light theme too. It has no gradient, no glow and no theme button.
+- No label is in capitals, and no text is heavier than 600 (section 5).
+- The search opens from the header, from the footer and with Ctrl+K, and it finds a section of the page.
+- The page works from the keyboard: each control has its ring, and no focus is on a hidden part.
+- No part of the page scrolls sideways at 320, 375, 390, 768 and 1024px
+  (`document.documentElement.scrollWidth` is not more than `innerWidth`). A wide table or code block
+  scrolls in its own box.
 - The copy has none of the patterns in section 6.
 - Each section heading has its "#" link (section 10), and the label of the link has the text of
   the heading.
-- Prettier passes on each changed file.
+- `node scripts/workbench-footer/footer.mjs --check` and Prettier pass.
 
 Put the screenshots of the sites side by side when you change more than one. A difference between
 the sites is easy to see that way.
@@ -370,7 +306,14 @@ has focus. On a touch screen it always shows.
 
 ```html
 <section id="install">
-  <h2>Install<a class="section-link" href="#install" aria-label="Link to “Install”">#</a></h2>
+  <h2>
+    Install<a
+      class="section-link"
+      href="#install"
+      aria-label="Link to “Install”"
+      >#</a
+    >
+  </h2>
 </section>
 ```
 
@@ -379,18 +322,16 @@ has focus. On a touch screen it always shows.
 - The `aria-label` is "Link to" and the text of the heading in curly quotes. When you change the
   heading, change the label too. Do not put a badge in the label (for example "Built").
 - Put no space between the text and the link. The CSS gives the gap.
-- Do not add the link to the `h1`, or to a heading in the hero, in the hero picture or in the footer.
-- A jump to the link stops below the bar. Give `html` a `scroll-padding-top` of 72px, unless the
-  site already has an offset (`scroll-padding-top` on `html`, or `scroll-margin-top` on the targets).
+- Do not add the link to the `h1`, to a drawing or to the footer.
+- A jump to the link stops below the header: `landing.css` gives `html` a `scroll-padding-top` of 84px.
 
-Put this rule in `site.css`, before the bar block. Use the muted colour of the site:
-`var(--pico-muted-color)` on a Pico site, `var(--muted-foreground)` on a site with Joinery tokens.
+Put this rule in `site.css`:
 
 ```css
 /* The "#" link of a section heading, to share it. It shows on hover or focus. */
 .section-link {
-  margin-inline-start: 0.4rem;
-  color: var(--pico-muted-color);
+  margin-inline-start: 0.35em;
+  color: #a0a3a9;
   font-weight: 400;
   text-decoration: none;
   opacity: 0;
@@ -416,11 +357,11 @@ plugs into, such as Rails, Postgres or Vault. The kit in `works-on/` writes the 
 `workbench-works-on.json` at the root of the repo. Its README tells the steps.
 
 - Put the rack at the top of the server section, `<section id="servers">`. A site with no server
-  section gets one before Install, and the bar gets a Servers link. Keep each `id` that the page
+  section gets one before Install. Keep each `id` that the page
   has. When the server packages are the subject of a section with another id (Formwright:
   `#idempotency`), put the rack at the top of that section. The panels keep the ids
   `servers-<host>`.
-- The eyebrow of the section is "Works on". The heading names the hosts, for example "Server
+- The heading names the hosts, for example "Server
   packages for Rails, Django, FastAPI, Laravel and Node". Do not write "Works on" as the heading.
 - Put the hosts in shelves by kind, for example "Command servers" and "Search engines". Put the
   frameworks first.
@@ -435,4 +376,19 @@ plugs into, such as Rails, Postgres or Vault. The kit in `works-on/` writes the 
   release". A line for a build file (Gradle, Maven) has `"shell": false`, so it has no `$`.
 - Each panel has the id `servers-<host>`. A link from another page or from the command palette
   opens that panel.
+- The Workbench page reads the same data. After a change, run `node ember-workbench/works-on/collect.mjs`:
+  it writes the hosts of the filter and the gems in the row of the tool.
 
+## 12. The guide
+
+A guide has the same header, colours and type as the landing page. `guide.css` does the work: load it
+after the styles of the guide.
+
+- Set `--wb-tool`, the light colour of the tool (`--at`), on `:root`. The guide uses it for its accents.
+- The guide sets the `--g-*` colours, so the examples and the Joinery parts take them too.
+- The columns are 200px for the pages and the rest for the text, in the 1040px of the header. Below
+  861px the list of the pages goes on top.
+- The guide is dark, with no theme button. The class `light` on `:root` still gives the light colours,
+  for the tests of the components.
+- A guide with its own header component uses the one that the kit writes (a `gts` target with `header`).
+- The search of the guide goes away: the palette searches the guide.

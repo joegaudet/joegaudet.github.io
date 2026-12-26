@@ -7,13 +7,15 @@ import { tools } from './tools.mjs';
 const PAGE = '/ember-workbench/';
 const DESIGNS = ['list', 'preview', 'bench'] as const;
 
+// The search control of the shared header (ember-workbench/footer/footer.mjs).
+const headerSearch = (page: Page) => page.locator('.wb-header [data-workbench-search]');
 const palette = (page: Page) => page.locator('dialog.cp');
 const input = (page: Page) => page.getByRole('combobox', { name: 'Search the Workbench tools' });
 const selected = (page: Page) => page.locator('dialog.cp [role="option"][aria-selected="true"]');
 
 async function openWith(page: Page, design: string, query = '') {
   await page.goto(`${PAGE}?palette=${design}`);
-  await page.locator('.cp-trigger').click();
+  await headerSearch(page).click();
   await expect(palette(page)).toBeVisible();
   if (query) await input(page).fill(query);
 }
@@ -21,8 +23,8 @@ async function openWith(page: Page, design: string, query = '') {
 test.describe('command palette', () => {
   test('the search button, Ctrl+K and "/" open it; Esc clears the query, then closes it', async ({ page }) => {
     await page.goto(PAGE);
-    const trigger = page.locator('.cp-trigger');
-    await expect(trigger).toHaveAccessibleName('Search the tools');
+    const trigger = headerSearch(page);
+    await expect(trigger).toHaveAccessibleName('Search this site and the Workbench');
     await trigger.click();
     await expect(palette(page)).toBeVisible();
     await expect(input(page)).toBeFocused();
@@ -128,14 +130,25 @@ test.describe('command palette', () => {
     await expect(page.locator('#scribe')).toBeInViewport();
   });
 
-  test('a command changes the theme', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light' });
-    await openWith(page, 'list', 'dark');
-    // The command matches better than the tools, so it goes first.
-    await expect(selected(page)).toContainText('Change to the dark theme');
-    await page.keyboard.press('Enter');
-    await expect(page.locator('html')).toHaveAttribute('data-theme-active', 'dark');
+  test('the search of the footer opens it too, and the focus goes back there', async ({ page }) => {
+    await page.goto(PAGE);
+    const control = page.locator('.wb-footer [data-workbench-search]');
+    await expect(control).toHaveAccessibleName('Search all the tools');
+    await control.click();
     await expect(palette(page)).toBeVisible();
+    await expect(input(page)).toBeFocused();
+    await expect(page).toHaveURL(/\/ember-workbench\/$/);
+    await page.keyboard.press('Escape');
+    await expect(palette(page)).toBeHidden();
+    await expect(control).toBeFocused();
+  });
+
+  // The page is dark in each theme and has no theme button.
+  test('is dark, with no theme command, on a page with no theme button', async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'light' });
+    await openWith(page, 'list');
+    await expect(palette(page)).toHaveAttribute('data-scheme', 'dark');
+    await expect(page.locator('dialog.cp [role="option"]').filter({ hasText: /Change to the (dark|light) theme/ })).toHaveCount(0);
   });
 
   test('the footer changes the design, and the choice stays after a reload', async ({ page }) => {
@@ -176,8 +189,8 @@ test.describe('command palette', () => {
     test(`the search button is in the bar at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(PAGE);
-      await expect(page.locator('.cp-trigger')).toBeVisible();
-      await expect(page.locator('.theme-toggle')).toBeVisible();
+      await expect(headerSearch(page)).toBeInViewport({ ratio: 1 });
+      await expect(page.locator('.wb-menu > summary')).toBeInViewport({ ratio: 1 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow).toBeLessThanOrEqual(0);
     });
@@ -321,6 +334,24 @@ test.describe('command palette on a tool site', () => {
       expect(box.border).not.toBe('9px');
     });
   }
+
+  test('a command clicks the theme button of the site', async ({ page }) => {
+    await serveTool(page);
+    await page.goto('/dovetail/?palette=list');
+    await page.evaluate(() =>
+      document.querySelector('[data-site-scheme-toggle]')!.addEventListener('click', () => {
+        document.documentElement.dataset.themeActive = 'dark';
+      }),
+    );
+    await page.locator('.site-nav .cp-trigger').click();
+    await toolInput(page).fill('dark');
+    // The command matches better than the tools, so it goes first.
+    await expect(selected(page)).toContainText('Change to the dark theme');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-theme-active', 'dark');
+    await expect(palette(page)).toBeVisible();
+    await expect(palette(page)).toHaveAttribute('data-scheme', 'dark');
+  });
 
   test('a dark site gets a dark palette', async ({ page }) => {
     await serveTool(page, { dark: true });

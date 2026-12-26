@@ -3,6 +3,8 @@
   "hub": true,
   "name": "Ember Workbench",
   "logo": "images/logo.svg",
-  "links": [["GitHub", "https://github.com/joegaudet"]],
+  "header": true,
+  "headerLinks": [["Tools", "#tools"], ["Apps", "#apps"], ["Install", "#install"], ["GitHub", "https://github.com/ember-workbench"]],
+  "links": [["GitHub", "https://github.com/ember-workbench"]],
   "targets": [{ "type": "html", "root": "ember-workbench", "pages": ["index.html"] }]
 }

@@ -26,7 +26,8 @@ const MAX_TEXT = 320;
 // The size of an index, at most. A big guide gets shorter texts (not less than MIN_TEXT).
 const BUDGET = 320 * 1024;
 const MIN_TEXT = 120;
-const SKIP_PATH = /\/(stories|demo|docs|assets|vendor|api)\/|\.(png|svg|jpe?g|webp|gif|zip|json|txt|xml|pdf|ico|webmanifest|css|js)$/i;
+// An API reference is not part of a guide, but a guide can have a section with the name "api".
+const SKIP_PATH = /\/(stories|demo|docs|assets|vendor)\/|(?<!\/guide)\/api\/|\.(png|svg|jpe?g|webp|gif|zip|json|txt|xml|pdf|ico|webmanifest|css|js)$/i;
 
 const arg = (name) => {
   const i = process.argv.indexOf(name);

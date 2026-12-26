@@ -1,95 +1,18 @@
-/* Ember Workbench. The look follows the tool landing pages (dark hero band, Inter,
-   gradient words, pill chips). The page has no framework CSS and no links to the rest of
-   joegaudet.com, so it can move to its own domain as one folder. */
+/* The Workbench page and the status page: design B, "one real app" (BRAND.md). footer/landing.css has
+   the classes that each landing page shares (.wb-page, .px, .win, .b1); this file has only
+   the parts of these two pages. The pages are dark in each theme. */
 
-/* Light is the default; dark follows the OS unless the toggle pinned data-theme. */
 :root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --ink: #0f172a;
-  --muted: #475569;
-  --line: #e2e8f0;
-  --accent: #c2410c;
-  --accent-soft: rgb(234 88 12 / 0.1);
-  --harnessed: #7c3aed;
-  --real-enums: #0d9488;
-  --millwork: #4d7c0f;
-  --ember-formwright: #4f46e5;
-  --ember-joinery: #b45309;
-  --ember-lattice: #a21caf;
-  --meridian: #be123c;
-  --scribe: #1e40af;
-  --switchyard: #2563eb;
-  --ember-marquetry: #0f766e;
-  --jig: #0369a1;
-  --benchdog: #15803d;
-  --skillsaw: #475569;
-  --dovetail: #0e7490;
-  --till: #a16207;
-  --kiln: #b45309;
-  --lumberyard: #8a5a2b;
-  --foreman: #1e40af;
-  --spline: #be185d;
-  --veneer: #b91c1c;
-  --truss: #9a3412;
-  --inlay: #047857;
-  --biscuit: #7e22ce;
-  --ledger: #23704a;
-  --railyard: #7e22ce;
-  --space-gutter: clamp(1rem, 4vw, 2rem);
-  --space-section: clamp(4rem, 9vw, 6.5rem);
+  --bg: #1b1c1e;
+  --surface: #232427;
+  --ink: #ededee;
+  --muted: #a0a3a9;
+  --line: rgb(255 255 255 / 0.1);
+  --accent: #ededee;
   --radius: 14px;
-  --font: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0b0b14;
-    --surface: #12121f;
-    --ink: #f1f5f9;
-    --muted: #a3aec2;
-    --line: #262637;
-    --accent: #fb923c;
-    --accent-soft: rgb(251 146 60 / 0.12);
-    --harnessed: #a78bfa;
-    --real-enums: #2dd4bf;
-    --millwork: #a3e635;
-    --ember-formwright: #a5b4fc;
-    --ember-joinery: #fbbf24;
-    --ember-lattice: #e879f9;
-    --meridian: #fb7185;
-    --scribe: #93c5fd;
-    --switchyard: #60a5fa;
-    --ember-marquetry: #14b8a6;
-    --jig: #38bdf8;
-    --benchdog: #4ade80;
-    --skillsaw: #94a3b8;
-    --dovetail: #22d3ee;
-    --till: #facc15;
-    --kiln: #f59e0b;
-    --lumberyard: #d9a46c;
-    --foreman: #93c5fd;
-    --spline: #f472b6;
-  --veneer: #f87171;
-  --truss: #fdba74;
-  --inlay: #34d399;
-  --biscuit: #c084fc;
-  --ledger: #8fd6a6;
-  --railyard: #d8b4fe;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme='dark'] {
-  --bg: #0b0b14;
-  --surface: #12121f;
-  --ink: #f1f5f9;
-  --muted: #a3aec2;
-  --line: #262637;
-  --accent: #fb923c;
-  --accent-soft: rgb(251 146 60 / 0.12);
+  --font: 'Mona Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The light colour of each tool: --tint of a row, and the lanes of the status page. */
   --harnessed: #a78bfa;
   --real-enums: #2dd4bf;
   --millwork: #a3e635;
@@ -126,7 +49,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -134,1070 +57,37 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 1.0625rem;
-  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
-a {
-  color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-
-img,
-svg {
-  max-width: 100%;
-}
-
-code,
-pre {
-  font-family: var(--mono);
-}
-
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-.container {
-  max-width: calc(1200px + 2 * var(--space-gutter));
-  margin-inline: auto;
-  padding-inline: var(--space-gutter);
+[hidden] {
+  display: none !important;
 }
 
 .skip {
   position: absolute;
   left: -999px;
+  z-index: 50;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
 }
 
 .skip:focus {
-  left: 1rem;
-  top: 1rem;
-  z-index: 20;
-  padding: 0.5rem 1rem;
-  background: var(--surface);
+  left: 16px;
+  top: 10px;
 }
 
-.eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-/* Sticky nav */
-.site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--line);
-}
-
-.site-nav .container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 3.75rem;
-}
-
-.site-nav ul {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.75rem, 2.5vw, 1.5rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.site-nav a {
-  color: var(--muted);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.site-nav a:hover {
-  color: var(--ink);
-}
-
-.brand-link {
-  display: flex;
-  flex-shrink: 0;
-  white-space: nowrap;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--ink) !important;
-  font-weight: 700;
-}
-
-@media (max-width: 575px) {
-  .wide-only {
-    display: none;
-  }
-}
-
-@media (max-width: 767px) {
-  .wider-only {
-    display: none;
-  }
-}
-
-@media (max-width: 359px) {
-  .roomy-only {
-    display: none;
-  }
-}
-
-@media (max-width: 380px) {
-  .site-nav ul {
-    gap: 0.6rem;
-  }
-
-  .site-nav a {
-    font-size: 0.95rem;
-  }
-}
-
-/* "Libraries" is longer than the old "Tools" link: a smaller gap keeps the bar in 320px. */
-@media (max-width: 359px) {
-  .site-nav ul {
-    gap: 0.3rem;
-  }
-}
-
-.theme-toggle {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.theme-toggle:hover {
-  color: var(--ink);
-}
-
-.theme-toggle svg {
-  width: 1.1rem;
-  height: 1.1rem;
-}
-
-.theme-toggle .moon,
-[data-theme-active='dark'] .theme-toggle .sun {
+/* The controls show only when scripts run. With no script each tool and each panel shows. */
+html:not(.js) :is(.cat-side, .cat-search, .cat-sum, .cat-more, .tabs, .copy, .desk-note) {
   display: none;
 }
 
-[data-theme-active='dark'] .theme-toggle .moon {
-  display: block;
-}
-
-/* Hero band: dark in both schemes, like the tool pages. */
-.hero-band {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background: #0b0b14;
-  color: #f8fafc;
-}
-
-.hero-band::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-}
-
-.hero-band::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(40rem 28rem at 78% 45%, rgb(234 88 12 / 0.3), transparent 70%);
-}
-
-.hero {
-  display: grid;
-  gap: clamp(2.5rem, 5vw, 4rem);
-  align-items: center;
-  padding-block: var(--space-section);
-}
-
-.hero > *,
-.hero-copy > * {
-  min-width: 0;
-}
-
-@media (min-width: 992px) {
-  .hero {
-    grid-template-columns: 1.1fr 1fr;
-  }
-}
-
-.hero .eyebrow {
-  color: #fdba74;
-}
-
-.hero h1 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-
-.gradient-text {
-  background: linear-gradient(90deg, #fb923c, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero-sub {
-  max-width: 36rem;
-  margin: 0 0 2rem;
-  font-size: 1.125rem;
-  color: #cbd5e1;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.35rem;
-  border: 1px solid transparent;
-  border-radius: 10px;
-  background: #ea580c;
-  color: #fff;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: #c2410c;
-}
-
-.button.ghost {
-  background: transparent;
-  border-color: rgb(255 255 255 / 0.25);
-  color: #f8fafc;
-}
-
-.button.ghost:hover {
-  background: rgb(255 255 255 / 0.06);
-  border-color: rgb(255 255 255 / 0.5);
-}
-
-/* The rack: the logos hung on the wall over the bench, on three shelves: Libraries, Apps and
-   Tooling. Libraries is a full row; Apps and Tooling sit side by side from 576px. */
-.rack {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 1.5rem) clamp(0.75rem, 2vw, 1.25rem);
-  margin: 0;
-  padding: clamp(1.25rem, 3vw, 2rem);
-  border: 1px solid rgb(255 255 255 / 0.1);
-  border-radius: 20px;
-  background: rgb(255 255 255 / 0.03);
-  list-style: none;
-}
-
-.rack .shelf {
-  grid-column: 1 / -1;
-  min-width: 0;
-}
-
-@media (min-width: 576px) {
-  .rack .shelf[data-kind='app'],
-  .rack .shelf[data-kind='tooling'] {
-    grid-column: auto;
-  }
-}
-
-.shelf-label {
-  display: flex;
-  justify-content: space-between;
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgb(255 255 255 / 0.1);
-  color: #fdba74;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.shelf-count {
-  color: #cbd5e1;
-}
-
-.shelf ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(0.75rem, 2vw, 1.25rem) clamp(0.5rem, 1.5vw, 1rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.shelf li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: clamp(0.68rem, 2.6vw, 0.8rem);
-  color: #cbd5e1;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.shelf a {
-  display: contents;
-  color: inherit;
-  text-decoration: none;
-}
-
-.shelf img {
-  width: clamp(3rem, 8vw, 4.5rem);
-  height: auto;
-  aspect-ratio: 1;
-  transition: transform 0.2s ease;
-}
-
-.shelf a:hover img {
-  transform: translateY(-3px) rotate(-3deg);
-}
-
-/* Fifteen libraries: three columns on a phone, five from 576px, so each row is full. */
-@media (min-width: 576px) {
-  .shelf[data-kind='library'] ul {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
-
-/* The mark gets a row of its own under the shelves. */
-.rack .bench-mark {
-  grid-column: 1 / -1;
-  color: #fdba74;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  text-align: center;
-}
-
-/* Sections */
-main > section {
-  padding-block: var(--space-section);
-}
-
-main > section ~ section {
-  border-top: 1px solid var(--line);
-}
-
-.section-head {
-  max-width: 44rem;
-  margin-bottom: 2.5rem;
-}
-
-.section-head h2 {
-  margin: 0 0 0.75rem;
-  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-}
-
-.section-head p {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* Pitch: three principles. */
-.principles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-  gap: 1.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.principles li {
-  padding: 1.5rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.principles h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
-}
-
-.principles p {
-  margin: 0;
-  color: var(--muted);
-}
-
-/* How they fit */
-.section-head:has(+ .fit-notes) {
-  margin-bottom: 1.5rem;
-}
-
-.fit-notes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  gap: 1.5rem 2rem;
-  margin-bottom: 2.5rem;
-  color: var(--muted);
-}
-
-.fit-notes h3 {
-  margin: 0 0 0.4rem;
-  font-size: 1.1rem;
-  color: var(--ink);
-}
-
-.fit-notes ul,
-.fit-notes p {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.fit-notes li + li {
-  margin-top: 0.4rem;
-}
-
-.fit-notes strong {
-  color: var(--ink);
-}
-
-/* A tool name in the text: a link to its card, in the colour of the tool, with its gem. */
-.fit-notes .tool-ref {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3em;
-  padding: 0 0.4em 0 0.3em;
-  border-radius: 0.4em;
-  background: color-mix(in srgb, var(--tint) 12%, transparent);
-  /* Some of the tool colours are too light for text on the highlight. The ink gives WCAG AA. */
-  color: color-mix(in srgb, var(--tint) 70%, var(--ink));
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.fit-notes .tool-ref img {
-  width: 1em;
-  height: 1em;
-}
-
-.fit-notes .tool-ref:hover,
-.fit-notes .tool-ref:focus-visible {
-  background: color-mix(in srgb, var(--tint) 22%, transparent);
-  text-decoration: underline;
-}
-
-.fit-figure {
-  margin: 0;
-  overflow-x: auto;
-  padding: clamp(1rem, 3vw, 1.75rem);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
-.fit-figure svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* A tall diagram for phones, a wide one from 640px up. */
-.fit-wide {
-  display: none !important;
-}
-
-@media (min-width: 640px) {
-  .fit-wide {
-    display: block !important;
-  }
-
-  .fit-narrow {
-    display: none !important;
-  }
-}
-
-.fit-narrow .job {
-  font-size: 12px;
-}
-
-/* Lumberyard fits in its half-width box with its gem. */
-.fit.fit-narrow .name {
-  font-size: 20px;
-}
-
-.fit-figure figcaption {
-  margin-top: 0.75rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.fit .layer rect {
-  fill: color-mix(in srgb, var(--tint) 10%, var(--surface));
-  stroke: color-mix(in srgb, var(--tint) 55%, transparent);
-  stroke-width: 1.5;
-}
-
-.fit .layer.planned rect {
-  stroke-dasharray: 6 5;
-}
-
-/* Each tool in the diagram links to its card. */
-.fit a.layer:hover rect,
-.fit a.layer:focus-visible rect {
-  fill: color-mix(in srgb, var(--tint) 22%, var(--surface));
-  stroke: var(--tint);
-  stroke-width: 2.5;
-}
-
-.fit a.layer:focus-visible {
-  outline: none;
-}
-
-.fit .job {
-  fill: var(--muted);
-  font: 600 13px var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.fit .name {
-  fill: var(--tint);
-  font: 800 22px var(--font);
-}
-
-.fit .note {
-  fill: var(--muted);
-  font: 500 14px var(--font);
-}
-
-.fit .base rect {
-  fill: var(--accent-soft);
-  stroke: var(--accent);
-  stroke-width: 1.5;
-}
-
-.fit .base text {
-  fill: var(--ink);
-  font: 600 15px var(--font);
-}
-
-.fit .base .note {
-  fill: var(--muted);
-  font: 500 13px var(--font);
-}
-
-/* Tool cards. The libraries are grouped by job; the apps and the tooling are not.
-   From 760px, the groups sit in one grid of three columns. A group takes one column for each of its
-   tools: the two-tool group is two columns wide, and the three-tool group is a full row. Keep the
-   order of the groups so that each row is full: a two-tool group needs a one-tool group beside it.
-   Each group takes two rows of that grid (its head, then its cards) through subgrid, so the heads
-   of one row share a height, and the cards of one row start on one line with one height. The
-   columns of a group and of its cards are subgrids too, so each card is one column of the grid.
-   The rows stay `auto`: a `1fr` row here takes the height of the tallest card row on the page. */
-.groups {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 3rem 1.5rem;
-}
-
-.group {
-  display: grid;
-  grid-row: span 2;
-  grid-template-rows: subgrid;
-  row-gap: 0;
-}
-
-@media (min-width: 760px) {
-  .groups {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .group {
-    grid-template-columns: subgrid;
-  }
-
-  .group > .group-head,
-  .group > .cards {
-    grid-column: 1 / -1;
-  }
-
-  .group > .cards {
-    grid-template-columns: subgrid;
-  }
-
-  .group[data-group='forms'] {
-    grid-column: 1 / -1;
-  }
-
-  .group[data-group='sync'],
-  .group[data-group='data'],
-  .group[data-group='agents'] {
-    grid-column: span 2;
-  }
-}
-
-.group-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-.group-head h3 {
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.group-head p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.group-head {
-  flex-direction: column;
-  flex-wrap: nowrap;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
-  gap: 1.5rem;
-}
-
-/* The cards of Apps: the same three columns, and one height in a row. */
-.kind-cards {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-@media (min-width: 760px) {
-  .kind-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-/* Tooling has four cards: two rows of two, then one row of four on a wide screen. */
-@media (min-width: 760px) {
-  #tooling .kind-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1100px) {
-  #tooling .kind-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.card {
-  --tint: var(--accent);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--tint);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--tint) 60%, transparent);
-}
-
-.card .hero-link {
-  display: block;
-  aspect-ratio: 1200 / 630;
-  background: #0b0b14;
-}
-
-.card .hero-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.25rem 1.4rem 1.4rem;
-}
-
-.card-title {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-}
-
-.card h4 {
-  margin: 0;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-}
-
-.card h4 a {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.card h4 a:hover {
-  color: var(--tint);
-}
-
-.card-title img {
-  width: 1.75rem;
-  height: 1.75rem;
-}
-
-.tag-anywhere,
-.status,
-.preview {
-  padding: 0.1rem 0.6rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.tag-anywhere {
-  border: 1px solid var(--line);
-  color: var(--muted);
-}
-
-/* The tool tint passes AA on the card in both themes. */
-.preview {
-  border: 1px solid var(--tint);
-  color: var(--tint);
-}
-
-.status {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.card p {
-  margin: 0;
-  color: var(--muted);
-}
-
-.card-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.25rem;
-  margin: auto 0 0;
-  padding: 0.5rem 0 0;
-  list-style: none;
-}
-
-.card-links a {
-  color: var(--tint);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.card-links a:hover {
-  text-decoration: underline;
-}
-
-.card-note {
-  margin-top: auto !important;
-  padding-top: 0.5rem;
-  font-size: 0.9rem;
-}
-
-/* A tool on the bench with a public repo: the note sits on the links, at the foot of the card. */
-.card-note + .card-links {
-  margin-top: 0;
-}
-
-/* Install: one block for the libraries, one for the apps and the tooling. */
-.install-head {
-  margin: 2.5rem 0 0.75rem;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.section-head + .install-head {
-  margin-top: 0;
-}
-
-.terminal {
-  position: relative;
-  max-width: 52rem;
-  border: 1px solid rgb(255 255 255 / 0.08);
-  border-radius: var(--radius);
-  background: #0d1117;
-}
-
-.terminal pre {
-  margin: 0;
-  padding: 1.25rem 1.5rem;
-  overflow-x: auto;
-  color: #e2e8f0;
-  font-size: clamp(0.78rem, 0.7rem + 0.3vw, 0.9rem);
-  line-height: 1.75;
-}
-
-.terminal .c {
-  color: #8b98a9;
-}
-
-.terminal .copy {
-  position: absolute;
-  top: 0.6rem;
-  right: 0.6rem;
-  padding: 0.3rem 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.18);
-  border-radius: 8px;
-  background: #161b22;
-  color: #e2e8f0;
-  font: 600 0.8rem var(--font);
-  cursor: pointer;
-}
-
-.terminal .copy:hover {
-  border-color: rgb(255 255 255 / 0.4);
-}
-
-.install-note {
-  max-width: 52rem;
-  margin: 1rem 0 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-/* About */
-.about {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.5rem;
-  align-items: center;
-  max-width: 44rem;
-}
-
-.about img {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  border: 3px solid var(--surface);
-  box-shadow: 0 0 0 2px var(--accent);
-}
-
-.about h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1.5rem;
-}
-
-.about p {
-  margin: 0 0 0.5rem;
-  color: var(--muted);
-}
-
-@media (max-width: 480px) {
-  .about {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Footer: the shared Workbench footer (workbench-footer.css) takes the accent of the page. */
-.wb-footer {
-  --wb-accent: var(--accent);
-  --wb-max: 1200px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .card,
-  .shelf img {
-    transition: none;
-  }
-
-  .card:hover,
-  .shelf a:hover img {
-    transform: none;
-  }
-}
-
-/* The "#" link of a section heading, to share it. It shows on hover or focus. */
-.section-link {
-  margin-inline-start: 0.4rem;
-  color: var(--muted);
-  font-weight: 400;
-  text-decoration: none;
-  opacity: 0;
-  transition: opacity 0.15s;
-}
-
-h2:hover > .section-link,
-.section-link:focus-visible {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .section-link {
-    opacity: 0.6;
-  }
-}
-
-/* The bar is dark in both themes, so it is one piece with the hero. It is the bar of the
-   skillsaw site: the same colour, line, height and type on each Workbench site. */
-body .site-nav {
-  background: #0b0b14;
-  border-bottom: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: none;
-  color-scheme: dark;
-}
-
-body .site-nav > .container {
-  min-height: 56px;
-  padding-block: 0;
-}
-
-body .site-nav ul,
-body .site-nav li {
-  margin-block: 0;
-  padding-block: 0;
-}
-
-body .site-nav a,
-body .site-nav a:visited {
-  color: #cbd5e1 !important;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-body .site-nav a:hover,
-body .site-nav .brand a,
-body .site-nav a.brand,
-body .site-nav .brand-link,
-body .site-nav .brand-link strong {
-  color: #f8fafc !important;
-}
-
-body .site-nav a.brand,
-body .site-nav .brand a,
-body .site-nav .brand-link {
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-body .site-nav button,
-body .site-nav [role='button'] {
-  color: #f8fafc;
-  background: rgb(255 255 255 / 0.08);
-  border-color: rgb(255 255 255 / 0.12);
-}
-
-body .site-nav :focus-visible {
-  outline-color: #f8fafc;
-}
-
-@media (max-width: 575px) {
-  body .site-nav a,
-  body .site-nav a:visited {
-    font-size: 14px;
-  }
-}
-
-/* The search button of the bar opens the command palette. Its rules are in
-   command-palette/page.css, the same on each Workbench site. Here it shows only when scripts run:
-   the script in <head> adds the "js" class. */
-.cp-trigger-item {
+.js .panel:not(.is-on) {
   display: none;
 }
 
-.js .cp-trigger-item {
-  display: block;
-}
-
-/* On a phone the bar has no room for one more item. When scripts run, the search button takes
-   the place of the "Apps" link, and below 360px the place of the "Libraries" link too. The
-   palette finds each tool, and the hero links to the libraries. */
-@media (max-width: 575px) {
-  .js .site-nav .roomy-only {
-    display: none;
-  }
-
-  body .site-nav .theme-toggle {
-    width: 2rem;
-    height: 2rem;
-  }
-}
-
-@media (max-width: 380px) {
-  .js .site-nav ul {
-    gap: 0.5rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .js .site-nav .js-roomy-only {
-    display: none;
-  }
-}
-
-
-/* A wood grain under the hero, the same on each Workbench site. It is drawn by an SVG filter:
-   long, thin noise, cut into bands. */
-.hero-band > .wood {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'1600'%20height%3D'900'%20viewBox%3D'0%200%201600%20900'%20preserveAspectRatio%3D'none'%3E%3Cfilter%20id%3D'g'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.0006%200.009'%20numOctaves%3D'2'%20seed%3D'11'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%201%20%200%200%200%200%200.83%20%200%200%200%200%200.64%20%201%200%200%200%200'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D'table'%20tableValues%3D'0%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200%200%200.35%201%200.35%200%200'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'1600'%20height%3D'900'%20filter%3D'url(%23g)'%20opacity%3D'1'%2F%3E%3C%2Fsvg%3E") center / cover no-repeat;
-  opacity: 0.12;
-}
-
-/* ---- Works on: the filter of #libraries, the host row of each card and the stack gems ----
-   collect.mjs (works-on/) writes the filter and the rows; works-on/filter.js runs them. */
 .wo-sr {
   position: absolute;
   width: 1px;
@@ -1207,224 +97,1027 @@ body .site-nav :focus-visible {
   white-space: nowrap;
 }
 
-.wo-filter {
-  display: grid;
-  gap: 0.7rem;
-  margin: 1.25rem 0 0;
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 70%, transparent);
-  text-align: left;
+/* The name in the end row of the footer: no text is heavier than 600. */
+.wb-footer strong {
+  font-weight: 500;
 }
 
-.wo-filter[hidden],
-.card[hidden],
-.group[hidden] {
-  display: none;
+/* The bar of the Workbench page has its whole name, also on the narrowest phone. */
+@media (max-width: 359px) {
+  .wb-header.wb-hub {
+    --wb-gutter: 12px;
+  }
+
+  .wb-hub .wb-bar {
+    gap: 6px;
+  }
+
+  .wb-header.wb-hub .wb-home {
+    gap: 7px;
+    font-size: 15px;
+  }
+
+  .wb-hub .wb-menu > summary {
+    padding: 0 10px;
+  }
+
+  .desk-pic {
+    zoom: 0.84;
+  }
 }
 
-.wo-filter-head {
+/* ---- text and small controls ---- */
+
+.wb-page {
+  --a: #c96a14;
+  --at: #ffb27a;
+}
+
+.wb-page a {
+  color: inherit;
+}
+
+.wb-page img[width] {
+  flex: none;
+}
+
+.wb-page h1 {
+  max-width: 620px;
+  font-size: clamp(40px, 4.6cqw, 66px);
+}
+
+.wb-page .actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
+  gap: 10px;
+  padding-top: 20px;
 }
 
-.wo-filter-head p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
+.wb-page .b1 {
+  color: #1b1c1e;
 }
 
-.wo-filter-head .wo-filter-title {
-  color: var(--ink);
-  font-size: 0.95rem;
-  font-weight: 700;
+.wb-page .link,
+.text-button {
+  color: #ededee;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.wo-langs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.1rem;
-}
-
-.wo-lang {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.wo-lang-name {
-  margin-inline-end: 0.1rem;
-  color: var(--muted);
-  font: 700 0.65rem/1 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.wo-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.2rem 0.6rem 0.2rem 0.25rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--ink);
-  font: 600 0.82rem/1.3 var(--font);
+.text-button {
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: 500 14.5px/1 var(--font);
+  white-space: nowrap;
   cursor: pointer;
 }
 
-.wo-chip img {
-  width: 1.375rem;
-  height: 1.375rem;
+/* The "#" link of a section heading, to share it. It shows on hover or focus. */
+.wb-page .section-link {
+  margin-inline-start: 0.35em;
+  color: var(--muted);
+  font-weight: 400;
+  opacity: 0;
+  transition: opacity 0.15s;
 }
 
-.wo-chip-count {
-  color: var(--muted);
-  font-weight: 500;
+h2:hover > .section-link,
+.wb-page .section-link:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .wb-page .section-link {
+    opacity: 0.6;
+  }
+}
+
+.tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 11px;
+  background: #232427;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+#apps .tabs {
+  margin-top: 26px;
+}
+
+.tabs button {
+  height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #c9cbcf;
+  font: 500 15px/1 var(--font);
+  cursor: pointer;
+}
+
+.tabs button:hover {
+  color: #fff;
+}
+
+.tabs button[aria-pressed='true'] {
+  background: #3a3c42;
+  color: #fff;
+}
+
+/* ---- the order desk ---- */
+
+.desk {
+  position: relative;
+  width: 1440px;
+  height: 744px;
+  margin-top: 60px;
+  margin-left: calc((100cqw - 1440px) / 2);
+}
+
+/* The classes of the drawings of the desk. */
+.desk-art {
+  color: #ededee;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.desk-art .row {
+  display: flex;
+  align-items: center;
+}
+
+.wb-page .desk-art p {
+  text-wrap: wrap;
+}
+
+.desk-art .t3 {
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.desk-art .sec {
+  color: #b1b3b8;
+}
+
+.desk-art .mut {
+  color: #9b9ea4;
+}
+
+.desk-art .mono {
+  font-family: var(--mono);
+}
+
+.desk-art .num {
   font-variant-numeric: tabular-nums;
 }
 
-.wo-chip:hover {
-  border-color: var(--accent);
+.desk-art .ln {
+  border: 0 solid rgb(255 255 255 / 0.08);
 }
 
-.wo-chip[aria-pressed='true'] {
-  border-color: var(--accent);
-  background: var(--accent-soft);
+.desk-art .node {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  border: 1px solid rgb(255 255 255 / 0.13);
+  border-radius: 11px;
+  background: #242528;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.22);
 }
 
-.wo-chip:focus-visible,
-.wo-clear:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+.desk-art .ic {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
 }
 
-.wo-result {
+.desk-art .port {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #1b1c1e;
+  border-radius: 50%;
+}
+
+.desk-tag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ededee;
+  font: 500 15px/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.desk-tag:hover,
+.desk-tag[aria-pressed='true'] {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* The light on the part of a tag: the part stays clear, and the rest of the desk goes dark. */
+.desk-light {
+  position: absolute;
+  left: 200px;
+  top: 0;
+  width: 1040px;
+  height: 744px;
+  overflow: hidden;
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.desk-light .spot {
+  position: absolute;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 2000px rgb(20 21 23 / 0.74);
+  transition:
+    left 0.28s ease,
+    top 0.28s ease,
+    width 0.28s ease,
+    height 0.28s ease;
+}
+
+.desk-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+  color: #b5b7bc;
+}
+
+.desk-note b {
+  color: #ededee;
+  font-weight: 600;
+}
+
+.wb-page .desk-parts {
+  display: none;
+  gap: 34px;
+  padding-top: 44px;
+}
+
+.desk-part {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 12px;
+  font-weight: 600;
+}
+
+.desk-part span {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.desk-pic {
+  overflow: hidden;
+  border-radius: 12px;
+  background: #232427;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+/* ---- the tools: the filters and a row for each tool ----
+   works-on/collect.mjs writes the hosts, and works-on/filter.js runs the filters. */
+
+.wb-page #tools {
+  padding-top: 104px;
+}
+
+.cat {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  margin-top: 44px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #232427;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+html:not(.js) .cat {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cat-side {
+  min-width: 0;
+  padding: 18px 12px 20px;
+  border-right: 1px solid rgb(255 255 255 / 0.08);
+  background: #1f2022;
+}
+
+.wb-page .cat-head {
+  padding: 18px 10px 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.wb-page .cat-head:first-child {
+  padding-top: 2px;
+}
+
+.cat-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #c9cbcf;
+  font: 500 14.5px/1 var(--font);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.cat-opt b {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-opt:hover {
+  background: #292a2e;
+}
+
+.cat-opt[aria-pressed='true'] {
+  background: #3a3c42;
+  color: #fff;
+}
+
+.cat-opt[aria-pressed='true'] b {
+  color: #d6d8db;
+}
+
+.wb-page .cat-opt:focus-visible {
+  outline-offset: -2px;
+}
+
+.cat-main {
+  min-width: 0;
+}
+
+.cat-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 58px;
+  padding: 0 22px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  color: var(--muted);
+}
+
+.cat-search svg {
+  flex: none;
+}
+
+.cat-search:focus-within {
+  box-shadow: inset 0 0 0 2px #7d7f86;
+}
+
+.wb-page .cat-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #ededee;
+  font: 400 17px/1.2 var(--font);
+}
+
+.cat-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.cat-sum {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 50px;
+  padding: 0 22px;
+  font-weight: 600;
+}
+
+.cat-list .group-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* One row: the gem, the name and its line, the hosts, and the version. The whole row is the link
+   to the site of the tool. */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.35fr) minmax(0, 1fr) 116px;
+  column-gap: 16px;
+  align-content: center;
+  align-items: center;
+  min-height: 56px;
+  padding: 6px 22px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.card-body,
+.card-title {
+  display: contents;
+}
+
+.card-title > img {
+  grid-area: 1 / 1 / span 2;
+}
+
+.card h4 {
+  grid-area: 1 / 2;
   margin: 0;
-  color: var(--ink);
-  font-size: 0.9rem;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
 }
 
-.wo-result:empty {
+.card h4 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.wb-page .card h4 a:focus-visible {
+  outline: 0;
+}
+
+.card h4 a:focus-visible::after {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+/* The full text of a tool is for the search and for the command palette. The row shows its line. */
+.wb-page .card .card-body > p:not([class]),
+.wb-page .card .card-note {
   display: none;
 }
 
-.wo-clear {
-  margin-inline-start: 0.25rem;
-  padding: 0.1rem 0.6rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--ink);
-  font: 600 0.78rem/1.6 var(--font);
-  cursor: pointer;
+.wb-page .card-line {
+  grid-area: 2 / 2;
+  color: #b0b3b8;
+  font-size: 14.5px;
+  line-height: 1.35;
+  text-wrap: wrap;
+}
+
+.card :is(.version, .preview, .status) {
+  grid-area: 1 / 4 / span 2;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.card .tag-anywhere,
+.wb-page .wo-card-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .wo-card {
   display: flex;
-  flex-wrap: wrap;
+  grid-area: 1 / 3 / span 2;
   align-items: center;
-  gap: 0.35rem 0.5rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--line);
-}
-
-.wo-card-label {
-  margin: 0;
+  gap: 5px;
+  min-width: 0;
   color: var(--muted);
-  font: 700 0.65rem/1 var(--mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13.5px;
 }
 
 .wo-card-gems {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.wo-card-gems li {
-  border-radius: 6px;
-}
-
-.wo-card-gems li[hidden] {
-  display: none;
+  gap: 5px;
 }
 
 .wo-card-gems img {
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 19px;
+  height: 19px;
 }
 
 .wo-card-gems li.is-next img {
-  opacity: 0.5;
+  opacity: 0.55;
   filter: saturate(0.55);
 }
 
-.wo-card-gems li.is-hit {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
+.wo-card a {
+  position: relative;
+  z-index: 1;
 }
 
-.wo-card-more {
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.wo-card-more:hover {
-  color: var(--tint);
+.wo-card a:hover {
+  color: #fff;
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.wo-pkg {
-  flex-basis: 100%;
-  margin: 0.15rem 0 0;
-  padding: 0.35rem 0.6rem;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--tint) 12%, transparent);
-  color: var(--ink);
-  font-size: 0.82rem;
-}
-
-.wo-pkg[hidden] {
+.wo-card.has-package :is(.wo-card-gems, .wo-card-more) {
   display: none;
 }
 
 .wo-pkg code {
-  font-size: 0.8rem;
+  color: #d6d8db;
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
 }
 
-.wo-pkg a {
-  color: var(--tint);
+.wo-version {
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+/* The other links of a tool: Docs, GitHub and npm. They show on hover and on focus. */
+.wb-page .card-links {
+  position: absolute;
+  inset: 1px 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 14px 0 40px;
+  background: linear-gradient(90deg, transparent, #292a2e 32px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card-links a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 8px;
+  border-radius: 7px;
+  color: #c9cbcf;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.card-links a:hover {
+  background: #3a3c42;
+  color: #fff;
+}
+
+.wb-page .card-links a:focus-visible {
+  outline-offset: -2px;
+}
+
+.card:focus-within {
+  background: #292a2e;
+}
+
+.wb-page .card:focus-within .card-links {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    background: #292a2e;
+  }
+
+  .wb-page .card:hover .card-links {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* A row that shows a package: the links go below the name, so the package stays in view. */
+.wb-page .card:has(.has-package) .card-links {
+  inset: auto auto 2px 70px;
+  padding: 0;
+  background: #292a2e;
+}
+
+.card:has(.has-package) .card-links a {
+  min-height: 26px;
+}
+
+.cat .card.cp-flash {
+  animation-name: row-flash;
+}
+
+@keyframes row-flash {
+  0%,
+  40% {
+    background: rgb(255 255 255 / 0.18);
+  }
+}
+
+.wb-page .cat-more {
+  display: none;
+  padding: 14px 18px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.cat-none {
+  padding: 70px 22px;
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.wb-page .cat-none h3 {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.wb-page .cat-none p {
+  max-width: 30em;
+  padding: 8px 0 20px;
+}
+
+/* ---- the code and its chart, the rules, the layers ---- */
+
+.wb-page #code h2 {
+  max-width: 13em;
+}
+
+.wb-page .code-chart {
+  display: grid;
+  grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr);
+}
+
+.chart {
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.2px) 0 0 / 22px 22px #1e1f21;
+}
+
+.wb-page #pitch h3 {
+  font-size: 20px;
+}
+
+.wb-page #fit h2 {
+  padding-bottom: 36px;
+}
+
+.layer {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 12px 28px;
+  align-items: start;
+  padding: 15px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.layer h3 {
+  padding-top: 7px !important;
+}
+
+.layer ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 20px;
+}
+
+.layer a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+.layer b {
+  font-size: 15px;
   font-weight: 600;
 }
 
-.fit a.host image {
-  transition: transform 0.15s;
+.layer a:hover b,
+.wb-page #tooling a:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
-.fit a.host:hover image {
-  transform: translateY(-1px);
+.layer span span {
+  display: block;
+  color: #a9acb1;
+  font-size: 14px;
 }
 
-.fit a.host:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* ---- the apps, the tooling, install, about ---- */
+
+.wb-page #apps .sub {
+  padding-top: 22px;
+}
+
+.app-pic {
+  margin-top: 26px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.11),
+    0 40px 90px -30px rgb(0 0 0 / 0.55);
+}
+
+/* A heading in a drawing is not a heading of the page. */
+.fg .t4 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.wb-page #tooling h2 {
+  max-width: 14em;
+}
+
+.wb-page #tooling .pn img {
+  margin-bottom: 14px;
+}
+
+.wb-page #tooling .pn .m2 {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+.install {
+  min-width: 0;
+}
+
+.install-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.copy {
+  flex: none;
+  height: 44px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 11px;
+  background: #2b2c30;
+  color: #ededee;
+  font: 500 15px/1 var(--font);
+  cursor: pointer;
+}
+
+.copy:hover {
+  background: #36383d;
+}
+
+.wb-page .win pre:focus-visible {
+  outline-offset: -2px;
+}
+
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 28px;
+  align-items: center;
+}
+
+.wb-page .about img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.about > div {
+  flex: 1 1 300px;
+  max-width: 38em;
+}
+
+.wb-page .about h2 {
+  font-size: 28px;
+}
+
+.about p {
+  padding-top: 6px !important;
+  font-size: 17px;
+}
+
+.wb-page #about {
+  padding-bottom: 104px;
+}
+
+/* ---- narrow windows ---- */
+
+@container (max-width: 1439px) {
+  .desk {
+    margin-left: calc((100cqw / 0.84 - 1440px) / 2);
+    zoom: 0.84;
+  }
+}
+
+@container (max-width: 1215px) {
+  .desk,
+  .desk-note {
+    display: none;
+  }
+
+  .wb-page .desk-parts {
+    display: grid;
+  }
+}
+
+@container (max-width: 1100px) {
+  .cat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cat-side {
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .cat-opts {
+    display: flex;
+    gap: 6px;
+    margin-right: -12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .cat-opt {
+    flex: none;
+    width: auto;
+    background: #2a2b2f;
+  }
+
+  .cat-opt[aria-pressed='true'] {
+    background: #ededee;
+    color: #1b1c1e;
+  }
+
+  .cat-opt[aria-pressed='true'] b {
+    color: #55585e;
+  }
+
+  .app-pic .fg {
+    zoom: 0.92;
+  }
+}
+
+@container (max-width: 700px) {
+  .wb-page .scn:not(#tools) {
+    padding-top: 60px;
+  }
+
+  .cat-opts:not(.cat-hosts) {
+    flex-wrap: wrap;
+  }
+
+  .cat-opt {
+    height: 40px;
+  }
+
+  .cat-search {
+    padding: 0 18px;
+  }
+
+  .cat-sum {
+    padding: 6px 18px;
+  }
+
+  .card {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    padding: 10px 18px;
+  }
+
+  .card :is(.version, .preview, .status) {
+    grid-column: 3;
+  }
+
+  .wo-card {
+    display: none;
+  }
+
+  .wo-card.has-package {
+    display: flex;
+    grid-area: 3 / 2 / auto / span 2;
+    padding-top: 4px;
+  }
+
+  .wb-page .card:has(.has-package) .card-links {
+    inset: 1px 0 0 auto;
+    padding: 0 10px 0 40px;
+    background: linear-gradient(90deg, transparent, #292a2e 32px);
+  }
+
+  /* The list is short until a filter or the button opens it. */
+  .js .cat:not(.is-filtered) .cat-list[data-short] .card:not([data-first]) {
+    display: none;
+  }
+
+  .js .wb-page .cat-more {
+    display: block;
+  }
+
+  .wb-page .code-chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .layer {
+    grid-template-columns: 122px minmax(0, 1fr);
+    gap: 12px;
+    padding: 11px 0;
+  }
+
+  .wb-page .layer h3 {
+    padding: 0 !important;
+    color: var(--muted);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .layer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+  }
+
+  .layer b {
+    line-height: 1.6;
+  }
+
+  .wb-page .layer :is(img, span span) {
+    display: none;
+  }
+
+  .app-pic {
+    margin-right: -20px;
+    border-radius: 14px 0 0 14px;
+  }
+
+  .app-pic .fg {
+    zoom: 0.62;
+  }
+
+  .tabs button {
+    padding: 0 11px;
+    font-size: 14.5px;
+  }
+
+  .wb-page #tooling .pn > * {
+    padding: 16px 18px;
+  }
+
+  #tooling .pn a {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 0 14px;
+  }
+
+  #tooling .pn a > * {
+    grid-column: 2;
+  }
+
+  .wb-page #tooling .pn a > img {
+    grid-area: 1 / 1 / 4;
+    margin: 0;
+  }
+
+  .wb-page #install .cb {
+    max-height: 210px;
+  }
+
+  .wb-page #about {
+    padding-bottom: 64px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fit a.host image {
-    transition: none;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cat .card.cp-flash {
+    animation: none;
   }
 }

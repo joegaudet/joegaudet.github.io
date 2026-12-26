@@ -1,117 +1,160 @@
-// The Works on filter of the Workbench page. A chip, a gem of the stack picture, the address
-// (?on=<host>) or the command palette (the event "workbench:works-on") chooses a host. The page
-// then shows only the cards of the tools with a package for that host, and each card shows its
-// package and a link to the panel of that host on the site of the tool.
+// The filter of the tools on the Workbench page: a text, a kind, a host ("Has a package for"),
+// Released and Works without Ember. The filters combine: a row shows when it passes all of them.
 //
-// The data is works-on.js, which collect.mjs writes. collect.mjs also writes the filter (hidden
-// until this script runs) and the "Works on" row of each card.
+// The address (?on=<host>) and the command palette (the event "workbench:works-on") also choose a
+// host. The row of a tool then shows its package for that host, with a link to the panel of the
+// host on the site of the tool.
+//
+// The data of the hosts is works-on.js, which collect.mjs writes. collect.mjs also writes the host
+// buttons and the gems in each row. All the rows are in the HTML: this script only hides rows.
 import { HOSTS, TOOLS } from './works-on.js';
 
-const filter = document.querySelector('.wo-filter');
-const result = filter?.querySelector('.wo-result');
-const cards = [...document.querySelectorAll('article.card[data-tool]')];
+const box = document.querySelector('.cat');
+const list = box.querySelector('.cat-list');
+const field = box.querySelector('.cat-search input');
+const status = box.querySelector('.cat-sum [role="status"]');
+const clearAll = box.querySelector('.cat-sum [data-clear]');
+const none = box.querySelector('.cat-none');
+const showAll = box.querySelector('.cat-more');
+const cards = [...box.querySelectorAll('article.card[data-tool]')];
 
-// The gems that a row hides until the filter chooses their host.
-for (const li of document.querySelectorAll('.wo-card li[hidden]')) li.dataset.extra = '';
+const NONE = { text: '', kind: '', host: '', released: false, anywhere: false };
+const NOUNS = { '': ['tool', 'tools'], library: ['library', 'libraries'], app: ['app', 'apps'], tooling: ['tool', 'tools'] };
+let state = { ...NONE };
 
 const known = (on) => typeof on === 'string' && Object.hasOwn(HOSTS, on);
-const el = (tag, text, cls) => {
+const hostOfAddress = () => {
+  const on = new URLSearchParams(location.search).get('on');
+  return known(on) ? on : '';
+};
+const entryOf = (card, host) => TOOLS[card.dataset.tool]?.entries.find((e) => e.host === host);
+
+/** The words that the text filter searches: the row, the group of the tool, and its hosts. */
+const words = new Map(
+  cards.map((card) => {
+    const text = [...card.querySelectorAll('h4, .card-body > p:not(.card-note)')].map((x) => x.textContent);
+    const group = card.closest('.cat-group')?.querySelector('h3')?.textContent;
+    const hosts = (TOOLS[card.dataset.tool]?.entries ?? []).map((e) => `${HOSTS[e.host].name} ${e.package}`);
+    return [card, [...text, group, ...hosts].join(' ').toLowerCase()];
+  }),
+);
+
+const passes = (card) =>
+  (!state.kind || card.dataset.kind === state.kind) &&
+  (!state.host || Boolean(entryOf(card, state.host))) &&
+  (!state.released || !card.querySelector('.status')) &&
+  (!state.anywhere || Boolean(card.querySelector('.tag-anywhere'))) &&
+  state.text.toLowerCase().split(/\s+/).every((word) => words.get(card).includes(word));
+
+function el(tag, text, cls) {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
   if (text) node.textContent = text;
   return node;
-};
-
-/** The package line of a card: "Rails: scribe-rails · v1.0.0 · the Rails panel". */
-function packageLine(p, tool, entry) {
-  const name = HOSTS[entry.host].name;
-  const version = entry.version ? `v${entry.version.replace(/^v/, '')}` : 'Next release';
-  const link = el('a', `the ${name} panel`);
-  link.href = `${tool.site}#servers-${entry.host}`;
-  p.replaceChildren(`${name}: `, el('code', entry.package), ` · ${version} · `, link);
 }
 
-function render(on) {
-  for (const chip of filter?.querySelectorAll('.wo-chip') ?? []) chip.setAttribute('aria-pressed', String(chip.dataset.on === on));
+/** The package of a row for the host of the filter, in the place of its gems. */
+function showPackage(card) {
+  const row = card.querySelector('.wo-card');
+  if (!row) return;
+  const p = row.querySelector('.wo-pkg');
+  const entry = state.host && entryOf(card, state.host);
+  row.classList.toggle('has-package', Boolean(entry));
+  p.hidden = !entry;
+  p.replaceChildren();
+  if (!entry) return;
+  const link = el('a');
+  link.href = `${TOOLS[card.dataset.tool].site}#servers-${entry.host}`;
+  link.append(el('code', entry.package), el('span', `, the ${HOSTS[entry.host].name} panel`, 'wo-sr'));
+  p.append(link, ' ', el('span', entry.version ? `v${entry.version.replace(/^v/, '')}` : 'Next release', 'wo-version'));
+}
+
+function summary(n, filtered) {
+  if (!filtered) return `All ${cards.length} tools`;
+  const [one, many] = NOUNS[state.kind];
+  if (!n) return `No ${one} matches`;
+  const host = state.host ? ` ${n === 1 ? 'has' : 'have'} a package for ${HOSTS[state.host].name}` : '';
+  const text = state.text.trim() ? `${host && ' and'} ${n === 1 ? 'matches' : 'match'} “${state.text.trim()}”` : '';
+  return `${n} ${n === 1 ? one : many}${host}${text}`;
+}
+
+function render() {
   let shown = 0;
   for (const card of cards) {
-    const tool = TOOLS[card.dataset.tool];
-    const entry = on ? tool?.entries.find((e) => e.host === on) : null;
-    card.hidden = Boolean(on) && !entry;
-    if (!card.hidden && on) shown++;
-    const row = card.querySelector('.wo-card');
-    if (!row) continue;
-    for (const li of row.querySelectorAll('li[data-host]')) {
-      li.classList.toggle('is-hit', li.dataset.host === on);
-      li.hidden = 'extra' in li.dataset && li.dataset.host !== on;
-    }
-    const p = row.querySelector('.wo-pkg');
-    p.hidden = !entry;
-    if (entry) packageLine(p, tool, entry);
-    else p.replaceChildren();
+    card.hidden = !passes(card);
+    if (!card.hidden) shown++;
+    showPackage(card);
   }
-  // A group with no card in view goes too, so its heading does not stand alone.
-  for (const group of document.querySelectorAll('[data-group]')) {
-    group.hidden = Boolean(on) && !group.querySelector('article.card[data-tool]:not([hidden])');
-  }
-  if (!result) return;
-  if (!on) {
-    result.replaceChildren();
-    return;
-  }
-  const clear = el('button', 'Clear the filter', 'wo-clear');
-  clear.type = 'button';
-  result.replaceChildren(
-    el('strong', `${shown} ${shown === 1 ? 'tool' : 'tools'}`),
-    ` ${shown === 1 ? 'has' : 'have'} a package for ${HOSTS[on].name}. The filter hides the other tools. `,
-    clear,
-  );
+  for (const group of list.querySelectorAll('.cat-group')) group.hidden = !group.querySelector('article.card:not([hidden])');
+  const filtered = Boolean(state.text.trim() || state.kind || state.host || state.released || state.anywhere);
+  box.classList.toggle('is-filtered', filtered);
+  for (const b of box.querySelectorAll('[data-pick-kind]')) b.setAttribute('aria-pressed', String(b.dataset.pickKind === state.kind));
+  for (const b of box.querySelectorAll('[data-on]')) b.setAttribute('aria-pressed', String(b.dataset.on === state.host));
+  for (const b of box.querySelectorAll('[data-only]')) b.setAttribute('aria-pressed', String(state[b.dataset.only]));
+  if (field.value !== state.text) field.value = state.text;
+  status.textContent = summary(shown, filtered);
+  clearAll.hidden = !filtered;
+  none.hidden = shown > 0;
+  showAll.hidden = filtered || !('short' in list.dataset);
 }
 
-/** Chooses a host ('' for none), and writes it into the address. */
-function choose(on, { hash = location.hash, push = false } = {}) {
-  const host = known(on) ? on : '';
-  render(host);
-  const params = new URLSearchParams(location.search);
-  if (host) params.set('on', host);
-  else params.delete('on');
-  const query = params.toString();
-  const url = `${location.pathname}${query ? `?${query}` : ''}${hash}`;
-  if (url !== `${location.pathname}${location.search}${location.hash}`) history[push ? 'pushState' : 'replaceState'](history.state, '', url);
+/** Changes the filter, and writes the host into the address. */
+function change(next, { hash = location.hash, push = false } = {}) {
+  state = { ...state, ...next };
+  render();
+  const url = new URL(location.href);
+  if (state.host) url.searchParams.set('on', state.host);
+  else url.searchParams.delete('on');
+  url.hash = hash;
+  if (url.href !== location.href) history[push ? 'pushState' : 'replaceState'](history.state, '', url);
 }
 
-function showLibraries() {
-  document.getElementById('libraries')?.scrollIntoView({ block: 'start' });
+function showEveryRow() {
+  delete list.dataset.short;
+  render();
 }
 
-if (filter) filter.hidden = false;
-render(known(new URLSearchParams(location.search).get('on')) ? new URLSearchParams(location.search).get('on') : '');
+/** A link to a tool (#dovetail): its row must show, also when a filter or the short list hides it. */
+function showTarget() {
+  const card = cards.find((x) => `#${x.id}` === location.hash);
+  if (!card || card.checkVisibility()) return;
+  if (card.hidden) change(NONE);
+  showEveryRow();
+  card.scrollIntoView({ block: 'start' });
+}
 
-document.addEventListener('click', (event) => {
-  const chip = event.target.closest('.wo-chip');
-  if (chip) {
-    choose(chip.getAttribute('aria-pressed') === 'true' ? '' : chip.dataset.on);
-    return;
-  }
-  if (event.target.closest('.wo-clear')) {
-    choose('');
-    filter.querySelector('.wo-chip')?.focus();
-    return;
-  }
-  // A host gem of the stack picture: ?on=<host>#libraries, with no new load of the page.
-  const gem = event.target.closest('a.host[href^="?on="]');
-  if (gem && !event.metaKey && !event.ctrlKey && !event.shiftKey && event.button === 0) {
-    event.preventDefault();
-    const url = new URL(gem.getAttribute('href'), location.href);
-    choose(url.searchParams.get('on'), { hash: '#libraries', push: true });
-    showLibraries();
+box.addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const { pickKind, on, only } = button.dataset;
+  if (pickKind !== undefined) change({ kind: pickKind });
+  else if (on) change({ host: state.host === on ? '' : on });
+  else if (only) change({ [only]: !state[only] });
+  else if ('showAll' in button.dataset) {
+    showEveryRow();
+    // The button is gone: go on at the first row that it showed.
+    cards.find((x) => !('first' in x.dataset)).querySelector('h4 a').focus({ preventScroll: true });
+  } else if ('clear' in button.dataset) {
+    change(NONE);
+    field.focus();
   }
 });
+field.addEventListener('input', () => change({ text: field.value }));
 
-// The command palette: the row of a host.
+// The command palette: the row of a host. It shows all the tools of the host, so the other filters go.
 document.addEventListener('workbench:works-on', (event) => {
-  choose(event.detail?.on ?? '', { hash: '#libraries', push: true });
-  showLibraries();
+  const on = event.detail?.on;
+  change({ ...NONE, host: known(on) ? on : '' }, { hash: '#libraries', push: true });
+  box.scrollIntoView({ block: 'start' });
 });
 
-addEventListener('popstate', () => render(known(new URLSearchParams(location.search).get('on')) ? new URLSearchParams(location.search).get('on') : ''));
+addEventListener('popstate', () => {
+  state = { ...state, host: hostOfAddress() };
+  render();
+});
+addEventListener('hashchange', showTarget);
+
+state.host = hostOfAddress();
+state.text = field.value; // the browser keeps the text of a field on a reload
+render();
+showTarget();

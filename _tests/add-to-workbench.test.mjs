@@ -45,7 +45,7 @@ test('a complete repo and site pass every local check', () => {
     'ember-workbench/footer/family.json': JSON.stringify({ tools: [{ slug: 'kiln' }] }),
     '_tests/tools.mjs': "{ id: 'kiln', name: 'Kiln', kind: 'app' }",
     'ember-workbench/images/logos/kiln.svg': '<svg/>',
-    'ember-workbench/index.html': '<section id="libraries"></section><section id="apps"><article data-tool="kiln"></article></section>',
+    'ember-workbench/index.html': '<article class="card" data-tool="kiln" data-kind="app"></article>',
     'index.html': '<a href="https://ember-workbench.dev/kiln/">Docs</a>',
     'ember-workbench/sitemap.xml': 'https://ember-workbench.dev/kiln/',
     'ember-workbench/workbench-sites.js': "{ repo: 'kiln' },",
@@ -92,15 +92,17 @@ test('the tool must be in the table of the hub proxy, with its whole name', () =
   assert.equal(status(results)['site.proxy'], false);
 });
 
-test('the card must be in the section of the kind of the tool', () => {
+test('the row must have the kind of the tool', () => {
   const site = (html, kind = 'app') =>
     tree({ '_tests/tools.mjs': `{ id: 'kiln', name: 'Kiln', kind: '${kind}', status: 'bench' },`, 'ember-workbench/index.html': html });
   const at = (html, kind) => status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: site(html, kind) }))['site.section'];
-  const page = '<section id="libraries"><article data-tool="kiln"></article></section><section id="apps"></section><section id="tooling"></section>';
+  const page = '<section id="tools"><article class="card" data-tool="kiln" data-kind="library"></article></section>';
   assert.equal(at(page, 'app'), false);
   assert.equal(at(page, 'library'), true);
-  assert.equal(at('<section id="apps"></section><section id="tooling"><article data-tool="kiln"></article></section>', 'tooling'), true);
-  assert.equal(at('<section id="apps"><article data-tool="kiln"></article></section>', 'app'), true);
+  assert.equal(at('<article class="card" data-tool="kiln" data-kind="tooling"></article>', 'tooling'), true);
+  assert.equal(at('<article class="card" data-tool="kiln" data-kind="app"></article>', 'app'), true);
+  // The kind of another row does not count.
+  assert.equal(at('<article data-tool="kiln"></article><article data-tool="jig" data-kind="app"></article>', 'app'), false);
   // A tool with no kind, or with no card, fails.
   assert.equal(status(localChecks({ slug: 'kiln', checkout: tree({ 'x': '' }), site: tree({ '_tests/tools.mjs': "{ id: 'kiln' }", 'ember-workbench/index.html': page }) }))['site.section'], false);
   assert.equal(at('<section id="apps"></section>', 'app'), false);
