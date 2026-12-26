@@ -72,11 +72,9 @@
   padding-bottom: 6px;
   border-bottom: 1px solid var(--wo-line);
   color: var(--wo-tint);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 500;
   line-height: 1.4;
-  text-transform: uppercase;
 }
 
 .wo-rack .wo-gems {
@@ -169,7 +167,7 @@
   background: var(--wo-surface);
   color: var(--wo-muted);
   font-size: 0.625rem;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 16px;
 }
 

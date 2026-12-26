@@ -25,7 +25,7 @@ hero. Do not make a white bar, a grey bar or a bar with a different height.
 
 - `nav.site-nav`, sticky at the top.
 - Background `#0b0b14`, a 1px line `rgb(255 255 255 / 0.12)` at the bottom, height 56px.
-- The brand: the gem (28px) and the name, 17px, weight 800, `#f8fafc`, on one line.
+- The brand: the gem (28px) and the name, 17px, weight 600, `#f8fafc`, on one line.
 - The links: 15px, weight 500, `#cbd5e1`; `#f8fafc` on hover. 14px on a phone.
 - On a phone, show at most three or four links. Give the other links the class `wide-only`.
 - A theme toggle is optional. It uses the same colours as the links.
@@ -74,7 +74,7 @@ body .site-nav a.brand,
 body .site-nav .brand a,
 body .site-nav .brand-link {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
@@ -102,14 +102,13 @@ body .site-nav :focus-visible {
 
 The hero is a dark band, `header.hero-band`, right after the bar. It is dark in both themes.
 
-The band has four layers, from the bottom up:
+The band has two layers, from the bottom up:
 
 1. The ground: `background-color: #0b0b14`.
 2. The wood grain: a `div.wood` that is the first child of the band (see section 4).
-3. The grid: `::before`, lines of `rgb(255 255 255 / 0.04)` every 48px, with a radial mask so that
-   the grid fades to the edges.
-4. The glow: `::after`, a radial gradient in the colour of the tool, at about 0.28 opacity, behind
-   the picture.
+
+Do not add a grid of lines or dots, a glow or a colour wash behind the copy or the picture. The
+hero picture is the one bright part of the band, and the rest stays quiet.
 
 The content is a grid: one column on a phone, and `1.05fr 1fr` from 992px. The copy is on the
 left and the picture is on the right.
@@ -121,32 +120,6 @@ left and the picture is on the right.
   overflow: hidden;
   background-color: #0b0b14;
   color: #f8fafc;
-}
-
-.hero-band::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  background-repeat: repeat; /* Pico sets no-repeat on pseudo-elements. */
-  mask-image: radial-gradient(ellipse at 50% 40%, #000 25%, transparent 75%);
-}
-
-.hero-band::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  /* The colour of the tool. */
-  background: radial-gradient(
-    40rem 28rem at 75% 45%,
-    rgb(3 105 161 / 0.28),
-    transparent 70%
-  );
 }
 
 .hero {
@@ -164,53 +137,46 @@ left and the picture is on the right.
 
 The parts of the copy column, in this order:
 
-| Part     | Markup                                       | Rule                                                                                    |
-| -------- | -------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Eyebrow  | `p.eyebrow`                                  | What the tool is for, and for which versions. Not the name of the tool: the bar has it. |
-| Headline | `h1` with one `span.gradient-text`           | One sentence. Section 6 gives the rules. The full stop is outside the span.             |
-| Lead     | `p.hero-sub`                                 | Two to four sentences. Name the real things.                                            |
-| Actions  | `.hero-actions`: one button and one `.ghost` | For example "Read the guide" and "GitHub", or "Try the demo".                           |
-| Install  | `.install`: a pill with `$` and one command  | The command that installs the tool.                                                     |
+| Part     | Markup                                       | Rule                                                                                                                |
+| -------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Eyebrow  | `p.eyebrow`                                  | What the tool is for, and for which versions. Not the name of the tool: the bar has it. Sentence case (section 12). |
+| Headline | `h1`, in one colour                          | One sentence. Section 6 gives the rules.                                                                            |
+| Lead     | `p.hero-sub`                                 | Two to four sentences. Name the real things.                                                                        |
+| Actions  | `.hero-actions`: one button and one `.ghost` | For example "Read the guide" and "GitHub", or "Try the demo".                                                       |
+| Install  | `.install`: a pill with `$` and one command  | The command that installs the tool.                                                                                 |
 
-The gradient of the accent goes from the light colour of the tool to amber `#fbbf24`:
-
-```css
-.gradient-text {
-  background: linear-gradient(90deg, #38bdf8, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-```
+The headline is `#f8fafc`, all of it. Do not put a gradient or the colour of the tool on a part of
+it. The colour of the tool shows in four places only: the eyebrow, the first button, the active
+parts of the hero picture and the links.
 
 The colours of the tools now:
 
-| Tool       | Light colour (gradient, eyebrow) |
-| ---------- | -------------------------------- |
-| Workbench  | `#fb923c`                        |
-| skillsaw   | `#fb7185`                        |
-| Benchdog   | `#4ade80`                        |
-| Formwright | `#a5b4fc`                        |
-| Switchyard | `#818cf8`                        |
-| Real Enums | `#2dd4bf`                        |
-| Millwork   | `#a3e635`                        |
-| Meridian   | `#fb7185`                        |
-| Harnessed  | `#a78bfa`                        |
-| Jig        | `#38bdf8`                        |
-| Till       | `#facc15`                        |
-| Spline     | `#f472b6`                        |
-| Veneer     | `#f87171`                        |
-| Truss      | `#fdba74`                        |
-| Inlay      | `#34d399`                        |
-| Biscuit    | `#c084fc`                        |
-| Ledger     | `#8fd6a6`                        |
-| Railyard   | `#d8b4fe`                        |
+| Tool       | Light colour (eyebrow, picture) |
+| ---------- | ------------------------------- |
+| Workbench  | `#fb923c`                       |
+| skillsaw   | `#fb7185`                       |
+| Benchdog   | `#4ade80`                       |
+| Formwright | `#a5b4fc`                       |
+| Switchyard | `#818cf8`                       |
+| Real Enums | `#2dd4bf`                       |
+| Millwork   | `#a3e635`                       |
+| Meridian   | `#fb7185`                       |
+| Harnessed  | `#a78bfa`                       |
+| Jig        | `#38bdf8`                       |
+| Till       | `#facc15`                       |
+| Spline     | `#f472b6`                       |
+| Veneer     | `#f87171`                       |
+| Truss      | `#fdba74`                       |
+| Inlay      | `#34d399`                       |
+| Biscuit    | `#c084fc`                       |
+| Ledger     | `#8fd6a6`                       |
+| Railyard   | `#d8b4fe`                       |
 
 A new tool gets a colour that is not in this table, if possible.
 
 ## 4. The wood grain
 
-Each hero has a faint wood grain under the grid. The grain is different on each load.
+Each hero has a faint wood grain on the ground. The grain is different on each load.
 
 Put this markup as the first child of `header.hero-band`:
 
@@ -243,8 +209,8 @@ from the same rule in a sibling site; it is long.
 ```
 
 - Keep the opacity at 0.12. At 0.2 the grain competes with the headline.
-- Do not put the grain in the `background` of the band. Some bands have a gradient there, and the
-  grain would replace it.
+- Do not put the grain in the `background` of the band. The band keeps its flat ground there, for a
+  page with no grain.
 
 ## 5. The hero picture
 
@@ -254,7 +220,7 @@ Each hero has a picture on the right: `figure.hero-art`, and a `figcaption` unde
   (or inline SVG). Examples: the Benchdog flag with its rollout and log, the Jig workshop with a
   story open, the Meridian map with a search and a route, the Switchyard class and its chart.
 - The picture is dark, with a 1px border `rgb(255 255 255 / 0.14)`, a radius of 14px and a soft
-  shadow. It uses the colour of the tool for the active parts.
+  neutral shadow, with no colour in it. It uses the colour of the tool for the active parts.
 - The text in the picture is real: real names from the API, real commands, plausible data. The
   parts of the picture agree (the search result is the place that the pin marks).
 - The caption says what it is: "A drawing of … The live demo is …", with a link to the real thing.
@@ -304,6 +270,7 @@ the things.
 - Two short sentences that make a saying: "Read first. Ask only the gaps."
 - Puns on the bench, the shop or the wood: "Stock the bench", "Built on the bench".
 - Vague praise: "Audit you can trust", "Fast reads", "UI included".
+- An eyebrow that says the heading again: "Install" on top of "Install". Remove the eyebrow.
 - An em dash (—). Use a colon, a comma or a new sentence.
 
 The theme of the family (a bench, joinery, wood) is in the names and in the look. Keep it out of
@@ -314,8 +281,8 @@ the headings.
 - The footer comes from the footer kit (`ember-workbench/footer/`). Do not write a footer by hand.
   See `footer/README.md`.
 - The share image (`og:image`) is 1200 × 630: the gem and the name at the top, the headline of
-  the site, on the dark ground. Its source is `docs/social-card.html`. When the headline changes,
-  render the image again.
+  the site, on a flat dark ground. The headline is one colour, and there is no glow. Its source is
+  `docs/social-card.html`. When the headline changes, render the image again.
 - The Workbench page has a card for each tool. Its image comes from `_src/<tool>-card.html` (or
   the social card of the tool) and `_src/render-cards.sh`.
 - The Workbench page has three sections: Libraries (`#libraries`), Apps (`#apps`) and Tooling
@@ -351,7 +318,10 @@ dark, and look at each one.
 
 - The bar is the skillsaw bar: dark, 56px, the same type. The brand is on one line.
 - The gem shows one time above the fold.
-- The hero has the grid, the glow, the grain and a picture that is not empty.
+- The hero has the grain and a picture that is not empty. It has no grid and no glow.
+- The headline is one colour.
+- No label is in capitals, and no text is heavier than 600 (section 12).
+- The signature detail shows (section 13).
 - No part of the page scrolls sideways on a phone (`document.documentElement.scrollWidth` is not
   more than `innerWidth`). A wide table or code block scrolls in its own box.
 - The copy has none of the patterns in section 6.
@@ -436,3 +406,43 @@ plugs into, such as Rails, Postgres or Vault. The kit in `works-on/` writes the 
 - Each panel has the id `servers-<host>`. A link from another page or from the command palette
   opens that panel.
 
+## 12. Type, labels and motion
+
+- **Weight.** 400 for text, 500 for labels and links, 600 for headings and names. Do not use 700,
+  800 or 900. Size shows what is important, not weight. A browser shows `h1` to `h6`, `strong`, `b`
+  and `th` at 700, so set them to 600. Load only the weights 400, 500 and 600 of Inter.
+- **Labels.** Write each label in sentence case: "Server rendering", not "SERVER RENDERING". Do not
+  use `text-transform: uppercase`, and do not add letter spacing. This is for the eyebrow, the
+  group labels of a guide, the head of a table and the labels in a picture. A label is 12px or more.
+- **Letter spacing.** Only large headings have negative letter spacing. Small text has none.
+- **Numbers.** Use `font-variant-numeric: tabular-nums` for numbers in a column.
+- **Motion.** Do not loop a motion that shows nothing, such as a pulse or a slow turn. A motion that
+  shows how the tool works can loop, such as the data that moves on an edge of Spline.
+  `prefers-reduced-motion: reduce` stops all of it.
+
+Use this rule for the eyebrow:
+
+```css
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+```
+
+## 13. The signature detail
+
+The bar, the ground and the grain are the same on each site. One small detail is not: it comes from
+the work of the tool, and only that tool has it. A tool has one, not five.
+
+| Tool      | The signature detail                                              |
+| --------- | ----------------------------------------------------------------- |
+| Workbench | The rack: the gems of the tools on their shelves.                 |
+| Skillsaw  | The saw teeth: the lower edge of the hero is a row of teeth.      |
+| Spline    | The edge: curved edges with ports, between nodes behind the copy. |
+
+When you change a site, add its detail to this table.
+
+Sections 12 and 13 come from a pass on these sites with
+[unslop](https://github.com/heydamir/unslop), a design skill by Damir Sokolovsky (CC BY 4.0).

@@ -54,8 +54,6 @@
 .heads strong {
   color: var(--ink);
   font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .lane {
@@ -100,8 +98,6 @@
   display: none;
   margin: 0.6rem 0 0.3rem;
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--muted);
 }
 

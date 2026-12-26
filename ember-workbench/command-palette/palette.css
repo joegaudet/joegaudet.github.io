@@ -46,7 +46,7 @@ kbd {
   --accent: #c2410c;
   --accent-soft: rgb(234 88 12 / 0.1);
   --harnessed: #7c3aed;
-  --real-enums: #0d9488;
+  --real-enums: #0b7f75;
   --millwork: #4d7c0f;
   --ember-formwright: #4f46e5;
   --ember-joinery: #b45309;
@@ -284,9 +284,7 @@ kbd {
   padding: 8.8px 12px 5.6px;
   background: var(--surface);
   color: var(--muted);
-  font: 600 11px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1.4 var(--font);
 }
 
 .cp-row,
@@ -334,7 +332,7 @@ kbd {
 .cp-name {
   color: var(--ink);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -375,9 +373,7 @@ kbd {
 
 .cp-provides-label {
   color: var(--muted);
-  font: 600 10.5px/1 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font);
 }
 
 .cp-chip {
@@ -532,9 +528,7 @@ kbd {
 
 .cp-designs-label {
   padding: 0 7.2px 0 8px;
-  font: 600 10.5px/1 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font);
 }
 
 .cp-design {
@@ -691,7 +685,7 @@ kbd {
   margin: 0;
   color: var(--ink);
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
@@ -724,9 +718,7 @@ kbd {
 .cp-pv-label {
   margin: 0 0 8px;
   color: var(--muted);
-  font: 600 10.5px/1 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1 var(--font);
 }
 
 .cp-chips {
@@ -848,7 +840,7 @@ kbd {
 
 .cp-pv-title {
   font-size: 18.4px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .cp-pv-hint {
@@ -868,9 +860,7 @@ kbd {
 
 .cp-pv-where {
   color: var(--muted);
-  font: 600 11px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1.4 var(--font);
 }
 
 .cp-pv-section .cp-pv-title {
@@ -935,27 +925,6 @@ kbd {
   isolation: isolate;
   height: min(740px, calc(100vh - min(6vh, 48px) - 32px));
   max-height: none;
-}
-
-/* The grid and the glow of the hero. The glow takes the colour of the selected tool. */
-.cp[data-design='bench'] .cp-box::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 35%, #000 20%, transparent 75%);
-  mask-image: radial-gradient(ellipse at 50% 35%, #000 20%, transparent 75%);
-}
-
-.cp[data-design='bench'] .cp-box::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(544px 320px at 50% 28%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 70%);
 }
 
 .cp[data-design='bench'] .cp-bar {
@@ -1037,9 +1006,7 @@ kbd {
   padding-bottom: 5.6px;
   border-bottom: 1px solid rgb(255 255 255 / 0.1);
   color: #fdba74;
-  font: 600 11px/1.4 var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font: 500 12px/1.4 var(--font);
 }
 
 .cp-shelf-count {
@@ -1203,7 +1170,7 @@ kbd {
   margin: 0;
   color: #f8fafc;
   font-size: 16px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .cp-detail-group {
@@ -1257,7 +1224,7 @@ kbd {
 .cp-bench-head-name {
   color: #f8fafc;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .cp-bench-head-desc {

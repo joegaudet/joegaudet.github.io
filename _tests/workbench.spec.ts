@@ -38,9 +38,35 @@ test.describe('Ember Workbench page', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
       'The libraries that go in your Ember app, and the tools that work beside it.',
     );
-    await expect(page.locator('h1 .gradient-text')).toHaveText('and the tools that work beside it');
     await expect(page.locator('#pitch')).toBeVisible();
   });
+
+  // BRAND.md, sections 3 and 12.
+  test('has a headline in one colour, and a hero with no grid and no glow', async ({ page }) => {
+    await page.goto(PAGE);
+    expect(await page.locator('h1').evaluate((h1) => h1.children.length)).toBe(0);
+    const layers = await page
+      .locator('.hero-band')
+      .evaluate((band) => ['::before', '::after'].map((part) => getComputedStyle(band, part).content));
+    expect(layers).toEqual(['none', 'none']);
+  });
+
+  for (const path of [PAGE, `${PAGE}status/`]) {
+    test(`${path} has no label in capitals and no text heavier than 600`, async ({ page }) => {
+      await page.goto(path);
+      const found = await page.evaluate(() =>
+        [...document.querySelectorAll('body *')]
+          .filter((el) => [...el.childNodes].some((node) => node.nodeType === 3 && node.textContent?.trim()))
+          .filter((el) => !el.matches('script, style'))
+          .filter((el) => {
+            const style = getComputedStyle(el);
+            return style.textTransform === 'uppercase' || Number(style.fontWeight) > 600;
+          })
+          .map((el) => `${el.tagName}.${el.getAttribute('class') ?? ''}: ${el.textContent?.trim().slice(0, 40)}`),
+      );
+      expect(found).toEqual([]);
+    });
+  }
 
   test('shows one card for each tool, in the section of its kind, and a library in its job group', async ({ page }) => {
     await page.goto(PAGE);
