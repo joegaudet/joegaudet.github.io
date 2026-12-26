@@ -78,9 +78,8 @@ then, change it to shipped everywhere, the same way as the other shipped tools:
   tooling" block, in place of its "not released yet" line.
 - `index.html` (the homepage): a project card, like the other tool cards.
 - `sitemap.xml`: the docs and guide URLs.
-- If the card hero image or the share image (`ember-workbench/_src/*-card.html`,
-  `social-card.html`) says that the tool is not released, change the source and run
-  `bash ember-workbench/_src/render-cards.sh`.
+- If the site of a tool has a new share image, run
+  `node ember-workbench/_src/previews.mjs <tool>` for the picture of the search preview.
 
 Also look for text that is now wrong for the released tools, for example a "1.0 is coming" note
 or a version number. Change only what npm or the live docs show to be wrong.

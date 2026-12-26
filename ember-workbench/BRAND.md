@@ -211,8 +211,9 @@ the headings.
 - The footer comes from the kit (`ember-workbench/footer/`). Do not write a footer by hand. It has the
   links of the site, the search, all the tools with their gems, the licence and the status page.
 - The share image (`og:image`) is 1200 × 630: the gem and the name at the top, and the headline of the
-  site, on a flat dark ground. Its source is `docs/social-card.html`. When the headline changes, render
-  the image again.
+  site, on a flat dark ground, and the drawing of the landing page below. The kit renders it from the
+  landing page: `node scripts/workbench-footer/card.mjs docs/site/index.html docs/site/social-card.png`.
+  Do not draw it by hand. When the headline or the drawing changes, render the image again.
 - The Workbench page has one row for each tool, in the order of `footer/family.json`. The command
   palette, the works-on kit and the tests read the row, so keep its parts:
 

@@ -276,7 +276,7 @@ export const TERMS = {
     ],
   },
   biscuit: {
-    install: null,
+    install: 'npm i @biscuit-ts/core @biscuit-ts/ember',
     provides: [
       ['Connectors for agents and apps', 'connectors', 'integrations', 'integration', 'api'],
       ['GitHub, Slack, Linear and Notion', 'github', 'slack', 'linear', 'notion'],

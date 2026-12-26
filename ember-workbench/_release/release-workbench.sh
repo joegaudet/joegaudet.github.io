@@ -82,7 +82,7 @@ SUMMARY="$WT/.release-summary.md"
   --allowedTools "Read" "Edit" "Write" "Glob" "Grep" \
     "Bash(npm view:*)" "Bash(curl -s:*)" "Bash(curl -sI:*)" "Bash(git diff:*)" "Bash(git status:*)" \
     "Bash(ls:*)" "Bash(node:*)" "Bash(npx playwright test:*)" "Bash(cwebp:*)" \
-    "Bash(bash ember-workbench/_src/render-cards.sh:*)" \
+    "Bash(node ember-workbench/_src/previews.mjs:*)" \
   --output-format text) > "$SUMMARY" || die "claude did not finish the site update. Look at $WT, or re-run with --no-release"
 cat "$SUMMARY"
 
