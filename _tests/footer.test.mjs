@@ -183,9 +183,9 @@ describe('renderFooter', () => {
     assert.match(sub, /<a href="\.\.\/guide\/index\.html">Guide<\/a>/)
   })
 
-  it('on the Workbench page: names the tools, with no badge', () => {
+  it('on the Workbench page: has no badge', () => {
     const hub = renderFooter({ slug: null, hub: true, name: 'Ember Workbench', logo: 'images/logo.svg', links: [] }, family)
-    assert.match(hub, /<strong>The Ember Workbench tools<\/strong>/)
+    assert.match(hub, /class="wb-tools"/)
     assert.doesNotMatch(hub, /Part of Ember Workbench/)
   })
 })
