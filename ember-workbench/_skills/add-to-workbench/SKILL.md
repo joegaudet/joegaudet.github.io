@@ -90,10 +90,10 @@ Do the steps in this order. A later step uses the result of an earlier step.
      the app, and can also add a package) or `tooling` (it works on the code, its config or its
      agents, and does not ship in the app). See BRAND.md section 7. Use the same `kind` in
      `_tests/tools.mjs` and in `family.json`.
-   - `ember-workbench/index.html`: the card (`data-tool="<slug>"`) in the section of its kind:
-     `#libraries`, `#apps` or `#tooling`. A library card also goes in a job group
-     (`.group[data-group]`) of `#libraries`; keep each row of the groups full (see `site.css`).
-     Then the diagrams and the JSON-LD. `check.mjs` checks the section (`site.section`).
+   - `ember-workbench/index.html`: the row (`article.card`, with `data-tool="<slug>"` and
+     `data-kind="<kind>"`) in the list of `#tools`, as BRAND.md section 7 shows. A library row goes
+     in a job group (`.cat-group[data-group]`). Then the counts of the filters and of the text, the
+     layer (`#fit`) and the JSON-LD. `check.mjs` checks the kind (`site.section`).
    - For a tool on the bench, add its package and docs URL to the bench list in
      `ember-workbench/_release/site-prompt.md`, so `release-workbench.sh` ships it later.
 6. **Homepage.** When the tool ships: a project card in `index.html` and the docs URL in

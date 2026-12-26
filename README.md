@@ -8,10 +8,12 @@ joegaudet.com
 - `/` is the personal homepage.
 - `ember-workbench/` is the Ember Workbench page, at https://ember-workbench.dev/. The folder has
   no links to the rest of the site, and it has its own `CNAME`, `robots.txt` and `sitemap.xml`.
-  It shows the tools in three sections: Libraries (packages in the Ember app, by job), Apps (they
-  run beside the app) and Tooling (for the code, its config and its agents).
-- `ember-workbench/BRAND.md` gives the brand rules of the Workbench sites: the bar, the hero,
-  the wood grain, the hero picture and the copy. Read it before you make or change a tool site.
+  It shows an example app with a tag for each tool in it, then a list of all the tools with
+  filters. Each tool has a kind: a library (a package in the Ember app), an app (it runs beside the
+  app) or tooling (for the code, its config and its agents). `page.js` and `works-on/filter.js`
+  run the tags, the filters and the tabs. `_src/versions.mjs` writes the versions from npm.
+- `ember-workbench/BRAND.md` gives the brand rules of the Workbench sites: the header, the
+  page, the drawn app with its tags, the guides and the copy. Read it before you make or change a tool site.
   It is published with the page, so it is also in joegaudet/ember-workbench and at
   https://ember-workbench.dev/BRAND.md.
 
