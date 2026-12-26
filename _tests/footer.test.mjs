@@ -105,6 +105,10 @@ describe('renderHeader', () => {
     assert.equal(twice.match(/<header>/g).length, 1)
   })
 
+  it('names the Workbench link also on a phone, where only its gem shows', () => {
+    assert.match(renderHeader(config, family), /class="wb-home"[^>]*aria-label="Ember Workbench"/)
+  })
+
   it('is a component for an Ember guide', () => {
     assert.match(gtsHeader('<header></header>'), /export default WorkbenchHeader;/)
   })
