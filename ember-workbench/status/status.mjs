@@ -17,7 +17,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { renderFooter } from '../footer/footer.mjs'
+import { renderFooter, renderHeader } from '../footer/footer.mjs'
 
 const ORG = 'ember-workbench'
 const API = 'https://api.github.com'
@@ -103,31 +103,14 @@ function lane(p) {
 </section>`
 }
 
-const THEME = `(function () {
-  var root = document.documentElement;
-  var dark = window.matchMedia("(prefers-color-scheme: dark)");
-  var saved = null;
-  try { saved = localStorage.getItem("theme"); } catch (e) {}
-  if (saved) root.dataset.theme = saved;
-  function sync() {
-    var active = root.dataset.theme || (dark.matches ? "dark" : "light");
-    root.dataset.themeActive = active;
-    var button = document.querySelector(".theme-toggle");
-    if (button) button.setAttribute("aria-label", "Switch to " + (active === "dark" ? "light" : "dark") + " theme");
-  }
-  sync();
-  dark.addEventListener("change", sync);
-  document.addEventListener("DOMContentLoaded", sync);
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest(".theme-toggle")) return;
-    root.dataset.theme = root.dataset.themeActive === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    sync();
-  });
-})();`
+/** The header of the Workbench page, for a page one folder below it. */
+export function headerOf(config, family) {
+  const headerLinks = config.headerLinks.map(([label, href]) => [label, href.startsWith('#') ? `${family.workbench.url}${href}` : href])
+  return renderHeader({ ...config, headerLinks }, family, { up: '../', page: 'status/index.html' }).replace('class="wb-home" href="./"', 'class="wb-home" href="../"')
+}
 
-/** The whole page. `footer` is the HTML of the Workbench footer. */
-export function renderPage(data, footer) {
+/** The whole page. `footer` and `header` are the HTML of the shared footer and header. */
+export function renderPage(data, footer, header = '') {
   const t = data.totals
   const when = new Date(data.checked).toISOString().replace(/:\d\d\.\d+Z$|:\d\dZ$/, ' UTC').replace('T', ' at ')
   return `<!doctype html>
@@ -138,24 +121,17 @@ export function renderPage(data, footer) {
 <title>Ember Workbench: status</title>
 <link rel="canonical" href="${PAGE_URL}">
 <meta name="description" content="The open issues, the pull requests and the next releases of each Ember Workbench tool, from GitHub.">
-<meta name="theme-color" content="#0b0b14">
+<meta name="theme-color" content="#1b1c1e">
 <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-<script>${THEME}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400..600&family=Geist+Mono:wght@400..500&display=swap">
 <link rel="stylesheet" href="../site.css">
 <link rel="stylesheet" href="status.css">
 <link rel="stylesheet" href="../workbench-footer.css">
+<link rel="stylesheet" href="../command-palette/page.css">
 </head>
 <body>
-<nav class="site-nav" aria-label="Site">
-  <div class="container">
-    <a href="../" class="brand-link"><img src="../images/logo.svg" alt="" width="28" height="28">Ember Workbench</a>
-    <ul>
-      <li><a href="../">Tools</a></li>
-      <li class="wide-only"><a href="../knowledge-base/">Knowledge base</a></li>
-      <li><button class="theme-toggle" type="button" aria-label="Toggle theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></li>
-    </ul>
-  </div>
-</nav>
+${header}
 <main class="st">
   <header class="st-head">
     <h1>The open work on each Workbench tool</h1>
@@ -166,6 +142,7 @@ export function renderPage(data, footer) {
 ${data.projects.map(lane).join('\n')}
 </main>
 ${footer}
+<script type="module" src="../command-palette/boot.js"></script>
 </body>
 </html>
 `
@@ -225,7 +202,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.log(JSON.stringify(data, null, 1))
   } else {
     const footer = renderFooter(config, family, { up: '../', page: 'status/index.html' })
-    writeFileSync(join(here, 'index.html'), renderPage(data, footer))
+    writeFileSync(join(here, 'index.html'), renderPage(data, footer, headerOf(config, family)))
     const t = data.totals
     console.log(`status/index.html: ${data.projects.length} tools, ${t.review} in review, ${t.progress} in progress, ${t.release} releases next.`)
   }
