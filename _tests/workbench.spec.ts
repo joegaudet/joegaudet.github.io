@@ -1,9 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { tools } from './tools.mjs';
 
-// The section of each kind of tool on the page.
-const SECTION = { library: 'libraries', app: 'apps', tooling: 'tooling' } as const;
-
 const PAGE = '/ember-workbench/';
 // The Workbench has its own domain. A workflow publishes the folder there (see the README).
 const SITE = 'https://ember-workbench.dev/';
@@ -36,21 +33,21 @@ test.describe('Ember Workbench page', () => {
     await page.goto(PAGE);
     await expect(page).toHaveTitle(/Ember Workbench/);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-      'The libraries that go in your Ember app, and the tools that work beside it.',
+      'The parts of an Ember app, already made to fit',
     );
     await expect(page.locator('#pitch')).toBeVisible();
   });
 
-  // BRAND.md, sections 3 and 12.
-  test('has a headline in the flat colour of the site, and a hero with no grid and no glow', async ({ page }) => {
-    await page.goto(PAGE);
-    expect(await page.locator('h1').evaluate((h1) => h1.children.length)).toBe(0);
-    await expect(page.locator('h1')).toHaveCSS('color', 'rgb(251, 146, 60)');
-    await expect(page.locator('h1')).toHaveCSS('background-image', 'none');
-    const layers = await page
-      .locator('.hero-band')
-      .evaluate((band) => ['::before', '::after'].map((part) => getComputedStyle(band, part).content));
-    expect(layers).toEqual(['none', 'none']);
+  // BRAND.md, section 3.
+  test('is dark in each theme, with a headline in the ink colour', async ({ page }) => {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme });
+      await page.goto(PAGE);
+      await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(27, 28, 30)');
+      await expect(page.locator('h1')).toHaveCSS('color', 'rgb(237, 237, 238)');
+      await expect(page.locator('h1')).toHaveCSS('background-image', 'none');
+    }
+    await expect(page.locator('.theme-toggle')).toHaveCount(0);
   });
 
   for (const path of [PAGE, `${PAGE}status/`]) {
@@ -70,138 +67,92 @@ test.describe('Ember Workbench page', () => {
     });
   }
 
-  test('shows one card for each tool, in the section of its kind, and a library in its job group', async ({ page }) => {
+  test('the status page has the shared header and footer, its links lead to the Workbench page, and it does not scroll to the side', async ({ page }) => {
+    for (const width of [320, 390, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(`${PAGE}status/`);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), String(width)).toBeLessThanOrEqual(0);
+    }
+    await expect(page.locator('.wb-header .wb-home')).toHaveAttribute('href', '../');
+    await expect(page.locator('.wb-header .wb-nav a').first()).toHaveAttribute('href', `${SITE}#tools`);
+    await expect(page.locator('.wb-footer .wb-tools a')).toHaveCount(tools.length);
+    await page.locator('.wb-header [data-workbench-search]').click();
+    await expect(page.locator('dialog.cp')).toBeVisible();
+  });
+
+  test('shows one row for each tool, with its kind, and a library in its job group', async ({ page }) => {
     await page.goto(PAGE);
     await expect(page.locator('[data-tool]')).toHaveCount(tools.length);
     for (const tool of tools) {
-      const card = page.locator(`[data-tool="${tool.id}"]`);
+      const card = page.locator(`#tools article.card[data-tool="${tool.id}"]`);
       await expect(card).toBeVisible();
       await expect(card.getByRole('heading')).toHaveText(tool.name);
-      await expect(card.locator(`xpath=ancestor::section[@id="${SECTION[tool.kind]}"]`), tool.id).toHaveCount(1);
+      await expect(card.getByRole('heading').getByRole('link'), tool.id).toHaveAttribute('href', /^https:\/\/ember-workbench\.dev\/[a-z-]+\/$/);
+      await expect(card.locator('.card-line'), tool.id).toHaveText(/\S/);
+      await expect(card, tool.id).toHaveAttribute('data-kind', tool.kind);
       const group = card.locator('xpath=ancestor::*[@data-group]');
       if (tool.kind === 'library') await expect(card.locator(`xpath=ancestor::*[@data-group="${tool.group}"]`), tool.id).toHaveCount(1);
       else await expect(group, tool.id).toHaveCount(0);
     }
-    await expect(page.locator('#apps [data-group], #tooling [data-group]')).toHaveCount(0);
   });
 
-  test('shows the "How they fit" text as short groups, each with a sub-header and one item for each tool', async ({ page }) => {
-    await page.goto(PAGE);
-    await expect(page.locator('#fit .fit-notes h3')).toHaveText([
-      'Components',
-      'Domain values',
-      'All layers',
-      'App and backend',
-      'First request',
-      'Config',
-      'AI agents',
-      'Outside the app',
-      'One contract',
-    ]);
-    // The intro is one short paragraph: the text about each tool is in the groups.
-    await expect(page.locator('#fit .section-head p:not(.eyebrow)')).toHaveCount(1);
-    const names = await page.locator('#fit .fit-notes li > strong').allTextContents();
-    expect(names.length).toBeGreaterThan(15);
-    for (const name of names) expect(tools.map((tool) => tool.name), name).toContain(name);
-  });
-
-  test('links each tool name in the "How they fit" text to its card, in its colour, with its gem', async ({ page }) => {
-    await page.goto(PAGE);
-    const refs = page.locator('#fit .fit-notes a.tool-ref');
-    expect(await refs.count()).toBeGreaterThan(30);
-    for (const ref of await refs.all()) {
-      const name = (await ref.textContent())!.trim();
-      const tool = tools.find((candidate) => candidate.name === name);
-      expect(tool, name).toBeDefined();
-      await expect(ref, name).toHaveAttribute('href', `#${tool!.id}`);
-      await expect(page.locator(`[data-tool="${tool!.id}"]`), name).toHaveCount(1);
-      await expect(ref.locator('img'), name).toHaveAttribute('src', `images/logos/${tool!.id}.svg`);
-      await expect(ref.locator('img'), name).toHaveAttribute('alt', '');
-      // The text has the colour of the tool, with some ink for contrast, and a highlight in that colour.
-      const look = await ref.evaluate((el, id) => {
-        const probe = document.createElement('span');
-        probe.style.color = `color-mix(in srgb, var(--${id}) 70%, var(--ink))`;
-        el.after(probe);
-        const tint = getComputedStyle(probe).color;
-        probe.remove();
-        const style = getComputedStyle(el);
-        return { tint, color: style.color, background: style.backgroundColor };
-      }, tool!.id);
-      expect(look.color, name).toBe(look.tint);
-      expect(look.background, name).not.toBe('rgba(0, 0, 0, 0)');
-    }
-    // No tool name is left as plain text.
-    const plain = await page.locator('#fit .fit-notes').evaluate((el) => {
-      const copy = el.cloneNode(true) as HTMLElement;
-      copy.querySelectorAll('a.tool-ref').forEach((ref) => ref.remove());
-      return copy.textContent ?? '';
-    });
-    for (const tool of tools) expect(plain, tool.name).not.toMatch(new RegExp(`\\b${tool.name}\\b`));
-    await refs.filter({ hasText: 'Veneer' }).first().click();
-    await expect(page).toHaveURL(/#veneer$/);
-  });
-
-  test('keeps an empty #tools anchor just before #libraries, so old links still land', async ({ page }) => {
-    await page.goto(PAGE);
-    await expect(page.locator('#tools')).toHaveCount(1);
-    const next = await page.locator('#tools').evaluate((el) => el.nextElementSibling?.id);
-    expect(next).toBe('libraries');
-    await expect(page.locator('#tools')).toHaveText('');
-  });
-
-  test('has the three sections in the nav, the hero actions and the rack shelves', async ({ page }) => {
-    await page.goto(PAGE);
-    const nav = page.locator('nav.site-nav ul a');
-    await expect(nav).toHaveText(['How they fit', 'Libraries', 'Apps', 'Tooling', 'Install', 'Knowledge base']);
-    await expect(page.locator('.hero-actions a')).toHaveText(['See the libraries', 'Install']);
-    await expect(page.locator('.hero-actions a').first()).toHaveAttribute('href', '#libraries');
-    for (const kind of ['library', 'app', 'tooling'] as const) {
-      const shelf = page.locator(`.rack .shelf[data-kind="${kind}"]`);
-      const count = tools.filter((t) => t.kind === kind).length;
-      await expect(shelf.locator('a'), kind).toHaveCount(count);
-      await expect(shelf.locator('.shelf-count'), kind).toHaveText(String(count));
-      for (const tool of tools.filter((t) => t.kind === kind)) await expect(shelf.locator(`a[href="#${tool.id}"]`)).toHaveCount(1);
-    }
-    await expect(page.locator('.rack .bench-mark')).toContainText('18 libraries, 3 apps, 4 tools');
-  });
-
-  test('puts the cards of a group side by side, and the cards of a row at one height', async ({ page }) => {
-    await page.setViewportSize({ width: 1360, height: 900 });
-    await page.goto(PAGE);
-    const rows = await page.locator('[data-tool]').evaluateAll((cards) =>
-      cards.map((card) => {
-        const box = card.getBoundingClientRect();
-        // A library card is in a job group; an app or a tooling card is in its section only.
-        const group = card.closest('[data-group]')?.getAttribute('data-group');
-        return { id: card.id, section: card.closest('section')?.id, group, top: Math.round(box.top), height: Math.round(box.height) };
-      }),
-    );
-    for (const group of new Set(rows.map((card) => card.group).filter(Boolean))) {
-      const tops = new Set(rows.filter((card) => card.group === group).map((card) => card.top));
-      expect(tops.size, `the cards of "${group}" are in one row`).toBe(1);
-    }
-    // Libraries and Apps fill rows of three cards on a wide screen, and Tooling fills one row of
-    // four. Only the last row can have fewer cards, when the cards do not fill it.
-    for (const [section, perRow] of [['libraries', 3], ['apps', 3], ['tooling', 4]] as const) {
-      const of = rows.filter((card) => card.section === section);
-      const tops = [...new Set(of.map((card) => card.top))].sort((a, b) => a - b);
-      expect(tops.length, `the rows of #${section}`).toBe(Math.ceil(of.length / perRow));
-      for (const top of tops.slice(0, -1)) expect(of.filter((card) => card.top === top).length, `a row of #${section}`).toBe(perRow);
-    }
-    // A card that is much taller than the other cards of its row has a large empty area.
-    for (const top of new Set(rows.map((card) => card.top))) {
-      const heights = rows.filter((card) => card.top === top).map((card) => card.height);
-      expect(Math.max(...heights), `the cards at ${top}px have one height`).toBe(Math.min(...heights));
-    }
-  });
-
-  test('loads a hero image for each card', async ({ page }) => {
+  test('shows a version for each released tool with a package, and the status of the others', async ({ page }) => {
     await page.goto(PAGE);
     for (const tool of tools) {
-      const img = page.locator(`[data-tool="${tool.id}"] img.hero-img`);
-      await img.scrollIntoViewIfNeeded();
-      await expect(img).toHaveAttribute('alt', /.+/);
-      await expect.poll(() => img.evaluate((el: HTMLImageElement) => (el.complete ? el.naturalWidth : 0))).toBeGreaterThan(0);
+      const card = page.locator(`[data-tool="${tool.id}"]`);
+      const version = tool.status === 'shipped' && !tool.preview && tool.links.npm;
+      await expect(card.locator('.version'), tool.id).toHaveCount(version ? 1 : 0);
+      if (version) await expect(card.locator('.version'), tool.id).toHaveText(/^\d+\.\d+\.\d+$/);
+    }
+  });
+
+  test('names each tool one time in the layers, with its gem and a link to its site', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#fit h3')).toHaveText([
+      'Outside the app',
+      'AI agents',
+      'Components',
+      'Behaviour and values',
+      'Documents and sync',
+      'First request and rules',
+      'App and backend',
+      'Every layer',
+    ]);
+    await expect(page.locator('#fit li a')).toHaveCount(tools.length);
+    for (const tool of tools) {
+      const link = page.locator('#fit li a', { has: page.locator(`img[src="images/logos/${tool.id}.svg"]`) });
+      await expect(link.locator('b'), tool.id).toHaveText(tool.name);
+      const site = await page.locator(`#${tool.id} h4 a`).getAttribute('href');
+      await expect(link, tool.id).toHaveAttribute('href', site!);
+      await expect(link.locator('img'), tool.id).toHaveAttribute('alt', '');
+    }
+  });
+
+  test('keeps #tools and #libraries at the list of the tools, so old links still land', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(page.locator('#tools #libraries [data-tool]')).toHaveCount(tools.length);
+    for (const id of ['pitch', 'fit', 'apps', 'tooling', 'install', 'about']) await expect(page.locator(`section#${id}`), id).toHaveCount(1);
+  });
+
+  test('has the sections in the header and in the menu of a phone, and two actions', async ({ page }) => {
+    await page.goto(PAGE);
+    const links = ['Tools', 'Apps', 'Install', 'GitHub'];
+    await expect(page.locator('.wb-header .wb-nav a')).toHaveText(links);
+    await expect(page.locator('.wb-page .actions a')).toHaveText(['Find a tool', 'Install']);
+    await expect(page.locator('.wb-page .actions a').first()).toHaveAttribute('href', '#tools');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator('.wb-header .wb-nav')).toBeHidden();
+    await page.locator('.wb-menu > summary').click();
+    await expect(page.locator('.wb-menu nav a')).toHaveText(links);
+    await page.locator('.wb-menu nav a', { hasText: 'Install' }).click();
+    await expect(page.locator('#install-title')).toBeInViewport();
+  });
+
+  test('gives the command palette a picture of each tool', async ({ page, request }) => {
+    await page.goto(PAGE);
+    for (const tool of tools) {
+      const src = await page.locator(`[data-tool="${tool.id}"]`).getAttribute('data-image');
+      expect((await request.get(`${PAGE}${src}`)).ok(), tool.id).toBe(true);
     }
   });
 
@@ -212,17 +163,9 @@ test.describe('Ember Workbench page', () => {
       const hrefs = await card.locator('.card-links a').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
       expect(hrefs).toEqual(Object.values(tool.links));
       for (const href of hrefs) expect(href).toMatch(/^https:\/\//);
-      if (tool.status === 'bench') await expect(card.locator('.status')).toHaveText(/On the bench/);
-      // A shipped tool has no "On the bench" status and no "Not released yet" note.
+      if (tool.status === 'bench') await expect(card.locator('.status')).toHaveText('Not released yet');
+      // A shipped tool has no "Not released yet" status and no note.
       if (tool.status === 'shipped') await expect(card.locator('.status, .card-note')).toHaveCount(0);
-    }
-  });
-
-  test('draws only the tools on the bench as planned in the diagrams', async ({ page }) => {
-    await page.goto(PAGE);
-    for (const tool of tools) {
-      const planned = page.locator(`.fit .planned[style*="--${tool.id})"]`);
-      if (tool.status === 'shipped') await expect(planned).toHaveCount(0);
     }
   });
 
@@ -243,27 +186,9 @@ test.describe('Ember Workbench page', () => {
     }
   });
 
-  test('links each tool in the fit diagrams to its card, with its gem upright', async ({ page }) => {
+  test('has a chart, an install quickstart and an about section', async ({ page }) => {
     await page.goto(PAGE);
-    for (const svg of ['.fit-wide', '.fit-narrow']) {
-      const links = page.locator(`#fit ${svg} a.layer`);
-      expect(await links.count(), svg).toBe(await page.locator(`#fit ${svg} .layer`).count());
-      for (const link of await links.all()) {
-        const id = (await link.getAttribute('href'))!.slice(1);
-        await expect(page.locator(`[data-tool="${id}"]`), `${svg} #${id}`).toHaveCount(1);
-        const gem = link.locator('image');
-        await expect(gem, `${svg} #${id}`).toHaveAttribute('href', `images/logos/${id}.svg`);
-        // Upright: the gem is not in a rotated element.
-        expect(await gem.getAttribute('transform'), `${svg} #${id}`).toBeNull();
-      }
-    }
-    await page.locator('#fit .fit-wide a[href="#veneer"]').click();
-    await expect(page).toHaveURL(/#veneer$/);
-  });
-
-  test('has a diagram, an install quickstart and an about section', async ({ page }) => {
-    await page.goto(PAGE);
-    await expect(page.locator('#fit svg.fit:visible')).toHaveCount(1);
+    await expect(page.locator('#code').getByRole('img', { name: /Statechart/ })).toBeVisible();
     await expect(page.locator('#install pre code').first()).toContainText('npm i');
     await expect(page.locator('#install button.copy')).toHaveCount(3);
     const about = page.locator('#about');
@@ -281,7 +206,13 @@ test.describe('Ember Workbench page', () => {
     for (const text of ['npm i @benchdog-ts/ember', 'npx @jig-ts/cli init', 'npx @skillsaw/cli install', 'Lumberyard', 'Till']) {
       await expect(others).toContainText(text);
     }
-    for (const [id, has, hasNot] of [['#install-libraries', '@dovetail-ts/core', '@skillsaw/cli'], ['#install-apps', '@skillsaw/cli', '@dovetail-ts/core']]) {
+    for (const [tab, id, has, hasNot] of [
+      ['Libraries', '#install-libraries', '@dovetail-ts/core', '@skillsaw/cli'],
+      ['Apps and tooling', '#install-apps', '@skillsaw/cli', '@dovetail-ts/core'],
+    ]) {
+      await page.locator('#install').getByRole('button', { name: tab }).click();
+      await expect(page.locator('#install pre:visible')).toHaveCount(1);
+      await expect(page.locator(id)).toBeVisible();
       await page.locator(`#install button.copy[data-copy="${id}"]`).click();
       const text = await page.evaluate(() => navigator.clipboard.readText());
       expect(text, id).toContain(has);
@@ -302,25 +233,14 @@ test.describe('Ember Workbench page', () => {
       if (tool.status === 'shipped') await expect(block, tool.id).toContainText(tool.copy);
       else await expect(block, tool.id).not.toContainText(tool.copy);
     }
+    await page.locator('#install').getByRole('button', { name: 'Copy the source' }).click();
     await page.locator('#install button.copy[data-copy="#install-copy"]').click();
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).not.toMatch(/^#/m);
     for (const line of text.split('\n')) expect(line).toMatch(/^npx (?:@[\w.-]+\/)?[\w.-]+ add [a-z@][\w@/.-]*$/);
-    await expect(page.locator('#install-copy-note a[href="https://ember-workbench.dev/joinery/"]')).toBeVisible();
   });
 
-  test('toggles between light and dark and keeps the choice', async ({ page }) => {
-    await page.emulateMedia({ colorScheme: 'light' });
-    await page.goto(PAGE);
-    const html = page.locator('html');
-    await expect(html).toHaveAttribute('data-theme-active', 'light');
-    await page.locator('.theme-toggle').click();
-    await expect(html).toHaveAttribute('data-theme-active', 'dark');
-    await page.reload();
-    await expect(html).toHaveAttribute('data-theme-active', 'dark');
-  });
-
-  for (const width of [320, 375]) {
+  for (const width of [320, 375, 390, 768, 1024, 1440]) {
     test(`has no horizontal scroll at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(PAGE);
@@ -343,48 +263,25 @@ test.describe('Ember Workbench page', () => {
     for (const url of local) expect(url.pathname, url.href).toMatch(/^\/ember-workbench\//);
   });
 
-  test('fits the diagram and the brand to a phone without scroll', async ({ page }) => {
+  test('keeps the name of the Workbench on one line on a phone', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 800 });
     await page.goto(PAGE);
-    const figure = page.locator('.fit-figure');
-    const inner = await figure.evaluate((el) => el.scrollWidth - el.clientWidth);
-    expect(inner).toBeLessThanOrEqual(0);
-    const brand = page.locator('.brand-link');
-    const box = await brand.boundingBox();
-    expect(box!.height).toBeLessThan(40);
+    const name = page.locator('.wb-header .wb-home span');
+    await expect(name).toBeInViewport({ ratio: 1 });
+    expect((await name.boundingBox())!.height).toBeLessThan(40);
   });
 
   test('writes each tool name with an uppercase first letter', async ({ page }) => {
     for (const tool of tools) expect(tool.name[0], tool.id).toMatch(/[A-Z]/);
     await page.goto(PAGE);
     expect(lowercaseNames(await page.evaluate(readableText))).toEqual([]);
-    for (const tool of tools) {
-      await expect(page.locator(`[data-tool="${tool.id}"] img.hero-img`)).toHaveAttribute('alt', new RegExp(`^${tool.name}: `));
-      await expect(page.locator(`.rack a[href="#${tool.id}"]`)).toHaveText(tool.name);
-    }
   });
 
-  test('shows each tool in both diagrams, with the tools on the bench as planned', async ({ page }) => {
-    await page.goto(PAGE);
-    for (const tool of tools) {
-      for (const fit of ['.fit-wide', '.fit-narrow']) {
-        const layer = page.locator(`${fit} .layer[style*="--${tool.id})"]`);
-        await expect(layer.locator('text.name'), `${tool.id} in ${fit}`).toHaveText([tool.name]);
-        if (tool.status === 'bench') await expect(layer).toHaveClass(/planned/);
-      }
-    }
-  });
-
-  test('shows Millwork codegen on the card and the contract in the diagrams', async ({ page }) => {
+  test('has Millwork codegen in the text and the links of its row', async ({ page }) => {
     await page.goto(PAGE);
     const card = page.locator('[data-tool="millwork"]');
     await expect(card).toContainText('from OpenAPI, JSON:API or GraphQL');
     await expect(card.getByRole('link', { name: 'Codegen' })).toHaveAttribute('href', 'https://ember-workbench.dev/millwork/codegen/');
-    for (const fit of ['.fit-wide', '.fit-narrow']) {
-      await expect(page.locator(`${fit} .contract text`).first(), fit).toContainText('contract');
-      await expect(page.locator(`${fit} > title`), fit).toContainText('contract');
-    }
-    await expect(page.locator('#fit-svg-desc')).toContainText('contract');
   });
 
   test('shows Skillsaw as skills for each phase of the work, from the plan to the rollout', async ({ page }) => {
@@ -393,11 +290,6 @@ test.describe('Ember Workbench page', () => {
     for (const step of ['plan the feature', 'tickets', 'test first', 'review', 'walkthroughs', 'roll it out']) {
       await expect(card, step).toContainText(step);
     }
-    await expect(card.getByRole('link', { name: 'the three workflows' })).toHaveAttribute(
-      'href',
-      'https://ember-workbench.dev/skillsaw/#workflows',
-    );
-    await expect(page.locator('.fit-wide a[href="#skillsaw"] .note')).toHaveText('each phase, from the plan to the rollout');
     const ld = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '{}');
     const skillsaw = ld.hasPart.find((p: { name: string }) => p.name === 'Skillsaw');
     expect(skillsaw.description).toContain('each phase of the work');
@@ -440,10 +332,9 @@ test.describe('Ember Workbench knowledge base', () => {
   // ember-workbench/_tree/workbench-tree.mjs writes this page with `build --public`.
   const KB = `${PAGE}knowledge-base/`;
 
-  test('the Workbench page links to the knowledge base from the libraries section and the nav', async ({ page }) => {
+  test('the Workbench page links to the knowledge base from the footer', async ({ page }) => {
     await page.goto(PAGE);
-    await expect(page.locator('#libraries a[href="knowledge-base/"]')).toHaveText('knowledge base');
-    await expect(page.locator('nav a[href="knowledge-base/"]')).toHaveText('Knowledge base');
+    await expect(page.locator(`.wb-footer a[href="${SITE}knowledge-base/"]`)).toHaveText('Knowledge base');
   });
 
   test('has a row for each tool, and crumbs back to the Workbench', async ({ page }) => {
@@ -659,10 +550,9 @@ test.describe('homepage and sitemap', () => {
   });
 });
 
-// The Works on rows, the filter and the stack gems (ember-workbench/works-on/). The data is
+// The Works on rows and the filter (ember-workbench/works-on/). The data is
 // works-on.js, which collect.mjs writes from the works-on file of each tool.
 test.describe('Works on', () => {
-  const STACK = ['rails', 'django', 'fastapi', 'flask', 'laravel', 'node', 'nextjs', 'spring', 'aspnet', 'go'];
   let HOSTS: Record<string, { name: string; kind: string; language: string | null; aliases: string[] }>;
   let TOOLS: Record<string, { site: string; entries: { host: string; package: string; version: string | null; shelf: number }[] }>;
   test.beforeAll(async () => {
@@ -672,7 +562,7 @@ test.describe('Works on', () => {
   const shownCards = (page) => page.locator('article.card[data-tool]:visible');
   const ids = async (page) => (await shownCards(page).evaluateAll((cards) => cards.map((c) => c.getAttribute('data-tool')))).sort();
 
-  test('gives each tool with a works-on file a row of host gems, with at most ten in view', async ({ page }) => {
+  test('gives each tool with a works-on file a row of host gems, with at most six in view', async ({ page }) => {
     await page.goto(PAGE);
     expect(Object.keys(TOOLS).length).toBeGreaterThan(0);
     for (const tool of tools) {
@@ -683,7 +573,7 @@ test.describe('Works on', () => {
       }
       await expect(row.getByRole('list', { name: 'Works on' }), tool.id).toBeVisible();
       const inView = await row.locator('li:visible').count();
-      expect(inView, tool.id).toBe(Math.min(10, TOOLS[tool.id].entries.filter((e) => e.shelf === 0).length));
+      expect(inView, tool.id).toBe(Math.min(6, TOOLS[tool.id].entries.filter((e) => e.shelf === 0).length));
       await expect(row.locator('.wo-card-more'), tool.id).toHaveAttribute('href', `${TOOLS[tool.id].site}#servers`);
       for (const img of await row.locator('li:visible img').all()) expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
     }
@@ -692,7 +582,7 @@ test.describe('Works on', () => {
   test('filters the cards by host, and keeps the host in the address', async ({ page }) => {
     await page.goto(PAGE);
     const all = await ids(page);
-    const filter = page.getByRole('group', { name: 'Works on your back end' });
+    const filter = page.getByRole('group', { name: 'Has a package for' });
     await expect(filter).toBeVisible();
     const rails = filter.getByRole('button', { name: /^Rails \d+ tools$/ });
     await rails.click();
@@ -700,14 +590,14 @@ test.describe('Works on', () => {
     await expect(page).toHaveURL(/\?on=rails$/);
     expect(await ids(page)).toEqual(toolsWith('rails').sort());
     const n = toolsWith('rails').length;
-    await expect(filter.getByRole('status')).toContainText(`${n} ${n === 1 ? 'tool has' : 'tools have'} a package for Rails.`);
+    await expect(page.locator('#tools').getByRole('status')).toHaveText(`${n} ${n === 1 ? 'tool has' : 'tools have'} a package for Rails`);
     for (const id of toolsWith('rails')) {
       const entry = TOOLS[id].entries.find((e) => e.host === 'rails')!;
       const pkg = page.locator(`#${id} .wo-pkg`);
       await expect(pkg, id).toContainText(entry.package);
       await expect(pkg.getByRole('link', { name: 'the Rails panel' }), id).toHaveAttribute('href', `${TOOLS[id].site}#servers-rails`);
     }
-    await filter.getByRole('button', { name: 'Clear the filter' }).click();
+    await page.locator('#tools').getByRole('button', { name: 'Clear all filters' }).click();
     await expect(page).not.toHaveURL(/on=/);
     expect(await ids(page)).toEqual(all);
     await expect(page.locator('.wo-pkg:visible')).toHaveCount(0);
@@ -724,35 +614,22 @@ test.describe('Works on', () => {
     }
   });
 
-  test('shows a host from a hidden shelf in the row when the filter is on it', async ({ page }) => {
+  test('shows the package for a host from a hidden shelf when the filter is on it', async ({ page }) => {
     const [id, entry] = Object.entries(TOOLS)
       .flatMap(([id, t]) => t.entries.filter((e) => e.shelf > 0).map((e) => [id, e] as const))
       .find(([, e]) => toolsWith(e.host).length > 0)!;
     await page.goto(`${PAGE}?on=${entry.host}`);
-    await expect(page.locator(`#${id} .wo-card li[data-host="${entry.host}"]`)).toBeVisible();
-    await expect(page.locator(`#${id} .wo-card li[data-host="${entry.host}"]`)).toHaveClass(/is-hit/);
+    await expect(page.locator(`#${id} .wo-card li[data-host="${entry.host}"]`)).toHaveAttribute('hidden');
+    await expect(page.locator(`#${id} .wo-pkg code`)).toHaveText(entry.package);
+    await expect(page.locator(`#${id} .wo-pkg`)).toBeVisible();
   });
 
   test('leaves the filter off for an unknown host', async ({ page }) => {
     const all = (await page.goto(PAGE), await ids(page));
     await page.goto(`${PAGE}?on=nothing`);
     expect(await ids(page)).toEqual(all);
-    await expect(page.locator('.wo-chip[aria-pressed="true"]')).toHaveCount(0);
-    await expect(page.locator('.wo-result')).toHaveText('');
-  });
-
-  test('puts the ten host gems in the backend row of both stack pictures, and a gem filters the page', async ({ page }) => {
-    await page.goto(PAGE);
-    for (const picture of await page.locator('#fit svg').all()) {
-      const hosts = await picture.locator('a.host').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-      if (!hosts.length) continue;
-      expect(hosts).toEqual(STACK.map((h) => `?on=${h}#libraries`));
-    }
-    expect(await page.locator('#fit svg a.host').count()).toBe(20);
-    const rails = page.locator('#fit svg a.host[href="?on=rails#libraries"]').locator('visible=true').first();
-    await rails.click();
-    await expect(page).toHaveURL(/\?on=rails#libraries$/);
-    expect(await ids(page)).toEqual(toolsWith('rails').sort());
+    await expect(page.locator('[data-on][aria-pressed="true"]')).toHaveCount(0);
+    await expect(page.locator('#tools').getByRole('status')).toHaveText(`All ${tools.length} tools`);
   });
 
   test('applies the filter that the command palette sends', async ({ page }) => {
@@ -760,5 +637,180 @@ test.describe('Works on', () => {
     await page.evaluate(() => document.dispatchEvent(new CustomEvent('workbench:works-on', { detail: { on: 'django' } })));
     await expect(page).toHaveURL(/\?on=django#libraries$/);
     expect(await ids(page)).toEqual(toolsWith('django').sort());
+  });
+});
+
+// The order desk, the filters of the tools and the tabs (ember-workbench/page.js, works-on/filter.js).
+test.describe('Workbench controls', () => {
+  const NINE = ['scribe', 'ember-joinery', 'ember-lattice', 'spline', 'dovetail', 'switchyard', 'meridian', 'ember-formwright', 'foreman'];
+  const name = (id: string) => tools.find((t) => t.id === id)!.name;
+  const box = (page) => page.locator('#tools');
+  const status = (page) => box(page).getByRole('status');
+  const ids = async (page) =>
+    (await page.locator('article.card[data-tool]:visible').evaluateAll((cards) => cards.map((c) => c.getAttribute('data-tool')))).sort();
+
+  test.describe('the tags of the order desk', () => {
+    test.use({ viewport: { width: 1440, height: 1000 } });
+
+    test('each of the nine tags puts the light on its part and names its tool', async ({ page }) => {
+      await page.goto(PAGE);
+      const desk = page.getByRole('group', { name: 'The parts of the order desk' });
+      const light = page.locator('.desk .spot');
+      const note = page.locator('.desk-note').getByRole('status');
+      await expect(desk.getByRole('button')).toHaveText(NINE.map(name));
+      await expect(light).toBeHidden();
+      await expect(note).toHaveText('Select a tag to find its part.');
+      const places = new Set<string>();
+      for (const id of NINE) {
+        const tag = desk.getByRole('button', { name: name(id) });
+        await tag.click();
+        await expect(tag).toHaveAttribute('aria-pressed', 'true');
+        await expect(desk.locator('[aria-pressed="true"]')).toHaveCount(1);
+        await expect(light).toBeVisible();
+        const [left, top, width, height] = (await tag.getAttribute('data-box'))!.split(' ');
+        await expect(light).toHaveCSS('left', `${left}px`);
+        await expect(light).toHaveCSS('top', `${top}px`);
+        await expect(light).toHaveCSS('width', `${width}px`);
+        await expect(light).toHaveCSS('height', `${height}px`);
+        places.add([left, top, width, height].join());
+        await expect(note).toContainText(`${name(id)} makes this part.`);
+        await expect(note.getByRole('link', { name: `See ${name(id)}` })).toHaveAttribute('href', /^https:\/\/ember-workbench\.dev\//);
+      }
+      expect(places.size).toBe(NINE.length);
+    });
+
+    test('works from the keyboard; a second press or "Show the whole app" puts the light out', async ({ page }) => {
+      await page.goto(PAGE);
+      const tag = page.locator('.desk-tag[data-part="meridian"]');
+      const light = page.locator('.desk .spot');
+      await tag.focus();
+      await page.keyboard.press('Enter');
+      await expect(light).toBeVisible();
+      await page.keyboard.press('Space');
+      await expect(light).toBeHidden();
+      await expect(tag).toHaveAttribute('aria-pressed', 'false');
+      await tag.click();
+      await page.getByRole('button', { name: 'Show the whole app' }).click();
+      await expect(light).toBeHidden();
+      await expect(tag).toBeFocused();
+      await expect(page.locator('.desk-note')).toContainText('Select a tag to find its part.');
+    });
+  });
+
+  test('the filters combine, and the count agrees with the rows', async ({ page }) => {
+    await page.goto(PAGE);
+    await expect(status(page)).toHaveText(`All ${tools.length} tools`);
+    const press = (label: string | RegExp) => box(page).getByRole('button', { name: label }).click();
+    for (const [label, kind] of [['Libraries', 'library'], ['Apps', 'app'], ['Tooling', 'tooling']] as const) {
+      const of = tools.filter((t) => t.kind === kind);
+      await press(new RegExp(`^${label} ${of.length} tools$`));
+      expect(await ids(page)).toEqual(of.map((t) => t.id).sort());
+      await expect(status(page)).toHaveText(new RegExp(`^${of.length} `));
+    }
+    // Kind, then Released, then Works without Ember, then a text: each one takes rows away.
+    const pass = [(t) => t.kind === 'library', (t) => t.status === 'shipped', (t) => Boolean(t.anywhere)];
+    await press(/^Libraries/);
+    await press('Released');
+    expect(await ids(page)).toEqual(tools.filter((t) => pass[0](t) && pass[1](t)).map((t) => t.id).sort());
+    await press('Works without Ember');
+    const left = tools.filter((t) => pass.every((p) => p(t))).map((t) => t.id).sort();
+    expect(await ids(page)).toEqual(left);
+    await expect(status(page)).toHaveText(`${left.length} libraries`);
+    await box(page).getByRole('searchbox', { name: 'Filter the tools' }).fill('test');
+    expect(await ids(page)).toEqual(['harnessed']);
+    await expect(status(page)).toHaveText('1 library matches “test”');
+    // Each filter goes on its own too.
+    await press('Released');
+    await press('Works without Ember');
+    await expect(box(page).locator('[data-only][aria-pressed="true"]')).toHaveCount(0);
+    await press('Clear all filters');
+    await expect(status(page)).toHaveText(`All ${tools.length} tools`);
+    await expect(box(page).getByRole('button', { name: 'Clear all filters' })).toBeHidden();
+    expect((await ids(page)).length).toBe(tools.length);
+  });
+
+  test('a host and a text together: one count, and the package of the host', async ({ page }) => {
+    await page.goto(`${PAGE}?on=rails`);
+    await box(page).getByRole('searchbox').fill('search palette');
+    expect(await ids(page)).toEqual(['scribe']);
+    await expect(status(page)).toHaveText('1 tool has a package for Rails and matches “search palette”');
+    await expect(page.locator('#scribe .wo-pkg code')).toHaveText('scribe-rails');
+  });
+
+  test('says so when no tool matches, and "Clear all filters" shows all the tools again', async ({ page }) => {
+    await page.goto(PAGE);
+    await box(page).getByRole('button', { name: /^Go / }).click();
+    await box(page).getByRole('searchbox').fill('maps');
+    expect(await ids(page)).toEqual([]);
+    await expect(status(page)).toHaveText('No tool matches');
+    const empty = box(page).locator('.cat-none');
+    await expect(empty.getByRole('heading', { name: 'No tool matches' })).toBeVisible();
+    await empty.getByRole('button', { name: 'Clear all filters' }).click();
+    await expect(empty).toBeHidden();
+    await expect(box(page).getByRole('searchbox')).toHaveValue('');
+    await expect(box(page).getByRole('searchbox')).toBeFocused();
+    await expect(page).not.toHaveURL(/on=/);
+    expect((await ids(page)).length).toBe(tools.length);
+  });
+
+  test('a link to a tool shows its row, also when a filter hides it', async ({ page }) => {
+    await page.goto(PAGE);
+    await box(page).getByRole('button', { name: /^Apps/ }).click();
+    await expect(page.locator('#dovetail')).toBeHidden();
+    await page.evaluate(() => (location.hash = '#dovetail'));
+    await expect(page.locator('#dovetail')).toBeInViewport();
+  });
+
+  test('the docs, GitHub and npm links of a row take the focus, and show then', async ({ page }) => {
+    await page.goto(PAGE);
+    const links = page.locator('#dovetail .card-links');
+    await expect(links).toHaveCSS('opacity', '0');
+    await page.locator('#dovetail h4 a').focus();
+    await expect(links).toHaveCSS('opacity', '1');
+    for (let i = 0; i < 2; i++) await page.keyboard.press('Tab');
+    await expect(links.getByRole('link', { name: 'Docs' })).toBeFocused();
+  });
+
+  test('the tabs show one app at a time', async ({ page }) => {
+    await page.goto(PAGE);
+    const apps = page.locator('#apps');
+    for (const app of ['Kiln', 'Lumberyard', 'Benchdog']) {
+      const tab = apps.getByRole('button', { name: app });
+      await tab.click();
+      await expect(tab).toHaveAttribute('aria-pressed', 'true');
+      await expect(apps.getByRole('img')).toHaveCount(1);
+      await expect(apps.getByRole('img')).toHaveAccessibleName(new RegExp(`^A drawing of ${app}:`));
+      await expect(apps.getByRole('link', { name: `See ${app}` })).toBeVisible();
+    }
+  });
+
+  test.describe('on a phone', () => {
+    test.use({ viewport: { width: 390, height: 844 } });
+
+    test('the list is short until "Show all 25 tools", a filter or a link opens it', async ({ page }) => {
+      await page.goto(PAGE);
+      expect((await ids(page)).length).toBe(5);
+      await box(page).getByRole('button', { name: /^Tooling/ }).click();
+      expect((await ids(page)).length).toBe(tools.filter((t) => t.kind === 'tooling').length);
+      await box(page).getByRole('button', { name: 'Clear all filters' }).first().click();
+      await box(page).getByRole('button', { name: 'Show all 25 tools' }).click();
+      expect((await ids(page)).length).toBe(tools.length);
+      await page.goto(`${PAGE}?x#spline`);
+      await expect(page.locator('#spline')).toBeInViewport();
+    });
+  });
+
+  test.describe('with no script', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('all the tools, the apps and the install commands show, and no control that needs a script', async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(PAGE);
+      for (const tool of tools) await expect(page.locator(`#${tool.id}`), tool.id).toBeVisible();
+      for (const id of ['install-libraries', 'install-copy', 'install-apps']) await expect(page.locator(`#${id}`), id).toBeVisible();
+      await expect(page.locator('#apps').getByRole('img')).toHaveCount(3);
+      await expect(page.locator('main button:visible')).toHaveCount(0);
+      await expect(page.locator('main input:visible')).toHaveCount(0);
+    });
   });
 });
