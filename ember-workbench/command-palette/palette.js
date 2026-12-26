@@ -171,6 +171,8 @@ function rgba(color) {
 
 /** True when the page shows its dark theme. Each site marks its theme in its own way. */
 export function pageIsDark() {
+  // A site with the shared header is dark in each theme (BRAND.md), also when a page keeps a light class.
+  if (document.querySelector('.wb-header')) return true;
   const root = document.documentElement;
   if (root.dataset.themeActive) return root.dataset.themeActive === 'dark';
   for (const node of [document.body, root]) {
