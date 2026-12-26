@@ -86,8 +86,25 @@ const PLACES = [
 
 let replacing = false;
 
+// The search controls of the shared header and footer.
+const SHARED = '[data-workbench-search]';
+const keyName = (mac) => (mac ? '⌘K' : 'Ctrl K');
+
+/** Shows the key on each shared search control. A guide can draw them again, so it runs again. */
+function nameKeys(mac) {
+  for (const x of document.querySelectorAll(`${SHARED} .wb-search-key:not([data-key])`)) x.dataset.key = keyName(mac);
+}
+
 /** Puts the search button in the first place that the page has. False when it has none yet. */
 function placeTrigger() {
+  // A site with the shared header has its search in the page (footer/footer.mjs). The palette takes
+  // the place of a site search there too.
+  const own = document.querySelector('[data-workbench-search="header"]') ?? document.querySelector(SHARED);
+  if (own) {
+    replacing = Boolean(document.querySelector('[data-scribe-palette], .guide-search'));
+    if (replacing) document.documentElement.classList.add('cp-replaces-search');
+    return own;
+  }
   for (const place of PLACES) {
     const at = place.find();
     if (!at) continue;
@@ -140,6 +157,10 @@ function fit(button) {
 
 function connect(button, { onHub, mac }) {
   trigger = button;
+  if (button.matches(SHARED)) {
+    if (palette) palette.trigger = button;
+    return; // start() hears its click
+  }
   trigger.setAttribute('aria-keyshortcuts', mac ? 'Meta+K /' : 'Control+K /');
   const key = trigger.querySelector('.cp-trigger-key');
   if (key) key.dataset.key = mac ? '⌘K' : 'Ctrl K';
@@ -168,6 +189,18 @@ function onKey(e) {
 function start() {
   const mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
   const onHub = Boolean(document.querySelector('article.card[data-tool]'));
+  // One listener for the shared controls, on the document: it works after a guide draws them again.
+  // A click with a modifier key stays a link.
+  document.addEventListener('click', (e) => {
+    const control = e.target.closest?.(SHARED);
+    if (!control || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    trigger = control;
+    if (palette) palette.trigger = control;
+    open();
+  });
+  nameKeys(mac);
+  new MutationObserver(() => nameKeys(mac)).observe(document.body, { childList: true, subtree: true });
   const button = document.querySelector('.cp-trigger') ?? placeTrigger();
   if (button) connect(button, { onHub, mac });
   else {
