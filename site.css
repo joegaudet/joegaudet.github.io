@@ -26,6 +26,7 @@
     --till: #a16207;
     --kiln: #b45309;
     --foreman: #1e40af;
+    --biscuit: #8f3fd4;
     --spline: #be185d;
     --photo-filter: none;
     --hero-ink: #0f1720;
@@ -60,6 +61,7 @@
         --till: #facc15;
         --kiln: #f59e0b;
         --foreman: #93c5fd;
+        --biscuit: #c195e7;
         --spline: #f472b6;
         --photo-filter: brightness(0.45) contrast(1.15);
         --hero-ink: #f3f6f9;
@@ -435,6 +437,10 @@ code, pre {
 
 .project.foreman {
     --tint: var(--foreman);
+}
+
+.project.biscuit {
+    --tint: var(--biscuit);
 }
 
 .project.kiln {

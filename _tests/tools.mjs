@@ -48,10 +48,8 @@ export const tools = [
     links: { docs: 'https://ember-workbench.dev/till/', guide: 'https://ember-workbench.dev/till/guide/', github: 'https://github.com/joegaudet/till', npm: 'https://www.npmjs.com/package/@till-ts/core' } },
   { id: 'foreman', name: 'Foreman', kind: 'library', group: 'agents', copy: 'npx @foreman-ts/cli add chat', status: 'shipped',
     links: { docs: 'https://ember-workbench.dev/foreman/', guide: 'https://ember-workbench.dev/foreman/guide/', github: 'https://github.com/joegaudet/foreman', npm: 'https://www.npmjs.com/package/@foreman-ts/core' } },
-  // Biscuit has a public site before its first release, so family.json lists it. No connector has
-  // run against a live service yet. The card links only to the code until the first release.
-  { id: 'biscuit', name: 'Biscuit', kind: 'library', group: 'agents', copy: 'npx @biscuit-ts/cli add notion', status: 'bench', site: 'https://ember-workbench.dev/biscuit/',
-    links: { github: 'https://github.com/joegaudet/biscuit' } },
+  { id: 'biscuit', name: 'Biscuit', kind: 'library', group: 'agents', copy: 'npx @biscuit-ts/cli add notion', status: 'shipped', site: 'https://ember-workbench.dev/biscuit/',
+    links: { docs: 'https://ember-workbench.dev/biscuit/', guide: 'https://ember-workbench.dev/biscuit/guide/', github: 'https://github.com/joegaudet/biscuit', npm: 'https://www.npmjs.com/package/@biscuit-ts/core' } },
   // Kiln has no npm package: it ships as a desktop app on GitHub Releases and as a PWA.
   { id: 'kiln', name: 'Kiln', kind: 'app', status: 'shipped', anywhere: true, site: 'https://ember-workbench.dev/kiln/',
     links: { docs: 'https://ember-workbench.dev/kiln/guide/', app: 'https://ember-workbench.dev/kiln/app/', demo: 'https://ember-workbench.dev/kiln/demo/', github: 'https://github.com/joegaudet/kiln' } },
@@ -63,7 +61,7 @@ export const tools = [
     links: { docs: 'https://ember-workbench.dev/spline/', guide: 'https://ember-workbench.dev/spline/guide/', github: 'https://github.com/joegaudet/spline', npm: 'https://www.npmjs.com/package/@spline-ts/ember' } },
   // Veneer has a public site and live demos before its first release.
   { id: 'veneer', name: 'Veneer', kind: 'library', group: 'rendering', copy: 'npx @veneer-ts/codemod add head', status: 'bench', site: 'https://ember-workbench.dev/veneer/',
-    links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://joegaudet.com/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
+    links: { docs: 'https://ember-workbench.dev/veneer/', demo: 'https://ember-workbench.dev/veneer/demos/', github: 'https://github.com/joegaudet/veneer' } },
   // Truss has a `site` so that family.json lists it and its site can show the Workbench footer.
   // @truss-ts/spec 0.1.0 on npm is a placeholder, so Truss stays on the bench until its first real release.
   { id: 'truss', name: 'Truss', kind: 'library', group: 'rules', copy: 'npx @truss-ts/cli add spec', status: 'bench', anywhere: true, site: 'https://ember-workbench.dev/truss/',

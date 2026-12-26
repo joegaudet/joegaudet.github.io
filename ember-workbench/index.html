@@ -20,7 +20,7 @@
     <meta property="og:image" content="https://ember-workbench.dev/images/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ember Workbench: the libraries that go in your Ember app, and the tools that work beside it." />
+    <meta property="og:image:alt" content="Ember Workbench: The parts of an Ember app, already made to fit." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#1b1c1e" />
     <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
@@ -200,9 +200,10 @@
             "@type": "SoftwareSourceCode",
             "name": "Biscuit",
             "description": "Connectors for agents and Ember apps: typed tools for GitHub, Slack, Linear, Notion, Benchdog, Kiln and Lumberyard, a Postgres mirror that keeps a linked copy of the data, and typed records, live updates and UI for an Ember app. A 0.x preview: no connector has run against a live service yet.",
+            "url": "https://ember-workbench.dev/biscuit/",
             "codeRepository": "https://github.com/joegaudet/biscuit",
             "programmingLanguage": "TypeScript",
-            "creativeWorkStatus": "In development"
+            "license": "https://opensource.org/licenses/MIT"
           },
           {
             "@type": "SoftwareSourceCode",
@@ -663,10 +664,10 @@
     </div>
     <p class="card-line">Your Ember app, rendered on the server</p>
     <p>A downstream distribution of Ember, not a fork. Each patch names the upstream change that will remove it. Veneer adds server rendering from Rails, Django, Laravel, FastAPI or Node: a render sidecar turns the request into HTML, islands boot in the browser, and rehydration keeps the server DOM. It also adds array and object literals and template strings in templates, typed query params, a typed router, spread args and context.</p>
-    <p class="card-note">Not released yet. The site and four live demos are online.</p>
+    <p class="card-note">Not released yet. The site and five live demos are online.</p>
     <ul class="card-links">
       <li><a href="https://ember-workbench.dev/veneer/">Docs</a></li>
-      <li><a href="https://joegaudet.com/veneer/demos/">Demo</a></li>
+      <li><a href="https://ember-workbench.dev/veneer/demos/">Demo</a></li>
       <li><a href="https://github.com/joegaudet/veneer">GitHub</a></li>
     </ul>
   </div>
@@ -837,13 +838,15 @@
     <div class="card-title">
       <img src="images/logos/biscuit.svg" alt="" width="36" height="36" />
       <h4><a href="https://ember-workbench.dev/biscuit/">Biscuit</a></h4>
-      <span class="status">Not released yet</span>
+      <span class="version">0.1.0</span>
     </div>
     <p class="card-line">Connectors for agents and apps</p>
-    <p>Connectors for agents and Ember apps. An agent reads and writes GitHub, Slack, Linear, Notion, Benchdog, Kiln and Lumberyard through typed tools. A Postgres mirror keeps a linked copy of the data, and you can search it. An Ember app gets typed records, live updates and UI. Biscuit is a library and a server runtime in the stack of your app, and your app owns the policy.</p>
-    <p class="card-note">Not released yet. Biscuit is a 0.x preview: no connector has run against a live service yet.</p>
+    <p>Connectors for agents and Ember apps. An agent reads and writes GitHub, Slack, Linear, Notion, Benchdog, Kiln and Lumberyard through typed tools. A Postgres mirror keeps a linked copy of the data, and you can search it. An Ember app gets typed records, live updates and UI. Biscuit is a library and a server runtime in the stack of your app, and your app owns the policy. No connector has run against a live service yet.</p>
     <ul class="card-links">
+      <li><a href="https://ember-workbench.dev/biscuit/">Docs</a></li>
+      <li><a href="https://ember-workbench.dev/biscuit/guide/">Guide</a></li>
       <li><a href="https://github.com/joegaudet/biscuit">GitHub</a></li>
+      <li><a href="https://www.npmjs.com/package/@biscuit-ts/core">npm</a></li>
     </ul>
   </div>
 </article>
@@ -1161,23 +1164,15 @@ npm i @dovetail-ts/core @dovetail-ts/ember
 npm i @ledger-ts/ember
 <i class="c"># the agent harness: the chat in the app</i>
 npm i @foreman-ts/ember
-<i class="c"># Biscuit: not released yet. Connectors for agents and Ember apps.</i>
+<i class="c"># connectors for agents and Ember apps</i>
+npm i @biscuit-ts/core @biscuit-ts/ember
 <i class="c"># tests</i>
 npm i -D @harnessed-ts/core @harnessed-ts/ember @harnessed-ts/qunit @ember-formwright/test-support</code></pre>
 <pre class="cb panel" data-panel="panel-install-copy" tabindex="0" role="region" aria-label="Copy the source"><code id="install-copy"><i class="c"># components and generative UI</i>
 npx ember-joinery add dialog
 npx ember-marquetry add input
-<i class="c"># forms, values and statecharts</i>
-npx ember-formwright add form
-npx @real-enums/cli add warp-drive
-npx @millwork-ts/cli add luxon
+<i class="c"># statecharts</i>
 npx @switchyard-ts/cli add announcer
-<i class="c"># maps and places</i>
-npx @meridian-ts/cli add marker
-<i class="c"># search and a command palette</i>
-npx @scribe-ts/cli add search
-<i class="c"># flowcharts, diagrams and charts</i>
-npx @spline-ts/cli add flow
 <i class="c"># grids, lists, boards and sheets (preview)</i>
 npx ember-lattice add grid
 <i class="c"># live and offline sync, and shared documents</i>
@@ -1185,7 +1180,19 @@ npx @dovetail-ts/cli add editor
 npx @inlay-ts/cli add outline
 <i class="c"># the agent harness: the chat in the app</i>
 npx @foreman-ts/cli add chat
-<i class="c"># Biscuit, Truss and Veneer: not released yet</i>
+<i class="c"># Truss and Veneer: not released yet</i>
+
+<i class="c"># on npm with the next release of each tool:</i>
+<i class="c"># forms and values</i>
+npx ember-formwright add form
+npx @real-enums/cli add warp-drive
+npx @millwork-ts/cli add luxon
+<i class="c"># maps, search and diagrams</i>
+npx @meridian-ts/cli add marker
+npx @scribe-ts/cli add search
+npx @spline-ts/cli add flow
+<i class="c"># connectors</i>
+npx @biscuit-ts/cli add notion
 <i class="c"># tests</i>
 npx @harnessed-ts/cli add ember</code></pre>
 <pre class="cb panel" data-panel="panel-install-apps" tabindex="0" role="region" aria-label="Apps and tooling"><code id="install-apps"><i class="c"># Benchdog: feature flags, experiments, APM and access control (also a package on your server)</i>

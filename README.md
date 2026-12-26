@@ -137,5 +137,7 @@ node ember-workbench/release-kit/token.mjs --yes
 The tool list for the checks is in `_tests/tools.mjs`. When a tool on the bench ships, change
 its card in `ember-workbench/index.html` and its entry in `tools.mjs`.
 
-The Workbench share image and the Marquetry, Millwork, Benchdog, Lattice, Meridian, Scribe, Skillsaw, Switchyard, Real Enums, Harnessed, Dovetail, Till, Foreman, Kiln, Spline, Veneer, Truss, Inlay, Biscuit, Ledger and Railyard cards come from `ember-workbench/_src/`. Run
-`ember-workbench/_src/render-cards.sh` after you change them.
+The share image of the Workbench comes from its page. Render it again when the headline or the drawing
+changes: `node ember-workbench/footer/card.mjs ember-workbench/index.html ember-workbench/images/og-image.png`.
+The pictures of the search preview come from the share images of the tool sites:
+`node ember-workbench/_src/previews.mjs`.
