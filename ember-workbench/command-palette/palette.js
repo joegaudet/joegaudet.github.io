@@ -30,6 +30,9 @@ export const DESIGNS = [
 ];
 const DESIGN_KEY = 'wb-palette-design';
 const SECTIONS = { libraries: ['library', 'Libraries'], apps: ['app', 'Apps'], tooling: ['tooling', 'Tooling'] };
+// A card names its kind in data-kind. A page from before design B has it only in the section of the card.
+const kindOf = (card) =>
+  Object.values(SECTIONS).find(([kind]) => kind === card.dataset.kind) ?? SECTIONS[card.closest('section[id]')?.id] ?? SECTIONS.libraries;
 const LINK_ACTIONS = {
   Docs: 'Read the docs',
   Guide: 'Read the guide',
@@ -89,7 +92,7 @@ export function readTools(doc = document, base = doc.baseURI) {
   const abs = (url) => (url ? new URL(url, base).href : null);
   return [...doc.querySelectorAll('article.card[data-tool]')].map((card) => {
     const id = card.dataset.tool;
-    const [kind, kindLabel] = SECTIONS[card.closest('section[id]')?.id] ?? SECTIONS.libraries;
+    const [kind, kindLabel] = kindOf(card);
     const h4 = card.querySelector('h4');
     const links = [...card.querySelectorAll('.card-links a')].map((a) => ({
       label: a.textContent.trim(),
@@ -112,7 +115,7 @@ export function readTools(doc = document, base = doc.baseURI) {
         cls: b.className,
       })),
       logo: abs(card.querySelector('.card-title img')?.getAttribute('src')),
-      image: abs(card.querySelector('img.hero-img')?.getAttribute('src')),
+      image: abs(card.dataset.image ?? card.querySelector('img.hero-img')?.getAttribute('src')),
       href: abs(h4.querySelector('a')?.getAttribute('href')) ?? links[0]?.href ?? abs(`#${id}`),
       links,
       install: terms.install,
@@ -207,8 +210,8 @@ function pageCommands(ui, ctx) {
   const libraries = ctx.hubDoc.querySelector('#install-libraries');
   const sections = ctx.onHub
     ? [
-        ['fit', 'How they fit'],
-        ['libraries', 'Libraries'],
+        ['tools', 'the list of the tools'],
+        ['fit', 'the layers of the app'],
         ['apps', 'Apps'],
         ['tooling', 'Tooling'],
         ['install', 'Install'],
