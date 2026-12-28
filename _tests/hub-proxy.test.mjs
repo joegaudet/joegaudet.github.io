@@ -23,6 +23,7 @@ test('a hub path and a look-alike path are not proxied', () => {
   assert.equal(upstreamFor('/knowledge-base/'), null);
   assert.equal(upstreamFor('/benchdogs/'), null);
   assert.equal(upstreamFor('/change-set/'), null);
+  assert.equal(upstreamFor('/demos/truss/'), 'https://joegaudet.com/ember-workbench/demos/truss/');
 });
 
 test('links to a tool on joegaudet.com go to ember-workbench.dev', () => {
@@ -60,9 +61,10 @@ test('in the "both" stage, the short and the long path go to the same Pages site
 test('the palette goes into each tool page, before </head>, one time', () => {
   const html = '<html><head><title>Dovetail</title></head><body></body></html>';
   const once = injectPalette(html);
-  assert.match(once, /<script type="module" src="\/command-palette\/boot\.js"><\/script><\/head>/);
+  assert.match(once, /<script type="module" src="\/command-palette\/boot\.js"><\/script>/);
   assert.match(once, /<link rel="stylesheet" href="\/command-palette\/page\.css">/);
   assert.equal(injectPalette(once), once);
+  assert.match(once, /live-demos\/embed\.js/);
   assert.equal(injectPalette('<HTML><HEAD></HEAD></HTML>', '<x>'), '<HTML><HEAD><x></HEAD></HTML>');
 });
 
@@ -73,10 +75,10 @@ test('a page with no head, or with the off meta, stays as it is', () => {
 });
 
 test('a page gets its own ETag, and a browser copy from before the palette is sent again', () => {
-  assert.equal(markTag('W/"abc"'), 'W/"abc-wb1"');
+  assert.equal(markTag('W/"abc"'), 'W/"abc-wb2"');
   const page = (h) => forwardHeaders(new Headers({ accept: 'text/html', ...h }));
   // A copy with the mark: Pages can answer 304.
-  assert.deepEqual(page({ 'if-none-match': 'W/"abc-wb1"' }), { accept: 'text/html', 'if-none-match': 'W/"abc"' });
+  assert.deepEqual(page({ 'if-none-match': 'W/"abc-wb2"' }), { accept: 'text/html', 'if-none-match': 'W/"abc"' });
   // A copy from before the mark: no conditional headers, so Pages sends the page.
   assert.deepEqual(page({ 'if-none-match': 'W/"abc"', 'if-modified-since': 'x' }), { accept: 'text/html' });
   // Other files keep their conditional headers.

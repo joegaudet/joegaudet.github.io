@@ -199,3 +199,6 @@ html.wbd-locked {
     transition: none;
   }
 }
+img[data-wbd] {
+  cursor: zoom-in;
+}

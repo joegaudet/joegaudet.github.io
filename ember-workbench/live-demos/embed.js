@@ -8,7 +8,7 @@
 // The frame is in a <dialog>. Expand opens the same dialog as a modal: the frame does not move in the
 // document, so the demo keeps its state.
 const HUB = new URL('../', import.meta.url).href;
-const PHONE = matchMedia('(max-width: 760px)');
+const PHONE = globalThis.matchMedia?.('(max-width: 760px)');
 /** The most demos that run at the same time. The first one that is out of view stops. */
 const LIVE = 4;
 const ICON = {
@@ -87,6 +87,8 @@ class Demo {
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog && dialog.matches(':modal')) dialog.close();
     });
+    // A click on a picture or a drawing that is not live yet opens the demo. On a phone that is a tap.
+    target.addEventListener('click', () => this.expand());
     this.place();
     new ResizeObserver(() => this.place()).observe(target);
   }
@@ -195,7 +197,7 @@ function trim(latest) {
   }
 }
 
-const near = new IntersectionObserver(
+const near = globalThis.IntersectionObserver && new IntersectionObserver(
   (entries) => {
     for (const { target, isIntersecting } of entries) {
       const demo = [...demos].find((d) => d.target === target);
@@ -208,7 +210,7 @@ const near = new IntersectionObserver(
   { rootMargin: '200px 0px' },
 );
 
-window.addEventListener('message', (event) => {
+globalThis.window?.addEventListener('message', (event) => {
   for (const demo of demos)
     if (demo.frame && event.source === demo.frame.contentWindow) demo.message(event.data?.wb);
 });
@@ -220,7 +222,7 @@ function enlarge(img) {
   const box = img.parentElement;
   if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
   const label = img.alt ? `Open at the full size: ${img.alt}` : 'Open at the full size';
-  const open = button('open', label, () => {
+  const show = () => {
     const dialog = document.createElement('dialog');
     dialog.className = 'wbd wbd-picture wbd-live';
     dialog.setAttribute('aria-label', img.alt || 'Picture');
@@ -237,19 +239,23 @@ function enlarge(img) {
       dialog.remove();
       open.focus({ preventScroll: true });
     });
-  });
+  };
+  const open = button('open', label, show);
   open.classList.add('wbd-over');
+  // A click on the picture does the same. The button is for the keyboard and the screen reader.
+  img.addEventListener('click', show);
   img.after(open);
 }
 
-/** The slug of the page: "" for the Workbench page, "truss" for /truss/, null for another page. */
-export function pageOf(pathname) {
-  const match = /^\/(?:([a-z0-9-]+)\/)?(?:index\.html)?$/.exec(pathname);
+/** The slug of the page: "" for the Workbench page, "truss" for truss/, null for another page. */
+export function pageOf(href, hub = HUB) {
+  const path = href.split(/[?#]/)[0];
+  const match = path.startsWith(hub) && /^(?:([a-z0-9-]+)\/)?(?:index\.html)?$/.exec(path.slice(hub.length));
   return match ? (match[1] ?? '') : null;
 }
 
 async function start() {
-  const page = pageOf(location.pathname);
+  const page = pageOf(location.href);
   if (page !== null) {
     const answer = await fetch(`${HUB}demos/manifest.json`).catch(() => null);
     const manifest = answer?.ok ? await answer.json().catch(() => []) : [];
