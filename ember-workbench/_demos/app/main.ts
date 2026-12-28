@@ -17,8 +17,11 @@ async function start(): Promise<void> {
   let app: { destroy(): void } | undefined
   const render = (): void => {
     app?.destroy()
-    root.replaceChildren()
-    app = renderComponent(Demo, { into: root })
+    // A new element for each render. Ember keeps a record of the element, and it clears the old
+    // render later, so the old element must keep its nodes.
+    const into = document.createElement('div')
+    root.replaceChildren(into)
+    app = renderComponent(Demo, { into })
   }
   render()
   connect(render)

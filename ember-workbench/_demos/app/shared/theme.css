@@ -57,7 +57,8 @@ body {
   font-size: 14px;
 }
 
-#demo {
+#demo,
+#demo > div {
   height: 100%;
 }
 
