@@ -145,7 +145,7 @@ drawing in the page, and a live demo that takes its place.
   says so: "Recorded run", "Simulated deploy".
 - A demo makes no request to a network, has no sound, and does not stop the page from scrolling. Nothing
   moves before a person uses it, but for a view of live data.
-- The code of one demo is less than 600 kB with gzip, for its first view (`pnpm test` in `_demos`).
+- The code of one demo is less than 650 kB with gzip, for its first view (`pnpm test` in `_demos`).
 - Do not use a stock photo, a mascot or an illustration with no relation to the tool.
 
 On the Workbench page a tag is the gem and the name of a tool, and it is a button. It puts a light on

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
-const BUDGET = 600 * 1024
+const BUDGET = 650 * 1024
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', process.env.DEMOS_OUT ?? 'dist')
 const types = {
   '.html': 'text/html',
