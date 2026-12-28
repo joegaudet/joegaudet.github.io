@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: toolbar",
+  "page": "joinery",
+  "replaces": "img[src$='components/toolbar-dark.png']",
+  "width": 640
+}

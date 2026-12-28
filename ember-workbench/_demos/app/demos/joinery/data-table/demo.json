@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: data table",
+  "page": "joinery",
+  "replaces": "img[src$='components/data-table-dark.png']",
+  "width": 800
+}

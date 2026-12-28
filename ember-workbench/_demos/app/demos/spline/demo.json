@@ -1,0 +1,5 @@
+{
+  "title": "Spline demo: a workflow editor",
+  "page": "spline",
+  "replaces": ".stage .fg"
+}

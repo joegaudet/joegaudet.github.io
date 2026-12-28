@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: window frame: a mail window",
+  "page": "joinery",
+  "replaces": "img[src$='components/window-frame-dark.png']",
+  "width": 800
+}

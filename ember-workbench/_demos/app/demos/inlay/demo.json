@@ -1,0 +1,5 @@
+{
+  "title": "Inlay demo: a meeting next to its documents",
+  "page": "inlay",
+  "replaces": ".stage .fg"
+}

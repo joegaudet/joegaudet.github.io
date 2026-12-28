@@ -1,0 +1,6 @@
+{
+  "title": "Inlay demo: two people edit one deck",
+  "page": "inlay",
+  "replaces": "img[src$='office/slides-dark.png']",
+  "width": 1264
+}

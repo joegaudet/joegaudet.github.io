@@ -1,0 +1,11 @@
+{
+  "title": "Lumberyard demo: comments on a page of the plan",
+  "page": "lumberyard",
+  "replaces": ".stage .fg",
+  "also": [
+    {
+      "page": "",
+      "replaces": "[data-panel='app-lumberyard'] .app-pic .fg"
+    }
+  ]
+}

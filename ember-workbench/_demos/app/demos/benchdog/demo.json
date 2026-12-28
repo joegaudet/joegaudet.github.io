@@ -1,0 +1,11 @@
+{
+  "title": "Benchdog demo: flags, a trace and an approval",
+  "page": "benchdog",
+  "replaces": ".stage .fg",
+  "also": [
+    {
+      "page": "",
+      "replaces": "[data-panel='app-benchdog'] .app-pic .fg"
+    }
+  ]
+}

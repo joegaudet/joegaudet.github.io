@@ -1,0 +1,185 @@
+.sy {
+  height: 580px;
+}
+.sy .sy-code {
+  inset: 0 auto 0 0;
+  width: 460px;
+  padding: 26px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.sy-code span {
+  display: block;
+  margin: 0 -26px;
+  padding: 0 26px;
+  border-radius: 0;
+  transition: background 0.2s;
+}
+.sy-code span[data-on] {
+  background: color-mix(in srgb, var(--a) 24%, transparent);
+  box-shadow: inset 3px 0 var(--a);
+}
+.sy .sy-side {
+  inset: 0 0 0 460px;
+}
+.sy-chart {
+  position: relative;
+  width: 580px;
+  height: 580px;
+  transform-origin: 0 0;
+}
+.sy-chart text {
+  fill: var(--ft);
+  font-weight: 600;
+  font-size: 15px;
+}
+.sy-chart .sy-mono,
+.sy .sy-event {
+  font-weight: 400;
+  font-size: 12.5px;
+  font-family: 'Geist Mono', monospace;
+}
+.sy-chart .sy-mono,
+.sy-chart .sy-hint {
+  fill: var(--fm);
+}
+.sy-chart .sy-hint {
+  font-weight: 400;
+  font-size: 13px;
+}
+.sy-state rect {
+  fill: var(--f1);
+  stroke: var(--fl2);
+  stroke-width: 1.5;
+  transition: fill 0.2s;
+}
+.sy-state[data-on] rect {
+  fill: var(--a);
+  stroke: var(--a);
+}
+.sy-state[data-on] text {
+  fill: #fff;
+}
+.sy-loading rect {
+  stroke: var(--fl2);
+  stroke-width: 2;
+}
+.sy-loading[data-on] rect {
+  stroke: var(--a);
+}
+/* An event is a button at the place of its name on the edge. */
+.sy .sy-event {
+  position: absolute;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 6px;
+  background: var(--f3);
+  color: var(--ft);
+}
+.sy .sy-event:hover {
+  background: var(--a);
+  color: #fff;
+}
+.sy .sy-event:disabled {
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: var(--fs);
+  opacity: 1;
+}
+.sy .sy-fetch {
+  left: 168px;
+  top: 104px;
+}
+.sy .sy-slow {
+  left: 228px;
+  top: 203px;
+  transform: translateX(-50%);
+}
+.sy .sy-done {
+  left: 144px;
+  top: 342px;
+}
+.sy .sy-error {
+  right: 274px;
+  top: 342px;
+}
+.sy .sy-retry {
+  left: 474px;
+  top: 305px;
+}
+.sy .sy-context {
+  top: 58px;
+  right: 22px;
+  text-align: right;
+  line-height: 1.6;
+}
+.sy .sy-again {
+  top: 22px;
+  right: 22px;
+  height: 28px;
+  padding: 0 10px;
+  color: var(--fs);
+  font-weight: 400;
+  font-size: 12.5px;
+  font-family: 'Geist Mono', monospace;
+}
+@media (width > 1040px) {
+  [data-full] .demo-page:has(> .sy) {
+    display: grid;
+    place-content: center;
+  }
+  [data-full] .demo-page > .demo-frame.sy {
+    overflow: hidden;
+    width: 1040px;
+    min-height: 0;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px var(--fl2);
+  }
+}
+@media (width <= 760px) {
+  .sy {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    height: auto;
+  }
+  .sy .sy-code,
+  .sy .sy-side {
+    position: static;
+    width: 100%;
+  }
+  .sy .sy-code {
+    border: 0;
+    border-top: 1px solid var(--fl);
+    padding: 18px;
+    font-size: 10.1px;
+  }
+  .sy-code span {
+    margin: 0 -18px;
+    padding: 0 18px;
+  }
+  .sy .sy-side {
+    height: calc(580px * var(--sy-scale));
+  }
+  .sy .sy-chart {
+    transform: scale(var(--sy-scale));
+  }
+  .sy .sy-event {
+    height: 38px;
+    margin-top: -7px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  .sy .sy-context {
+    top: 70px;
+    font-size: 15px;
+  }
+  .sy .sy-slow {
+    margin-top: -17px;
+  }
+  .sy .sy-again {
+    height: 40px;
+    font-size: 15px;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: dropdown menu",
+  "page": "joinery",
+  "replaces": "img[src$='components/dropdown-menu-dark.png']",
+  "width": 640
+}

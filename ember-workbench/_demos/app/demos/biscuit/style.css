@@ -1,0 +1,221 @@
+.bt {
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr);
+  height: 100vh;
+}
+.bt-bar {
+  gap: 14px;
+  height: 58px;
+  padding: 0 18px;
+}
+.bt .bt-bar h4 {
+  font-size: 18px;
+  letter-spacing: -0.012em;
+}
+.bt .jn-button {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.bt .jn-button-variant-outline {
+  border: 0;
+  background: var(--f2);
+  box-shadow: inset 0 0 0 1px var(--fl2);
+}
+.bt-row {
+  gap: 13px;
+  height: 68px;
+  padding: 0 20px;
+}
+.bt-letter {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.bt-who {
+  flex: 1;
+  line-height: 1.35;
+}
+.bt-who b {
+  display: block;
+  font-size: 15px;
+}
+.bt-who :is(span, button).r {
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+}
+.bt-who button:hover {
+  text-decoration: underline;
+}
+.bt-who button {
+  cursor: pointer;
+}
+.bt-who .d {
+  width: 7px;
+  height: 7px;
+}
+.bt-count {
+  font-size: 13px;
+}
+.bt-note {
+  padding: 20px;
+  line-height: 1.55;
+}
+.bt .bt-note .bt-label {
+  margin-top: 10px;
+  font-size: 12.5px;
+}
+/* The canvas keeps the size of the drawing, in the middle of a larger window. */
+.bt-main {
+  display: grid;
+  place-content: center;
+  min-width: 0;
+}
+.bt-canvas {
+  position: relative;
+  width: 660px;
+  height: 600px;
+}
+.bt-canvas > * {
+  position: absolute;
+}
+.bt-canvas > svg {
+  inset: 0;
+}
+.bt-pull,
+.bt-message {
+  width: 380px;
+  padding: 16px 18px;
+}
+.bt-pull {
+  top: 40px;
+  left: 40px;
+}
+.bt-message {
+  top: 246px;
+  left: 240px;
+}
+.bt :is(.bt-pull, .bt-message) > .m:first-child {
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+.bt-pull b {
+  font-size: 16px;
+}
+.bt .bt-pull .mo {
+  margin: 5px 0 0;
+}
+.bt .bt-pull .bt-open {
+  gap: 7px;
+  margin: 10px 0 0;
+  font-size: 13.5px;
+}
+.bt .bt-text {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.bt-text .ac {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bt .bt-relation {
+  top: 199px;
+  left: 262px;
+  padding: 4px 10px;
+}
+.bt-approval {
+  right: 40px;
+  bottom: 36px;
+  left: 40px;
+  padding: 18px 20px;
+}
+.bt-approval b {
+  font-size: 15.5px;
+}
+.bt .bt-approval .cd {
+  margin: 12px 0;
+  padding: 11px 14px;
+  font-size: 15px;
+}
+.bt-actions {
+  gap: 8px;
+}
+.bt .bt-actions .jn-input {
+  flex: 1;
+  height: 32px;
+  background: var(--f0);
+  font-size: 14px;
+}
+.bt .bt-connect {
+  max-width: min(720px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+}
+.bt .biscuit {
+  --biscuit-text: var(--ft);
+  --biscuit-muted: var(--fm);
+  --biscuit-surface: var(--f1);
+  --biscuit-surface-alt: var(--f0);
+  --biscuit-border: rgb(255 255 255 / 0.24);
+  --biscuit-accent: var(--at);
+  --biscuit-accent-text: #1b1c1e;
+  --biscuit-danger: var(--no);
+  --biscuit-danger-surface: rgb(244 154 139 / 0.12);
+  --biscuit-warning: var(--wa);
+  --biscuit-warning-surface: rgb(230 185 98 / 0.12);
+  --biscuit-ok: var(--ok);
+  --biscuit-radius: 8px;
+}
+.bt .biscuit-connect__title {
+  position: absolute;
+  clip-path: inset(50%);
+}
+@media (max-width: 760px) {
+  .bt {
+    display: block;
+    height: auto;
+  }
+  .bt-side {
+    border-right: 0;
+  }
+  .bt-main {
+    display: block;
+    padding: 16px;
+  }
+  .bt-canvas {
+    display: grid;
+    gap: 10px;
+    width: auto;
+    height: auto;
+  }
+  .bt-canvas > * {
+    position: static;
+    width: auto;
+  }
+  .bt-canvas > svg {
+    display: none;
+  }
+  .bt-relation {
+    order: 1;
+    justify-self: center;
+  }
+  .bt-message {
+    order: 2;
+  }
+  .bt-approval {
+    order: 3;
+  }
+  .bt-approval .mo {
+    display: none;
+  }
+}

@@ -1,0 +1,143 @@
+.lg {
+  height: 580px;
+}
+.lg .lg-left {
+  inset: 0 auto 0 0;
+  width: 560px;
+}
+.lg-head {
+  height: 58px;
+  padding: 0 18px;
+}
+.lg .lg-head h4 {
+  font-weight: 500;
+  font-size: 15px;
+  letter-spacing: -0.012em;
+}
+.lg-rows {
+  height: calc(100% - 128px);
+  overflow-y: auto;
+}
+.lg .lg-row {
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 51px;
+  padding: 0 20px;
+  border: 0 solid var(--fl);
+  border-top-width: 1px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.32;
+  text-align: left;
+  cursor: pointer;
+}
+.lg .lg-row:hover {
+  background: var(--f2);
+}
+.lg .lg-row.f3 {
+  background: var(--f3);
+}
+.lg .lg-row:focus-visible {
+  outline-offset: -2px;
+}
+.lg-type b {
+  display: block;
+}
+.lg-type .lg-own {
+  font-weight: 400;
+}
+.lg-type span {
+  font-size: 13px;
+}
+.lg .lg-last {
+  inset: auto 0 0;
+  gap: 10px;
+  height: 70px;
+  padding: 0 20px;
+}
+.lg-chip {
+  padding: 6px 10px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--fl2);
+  white-space: nowrap;
+}
+.lg .lg-right {
+  inset: 0 0 0 560px;
+  overflow: auto;
+  padding: 22px 26px;
+}
+.lg .lg-right pre {
+  padding-top: 14px;
+  font-size: 13px;
+}
+.lg-try {
+  padding-top: 26px;
+}
+.lg-try p {
+  max-width: 34em;
+  margin: 8px 0 0;
+  line-height: 1.55;
+}
+.lg-buttons {
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 18px;
+}
+.lg .lg-buttons .jn-button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.lg-try .lg-note {
+  font-size: 13px;
+}
+@media (width > 760px) {
+  [data-full] .demo-page > .lg {
+    height: 100vh;
+    min-height: 580px;
+  }
+}
+@media (width <= 760px) {
+  .lg {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .lg .lg-left,
+  .lg .lg-right {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    border-right: 0;
+  }
+  .lg-rows {
+    height: 408px;
+    margin-bottom: 64px;
+  }
+  .lg .lg-last {
+    height: 64px;
+    gap: 7px;
+    padding: 0 14px;
+  }
+  .lg .lg-chip {
+    padding: 5px 7px;
+    font-size: 11.5px;
+  }
+  .lg .lg-right {
+    border-top: 1px solid var(--fl);
+    padding: 20px;
+  }
+  /* The buttons come before the long JSON. */
+  .lg .lg-right {
+    display: flex;
+    flex-direction: column;
+  }
+  .lg-right .lg-try {
+    order: -1;
+    padding: 0 0 26px;
+  }
+}

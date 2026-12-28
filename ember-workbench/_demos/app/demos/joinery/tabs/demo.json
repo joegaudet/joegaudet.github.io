@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: tabs",
+  "page": "joinery",
+  "replaces": "img[src$='components/tabs-dark.png']",
+  "width": 480
+}

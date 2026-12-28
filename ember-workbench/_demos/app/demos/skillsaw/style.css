@@ -1,0 +1,263 @@
+.sk {
+  display: grid;
+  grid-template-columns: 566px minmax(0, 1fr);
+  height: 100vh;
+}
+.sk p {
+  margin: 0;
+}
+.sk .sk-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 24px 28px 0;
+  border-right: 1px solid var(--fl);
+  overflow-y: auto;
+}
+.sk .sk-user {
+  width: fit-content;
+  margin-left: auto;
+  padding: 9px 14px;
+  border-radius: 13px 13px 4px 13px;
+  background: var(--f3);
+  font-size: 15px;
+}
+.sk .sk-agent {
+  margin: 18px 0 12px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.sk .sk-known {
+  padding: 12px 0;
+}
+.sk .sk-known .s {
+  font-size: 13.5px;
+}
+.sk .sk-known .q {
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.sk .sk-question > .sk-ask,
+.sk .sk-second {
+  padding-top: 15px;
+}
+.sk .sk-done {
+  margin: 0;
+  padding: 15px 0;
+}
+.sk .sk-ask {
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sk .sk-options {
+  display: block;
+}
+.sk .sk-option {
+  position: relative;
+  margin-top: 9px;
+  padding: 13px 15px;
+}
+.sk .sk-option b {
+  font-size: 14.5px;
+}
+.sk .sk-option .m {
+  font-size: 13px;
+}
+.sk .sk-option p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+/* The radio button is the whole card. */
+.sk .sk-option .jn-radio-group-item {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+.sk .sk-option .jn-radio-group-item > * {
+  display: none;
+}
+.sk .sk-option .jn-radio-group-item:hover {
+  background: rgb(255 255 255 / 0.03);
+}
+.sk .sk-option .jn-radio-group-item[data-state='checked'] {
+  box-shadow: inset 0 0 0 2px var(--fi);
+}
+.sk .sk-option .jn-radio-group-item:focus-visible {
+  outline: 2px solid var(--in);
+  outline-offset: 2px;
+}
+.sk .sk-foot {
+  gap: 12px;
+  min-height: 40px;
+  margin-top: auto;
+  padding: 6px 0;
+  font-size: 12px;
+}
+.sk .sk-side {
+  min-height: 0;
+  padding: 24px 26px;
+}
+.sk .sk-plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0 0 1px var(--fl2),
+    0 24px 60px -26px rgb(0 0 0 / 0.5);
+}
+.sk .sk-tabs {
+  flex: none;
+  border-bottom: 1px solid var(--fl);
+  justify-content: flex-start;
+  gap: 20px;
+  width: 100%;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 0;
+  background: none;
+}
+.sk .sk-tabs button {
+  flex: none;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fs);
+  font-weight: 400;
+  font-size: 13.5px;
+}
+.sk .sk-tabs button::after {
+  display: none;
+}
+.sk .sk-tabs button[data-state='active'] {
+  color: var(--ft);
+  font-weight: 600;
+}
+.sk .sk-page {
+  min-height: 0;
+  padding: 48px 24px 24px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+.sk .sk-page h4 {
+  font-size: 25px;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+.sk .sk-lead {
+  margin: 10px 0 18px;
+  line-height: 1.55;
+}
+.sk .sk-chart {
+  height: 170px;
+  overflow: hidden;
+}
+.sk .sk-chart .spline {
+  height: 100%;
+  --spline-background: transparent;
+  --spline-edge-stroke: var(--fm);
+}
+.sk .spline-node-state {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.sk .sk-state {
+  display: block;
+  width: 86px;
+  height: 38px;
+  border: 1.8px solid var(--ok);
+  border-radius: 9px;
+  background: var(--f1);
+  color: var(--ft);
+  font:
+    600 13.5px/1 'Mona Sans',
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.sk .sk-state[aria-pressed='false'] {
+  border: 1.8px dashed var(--no);
+  background: var(--f2);
+}
+.sk .sk-state:hover {
+  background: var(--f3);
+}
+.sk .sk-arrow {
+  fill: var(--fm);
+}
+.sk .sk-chart .spline-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.sk .sk-term {
+  min-height: 170px;
+  padding: 16px 18px;
+}
+.sk .sk-count {
+  gap: 16px;
+  margin-top: 14px;
+  font-size: 13.5px;
+}
+.sk .sk-count .r {
+  gap: 7px;
+}
+.sk .sk-out {
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.sk .sk-out p {
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.sk .sk-items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sk .sk-items li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 10px 0;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .sk {
+    display: block;
+    height: auto;
+  }
+  .sk .sk-chat {
+    padding: 18px 16px 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--fl);
+  }
+  .sk .sk-foot {
+    padding: 14px 0;
+  }
+  .sk .sk-side {
+    padding: 16px;
+  }
+  .sk .sk-plan {
+    height: auto;
+  }
+  .sk .sk-page {
+    padding: 24px 14px;
+  }
+  .sk .sk-tabs {
+    gap: 16px;
+    padding: 0 14px;
+  }
+}

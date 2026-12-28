@@ -1,0 +1,6 @@
+{
+  "title": "Truss demo: the agent fleet scheduler",
+  "page": "truss",
+  "replaces": "img[src$='screens/fleet.jpg']",
+  "width": 1440
+}

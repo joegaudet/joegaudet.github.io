@@ -1,0 +1,6 @@
+{
+  "title": "Formwright demo: phone numbers",
+  "page": "formwright",
+  "replaces": "img[src$='addon-phone.png']",
+  "width": 718
+}

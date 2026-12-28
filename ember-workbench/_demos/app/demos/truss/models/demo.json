@@ -1,0 +1,6 @@
+{
+  "title": "Truss demo: the model builder",
+  "page": "truss",
+  "replaces": "img[src$='screens/models.jpg']",
+  "width": 1440
+}

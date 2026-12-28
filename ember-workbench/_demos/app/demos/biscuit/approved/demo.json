@@ -1,0 +1,6 @@
+{
+  "title": "Biscuit demo: after the approval",
+  "page": "biscuit",
+  "replaces": "img[src$='images/screen-approved.webp']",
+  "width": 1280
+}

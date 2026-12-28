@@ -1,0 +1,5 @@
+@media (max-width: 480px) {
+  .jp-window .w-48 {
+    width: 7rem;
+  }
+}

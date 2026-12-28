@@ -1,0 +1,6 @@
+/* @ember-joinery/chart 2.4.0 measures the box of the tooltip one time, when it is empty, and then it does
+   not show a box of 0 by 0. So the box has the size of the tooltip from the start. */
+.jp-stage .recharts-tooltip-wrapper {
+  min-width: 150px;
+  min-height: 48px;
+}

@@ -1,0 +1,239 @@
+.fwo {
+  --fw-font: 14px/1.42 'Mona Sans', system-ui, sans-serif;
+  --fw-bg: var(--f0);
+  --fw-fg: var(--ft);
+  --fw-muted: var(--fs);
+  --fw-border: var(--fl2);
+  --fw-border-focus: var(--at);
+  --fw-error: var(--no);
+  --fw-accent: var(--fi);
+  --fw-accent-fg: var(--fit);
+  --fw-gap: 5px;
+}
+.fwo .fwo-form {
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 0;
+  min-height: 100vh;
+}
+.fwo-fields {
+  min-width: 0;
+  padding: 26px 30px;
+}
+.fwo-fields h4 {
+  padding-bottom: 18px;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+}
+.fwo-two {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+}
+.fwo .fw-label,
+.fwo .fw-legend {
+  padding: 0;
+  color: var(--fs);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.42;
+}
+.fwo :is(.fw-input, .fw-date-picker) {
+  height: 36px;
+  min-height: 0;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.fwo .fw-control[aria-invalid='true'] {
+  border-width: 1.5px;
+}
+.fwo .fw-date-picker-icon {
+  width: 15px;
+}
+.fwo .fw-date-picker-control {
+  --fw-calendar-cell: 32px;
+}
+.fwo .fw-date-picker-dropdown {
+  z-index: 5;
+  background: var(--f2);
+}
+.fwo .fw-error {
+  font-size: 13px;
+  line-height: 1.42;
+}
+.fwo .fwo-items {
+  gap: 9px;
+  margin-top: 20px;
+}
+.fwo-items > .fw-legend {
+  margin-bottom: 7px;
+}
+.fwo .fw-list-item.fw-form--nested {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 96px 30px;
+  grid-template-rows: none;
+  grid-auto-flow: row;
+  gap: 10px;
+  align-items: start;
+  padding: 0;
+  border: 0;
+}
+.fwo .fw-list-item.fw-form--nested > * {
+  grid-row: auto;
+  grid-column: auto;
+}
+.fwo .fw-list-item > .fw-field {
+  display: block;
+}
+.fwo .fw-list-item .fw-input {
+  width: 100%;
+}
+.fwo-items[data-long] {
+  overflow: visible;
+}
+/* The names of the columns are for a screen reader. The drawing has none. */
+.fwo-items .fw-list-item :is(.fw-label, .fw-legend) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.fwo .fw-list-item .fw-input[type='number'] {
+  appearance: textfield;
+}
+.fwo .fw-list-item .fw-input[type='number']::-webkit-inner-spin-button {
+  display: none;
+}
+.fwo .fw-list-item .fw-field:nth-of-type(n + 2) .fw-input {
+  font-variant-numeric: tabular-nums;
+}
+.fwo .fw-button {
+  height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--f2);
+  color: var(--ft);
+  font-weight: 600;
+  font-size: 13.5px;
+  white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--fl2);
+}
+.fwo .fw-button:hover:not(:disabled) {
+  background: var(--f3);
+}
+.fwo .fw-button[type='submit'] {
+  background: var(--fi);
+  color: var(--fit);
+  box-shadow: none;
+}
+.fwo .fw-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.fwo .fw-list-button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--fm);
+}
+.fwo .fw-list-button svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.fwo-foot {
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+.fwo-foot > span {
+  flex: none;
+  gap: 8px;
+}
+.fwo .fwo-foot .fw-error {
+  font-size: 14px;
+}
+.fwo-side {
+  min-width: 0;
+  padding: 26px;
+}
+.fwo-side .fwo-json {
+  padding-top: 14px;
+}
+.fwo-side .fwo-state {
+  padding-top: 30px;
+}
+.fwo-side ul {
+  gap: 7px;
+  margin: 0;
+  padding: 12px 0 0;
+  list-style: none;
+}
+.fwo-side ul.mo {
+  font-size: 12px;
+}
+.fwo-side li {
+  flex: 1;
+  padding: 6px 0;
+  border-radius: 8px;
+  color: var(--fm);
+  text-align: center;
+  box-shadow: inset 0 0 0 1px var(--fl2);
+}
+.fwo-side li[aria-current] {
+  background: var(--at);
+  color: var(--f1);
+  font-weight: 600;
+  box-shadow: none;
+}
+.fwo-side li[aria-current]:nth-child(3) {
+  background: var(--no);
+}
+.fwo-side p {
+  margin: 16px 0 0;
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .fwo .fwo-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fwo-fields {
+    padding: 22px 16px;
+  }
+  .fwo-side {
+    padding: 22px 16px;
+    border-top: 1px solid var(--fl);
+    border-left: 0;
+  }
+  .fwo-foot {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 480px) {
+  .fwo-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fwo .fw-list-item.fw-form--nested {
+    grid-template-columns: minmax(0, 1fr) 52px 92px 24px;
+    gap: 7px;
+  }
+}
+/* In the page, the frame has a fixed height: a long list of items scrolls beside the model. */
+@media (min-width: 901px) {
+  html:not([data-full]) .fwo-form {
+    height: 100vh;
+  }
+  html:not([data-full]) .fwo-fields {
+    overflow-y: auto;
+  }
+}

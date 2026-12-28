@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: card: a login form",
+  "page": "joinery",
+  "replaces": "img[src$='components/card-dark.png']",
+  "width": 640
+}

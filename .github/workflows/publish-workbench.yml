@@ -6,22 +6,61 @@ on:
   push:
     branches: [master]
     paths: ['ember-workbench/**', '.github/workflows/publish-workbench.yml']
+  # A pull request only builds the live demos and checks them. It does not publish.
+  pull_request:
+    paths: ['ember-workbench/_demos/**', 'ember-workbench/live-demos/**', '.github/workflows/publish-workbench.yml']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: publish-workbench
-  cancel-in-progress: false
+  group: publish-workbench-${{ github.event_name == 'pull_request' && github.ref || 'live' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # The live demos of the landing pages: an Ember app with the published packages of the Workbench.
+  demos:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ember-workbench/_demos
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: ember-workbench/_demos/package.json
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: ember-workbench/_demos/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint:format
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+        env:
+          # The Chrome of the runner.
+          CHROME: /usr/bin/google-chrome
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demos
+          path: ember-workbench/_demos/dist
+
   publish:
+    needs: demos
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
           path: site
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: demos
+          path: demos
 
       - name: Clone joegaudet/ember-workbench with the deploy key
         env:
@@ -45,6 +84,8 @@ jobs:
           # because the tool sites load the footer images from it. Each page sends the reader on.
           find out -name '*.html' -exec cp site/ember-workbench/_src/old-hub-redirect.html {} \;
           cp site/ember-workbench/_src/old-hub-redirect.html out/404.html
+          # The live demos. The middleware of ember-workbench.dev serves them from here, at /demos/.
+          cp -r demos out/demos
           # The files are ready to serve, so GitHub Pages does not need to run Jekyll.
           touch out/.nojekyll
           cat > out/README.md <<'README'

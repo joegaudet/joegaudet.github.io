@@ -1,0 +1,6 @@
+{
+  "title": "Benchdog demo: the telemetry of each line of code",
+  "page": "benchdog",
+  "replaces": "img[src$='code-page.png']",
+  "width": 1200
+}

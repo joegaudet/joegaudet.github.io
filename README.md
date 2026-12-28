@@ -99,6 +99,24 @@ node workbench-tree.mjs model              # only to change the search model: wr
 a temporary worktree of its default branch, so your checkouts stay as they are. Add `--no-push` to
 commit only, or `--ref <repo>=<branch>` to build one project from a branch that is not merged.
 
+## The live demos
+
+`ember-workbench/_demos/` is an Ember app with one demo for each drawing and picture of the landing pages.
+The `publish-workbench` workflow builds it to `demos/` in joegaudet/ember-workbench, and the middleware
+serves that at ember-workbench.dev/demos/. `ember-workbench/live-demos/embed.js` puts the demos in the pages:
+the middleware adds it to each page of a tool site, so the tool repos need no change.
+
+```bash
+cd ember-workbench/_demos
+pnpm install
+DEMOS_ONLY=spline pnpm build   # the demos of one tool; without DEMOS_ONLY, all of them
+pnpm test                      # starts each demo of dist/ at two widths, and checks its size
+```
+
+A demo is a folder in `app/demos/` with an `index.gts` and a `demo.json`: the title, the page (`"truss"`, or `""`
+for the Workbench page) and `replaces`, the selector of its drawing or picture. `also` gives a second place. The rules are in section 4 of
+`ember-workbench/BRAND.md`.
+
 ## Checks
 
 The checks are in `_tests/`. Jekyll does not publish folders that start with `_`.

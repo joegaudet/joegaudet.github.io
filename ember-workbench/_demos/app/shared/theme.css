@@ -1,0 +1,94 @@
+/* The look of the live demos: the colours of design B (BRAND.md) on the tokens of Joinery.
+   The classes of the drawings are in a layer, so the rules of the packages and of a demo win. */
+@layer landing;
+@import '../../../footer/landing.css' layer(landing);
+@import '@ember-joinery/ember/tokens.css';
+@import '@ember-joinery/ember/joinery.css';
+
+:root,
+.dark {
+  color-scheme: dark;
+  --background: #1b1c1e;
+  --foreground: #ededee;
+  --card: #232427;
+  --card-foreground: #ededee;
+  --popover: #2a2b2f;
+  --popover-foreground: #ededee;
+  --primary: #ededee;
+  --primary-foreground: #1b1c1e;
+  --secondary: #2a2b2f;
+  --secondary-foreground: #ededee;
+  --muted: #2a2b2f;
+  --muted-foreground: #a0a3a9;
+  --accent: #34363b;
+  --accent-foreground: #ededee;
+  --destructive: #f49a8b;
+  --border: rgb(255 255 255 / 0.09);
+  --input: rgb(255 255 255 / 0.15);
+  --ring: #8fb7f0;
+  --radius: 0.5rem;
+  --sidebar: #1b1c1e;
+  --sidebar-foreground: #ededee;
+  --sidebar-accent: #34363b;
+  --sidebar-accent-foreground: #ededee;
+  --sidebar-border: rgb(255 255 255 / 0.09);
+  --font-sans: 'Mona Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: #1b1c1e;
+  color: #ededee;
+  font-family: 'Mona Sans', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* In a page, a demo has the size of its frame, and the page scrolls, not the demo. */
+body {
+  overflow: hidden;
+}
+
+/* Joinery's text comes from the size of the root. The drawings are small, so the parts are too. */
+:root {
+  font-size: 14px;
+}
+
+#demo,
+#demo > div {
+  height: 100%;
+}
+
+/* At the full size, the demo can be larger than the window. */
+[data-full] body {
+  overflow: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.demo-page {
+  height: 100%;
+  background: none;
+}
+
+.demo-page > .demo-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+[data-full] .demo-page > .demo-frame {
+  overflow: visible;
+}

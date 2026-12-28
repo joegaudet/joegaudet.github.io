@@ -1,0 +1,16 @@
+/* The calendar is over the card and under it, so the frame keeps a place for it. */
+.fa:has(.fw-date-picker-control) {
+  min-height: 512px;
+}
+.fa:has(.fw-date-picker-control) .fa-card {
+  z-index: 1;
+}
+.fa:has(.fw-date-picker-control) .fa-model {
+  align-self: start;
+  min-height: 236px;
+}
+@media (max-width: 640px) {
+  .fa.demo-frame:has(.fw-date-picker-control) {
+    padding-bottom: 220px;
+  }
+}

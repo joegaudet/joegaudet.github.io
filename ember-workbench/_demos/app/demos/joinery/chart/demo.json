@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: chart: an interactive bar chart",
+  "page": "joinery",
+  "replaces": "img[src$='components/chart-dark.png']",
+  "width": 800
+}

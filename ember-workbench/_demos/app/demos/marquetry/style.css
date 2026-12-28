@@ -1,0 +1,214 @@
+.mq {
+  height: 560px;
+}
+.mq .mq-left {
+  inset: 0 auto 0 0;
+  width: 470px;
+}
+.mq .mq-prompt {
+  width: fit-content;
+  margin: 22px 24px 0 auto;
+  padding: 9px 14px;
+  border-radius: 13px 13px 4px;
+  background: var(--f3);
+  font-size: 15px;
+}
+.mq .mq-title {
+  padding: 24px 24px 4px;
+  font-size: 15px;
+}
+.mq-title .m {
+  font-size: 13px;
+}
+.mq .mq-left pre {
+  padding: 8px 24px;
+  font-size: 12.4px;
+  line-height: 1.95;
+}
+.mq-line {
+  display: block;
+}
+.mq .mq-bar {
+  inset: auto 0 0;
+  justify-content: space-between;
+  gap: 10px;
+  height: 62px;
+  padding: 0 24px;
+}
+.mq-bar > .r {
+  gap: 10px;
+}
+.mq-bar .mq-buttons {
+  flex: none;
+  gap: 8px;
+}
+.mq .mq-bar .jn-button {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.mq .mq-right {
+  inset: 0 0 0 470px;
+  padding: 34px 40px;
+}
+.mq-card {
+  position: relative;
+  padding: 22px;
+  box-shadow:
+    inset 0 0 0 1px var(--fl2),
+    0 24px 60px -24px rgb(0 0 0 / 0.5);
+}
+.mq .mq-card > p.q {
+  height: 36px;
+  font-size: 19px;
+  line-height: 36px;
+  letter-spacing: -0.015em;
+}
+.mq-select {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+}
+.mq .mq-select .jn-select-trigger {
+  width: 150px;
+  height: 36px;
+  padding: 0 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--f0);
+  box-shadow: inset 0 0 0 1px var(--fl2);
+  font-size: 14px;
+}
+.mq .mq-chart {
+  width: 100%;
+  height: 212px;
+  aspect-ratio: auto;
+}
+.mq .mq-chart text {
+  fill: var(--fm);
+  font-size: 12.5px;
+}
+.mq .mq-chart .mq-value,
+.mq .mq-chart .mq-value text {
+  fill: var(--fs);
+  font-size: 13px;
+}
+.mq-table,
+.mq-wait,
+.mq .mq-unknown {
+  margin-top: 20px;
+  padding-top: 14px;
+}
+.mq .mq-table {
+  padding-top: 0;
+}
+.mq .mq-table td {
+  height: 32px;
+  padding: 0 8px 0 0;
+  border: 0;
+  font-size: 13px;
+}
+.mq-table .r {
+  gap: 7px;
+}
+.mq .mq-table .mq-end {
+  padding-right: 0;
+  text-align: right;
+}
+.mq-wait {
+  display: grid;
+  gap: 12px;
+}
+.mq .mq-wait > div {
+  width: 92%;
+  height: 13px;
+  border-radius: 6px;
+  background: var(--f3);
+  animation: none;
+}
+.mq .mq-wait > div:nth-of-type(2) {
+  width: 78%;
+}
+.mq .mq-wait > div:nth-of-type(3) {
+  width: 85%;
+}
+/* The select did not arrive: a box at its place. The chart did not arrive: a box of its size. */
+.mq .mq-wait[data-part='region'] {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 150px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--f2);
+}
+.mq .mq-wait[data-part='region'] > div {
+  display: none;
+}
+.mq .mq-wait[data-part='chart'] {
+  height: 212px;
+  margin: 0;
+  border: 0;
+  padding-top: 40px;
+}
+.mq .mq-note {
+  margin: 20px 4px 0;
+  line-height: 1.5;
+}
+@media (width > 760px) {
+  [data-full] .mq {
+    height: 100vh;
+    min-height: 560px;
+  }
+}
+@media (width <= 760px) {
+  .mq {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .mq .mq-left,
+  .mq .mq-right {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    border-right: 0;
+  }
+  .mq .mq-left {
+    min-height: 470px;
+    padding-bottom: 62px;
+  }
+  .mq .mq-prompt {
+    margin-right: 18px;
+  }
+  .mq .mq-title {
+    padding: 16px 18px 0;
+  }
+  .mq .mq-left pre {
+    padding: 8px 18px;
+    font-size: 11px;
+  }
+  .mq .mq-bar {
+    padding: 0 18px;
+    font-size: 13px;
+  }
+  .mq .mq-right {
+    padding: 18px 14px 24px;
+  }
+  .mq-card {
+    padding: 18px 16px;
+  }
+  .mq .mq-select,
+  .mq .mq-wait[data-part='region'] {
+    top: 18px;
+    right: 16px;
+  }
+  .mq .mq-select .jn-select-trigger,
+  .mq .mq-wait[data-part='region'] {
+    width: 110px;
+  }
+}

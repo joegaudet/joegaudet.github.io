@@ -1,0 +1,6 @@
+{
+  "title": "Formwright demo: file uploads",
+  "page": "formwright",
+  "replaces": "img[src$='addon-file-upload.png']",
+  "width": 718
+}

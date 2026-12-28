@@ -1,0 +1,6 @@
+{
+  "title": "Biscuit demo: linked records",
+  "page": "biscuit",
+  "replaces": "img[src$='images/screen-links.webp']",
+  "width": 1280
+}

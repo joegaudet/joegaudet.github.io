@@ -1,0 +1,120 @@
+.re {
+  height: 480px;
+}
+.re .re-code {
+  inset: 0 auto 0 0;
+  width: 520px;
+  padding: 30px 28px;
+  font-size: 13px;
+  line-height: 1.82;
+}
+.re .re-app {
+  inset: 0 0 0 520px;
+}
+.re-title {
+  height: 58px;
+  padding: 0 18px;
+}
+.re-title h4 {
+  font-size: 18px;
+  letter-spacing: -0.012em;
+}
+.re-row {
+  grid-template-columns: 128px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 12px;
+  height: 66px;
+  padding: 0 24px;
+}
+.re-head {
+  height: 42px;
+  font-size: 13px;
+}
+.re-badge {
+  gap: 7px;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.re-unknown {
+  font-size: 13.5px;
+}
+.re .re-out {
+  padding: 22px 24px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+/* The strings and the next states are selects that look like code, with a dotted line. */
+.re .jn-native-select-wrapper {
+  display: inline-block;
+  width: auto;
+  vertical-align: baseline;
+  white-space: normal;
+}
+.re .jn-native-select-icon {
+  display: none;
+}
+.re .re-pick {
+  field-sizing: content;
+  width: auto;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline dotted var(--fm);
+  text-underline-offset: 5px;
+}
+.re .re-pick:hover {
+  text-decoration-color: var(--at);
+}
+.re .re-raw {
+  color: var(--hs);
+  font-size: 13.5px;
+}
+.re .re-advance {
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+/* The full size: the same layout, larger and in the middle. */
+[data-full] .re {
+  height: auto;
+  min-height: max(100%, 480px);
+}
+@media (width > 760px) {
+  [data-full] .re .re-code {
+    width: 50%;
+  }
+  [data-full] .re .re-app {
+    left: 50%;
+  }
+}
+@media (width <= 760px) {
+  .re .re-code,
+  .re .re-app {
+    position: static;
+    width: 100%;
+  }
+  .re {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    height: auto;
+  }
+  .re .re-code {
+    padding: 20px 18px;
+    border: 0;
+    border-top: 1px solid var(--fl);
+    font-size: 11px;
+  }
+  .re-row {
+    grid-template-columns: 104px minmax(0, 1fr) 84px;
+    padding: 0 18px;
+  }
+}

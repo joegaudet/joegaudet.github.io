@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: an example in the guide",
+  "page": "joinery",
+  "replaces": "img[src$='img/guide-example-dark.png']",
+  "width": 720
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Marquetry demo: a UI from a recorded stream",
+  "page": "marquetry",
+  "replaces": ".stage .fg"
+}

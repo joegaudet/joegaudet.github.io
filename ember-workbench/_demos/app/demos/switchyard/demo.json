@@ -1,0 +1,5 @@
+{
+  "title": "Switchyard demo: a statechart that runs",
+  "page": "switchyard",
+  "replaces": ".stage .fg"
+}

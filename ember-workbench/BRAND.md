@@ -117,12 +117,18 @@ gets a colour that is not in this table, if possible.
 
 One panel holds a group of things. Do not make a card for each thing.
 
-## 4. The drawn app and its tags
+## 4. The app at the top, its tags and the live demos
 
-The first thing below the headline is a drawing of an app that uses the tool, at work.
+The first thing below the headline is an app that uses the tool, at work. It is there two times: a
+drawing in the page, and a live demo that takes its place.
 
-- It is HTML, CSS and inline SVG, 1040px wide: `.stage > .in14 > .fg`. It is not an iframe, a live
-  demo or a component that a build must make. Before the deploy those are empty.
+- The drawing is HTML, CSS and inline SVG, 1040px wide: `.stage > .in14 > .fg`. It is in the page from
+  the start, so the page is complete with no script, and the share image comes from it.
+- The live demo is an Ember component in `_demos/app/demos/<tool>/`, made with the published packages of
+  the Workbench. `live-demos/embed.js` puts it over the drawing when it is ready. When a demo does not
+  start, the drawing stays.
+- The first view of a demo is the same as its drawing: the same parts, places and data. When you change
+  one, change the other. The tags stay correct for the two.
 - The app is a plain, believable one: an order desk, a delivery map, a review of a pull request. The
   text in it is real: names from the API, real commands, plausible data. The parts agree: the
   order that the table selects is the order that the panel shows.
@@ -131,7 +137,15 @@ The first thing below the headline is a drawing of an app that uses the tool, at
   at the left and at the right. A line must not cross text.
 - The drawing has `role="img"` and an `aria-label` that says what it shows. It has no headings and no
   controls: a heading in it is a `p`, and a button in it is a `span`.
-- Live demos go lower on the page, each with a heading that says "live".
+- Each picture of a product in a page also has a live demo, in `_demos/app/demos/<tool>/<picture>/`. A
+  picture with no demo opens at its full size.
+- A demo opens at the full size with the button at its top right. On a phone it loads and opens when a
+  person taps "Try the demo".
+- Each control in a demo works. A demo that plays a record, or that uses a model in place of a server,
+  says so: "Recorded run", "Simulated deploy".
+- A demo makes no request to a network, has no sound, and does not stop the page from scrolling. Nothing
+  moves before a person uses it, but for a view of live data.
+- The code of one demo is less than 650 kB with gzip, for its first view (`pnpm test` in `_demos`).
 - Do not use a stock photo, a mascot or an illustration with no relation to the tool.
 
 On the Workbench page a tag is the gem and the name of a tool, and it is a button. It puts a light on
@@ -283,6 +297,7 @@ and look at each one. Look at 1024px too.
 - The header has the Workbench, the tool, the links and the search, on one line. On a phone it has the
   two gems, the name of the tool, the search and Menu.
 - The edges of the header, the text, the drawing and the footer are on one line at 1440px.
+- The live demo works with a mouse, with the keyboard and on a phone, and its first view is the drawing.
 - The drawing is not empty, each line ends on its part, and no tag is cut.
 - The page is dark in the light theme too. It has no gradient, no glow and no theme button.
 - No label is in capitals, and no text is heavier than 600 (section 5).
