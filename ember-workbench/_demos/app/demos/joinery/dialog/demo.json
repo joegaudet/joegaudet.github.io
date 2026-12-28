@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: dialog: edit a profile",
+  "page": "joinery",
+  "replaces": "img[src$='components/dialog-dark.png']",
+  "width": 640
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: message: a chat",
+  "page": "joinery",
+  "replaces": "img[src$='components/message-dark.png']",
+  "width": 640
+}

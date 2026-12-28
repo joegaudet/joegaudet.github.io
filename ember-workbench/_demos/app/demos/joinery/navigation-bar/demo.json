@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: navigation bar",
+  "page": "joinery",
+  "replaces": "img[src$='components/navigation-bar-dark.png']",
+  "width": 480
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: command: a command menu",
+  "page": "joinery",
+  "replaces": "img[src$='components/command-dark.png']",
+  "width": 480
+}

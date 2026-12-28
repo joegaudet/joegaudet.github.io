@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: split view: a notes app",
+  "page": "joinery",
+  "replaces": "img[src$='components/split-view-dark.png']",
+  "width": 800
+}

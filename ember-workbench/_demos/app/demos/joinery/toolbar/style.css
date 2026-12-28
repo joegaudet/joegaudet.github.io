@@ -1,0 +1,24 @@
+.jp-toolbar {
+  position: relative;
+}
+.jp-toolbar [aria-pressed='true'] {
+  background: var(--accent);
+}
+/* The line does not move the toolbar when it shows. */
+.jp-line {
+  position: absolute;
+  inset: calc(50% + 2.5rem) 0 auto;
+  margin: 0;
+  font-size: 1.375rem;
+  text-align: center;
+}
+.jp-bold {
+  font-weight: 700;
+}
+.jp-italic {
+  font-style: italic;
+}
+.jp-underline {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

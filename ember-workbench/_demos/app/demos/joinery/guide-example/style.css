@@ -1,0 +1,107 @@
+/* The frame of an example in the guide, with the colours and the type of the guide. */
+.jg {
+  --jg-line: #37383c;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100vh;
+  background: #1b1c1e;
+  font-family: 'Mona Sans', system-ui, sans-serif;
+  font-size: 1rem;
+}
+.jg-bar {
+  display: flex;
+  flex: none;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  height: 55px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--jg-line);
+}
+.jg-bar b {
+  font-weight: 600;
+  font-size: 15.2px;
+}
+.jg .jg-bar [role='tablist'] {
+  gap: 4px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 10px;
+  background: #232427;
+}
+.jg .jg-bar [role='tab'] {
+  padding: 0 10px;
+  color: var(--foreground);
+  font-size: 0.8rem;
+}
+.jg-panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.jg-tools {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--jg-line);
+  color: #a9acb1;
+  font-size: 12.8px;
+}
+.jg-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.jg .jg-tools :is(select, button) {
+  font-family: inherit;
+}
+.jg-widths {
+  display: inline-flex;
+  gap: 4px;
+}
+.jg-view {
+  flex: 1;
+  min-height: 0;
+  overflow-x: auto;
+}
+.jg-frame {
+  display: block;
+  box-sizing: border-box;
+  height: 100%;
+  margin: 0 auto;
+  border: 0;
+}
+.jg-frame[data-fit] {
+  width: 100%;
+}
+.jg-frame:not([data-fit]) {
+  border-inline: 1px solid var(--jg-line);
+}
+.jg-code {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: auto;
+}
+[data-full] .jg {
+  min-height: 640px;
+}
+/* The button of the page that opens the full size is over the top right corner. */
+:root:not([data-full]) .jg-bar {
+  padding-right: 52px;
+}
+/* The picture is 720px wide, and the page shows it at up to 1040px. */
+@media (min-width: 1000px) {
+  :root:not([data-full]) .jg {
+    height: calc(100vh / 1.4444);
+    zoom: 1.4444;
+  }
+}
+/* The controls keep their size here at the full size. */
+:root[data-full] {
+  font-size: 16px;
+}

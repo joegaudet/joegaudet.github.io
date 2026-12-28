@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: materials: glass",
+  "page": "joinery",
+  "replaces": "img[src$='components/materials-dark.png']",
+  "width": 800
+}

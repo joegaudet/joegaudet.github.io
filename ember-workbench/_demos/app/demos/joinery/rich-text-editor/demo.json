@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: rich text editor",
+  "page": "joinery",
+  "replaces": "img[src$='components/rich-text-editor-dark.png']",
+  "width": 640
+}

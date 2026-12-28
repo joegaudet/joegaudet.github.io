@@ -88,7 +88,13 @@ class Demo {
       if (event.target === dialog && dialog.matches(':modal')) dialog.close();
     });
     // A click on a picture or a drawing that is not live yet opens the demo. On a phone that is a tap.
-    target.addEventListener('click', () => this.expand());
+    // A picture can be in a link (Joinery's go to the guide): the demo must not follow it. The text of
+    // the link still does.
+    target.addEventListener('click', (event) => {
+      event.preventDefault();
+      this.expand();
+    });
+    dialog.addEventListener('click', (event) => event.preventDefault());
     this.place();
     new ResizeObserver(() => this.place()).observe(target);
   }

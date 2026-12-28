@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: field: choice cards",
+  "page": "joinery",
+  "replaces": "img[src$='components/field-dark.png']",
+  "width": 640
+}

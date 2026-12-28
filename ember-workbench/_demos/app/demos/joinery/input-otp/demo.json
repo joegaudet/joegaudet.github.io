@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: input OTP: a one-time code",
+  "page": "joinery",
+  "replaces": "img[src$='components/input-otp-dark.png']",
+  "width": 320
+}

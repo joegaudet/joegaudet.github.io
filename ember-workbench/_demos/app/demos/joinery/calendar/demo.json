@@ -1,0 +1,6 @@
+{
+  "title": "Joinery demo: calendar",
+  "page": "joinery",
+  "replaces": "img[src$='components/calendar-dark.png']",
+  "width": 480
+}

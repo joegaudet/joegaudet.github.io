@@ -1,0 +1,39 @@
+.jp-chat-stage {
+  position: relative;
+  flex-direction: column;
+  height: 100vh;
+}
+:root:not([data-full]) .jp-chat-stage {
+  justify-content: flex-start;
+  padding-top: 5.5rem;
+}
+.jp-chat {
+  box-sizing: border-box;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 0 0 0.75rem;
+  scrollbar-width: none;
+}
+.jp-chat:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 6px;
+  border-radius: 0.5rem;
+}
+.jp-chat button {
+  cursor: pointer;
+  text-align: start;
+}
+.jp-write {
+  position: absolute;
+  bottom: 0.5rem;
+  display: flex;
+  gap: 0.5rem;
+  width: calc(100% - 2rem);
+  background: var(--background);
+}
+[data-full] .jp-chat-stage {
+  padding-bottom: 5rem;
+}
+[data-full] .jp-write {
+  bottom: 1.5rem;
+}

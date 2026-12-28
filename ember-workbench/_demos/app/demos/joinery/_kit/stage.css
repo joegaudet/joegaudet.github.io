@@ -1,0 +1,84 @@
+/* The stage of the pictures: the tokens and the type of ui.shadcn.com, as the pictures have them. The
+   rest of the site uses the Workbench colours, so these rules set the root again for these demos. */
+@import '@ember-joinery/ember/themes/neutral.css';
+@import './utilities.css';
+
+:root {
+  --font-sans: Geist, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 16px;
+}
+body {
+  background: var(--background);
+}
+
+/* In a large window, everything that has a size in rem is larger. */
+@media (min-width: 1000px) and (min-height: 700px) {
+  :root[data-full] {
+    font-size: 24px;
+  }
+}
+
+.jp-stage {
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 2.5rem;
+  background: var(--background);
+  color: var(--foreground);
+  font: 400 1rem/1.5 var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.jp-stage[data-align='start'] {
+  align-items: flex-start;
+}
+.jp-stage[data-wide] > * {
+  width: 100%;
+}
+@media (max-width: 480px) {
+  :root[data-full] .jp-stage {
+    padding: 1.5rem 1rem;
+  }
+}
+
+/* A part that the picture does not have. It shows when a person comes to the demo, and at the full
+   size. */
+.jp-more {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+:root[data-full] .jp-more,
+.jp-stage:hover .jp-more,
+.jp-stage:focus-within .jp-more {
+  opacity: 1;
+}
+
+/* A list of rows that are buttons: a contact, a message. */
+.jp-row {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.625rem 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: inherit;
+  font: 500 0.875rem/1.4 var(--font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+.jp-row:hover {
+  background: var(--accent);
+}
+.jp-row:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.jp-row small {
+  display: block;
+  color: var(--muted-foreground);
+  font-weight: 400;
+  font-size: 0.8125rem;
+}
