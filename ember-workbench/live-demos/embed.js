@@ -63,8 +63,8 @@ class Demo {
     this.entry = entry;
     this.target = target;
     this.stage = target.closest('.stage, .desk');
-    // The stage of a drawing has role="img", which hides what is in it from a screen reader.
-    this.role = this.stage?.getAttribute('role');
+    // A drawing has role="img", on its stage or around it, which hides the demo from a screen reader.
+    this.image = target.parentElement.closest('[role="img"]');
     const dialog = document.createElement('dialog');
     dialog.className = 'wbd';
     dialog.setAttribute('aria-label', entry.title);
@@ -84,9 +84,6 @@ class Demo {
     target.after(dialog);
     // Not show(): it moves the focus into the dialog, and the page scrolls to it.
     dialog.open = true;
-    dialog.addEventListener('click', (event) => {
-      if (event.target === dialog && dialog.matches(':modal')) dialog.close();
-    });
     // A click on a picture or a drawing that is not live yet opens the demo. On a phone that is a tap.
     // A picture can be in a link (Joinery's go to the guide): the demo must not follow it. The text of
     // the link still does.
@@ -94,19 +91,29 @@ class Demo {
       event.preventDefault();
       this.expand();
     });
-    dialog.addEventListener('click', (event) => event.preventDefault());
+    dialog.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (event.target !== dialog) return;
+      // A click on the backdrop closes the large view. A click on a small demo opens it.
+      if (dialog.matches(':modal')) dialog.close();
+      else if (dialog.matches('.wbd-small')) this.expand();
+    });
     this.place();
-    new ResizeObserver(() => this.place()).observe(target);
+    const sizes = new ResizeObserver(() => this.place());
+    sizes.observe(target);
+    sizes.observe(dialog);
   }
 
   /** The dialog has the box of the drawing, in the units of the drawing (it can have a CSS zoom). */
   place() {
     const { target, dialog } = this;
     dialog.style.setProperty('--wbd-undo', 1 / zoomOf(dialog.parentElement));
-    if (dialog.matches(':modal')) return;
+    if (dialog.matches(':modal')) return this.fill();
     // A demo with a "width" keeps the layout of that width in a small picture, as the picture does.
     const scale = Math.min(1, target.offsetWidth / (entryWidth(this.entry) || target.offsetWidth));
     dialog.style.setProperty('--wbd-scale', scale);
+    // In a small picture the parts are too small to use, so a click opens the demo.
+    dialog.classList.toggle('wbd-small', scale < 0.75);
     // On a phone the window cuts the drawing at the two sides, so the buttons go to the stage.
     const home = (PHONE.matches && this.stage) || dialog;
     if (this.bar.parentElement !== home) home.append(this.bar);
@@ -120,7 +127,19 @@ class Demo {
       zoom,
       'border-radius': getComputedStyle(target).borderRadius,
     }))
-      dialog.style.setProperty(`--wbd-${name}`, typeof value === 'number' && name !== 'zoom' ? `${value}px` : value);
+      dialog.style.setProperty(
+        `--wbd-${name}`,
+        typeof value === 'number' && name !== 'zoom' ? `${value}px` : value,
+      );
+  }
+
+  /** The large view makes the demo larger, not only its empty space. A phone keeps the size of the text. */
+  fill() {
+    const { dialog, target } = this;
+    const width = Math.max(entryWidth(this.entry), target.offsetWidth, 900);
+    const height = entryWidth(this.entry) ? 0 : target.offsetHeight;
+    const scale = Math.min(dialog.clientWidth / width, height ? dialog.clientHeight / height : Infinity, 1.5);
+    dialog.style.setProperty('--wbd-full', Math.max(1, scale));
   }
 
   load() {
@@ -142,17 +161,20 @@ class Demo {
       this.done();
       this.dialog.classList.add('wbd-live');
       this.stage?.classList.add('wbd-has-live');
-      if (this.role) {
-        this.stage.setAttribute('role', 'group');
-      }
+      this.image?.setAttribute('role', 'group');
       this.target.inert = true;
+      // The edge of a light picture must not show below the frame. A drawing keeps its shadow.
+      if (this.target.matches('img')) this.target.style.visibility = 'hidden';
       if (this.full) this.send({ wb: 'full', on: true });
       trim(this);
     }
+    if (type === 'failed') this.done();
     if (type === 'used') {
       this.used = true;
       this.resetButton.hidden = false;
       this.stage?.classList.add('wbd-used');
+      // On the Workbench page a tag can have a light on one part. The rest is dark, so turn it off.
+      if (this.stage?.matches('.desk')) document.querySelector('[data-desk-clear]:not([hidden])')?.click();
     }
     if (type === 'close' && this.dialog.matches(':modal')) this.dialog.close();
   }
@@ -181,6 +203,7 @@ class Demo {
       this.place();
       this.openButton.focus({ preventScroll: true });
     });
+    this.place();
     this.send({ wb: 'full', on: true });
   }
 
@@ -189,8 +212,9 @@ class Demo {
     this.frame = this.ready = undefined;
     this.dialog.classList.remove('wbd-live');
     this.stage?.classList.remove('wbd-has-live');
-    if (this.role) this.stage.setAttribute('role', this.role);
+    this.image?.setAttribute('role', 'img');
     this.target.inert = false;
+    this.target.style.visibility = '';
   }
 }
 
@@ -203,18 +227,20 @@ function trim(latest) {
   }
 }
 
-const near = globalThis.IntersectionObserver && new IntersectionObserver(
-  (entries) => {
-    for (const { target, isIntersecting } of entries) {
-      const demo = [...demos].find((d) => d.target === target);
-      demo.visible = isIntersecting;
-      // On a phone, and to save data, a demo loads when the reader opens it.
-      if (!isIntersecting || PHONE.matches || navigator.connection?.saveData) continue;
-      queue = queue.then(() => demo.visible && demo.load());
-    }
-  },
-  { rootMargin: '200px 0px' },
-);
+const near =
+  globalThis.IntersectionObserver &&
+  new IntersectionObserver(
+    (entries) => {
+      for (const { target, isIntersecting } of entries) {
+        const demo = [...demos].find((d) => d.target === target);
+        demo.visible = isIntersecting;
+        // On a phone, and to save data, a demo loads when the reader opens it.
+        if (!isIntersecting || PHONE.matches || navigator.connection?.saveData) continue;
+        queue = queue.then(() => demo.visible && demo.load());
+      }
+    },
+    { rootMargin: '200px 0px' },
+  );
 
 globalThis.window?.addEventListener('message', (event) => {
   for (const demo of demos)
@@ -228,10 +254,10 @@ globalThis.window?.addEventListener('message', (event) => {
 function openPage(link, img) {
   const url = new URL(link.href);
   if (url.origin !== location.origin || url.pathname === location.pathname) return;
-  if (!/(\/|\.html)$/.test(url.pathname) || !link.matches('.pic a')) return;
+  if (!/(\/|\.html)$/.test(url.pathname) || !link.matches('.pic a, a.shot')) return;
   img.dataset.wbd = 'page';
   link.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (isNewTab(event)) return;
     event.preventDefault();
     const dialog = document.createElement('dialog');
     dialog.className = 'wbd wbd-live';
@@ -258,38 +284,54 @@ function openPage(link, img) {
   });
 }
 
+const IMAGE = /\.(png|jpe?g|webp|gif|svg)$/;
+const isNewTab = (event) => event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
+
 /** A picture with no demo opens at the full size. */
 function enlarge(img) {
   if (img.closest('button, .wbd') || img.dataset.wbd) return;
   const link = img.closest('a');
+  if (link && IMAGE.test(link.pathname)) {
+    // The link goes to the file of the picture (the recordings of Harnessed).
+    img.dataset.wbd = 'picture';
+    link.addEventListener('click', (event) => {
+      if (isNewTab(event)) return;
+      event.preventDefault();
+      showPicture(img, link, link.href);
+    });
+    return;
+  }
   if (link) return openPage(link, img);
   img.dataset.wbd = 'picture';
   const box = img.parentElement;
   if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
   const label = img.alt ? `Open at the full size: ${img.alt}` : 'Open at the full size';
-  const show = () => {
-    const dialog = document.createElement('dialog');
-    dialog.className = 'wbd wbd-picture wbd-live';
-    dialog.setAttribute('aria-label', img.alt || 'Picture');
-    const large = new Image();
-    large.src = img.currentSrc || img.src;
-    large.alt = img.alt;
-    const bar = document.createElement('div');
-    bar.className = 'wbd-bar';
-    bar.append(button('close', 'Close', () => dialog.close()));
-    dialog.append(bar, large);
-    dialog.addEventListener('click', (event) => event.target === bar || dialog.close());
-    document.body.append(dialog);
-    modal(dialog, () => {
-      dialog.remove();
-      open.focus({ preventScroll: true });
-    });
-  };
+  const show = () => showPicture(img, open);
   const open = button('open', label, show);
   open.classList.add('wbd-over');
   // A click on the picture does the same. The button is for the keyboard and the screen reader.
   img.addEventListener('click', show);
   img.after(open);
+}
+
+/** Opens a picture at its full size. The focus goes back to `open`. */
+function showPicture(img, open, src = img.currentSrc || img.src) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'wbd wbd-picture wbd-live';
+  dialog.setAttribute('aria-label', img.alt || 'Picture');
+  const large = new Image();
+  large.src = src;
+  large.alt = img.alt;
+  const bar = document.createElement('div');
+  bar.className = 'wbd-bar';
+  bar.append(button('close', 'Close', () => dialog.close()));
+  dialog.append(bar, large);
+  dialog.addEventListener('click', (event) => event.target === bar || dialog.close());
+  document.body.append(dialog);
+  modal(dialog, () => {
+    dialog.remove();
+    open?.focus({ preventScroll: true });
+  });
 }
 
 /** The slug of the page: "" for the Workbench page, "truss" for truss/, null for another page. */
@@ -317,8 +359,20 @@ async function start() {
       near.observe(target);
     }
   }
-  for (const img of document.querySelectorAll('.wb-page .pic img, .wb-page .shot img, article img, .g-article img'))
-    enlarge(img);
+  // Each picture of a page. The logos and the badges are small, and they are not pictures.
+  for (const img of document.querySelectorAll('.wb-page img')) if (img.offsetWidth > 240) enlarge(img);
+  // An Ember app renders the pages of a guide, so nothing goes in its DOM: a click opens the picture.
+  const picture = (target) =>
+    target.matches?.('article img, main img') &&
+    target.offsetWidth > 240 &&
+    !target.closest('a, button, .wb-page') &&
+    target;
+  document.addEventListener('pointerover', ({ target }) => {
+    if (picture(target)) target.dataset.wbd ??= 'guide';
+  });
+  document.addEventListener('click', ({ target }) => {
+    if (picture(target)) showPicture(target);
+  });
 }
 
 if (typeof document !== 'undefined') void start();

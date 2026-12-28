@@ -91,7 +91,9 @@ export default class SplineDemo extends Component {
     ])
     const direction = this.narrow ? 'DOWN' : 'RIGHT'
     const spacing = { node: 40, layer: 70 }
-    await flow.applyLayout(await layout(this.nodes, this.edges, { engine: elk, direction, spacing }))
+    await flow.applyLayout(
+      await layout(this.nodes, this.edges, { engine: elk, direction, spacing }),
+    )
     const padding: FitViewOptions['padding'] = this.narrow
       ? { top: '70px', left: '16px', right: '16px', bottom: '16px' }
       : { top: '70px', left: '190px', right: '24px', bottom: '130px' }

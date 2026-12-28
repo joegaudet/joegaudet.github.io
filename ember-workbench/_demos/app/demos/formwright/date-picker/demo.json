@@ -1,0 +1,6 @@
+{
+  "title": "Formwright demo: date pickers",
+  "page": "formwright",
+  "replaces": "img[src$='addon-date-picker.png']",
+  "width": 718
+}

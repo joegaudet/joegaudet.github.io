@@ -11,7 +11,9 @@ const shell = readFileSync(join(out, 'index.html'), 'utf8')
 const manifest = []
 const only = process.env.DEMOS_ONLY
 
-for (const file of globSync(only ? `${only}/**/demo.json` : '**/demo.json', { cwd: folder }).sort()) {
+for (const file of globSync(only ? `${only}/**/demo.json` : '**/demo.json', {
+  cwd: folder,
+}).sort()) {
   const name = relative('.', dirname(file))
   const demo = JSON.parse(readFileSync(join(folder, file), 'utf8'))
   for (const key of ['title', 'page', 'replaces']) {
@@ -19,9 +21,14 @@ for (const file of globSync(only ? `${only}/**/demo.json` : '**/demo.json', { cw
   }
   readFileSync(join(folder, name, 'index.gts'))
   mkdirSync(join(out, name), { recursive: true })
-  writeFileSync(join(out, name, 'index.html'), shell.replace(/<title>.*?<\/title>/, `<title>${demo.title}</title>`))
-  manifest.push({ name, ...demo })
+  writeFileSync(
+    join(out, name, 'index.html'),
+    shell.replace(/<title>.*?<\/title>/, `<title>${demo.title}</title>`),
+  )
+  // A demo can have a second place, as the apps on the Workbench page.
+  const { also = [], ...first } = demo
+  manifest.push({ name, ...first }, ...also.map(place => ({ name, ...first, ...place })))
 }
 rmSync(join(out, 'index.html'))
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
-console.log(`demos: ${manifest.length} pages`)
+console.log(`demos: ${manifest.length} places`)

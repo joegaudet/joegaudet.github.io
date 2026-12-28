@@ -1,0 +1,5 @@
+{
+  "title": "Lattice demo: the same orders as a table, a board, a list and a sheet",
+  "page": "lattice",
+  "replaces": ".stage .fg"
+}

@@ -1,0 +1,70 @@
+.ts-graph {
+  height: 223px;
+}
+.ts .spline {
+  height: 100%;
+  --spline-background: var(--f1);
+  --spline-node-background: var(--f0);
+  --spline-node-color: var(--ft);
+  --spline-node-border: var(--fl2);
+}
+.ts .spline-node-step {
+  padding: 0;
+  border: 1px solid var(--fl2);
+  border-radius: 6px;
+  background: var(--f0);
+  box-shadow: none;
+}
+.ts .spline-node-step.selected {
+  border-color: transparent;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--a);
+}
+.ts .spline-node-step:has([data-bad]) {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--no);
+}
+.ts-step {
+  height: 42px;
+  padding: 5px 9px;
+  font-size: 9px;
+  line-height: 1.55;
+}
+.ts-step b {
+  font-weight: 600;
+}
+.ts-step small {
+  color: var(--fm);
+  font-size: 7.6px;
+}
+.ts-step code {
+  display: block;
+  color: var(--at);
+  font-size: 8px;
+  white-space: nowrap;
+}
+.ts-step[data-bad] code {
+  color: var(--no);
+}
+.ts .spline-handle {
+  opacity: 0;
+  pointer-events: none;
+}
+.ts [data-conflict] [data-id='upscale-encode'] .spline-edge-path {
+  stroke: var(--no);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+.ts [data-chosen] {
+  color: var(--at);
+  font-weight: 600;
+}
+.ts .jn-button[aria-pressed='true'] {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--a);
+}
+@media (max-width: 900px) {
+  .ts-graph {
+    height: 350px;
+  }
+}

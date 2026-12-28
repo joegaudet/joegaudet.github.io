@@ -36,6 +36,9 @@ import {
 } from './model.ts'
 import './style.css'
 
+/** The number of the order in a row. */
+const idOf = (row: readonly unknown[]): string => String(row[0])
+
 const Check: TOC<object> = <template>
   <svg
     width="15"
@@ -248,7 +251,7 @@ export default class JoineryDemo extends Component {
                             @variant="outline"
                             @size="sm"
                             aria-label="Approve order {{get row '0'}}"
-                            {{on "click" (fn this.approve (get row "0"))}}
+                            {{on "click" (fn this.approve (idOf row))}}
                           >Approve</Button>
                         </table.Cell>
                       {{/if}}

@@ -1,0 +1,11 @@
+{
+  "title": "Kiln demo: a stack of pull requests",
+  "page": "kiln",
+  "replaces": ".stage .fg",
+  "also": [
+    {
+      "page": "",
+      "replaces": "[data-panel='app-kiln'] .app-pic .fg"
+    }
+  ]
+}

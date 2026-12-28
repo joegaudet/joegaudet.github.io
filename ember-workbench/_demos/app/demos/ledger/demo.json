@@ -1,0 +1,5 @@
+{
+  "title": "Ledger demo: the stream of a points account",
+  "page": "ledger",
+  "replaces": ".stage .fg"
+}

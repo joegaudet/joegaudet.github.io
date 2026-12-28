@@ -1,0 +1,66 @@
+.is.demo-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 590px) minmax(0, 1fr);
+  gap: 16px;
+  align-content: start;
+  align-items: start;
+  background: var(--f1);
+  font-size: 14px;
+  line-height: 1.5;
+}
+html:not([data-full]) .is.demo-frame {
+  height: 100vh;
+  min-height: 0;
+  overflow-y: auto;
+}
+.is .bd-stack-view {
+  gap: 8px;
+}
+.is .bd-code {
+  margin: 0 10px 10px;
+}
+.is .bd-code > div {
+  line-height: 18px;
+}
+.is .bd-stack {
+  white-space: pre-wrap;
+}
+.is .bd-code-links {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.is .bd-code-links h2 {
+  margin: 0 0 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.is .bd-kv {
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+}
+.is .bd-code-setting :has(> select),
+.is .bd-code-setting select,
+.is .bd-code-setting input {
+  width: 100%;
+  margin-top: 4px;
+}
+.is .is-hint {
+  padding-top: 8px;
+  font-size: 13px;
+}
+[data-full] .is.demo-frame {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px;
+}
+[data-full] .demo-page:has(.is) {
+  background: var(--f1);
+}
+@media (max-width: 800px) {
+  .is.demo-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-full] .is.demo-frame {
+    padding: 14px;
+  }
+}

@@ -114,7 +114,7 @@ pnpm test                      # starts each demo of dist/ at two widths, and ch
 ```
 
 A demo is a folder in `app/demos/` with an `index.gts` and a `demo.json`: the title, the page (`"truss"`, or `""`
-for the Workbench page) and `replaces`, the selector of its drawing or picture. The rules are in section 4 of
+for the Workbench page) and `replaces`, the selector of its drawing or picture. `also` gives a second place. The rules are in section 4 of
 `ember-workbench/BRAND.md`.
 
 ## Checks

@@ -1,0 +1,152 @@
+.ry {
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  height: 100vh;
+  min-height: 560px;
+}
+.ry-code {
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--fl);
+}
+.ry-code pre {
+  margin: 0;
+  padding: 28px;
+  font-size: 12.8px;
+  line-height: 1.86;
+}
+.ry-code input {
+  box-sizing: content-box;
+  height: 20px;
+  margin: 0 -3px;
+  padding: 0 3px;
+  border: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--a) 34%, transparent);
+  color: inherit;
+  font: inherit;
+  line-height: 20px;
+}
+.ry-code input:hover {
+  background: color-mix(in srgb, var(--a) 50%, transparent);
+}
+.ry-code input:focus {
+  outline: 2px solid #8fb7f0;
+}
+.ry .ry-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 28px;
+  margin: 0;
+  font-size: 13px;
+}
+.ry-project {
+  position: relative;
+}
+.ry-card {
+  position: absolute;
+  left: max(20px, 50% - 190px);
+  box-sizing: border-box;
+  width: 380px;
+  max-width: calc(100% - 40px);
+  padding: 16px 18px;
+  box-shadow:
+    inset 0 0 0 1px var(--fl2),
+    0 18px 40px -20px rgb(0 0 0 / 0.45);
+}
+.ry-card[data-name='collector'] {
+  top: 34px;
+}
+.ry-card[data-name='clickhouse'] {
+  top: 264px;
+}
+.ry-line {
+  position: absolute;
+  top: 214px;
+  left: calc(50% - 12px);
+}
+.ry-card b {
+  font-size: 16px;
+}
+.ry-state {
+  gap: 7px;
+  font-size: 13.5px;
+}
+.ry .ry-card p {
+  overflow: hidden;
+  margin: 5px 0 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ry-row {
+  height: 36px;
+  font-size: 13.5px;
+}
+.ry-foot {
+  position: absolute;
+  right: max(20px, 50% - 190px);
+  bottom: 32px;
+  left: max(20px, 50% - 190px);
+  box-sizing: border-box;
+  gap: 10px;
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 0 10px 0 18px;
+}
+.ry-foot p {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.ry .ry-note {
+  position: absolute;
+  right: 0;
+  bottom: 7px;
+  left: 0;
+  margin: 0;
+  font-size: 12.5px;
+  text-align: center;
+}
+[data-full] .ry {
+  min-height: 100dvh;
+}
+@media (max-width: 860px) {
+  .ry,
+  [data-full] .ry {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+  .ry-code {
+    padding-bottom: 30px;
+    border-right: 0;
+    border-bottom: 1px solid var(--fl);
+  }
+  .ry-code pre {
+    padding: 20px;
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .ry .ry-hint {
+    left: 20px;
+  }
+  .ry-project {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+  }
+  .ry-line {
+    display: none;
+  }
+  .ry-card,
+  .ry-foot,
+  .ry .ry-note {
+    position: static;
+    width: auto;
+    max-width: none;
+  }
+  .ry-foot .jn-button {
+    height: 44px;
+  }
+}

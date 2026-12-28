@@ -1,0 +1,4 @@
+.fa .fw-form:has([type='tel']) > .fw-button {
+  width: 100%;
+  justify-content: center;
+}

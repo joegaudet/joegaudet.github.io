@@ -1,0 +1,71 @@
+:root:has(.fa) {
+  --fw-font: 15px/1.5 'Mona Sans', system-ui, sans-serif;
+  font-size: 16px;
+}
+.fa.demo-frame {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 14.4px;
+  align-content: start;
+  align-items: start;
+  padding: 14.4px;
+  background: var(--f1);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.fa.demo-frame:not(:has(.fa-model)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.fa .fa-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--fw-border);
+  border-radius: 12px;
+  background: var(--fw-bg);
+  color: var(--fw-fg);
+}
+.fa-model {
+  align-self: stretch;
+  min-width: 0;
+  padding: 12.8px;
+  border: 1px dashed #37383c;
+  border-radius: 12px;
+  background: #1b1c1e;
+}
+.fa .fa-model p {
+  margin: 0 0 4px;
+  color: #a9acb1;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.fa .fa-model pre {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.fa .fa-model pre i {
+  color: inherit;
+}
+.fa .fa-card ul:has(> li > p) {
+  list-style: disc;
+}
+.fa .fa-card ol {
+  list-style: decimal;
+}
+html:not([data-full]) .fa.demo-frame {
+  height: 100vh;
+  min-height: 0;
+  overflow-y: auto;
+}
+[data-full] .fa.demo-frame {
+  max-width: 860px;
+  margin: 0 auto;
+}
+[data-full] .demo-page:has(.fa) {
+  background: var(--f1);
+}
+@media (max-width: 640px) {
+  .fa.demo-frame {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

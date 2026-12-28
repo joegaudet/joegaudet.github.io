@@ -1,0 +1,5 @@
+{
+  "title": "Scribe demo: search and a command palette",
+  "page": "scribe",
+  "replaces": ".stage .fg"
+}

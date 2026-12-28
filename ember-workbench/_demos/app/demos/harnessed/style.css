@@ -1,0 +1,156 @@
+.hn {
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  height: 100vh;
+  min-height: 580px;
+}
+.hn-code {
+  margin: 0;
+  padding: 28px;
+  overflow: auto;
+  border-right: 1px solid var(--fl);
+  font-size: 13px;
+  line-height: 1.86;
+}
+.hn-code span {
+  display: block;
+  min-height: 1.86em;
+  border-radius: 4px;
+  transition: background 0.15s;
+}
+.hn-code [data-on] {
+  background: color-mix(in srgb, var(--a) 45%, transparent);
+}
+.hn-right {
+  min-width: 0;
+}
+.hn-top {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 26px 0 24px;
+}
+.hn-top form {
+  display: grid;
+  gap: 20px;
+}
+.hn-top h2 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+.hn-box {
+  position: relative;
+  border-radius: 11px;
+  box-shadow: 0 0 0 2px var(--a);
+}
+.hn-box[data-on] {
+  box-shadow:
+    0 0 0 2px var(--a),
+    0 0 0 7px color-mix(in srgb, var(--a) 40%, transparent);
+}
+.hn-box > span {
+  position: absolute;
+  top: -11px;
+  right: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--a);
+  color: #fff;
+  font-weight: 600;
+  font-size: 12px;
+  pointer-events: none;
+}
+.hn .hn-box .jn-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--f1);
+  box-shadow: inset 0 0 0 1px var(--fl2);
+  font-size: 13.5px;
+}
+.hn-send {
+  gap: 16px;
+}
+.hn .hn-send .jn-button {
+  width: 112px;
+  height: 38px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.hn-send p {
+  margin: 0;
+}
+.hn-call {
+  gap: 12px;
+  height: 50px;
+  padding: 0 16px 0 24px;
+}
+.hn-row {
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  height: 42px;
+  padding: 0 24px;
+}
+.hn-mark {
+  text-align: center;
+  color: var(--ok);
+}
+[data-result='none'] .hn-mark {
+  color: var(--fm);
+}
+[data-result='failed'] :is(.hn-mark, [role='status']) {
+  color: var(--no);
+}
+:is([data-result='waits'], [data-result='runs']) .hn-mark {
+  text-align: center;
+  opacity: 0.25;
+}
+.hn .hn-error {
+  margin: -4px 0 0;
+  padding: 0 24px 12px 56px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.hn-rename {
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  cursor: pointer;
+}
+[data-full] .hn {
+  min-height: 100dvh;
+}
+@media (max-width: 860px) {
+  .hn,
+  [data-full] .hn {
+    display: flex;
+    flex-direction: column-reverse;
+    height: auto;
+  }
+  .hn-code {
+    padding: 20px;
+    border-top: 1px solid var(--fl);
+    border-right: 0;
+  }
+  .hn-top {
+    padding: 24px 20px;
+  }
+  .hn-call {
+    min-height: 60px;
+    height: auto;
+  }
+  .hn-call .mo {
+    overflow-wrap: anywhere;
+  }
+  .hn-call .jn-button {
+    height: 44px;
+    padding: 0 18px;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Benchdog demo: the stack of an issue",
+  "page": "benchdog",
+  "replaces": "img[src$='issue-stack.png']",
+  "width": 958
+}

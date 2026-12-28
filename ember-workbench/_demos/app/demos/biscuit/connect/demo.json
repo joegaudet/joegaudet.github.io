@@ -1,0 +1,6 @@
+{
+  "title": "Biscuit demo: connect a service",
+  "page": "biscuit",
+  "replaces": "img[src$='images/screen-connect.webp']",
+  "width": 1280
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Inlay demo: two people move the cards of one board",
+  "page": "inlay",
+  "replaces": "img[src$='office/board-dark.png']",
+  "width": 1264
+}

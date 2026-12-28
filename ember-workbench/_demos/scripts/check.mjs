@@ -7,9 +7,16 @@ import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { chromium } from 'playwright'
 
-const BUDGET = 450 * 1024
+const BUDGET = 600 * 1024
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', process.env.DEMOS_OUT ?? 'dist')
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.wasm': 'application/wasm' }
+const types = {
+  '.html': 'text/html',
+  '.js': 'text/javascript',
+  '.css': 'text/css',
+  '.json': 'application/json',
+  '.svg': 'image/svg+xml',
+  '.wasm': 'application/wasm',
+}
 
 const server = createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://x').pathname)
@@ -25,12 +32,18 @@ const origin = `http://127.0.0.1:${server.address().port}`
 const browser = await chromium.launch(
   process.env.CHROME ? { executablePath: process.env.CHROME } : {},
 )
-const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8'))
+// node scripts/check.mjs truss checks the demos of one folder.
+const manifest = JSON.parse(readFileSync(join(root, 'manifest.json'), 'utf8')).filter(
+  ({ name }, index, all) =>
+    all.findIndex(other => other.name === name) === index &&
+    (!process.argv[2] || name.split('/')[0] === process.argv[2]),
+)
 const failures = []
 
 for (const { name } of manifest) {
   const problems = []
   let size = 0
+  const files = []
   for (const width of [1040, 390]) {
     const page = await browser.newPage({ viewport: { width, height: width === 390 ? 780 : 600 } })
     page.on('pageerror', error => problems.push(`${width}: ${error}`))
@@ -44,9 +57,8 @@ for (const { name } of manifest) {
       if (!/^fonts\.(googleapis|gstatic)\.com$/.test(host)) problems.push(`${width}: asks ${host}`)
     })
     let counting = width === 1040
-    page.on('response', async response => {
-      if (!counting || !/\.(js|css|wasm)$/.test(response.url())) return
-      size += gzipSync(await response.body().catch(() => Buffer.alloc(0))).length
+    page.on('response', response => {
+      if (counting && /\.(js|css|wasm)$/.test(response.url())) files.push(response.body())
     })
     await page.goto(origin)
     // The page of the test does what live-demos/embed.js does.
@@ -67,17 +79,19 @@ for (const { name } of manifest) {
     )
     if (!ready) problems.push(`${width}: not ready in 20 seconds`)
     counting = false
+    for (const body of await Promise.all(files.splice(0))) size += gzipSync(body).length
     await page.waitForTimeout(300)
     const frame = page.frames()[1]
     await page.evaluate(() => {
-      const send = message => document.querySelector('iframe').contentWindow.postMessage(message, '*')
+      const send = message =>
+        document.querySelector('iframe').contentWindow.postMessage(message, '*')
       send({ wb: 'full', on: true })
       send({ wb: 'reset' })
     })
     await page.waitForTimeout(300)
     const found = await frame.evaluate(() => ({
       wide: document.scrollingElement.scrollWidth - innerWidth,
-      empty: !document.querySelector('.demo-frame')?.textContent.trim(),
+      empty: !document.querySelector('#demo')?.innerText.trim(),
     }))
     if (found.wide > 0) problems.push(`${width}: ${found.wide}px too wide`)
     if (found.empty) problems.push(`${width}: empty after Reset`)

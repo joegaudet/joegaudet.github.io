@@ -1,0 +1,79 @@
+.ts-form {
+  display: grid;
+  gap: 16px;
+}
+.ts .ts-form :is([data-slot='field-set'], [data-slot='field']) {
+  gap: 6px;
+}
+.ts .ts-form :is([data-slot='field-legend'], [data-slot='field'] > [data-slot='field-label']) {
+  margin: 0;
+  font-weight: 600;
+  font-size: 13px;
+}
+.ts .ts-form [role='radiogroup'] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* A choice is a card. The radio stays for the keyboard and for a screen reader. */
+.ts .ts-form [role='radiogroup'] > label {
+  position: relative;
+  width: 153px;
+  min-height: 58px;
+  padding: 0;
+  border: 1px solid var(--fl2);
+  border-radius: 6px;
+  background: var(--f0);
+  opacity: 1;
+}
+.ts .ts-form [role='radiogroup'] > label [data-slot='field'] {
+  padding: 9px 11px;
+}
+.ts .ts-form label [data-slot='field-content'] {
+  gap: 2px;
+}
+.ts .ts-form label [data-slot='field-content'] > :first-child {
+  font-weight: 400;
+  font-size: 13px;
+}
+.ts .ts-form label [data-slot='field-description'] {
+  margin: 0;
+  font-size: 11.4px;
+  line-height: 1.5;
+}
+.ts .ts-form [role='radio'] {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  opacity: 0;
+}
+.ts .ts-form [role='radiogroup'] > label:has([data-state='checked']) {
+  border-color: transparent;
+  box-shadow: 0 0 0 2px var(--a);
+}
+.ts .ts-form [role='radiogroup'] > label:has([role='radio']:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.ts .ts-form [role='radiogroup'] > label:has([role='radio']:disabled) {
+  border-style: dashed;
+}
+.ts .ts-form label:has([role='radio']:disabled) [data-slot='field-content'] > :first-child {
+  opacity: 0.6;
+}
+.ts-why {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--at);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ts .ts-people {
+  width: 128px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--f0);
+  font-size: 13px;
+}

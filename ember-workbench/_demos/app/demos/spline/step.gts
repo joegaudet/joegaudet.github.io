@@ -16,7 +16,8 @@ const iconStyle = (data: Step['data']) => htmlSafe(`background: ${kindOf(data).c
 /** The ports are at the places of the drawing: in the header, or in the middle of a tall step. */
 const placed = (data: Step['data'], ports: readonly Port[]) =>
   ports.map((port, index) => {
-    if (narrow) return { ...port, style: htmlSafe(`left: ${((index + 1) * 100) / (ports.length + 1)}%`) }
+    if (narrow)
+      return { ...port, style: htmlSafe(`left: ${((index + 1) * 100) / (ports.length + 1)}%`) }
     const top = data.rows ? 68 : ports.length > 1 ? 16 + index * 24 : data.note ? 62 : 28
     return { ...port, style: htmlSafe(`top: ${top}px`) }
   })
@@ -43,7 +44,10 @@ const StepNode: TOC<{ Args: NodeProps<Step> }> = <template>
     {{/each}}
     {{#each (placed @data kind.outputs) as |port|}}
       <Handle @type="source" @position={{OUT}} @id={{port.id}} style={{port.style}}>
-        {{#if port.label}}<span class="mo wf-port" data-port={{port.id}}>{{port.label}}</span>{{/if}}
+        {{#if port.label}}<span
+            class="mo wf-port"
+            data-port={{port.id}}
+          >{{port.label}}</span>{{/if}}
       </Handle>
     {{/each}}
   {{/let}}

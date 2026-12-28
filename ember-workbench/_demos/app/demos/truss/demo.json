@@ -1,0 +1,5 @@
+{
+  "title": "Truss demo: a catering plan with rules",
+  "page": "truss",
+  "replaces": ".stage .fg"
+}

@@ -1,0 +1,671 @@
+.mt.demo-frame {
+  display: grid;
+  grid-template: 48px minmax(0, 1fr) / 72px minmax(0, 1fr) 272px;
+  height: 100vh;
+  min-height: 0;
+  overflow: hidden;
+}
+[data-full] .mt.demo-frame {
+  overflow: hidden;
+}
+.mt.demo-frame[data-panel='closed']:not([data-view='workspace']) {
+  grid-template-columns: 72px minmax(0, 1fr) 0;
+}
+.mt [hidden] {
+  display: none;
+}
+.mt .jn-button {
+  font-family: inherit;
+}
+.mt-head {
+  grid-column: 1 / -1;
+  padding: 0 16px;
+}
+.mt-title {
+  gap: 14px;
+  min-width: 0;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.mt-title b {
+  font-size: 15px;
+}
+.mt-note-top {
+  overflow: hidden;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+.mt-views {
+  flex: none;
+  gap: 12px;
+}
+.mt .mt-switch {
+  gap: 0;
+  padding: 3px;
+  border-radius: 9px;
+  box-shadow: inset 0 0 0 1px var(--fl);
+}
+.mt .mt-switch > * {
+  height: 24px;
+  min-width: 0;
+  padding: 0 11px;
+  border-radius: 7px;
+  color: var(--fs);
+  font-weight: 400;
+  font-size: 13px;
+}
+.mt .mt-switch [data-state='on'] {
+  background: var(--f3);
+  color: var(--ft);
+  font-weight: 600;
+}
+.mt .mt-invite,
+.mt .mt-share {
+  height: 32px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--f2);
+  color: var(--ft);
+  font-weight: 600;
+  font-size: 13.5px;
+  box-shadow: inset 0 0 0 1px var(--fl2);
+}
+.mt :is(.mt-invite, .mt-share):hover {
+  background: var(--f3);
+}
+.mt-guests {
+  display: grid;
+  gap: 10px;
+  width: 260px;
+  font-size: 13px;
+}
+.mt-guests .r {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* The controls of the call. */
+.mt-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 46px 6px 8px;
+}
+.mt .mt-rail .jn-button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  width: 100%;
+  height: auto;
+  padding: 8px 0;
+  border-radius: 8px;
+  font-weight: 400;
+  font-size: 11.5px;
+  line-height: 14px;
+}
+.mt .mt-rail .jn-button svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.8;
+}
+.mt .mt-rail [aria-pressed='true'] {
+  background: var(--f3);
+}
+.mt .mt-rail .mt-leave {
+  margin-top: auto;
+  background: color-mix(in srgb, var(--no) 16%, transparent);
+  color: var(--no);
+}
+.mt .mt-rail .mt-leave:hover {
+  background: color-mix(in srgb, var(--no) 26%, transparent);
+}
+.mt-left {
+  display: grid;
+  grid-column: 1 / -1;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+}
+.mt-left p {
+  margin: 0;
+}
+
+/* The documents. */
+.mt-main {
+  grid-column: 2;
+  grid-row: 2;
+  min-width: 0;
+  min-height: 0;
+}
+.mt .mt-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 100%;
+}
+.mt-strip {
+  flex: none;
+  height: 40px;
+}
+.mt .mt-strip [role='tablist'] {
+  flex: 1;
+  justify-content: flex-start;
+  gap: 0;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.mt .mt-strip [role='tab'] {
+  flex: none;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-right: 1px solid var(--fl);
+  border-radius: 0;
+  background: none;
+  color: var(--fs);
+  font-weight: 400;
+  font-size: 13px;
+  box-shadow: none;
+}
+.mt .mt-strip [role='tab']::after {
+  display: none;
+}
+.mt .mt-strip [role='tab'][data-state='active'] {
+  background: var(--f1);
+  color: var(--ft);
+  font-weight: 600;
+}
+.mt .mt-strip [role='tab'] svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+}
+.mt .mt-new {
+  flex: none;
+  margin: 0 7px;
+  font-weight: 400;
+  font-size: 18px;
+}
+.mt-presented {
+  flex: none;
+  gap: 8px;
+  margin: 0;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--fl);
+  background: color-mix(in srgb, var(--a) 14%, transparent);
+  font-size: 13px;
+}
+.mt-doc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.mt-wait {
+  margin: auto;
+}
+.mt .mt-tools {
+  flex: none;
+  border-bottom: 1px solid var(--fl);
+  height: 44px;
+  padding: 0 14px 0 8px;
+}
+.mt .mt-format {
+  gap: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.mt .mt-format .jn-button {
+  height: 30px;
+  padding: 0 6px;
+  color: var(--fs);
+  font-weight: 400;
+  font-size: 13px;
+}
+.mt .mt-format [data-mark] {
+  width: 26px;
+  font-size: 13px;
+}
+.mt .mt-format [data-mark='bold'] {
+  font-weight: 700;
+}
+.mt .mt-format [data-mark='italic'] {
+  font-style: italic;
+}
+.mt .mt-format [data-mark='strike'] {
+  text-decoration: line-through;
+}
+.mt .mt-format [aria-pressed='true'] {
+  background: var(--f3);
+  color: var(--ft);
+}
+.mt-people {
+  gap: 10px;
+}
+.mt-face {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #fff;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 10px;
+  box-shadow: 0 0 0 2px var(--f1);
+}
+.mt-people .mt-face + .mt-face {
+  margin-left: -3px;
+}
+.mt-page {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 214px;
+  gap: 26px;
+  min-height: 0;
+  padding: 24px 20px 24px 36px;
+  overflow-y: auto;
+}
+.mt.mt .mt-text .demo-rich-text-editor {
+  min-height: 0;
+  font-size: 15px;
+  line-height: 2.1;
+}
+.mt.mt .mt-text .demo-rich-text-editor h2 {
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+.mt.mt .mt-text .demo-rich-text-editor p {
+  margin: 0 0 14px;
+}
+.mt.mt .mt-text ul[data-type='taskList'] {
+  display: grid;
+  gap: 9px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+.mt-text ul[data-type='taskList'] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 21px;
+}
+.mt.mt .mt-text ul[data-type='taskList'] li p {
+  margin: 0;
+}
+.mt-text ul[data-type='taskList'] label {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 21px;
+}
+.mt-text ul[data-type='taskList'] input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-radius: 5px;
+  appearance: none;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--fl2);
+}
+.mt-text ul[data-type='taskList'] input:checked {
+  width: 18px;
+  height: 18px;
+  background: var(--ok);
+  box-shadow: none;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.6 6.4 12 13 4.6'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+.mt-text .demo-rich-text .collaboration-carets__label {
+  bottom: auto;
+  top: -14px;
+  padding: 0 6px;
+  border-radius: 5px 5px 5px 0;
+  font-weight: 600;
+  font-size: 11.5px;
+  line-height: 17px;
+}
+.mt .doc-mark {
+  background: color-mix(in srgb, var(--doc-mark) 34%, transparent);
+  box-shadow: inset 0 -2px 0 var(--doc-mark);
+}
+.mt-notes {
+  min-width: 0;
+}
+.mt-note {
+  margin-bottom: 10px;
+  padding: 12px;
+  font-size: 13.5px;
+}
+.mt-note .r {
+  gap: 8px;
+}
+.mt-note .mt-face {
+  width: 22px;
+  height: 22px;
+}
+.mt-note p {
+  margin: 8px 0 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.mt-note form,
+form.mt-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mt-note form {
+  margin-top: 8px;
+}
+.mt-note textarea {
+  flex: 1 0 100%;
+  min-height: 0;
+  font-size: 13px;
+}
+.mt .mt-acts {
+  display: flex;
+  gap: 2px;
+  height: 0;
+  margin-left: -7px;
+  opacity: 0;
+}
+.mt-note:is(:hover, :focus-within) .mt-acts {
+  height: auto;
+  margin-top: 6px;
+  opacity: 1;
+}
+@media (hover: none) {
+  .mt .mt-acts {
+    height: auto;
+    margin-top: 6px;
+    opacity: 1;
+  }
+}
+
+/* The other editors fill the workspace, with no window around them. */
+.mt .mt-doc .demo-window {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.mt .demo-window-tools > * {
+  display: flex;
+  align-items: center;
+}
+.mt .demo-window-tools {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--fl);
+}
+.mt .wbd-zoom {
+  inset: 10px 10px auto auto;
+}
+.mt .mt-doc > :is(.inlay-sheet-pane, .wbd) {
+  flex: 1;
+  min-height: 0;
+}
+
+/* The people, and the panel of the meeting. */
+.mt-side {
+  display: flex;
+  grid-column: 3;
+  grid-row: 2;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.mt-tiles {
+  display: grid;
+  flex: none;
+  gap: 8px;
+  max-height: 60%;
+  padding: 8px;
+  overflow-y: auto;
+}
+.mt-tiles:has(> :nth-child(3)) {
+  grid-template-columns: 1fr 1fr;
+}
+.mt-tiles:has(> :nth-child(3)) .mt-tile {
+  height: 80px;
+}
+.mt-tile {
+  position: relative;
+  height: 122px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.mt-tile[data-speaks] {
+  box-shadow: 0 0 0 2px var(--a);
+}
+.mt-tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mt-tile figcaption {
+  position: absolute;
+  bottom: 7px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  padding: 1px 7px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mt-call {
+  display: grid;
+  grid-column: 2;
+  grid-row: 2;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+  padding: 12px;
+}
+.mt-call .mt-tile {
+  height: auto;
+  min-height: 0;
+}
+[data-view='stage'] .mt-call {
+  display: flex;
+  flex-wrap: wrap;
+}
+[data-view='stage'] .mt-call .mt-tile {
+  flex: 1 0 0;
+  height: 110px;
+}
+[data-view='stage'] .mt-call .mt-tile:first-child {
+  flex: 1 0 100%;
+  height: calc(100% - 120px);
+}
+.mt .mt-panel {
+  flex: 1;
+  min-height: 0;
+  padding: 0 !important;
+  border-top: 1px solid var(--fl);
+  border-radius: 0 !important;
+  background: none !important;
+  color: inherit !important;
+}
+.mt-panel > [data-slot='tabs'],
+.mt-panel > :last-child {
+  gap: 0 !important;
+}
+.mt-panel [role='tablist'] {
+  flex-wrap: nowrap !important;
+  justify-content: flex-start;
+  gap: 16px !important;
+  height: 39px !important;
+  padding: 0 14px !important;
+}
+.mt.mt .mt-panel [role='tab'] {
+  flex: none !important;
+  height: 39px !important;
+  padding: 0 !important;
+  color: var(--fs) !important;
+  font-weight: 400;
+  font-size: 13px !important;
+}
+.mt.mt .mt-panel [role='tab'][data-state='active'] {
+  color: var(--ft) !important;
+  font-weight: 600;
+}
+.mt.mt .mt-panel [role='tab']::after {
+  display: none;
+}
+.mt-panel [role='tabpanel'] {
+  padding: 14px;
+  font-size: 13px;
+}
+.mt-panel [data-test-inlay-meeting-chat-message] {
+  gap: 0 !important;
+}
+.mt-panel [data-test-inlay-meeting-chat-name] {
+  color: var(--ft) !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  line-height: 1.5;
+}
+.mt-panel [data-test-inlay-meeting-chat-name]::after {
+  margin-left: 4px;
+  color: var(--fm);
+  font-weight: 400;
+  font-size: 12.5px;
+  content: attr(data-at);
+}
+.mt-panel [data-test-inlay-meeting-chat-text] {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+.mt-panel [role='tab'] > [aria-hidden] {
+  display: none;
+}
+.mt-panel form > div {
+  position: relative;
+}
+.mt-panel input:not([type='checkbox']) {
+  height: 38px !important;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 13px !important;
+  box-shadow: inset 0 0 0 1px var(--fl2);
+}
+.mt-panel form button[type='submit'] {
+  height: 38px !important;
+  border-radius: 8px !important;
+  background: var(--f3) !important;
+  color: var(--ft) !important;
+  font-size: 13px;
+}
+/* The Send button shows when there is something to send. Enter sends too. */
+.mt-panel form:has(input:placeholder-shown) button[data-test-inlay-meeting-chat-send] {
+  display: none;
+}
+.mt-panel [data-test-inlay-meeting-agenda-item] {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.mt[data-panel='closed'] .mt-tiles {
+  max-height: none;
+}
+
+@media (max-width: 760px) {
+  .mt.demo-frame,
+  .mt.demo-frame[data-panel='closed']:not([data-view='workspace']) {
+    grid-template: 48px auto minmax(0, 1fr) 58px / minmax(0, 1fr);
+    height: 100dvh;
+  }
+  .mt .mt-switch {
+    display: none;
+  }
+  .mt-side {
+    grid-column: 1;
+    grid-row: 2;
+    border: 0;
+  }
+  .mt-tiles,
+  .mt-tiles:has(> :nth-child(3)) {
+    display: flex;
+    overflow-x: auto;
+  }
+  .mt-tiles .mt-tile,
+  .mt-tiles:has(> :nth-child(3)) .mt-tile {
+    flex: 1 0 110px;
+    height: 74px;
+  }
+  .mt-main {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .mt-panel {
+    position: absolute;
+    inset: auto 0 58px;
+    z-index: 5;
+    height: 55%;
+    background: var(--f1) !important;
+    box-shadow: 0 -18px 40px rgb(0 0 0 / 0.45);
+  }
+  .mt-rail {
+    grid-row: 4;
+    flex-direction: row;
+    padding: 4px 6px;
+    border-top: 1px solid var(--fl);
+    border-right: 0;
+  }
+  .mt .mt-rail .mt-leave {
+    margin-top: 0;
+  }
+  .mt-page {
+    display: block;
+    padding: 18px 16px;
+  }
+  .mt-notes .mt-note {
+    margin-top: 10px !important;
+  }
+  .mt-left {
+    grid-row: 2 / -1;
+  }
+}
+.mt .demo-window-tools {
+  display: flex;
+  align-items: center;
+}
+.mt-panel [aria-pressed='true'] {
+  background: var(--f3);
+}
+@media (max-width: 760px) {
+  .mt .mt-rail .jn-button {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .mt-title {
+    flex-wrap: wrap;
+    gap: 0 10px;
+    line-height: 1.3;
+  }
+  .mt-title .mt-note-top {
+    display: block;
+    flex-basis: 100%;
+  }
+}

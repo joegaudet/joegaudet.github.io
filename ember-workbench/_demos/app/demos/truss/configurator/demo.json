@@ -1,0 +1,6 @@
+{
+  "title": "Truss demo: the configurator",
+  "page": "truss",
+  "replaces": "img[src$='screens/configurator.jpg']",
+  "width": 1440
+}

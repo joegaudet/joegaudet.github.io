@@ -1,0 +1,6 @@
+{
+  "title": "Biscuit demo: a write that waits for a person",
+  "page": "biscuit",
+  "replaces": "img[src$='images/screen-approval.webp']",
+  "width": 1280
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Formwright demo: a rich text field",
+  "page": "formwright",
+  "replaces": "img[src$='addon-rich-text.png']",
+  "width": 718
+}

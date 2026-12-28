@@ -1,0 +1,137 @@
+.ts-under {
+  margin-bottom: 16px;
+}
+.ts-ladder li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 9px;
+  align-items: start;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--fl);
+}
+.ts-ladder li + li {
+  padding-top: 17px;
+}
+.ts-ladder li:last-child {
+  border-bottom: 0;
+}
+.ts-ladder li[data-off] > :not(.jn-switch) {
+  opacity: 0.55;
+}
+.ts-ladder li[data-off] b {
+  text-decoration: line-through;
+}
+.ts-ladder li[data-blamed] {
+  background: color-mix(in srgb, var(--no) 9%, transparent);
+}
+.ts-ladder b {
+  font-weight: 600;
+  font-size: 14px;
+}
+.ts-ladder code {
+  display: block;
+  margin-top: 6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--f3);
+  line-height: 19px;
+}
+.ts-ladder .ts-small {
+  display: block;
+  margin-top: 4px;
+}
+.ts-priority {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--f3);
+  font-weight: 600;
+  font-size: 11.5px;
+}
+.wb-page .ts .ts-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+  margin: 0;
+  color: var(--fm);
+  font-size: 11.5px;
+}
+.ts-states span {
+  padding: 2px 7px;
+  border: 1px solid var(--fl2);
+  border-radius: 4px;
+}
+.ts-states i {
+  font-style: normal;
+}
+.ts-states [data-on] {
+  border-color: var(--a);
+  background: var(--a);
+  color: #fff;
+}
+.ts-states [data-on='infeasible'] {
+  border-color: var(--no);
+  background: var(--no);
+  color: #1b1c1e;
+}
+.wb-page .ts .ts-lead {
+  margin: 8px 0 14px;
+}
+.ts-spark {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 40px;
+}
+.ts-spark span {
+  flex: 1;
+  max-width: 32px;
+  border-radius: 2px 2px 0 0;
+  background: var(--at);
+}
+.ts .ts-wide {
+  max-width: min(720px, calc(100% - 32px));
+}
+.ts .ts-code {
+  overflow-x: auto;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--f0);
+  white-space: pre;
+}
+.ts-week {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.ts-week p {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.ts-week p[data-left] {
+  color: var(--no);
+  box-shadow: inset 0 0 0 1.5px var(--no);
+}
+.ts-week :is(p b, small) {
+  display: block;
+}
+@media (max-width: 900px) {
+  .ts-week {
+    grid-template-columns: 1fr;
+  }
+  .ts-week > div {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+  .ts-week > div > b {
+    grid-column: 1 / -1;
+  }
+}

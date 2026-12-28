@@ -22,7 +22,9 @@
 .wbd:focus {
   outline: none;
 }
-.wbd iframe {
+.wbd.wbd iframe {
+  max-width: none;
+  margin: 0;
   position: absolute;
   inset: 0;
   display: block;
@@ -38,7 +40,7 @@
 .wbd-live {
   pointer-events: auto;
 }
-.wbd-live iframe {
+.wbd-live.wbd iframe {
   visibility: visible;
 }
 .wbd-bar {
@@ -120,6 +122,24 @@
   opacity: 0;
 }
 
+/* On the Workbench page the tags are buttons, so they stay. Their lines must not take the pointer. */
+.desk .wire,
+.desk .pin {
+  pointer-events: none;
+}
+.desk.wbd-used .wire,
+.desk.wbd-used .pin {
+  opacity: 0;
+}
+
+/* The apps of the Workbench page: the button is above the box, so the box must not cut it. */
+.app-pic:has(.wbd) {
+  overflow: visible;
+}
+.app-pic .fg {
+  border-radius: 14px;
+}
+
 /* The full size. The dialog is in the top layer, so no box of the page cuts it. */
 .wbd:modal {
   position: fixed;
@@ -133,10 +153,10 @@
   zoom: var(--wbd-undo, 1);
   pointer-events: auto;
 }
-.wbd:modal iframe {
-  width: 100%;
-  height: 100%;
-  transform: none;
+.wbd.wbd:modal iframe {
+  width: calc(100% / var(--wbd-full, 1));
+  height: calc(100% / var(--wbd-full, 1));
+  transform: scale(var(--wbd-full, 1));
 }
 .wbd:modal::backdrop {
   background: rgb(10 10 11 / 0.78);
@@ -218,4 +238,10 @@ html.wbd-locked {
 }
 img[data-wbd] {
   cursor: zoom-in;
+}
+.wbd-small.wbd-live:not(:modal) {
+  cursor: zoom-in;
+}
+.wbd.wbd-small:not(:modal) iframe {
+  pointer-events: none;
 }

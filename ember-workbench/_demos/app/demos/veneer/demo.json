@@ -1,0 +1,5 @@
+{
+  "title": "Veneer demo: one render contract for five servers",
+  "page": "veneer",
+  "replaces": ".stage .fg"
+}

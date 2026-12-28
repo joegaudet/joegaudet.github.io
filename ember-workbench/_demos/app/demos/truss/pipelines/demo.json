@@ -1,0 +1,6 @@
+{
+  "title": "Truss demo: a step pipeline",
+  "page": "truss",
+  "replaces": "img[src$='screens/pipelines.jpg']",
+  "width": 1440
+}

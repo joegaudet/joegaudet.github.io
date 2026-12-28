@@ -1,0 +1,6 @@
+{
+  "title": "Benchdog demo: the flame graph of a trace",
+  "page": "benchdog",
+  "replaces": "img[src$='trace-flame.png']",
+  "width": 1200
+}

@@ -8,7 +8,8 @@ const PAGE = `<!doctype html><meta name="viewport" content="width=device-width">
 <div class="fg" style="height:600px"><p id="drawing">The drawing</p></div><span class="tg" style="left:20px;top:20px">a tag</span></div></div>
 <div class="pics"><figure class="pic"><div><img src="/ember-workbench/one.svg" alt="A picture" width="500" height="300"></div></figure>
 <figure class="pic"><div><a href="/ember-workbench/spline/made.html"><img src="/ember-workbench/one.svg" alt="A page" width="500" height="300"></a></div></figure>
-<figure class="pic"><a href="/ember-workbench/spline/made.html"><div><img src="/ember-workbench/one.svg" alt="Linked" width="500" height="300"></div><figcaption>The guide</figcaption></a></figure></div></div>
+<figure class="pic"><a href="/ember-workbench/spline/made.html"><div><img src="/ember-workbench/one.svg" alt="Linked" width="500" height="300"></div><figcaption>The guide</figcaption></a></figure></div>
+<a href="/ember-workbench/one.svg"><img src="/ember-workbench/one.svg" alt="A recording" width="300" height="200"></a></div>
 <script type="module" src="/ember-workbench/live-demos/embed.js"></script>`;
 const DEMO = `<!doctype html><button onclick="n.textContent=+n.textContent+1">Add</button><b id="n">0</b><script>
 const say=wb=>parent.postMessage({wb},'*');addEventListener('pointerdown',()=>say('used'));
@@ -21,7 +22,7 @@ async function open(page: Page, { demo = DEMO, manifest = true } = {}) {
   await page.route('**/one.svg', (route) =>
     route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840"><rect width="1400" height="840" fill="teal"/></svg>' }));
   await page.route('**/demos/manifest.json', (route) =>
-    manifest ? route.fulfill({ json: [{ name: 'spline', title: 'Spline demo', page: 'spline', replaces: '.stage .fg' }, { name: 'spline/linked', title: 'Linked demo', page: 'spline', replaces: "img[alt='Linked']" }] }) : route.fulfill({ status: 404 }));
+    manifest ? route.fulfill({ json: [{ name: 'spline', title: 'Spline demo', page: 'spline', replaces: '.stage .fg' }, { name: 'spline/linked', title: 'Linked demo', page: 'spline', width: 3000, replaces: "img[alt='Linked']" }] }) : route.fulfill({ status: 404 }));
   await page.route('**/demos/spline/linked/', (route) => route.fulfill(html(demo)));
   await page.route('**/demos/spline/', (route) => route.fulfill(html(demo)));
   await page.goto('/ember-workbench/spline/');
@@ -107,6 +108,11 @@ test('a picture with no demo opens at its full size', async ({ page }) => {
   await expect(button).toBeFocused();
   await page.getByRole('img', { name: 'A picture' }).click();
   await expect(large).toBeVisible();
+  await page.keyboard.press('Escape');
+  // A link to the file of a picture opens the picture in the page.
+  await page.getByRole('img', { name: 'A recording' }).click();
+  await expect(large).toBeVisible();
+  await expect(page).toHaveURL(/spline\/$/);
 });
 
 test('a picture of a page opens the page itself', async ({ page }) => {
@@ -130,6 +136,12 @@ test('a demo in a link opens, and does not follow the link', async ({ page }) =>
   await page.getByRole('button', { name: 'Close' }).click();
   await expect(page.locator('dialog:modal')).toHaveCount(0);
   await expect(page).toHaveURL(/spline\/$/);
+  // The picture is less than the width of the demo, so a click on it opens it.
+  const box = (await page.locator('.wbd[data-demo="spline/linked"]').boundingBox())!;
+  await page.mouse.click(box.x + 100, box.y + 100);
+  await expect(page.locator('dialog:modal')).toHaveCount(1);
+  await page.mouse.click(4, 800);
+  await expect(page.locator('dialog:modal')).toHaveCount(0);
   await page.getByText('The guide').click();
   await expect(page).toHaveURL(/made\.html$/);
 });

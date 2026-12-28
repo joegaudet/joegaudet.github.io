@@ -1,0 +1,5 @@
+{
+  "title": "Formwright demo: an order form",
+  "page": "formwright",
+  "replaces": ".stage .fg"
+}
