@@ -215,9 +215,48 @@ globalThis.window?.addEventListener('message', (event) => {
     if (demo.frame && event.source === demo.frame.contentWindow) demo.message(event.data?.wb);
 });
 
-/** A picture with no demo opens at the full size. A picture that links to a page keeps its link. */
+/**
+ * A picture that links to a page of this site opens the page itself in the large view: the picture is
+ * a screenshot of that page (Skillsaw). Ctrl, Cmd or the middle button opens a tab, as for each link.
+ */
+function openPage(link, img) {
+  const url = new URL(link.href);
+  if (url.origin !== location.origin || url.pathname === location.pathname) return;
+  if (!/(\/|\.html)$/.test(url.pathname) || !link.matches('.pic a')) return;
+  img.dataset.wbd = 'page';
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const dialog = document.createElement('dialog');
+    dialog.className = 'wbd wbd-live';
+    dialog.setAttribute('aria-label', img.alt || link.textContent.trim());
+    const frame = document.createElement('iframe');
+    frame.src = url.href;
+    frame.title = img.alt || 'The page';
+    // The key goes to the page in the frame when the focus is there.
+    frame.addEventListener('load', () =>
+      frame.contentWindow.addEventListener('keydown', (key) => {
+        if (key.key === 'Escape' && !key.defaultPrevented) dialog.close();
+      }),
+    );
+    const bar = document.createElement('div');
+    bar.className = 'wbd-bar';
+    bar.append(button('close', 'Close', () => dialog.close()));
+    dialog.append(bar, frame);
+    dialog.addEventListener('click', (e) => e.target === dialog && dialog.close());
+    document.body.append(dialog);
+    modal(dialog, () => {
+      dialog.remove();
+      link.focus({ preventScroll: true });
+    });
+  });
+}
+
+/** A picture with no demo opens at the full size. */
 function enlarge(img) {
-  if (img.closest('a, button, .wbd') || img.dataset.wbd) return;
+  if (img.closest('button, .wbd') || img.dataset.wbd) return;
+  const link = img.closest('a');
+  if (link) return openPage(link, img);
   img.dataset.wbd = 'picture';
   const box = img.parentElement;
   if (getComputedStyle(box).position === 'static') box.style.position = 'relative';

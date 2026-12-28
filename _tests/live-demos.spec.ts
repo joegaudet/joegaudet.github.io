@@ -6,7 +6,8 @@ const PAGE = `<!doctype html><meta name="viewport" content="width=device-width">
 <link rel="stylesheet" href="/ember-workbench/footer/landing.css"><link rel="stylesheet" href="/ember-workbench/live-demos/embed.css">
 <body><div class="wb-page"><div class="stage" role="img" aria-label="A drawing"><div class="in14">
 <div class="fg" style="height:600px"><p id="drawing">The drawing</p></div><span class="tg" style="left:20px;top:20px">a tag</span></div></div>
-<div class="pics"><figure class="pic"><div><img src="/ember-workbench/one.svg" alt="A picture" width="500" height="300"></div></figure></div></div>
+<div class="pics"><figure class="pic"><div><img src="/ember-workbench/one.svg" alt="A picture" width="500" height="300"></div></figure>
+<figure class="pic"><div><a href="/ember-workbench/spline/made.html"><img src="/ember-workbench/one.svg" alt="A page" width="500" height="300"></a></div></figure></div></div>
 <script type="module" src="/ember-workbench/live-demos/embed.js"></script>`;
 const DEMO = `<!doctype html><button onclick="n.textContent=+n.textContent+1">Add</button><b id="n">0</b><script>
 const say=wb=>parent.postMessage({wb},'*');addEventListener('pointerdown',()=>say('used'));
@@ -15,6 +16,7 @@ addEventListener('message',e=>{if(e.data.wb==='reset')n.textContent=0;if(e.data.
 async function open(page: Page, { demo = DEMO, manifest = true } = {}) {
   const html = (body: string) => ({ contentType: 'text/html', body });
   await page.route('**/ember-workbench/spline/', (route) => route.fulfill(html(PAGE)));
+  await page.route('**/made.html', (route) => route.fulfill(html('<h1>The page</h1><button>Go</button>')));
   await page.route('**/one.svg', (route) =>
     route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="840"><rect width="1400" height="840" fill="teal"/></svg>' }));
   await page.route('**/demos/manifest.json', (route) =>
@@ -101,6 +103,18 @@ test('a picture with no demo opens at its full size', async ({ page }) => {
   await page.keyboard.press('Escape');
   await expect(page.locator('.wbd-picture')).toHaveCount(0);
   await expect(button).toBeFocused();
-  await page.locator('.pic img').click();
+  await page.getByRole('img', { name: 'A picture' }).click();
   await expect(large).toBeVisible();
+});
+
+test('a picture of a page opens the page itself', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await open(page);
+  await page.getByRole('img', { name: 'A page' }).click();
+  const made = page.frameLocator('dialog:modal iframe');
+  await expect(made.getByText('The page')).toBeVisible();
+  await made.getByRole('button').click();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog:modal')).toHaveCount(0);
+  await expect(page).toHaveURL(/spline\/$/);
 });
